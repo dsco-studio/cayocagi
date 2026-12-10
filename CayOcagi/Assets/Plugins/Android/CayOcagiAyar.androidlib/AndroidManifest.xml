@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cay Ocagi: derleme oncesi Editor/COAdsSetup.cs (COAndroidManifest) tarafindan yazilir; elle degistirme. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.dsco.cayocagi.ayar">
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+  <application>
+    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3947173934640302~4839726570" />
+    <receiver android:name="com.unity.androidnotifications.UnityNotificationManager" android:exported="false" />
+    <receiver android:name="com.unity.androidnotifications.UnityNotificationRestartReceiver" android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+      </intent-filter>
+    </receiver>
+  </application>
+</manifest>

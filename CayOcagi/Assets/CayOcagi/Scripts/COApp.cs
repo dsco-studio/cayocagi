@@ -1,0 +1,598 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.UI;
+
+namespace CayOcagi
+{
+    // Uygulamanin giris noktasi. Sahne kurulumu gerektirmez: her sey koddan olusturulur.
+    public class COApp : MonoBehaviour
+    {
+        public const string PrivacyUrl = "https://dsco-studio.github.io/cayocagi/privacy.html";
+        public const int RewardBase = 10, RewardHard = 10, RewardNoUndo = 5;
+        public const int DailyBase = 25;
+        // seri bonusu: gun sayisi x 5, en fazla +50
+        public static int DailyBonus(int streak) => Mathf.Clamp(streak * 5, 0, 50);
+
+        public static COApp I { get; private set; }
+
+        public COBoard Board { get; private set; }
+        public COHud Hud { get; private set; }
+        public RectTransform ModalRoot { get; private set; }
+        public bool HomeOpen => home != null && home.IsOpen;
+
+        Camera cam;
+        Canvas canvas;
+        CanvasScaler scaler;
+        RectTransform canvasRt, safe;
+        COHome home;
+        COTutorial tutorial;
+        bool brewedToastShown;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        static void Boot()
+        {
+            if (I != null) return;
+            var go = new GameObject("CayOcagi");
+            DontDestroyOnLoad(go);
+            I = go.AddComponent<COApp>();
+            I.Init();
+        }
+
+        void Init()
+        {
+            Application.targetFrameRate = 60;
+            Screen.sleepTimeout = SleepTimeout.NeverSleep;
+            COSave.Load();
+
+            SetupCamera();
+            EnsureEventSystem();
+            COAudio.Create(transform);
+            COFx.Create(transform);
+
+            Board = COBoard.Create(transform, cam);
+            BuildCanvas();
+
+            Board.LevelWon += OnLevelWon;
+            Board.Brewed += OnBrewed;
+            Board.ComboHit += (c, p) =>
+            {
+                COCombo.Show(c, p, cam);
+                if (c >= 3) { COSave.combo3++; COSave.Save(); COAchievements.Check(); }
+            };
+            Board.SugarMelted += k => { COSave.sugarMelted += k; COSave.Save(); COAchievements.Check(); };
+            Board.LidOpened += () => { COSave.lidsOpened++; COSave.Save(); COAchievements.Check(); };
+
+            Board.LoadLevel(COSave.level);
+            Board.SetGlassesVisible(false);
+            Board.InputLocked = true;
+            Hud.SetVisible(false, false);
+            home.Show(true);
+            COAudio.ApplyAmbience();
+            StartCoroutine(COAnim.Delay(1.5f, () => COAchievements.Check()));   // onceki ilerlemeye gore kazanilmis rozetler
+            StartCoroutine(COGameCenter.Authenticate());                          // v1.2: Game Center (yalnizca iOS)
+            COStore.Init();                                                       // v1.3: "Reklamlari kaldir" satin almasi
+            StartCoroutine(COAnim.Delay(2.5f, () => COAds.Init()));              // v1.3: onay penceresi acilis animasyonundan sonra
+            Wake();
+        }
+
+        void SetupCamera()
+        {
+            cam = Camera.main;
+            if (cam == null)
+            {
+                var go = new GameObject("Main Camera");
+                go.tag = "MainCamera";
+                cam = go.AddComponent<Camera>();
+            }
+            cam.orthographic = true;
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color(0.16f, 0.22f, 0.15f);
+        }
+
+        static void EnsureEventSystem()
+        {
+            if (FindAnyObjectByType<EventSystem>() != null) return;
+            var go = new GameObject("EventSystem");
+            go.AddComponent<EventSystem>();
+            go.AddComponent<InputSystemUIInputModule>();
+            DontDestroyOnLoad(go);
+        }
+
+        void BuildCanvas()
+        {
+            var go = new GameObject("Arayuz", typeof(RectTransform));
+            go.transform.SetParent(transform, false);
+            canvas = go.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 10;
+            scaler = go.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1080, 1920);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+            UpdateScalerMatch();
+            go.AddComponent<GraphicRaycaster>();
+            canvasRt = (RectTransform)go.transform;
+
+            // tahtaya dokunma alani (en altta: butonlar onu ezer)
+            var tapRt = COUI.Rect(canvasRt, "DokunmaAlani");
+            COUI.Stretch(tapRt);
+            tapRt.gameObject.AddComponent<CanvasRenderer>();
+            var tap = tapRt.gameObject.AddComponent<COTapArea>();
+            tap.color = new Color(0, 0, 0, 0);
+            tap.OnTap = p => Board.OnTap(p);
+
+            safe = COUI.Rect(canvasRt, "GuvenliAlan");
+            COUI.Stretch(safe);
+            safe.gameObject.AddComponent<COSafeArea>();
+
+            Hud = COHud.Create(safe, Board);
+            home = COHome.Create(canvasRt, safe);
+
+            COCombo.Init(canvasRt);
+            ModalRoot = COUI.Rect(canvasRt, "Pencereler");
+            COUI.Stretch(ModalRoot);
+            COToast.Create(canvasRt);
+            COAchBanner.Create(canvasRt);
+        }
+
+        void UpdateScalerMatch()
+        {
+            // uzun telefonlarda genislige, tablet gibi genis ekranlarda yukseklige uy
+            float aspect = (float)Screen.width / Mathf.Max(1, Screen.height);
+            scaler.matchWidthOrHeight = aspect > 0.6f ? 1f : 0f;
+        }
+
+        int lastW, lastH;
+
+        // ---------------- v1.2: pil / kare hizi ----------------
+        // Oyunda dokunmadan 20 sn (menude 4 sn) gecince 30 fps'e iner, dokununca hemen 60'a doner.
+        // 90 sn hic dokunulmazsa ekranin kendiliginden kararmasina izin verilir.
+        static float lastActive;
+        int curFps = -1, curSleep = -99;
+        float playAcc;
+        public static void Wake() => lastActive = Time.unscaledTime;
+
+        void PowerTick()
+        {
+            var ptr = UnityEngine.InputSystem.Pointer.current;
+            if (ptr != null && ptr.press.isPressed) lastActive = Time.unscaledTime;
+            float idle = Time.unscaledTime - lastActive;
+            bool menu = HomeOpen || ModalCount() > 0;
+            int fps = idle < (menu ? 4f : 20f) ? 60 : 30;
+            if (fps != curFps) { curFps = fps; Application.targetFrameRate = fps; }
+            int sleep = idle > 90f ? SleepTimeout.SystemSetting : SleepTimeout.NeverSleep;
+            if (sleep != curSleep) { curSleep = sleep; Screen.sleepTimeout = sleep; }
+            // istatistik: oyunda gecen sure (ana sayfa haric, bosta 60 sn'den fazlasi sayilmaz)
+            if (!HomeOpen && idle < 60f)
+            {
+                playAcc += Time.unscaledDeltaTime;
+                if (playAcc >= 1f) { int s = (int)playAcc; COSave.stSeconds += s; playAcc -= s; }
+            }
+        }
+
+        void Update()
+        {
+            PowerTick();
+#if UNITY_ANDROID && !UNITY_EDITOR
+            // Android geri tusu: acik pencere varsa kapat, oyundaysan ana sayfa, ana sayfadaysan uygulamayi arka plana al
+            var kbA = UnityEngine.InputSystem.Keyboard.current;
+            if (kbA != null && kbA.escapeKey.wasPressedThisFrame) OnBack();
+#endif
+            if (Screen.width != lastW || Screen.height != lastH)
+            {
+                lastW = Screen.width; lastH = Screen.height;
+                UpdateScalerMatch();
+            }
+#if UNITY_EDITOR
+            var kb = UnityEngine.InputSystem.Keyboard.current;
+            if (kb != null && kb.f8Key.wasPressedThisFrame) DumpScene();
+            if (kb != null && kb.f2Key.wasPressedThisFrame && !HomeOpen) Board.DebugWin();
+            // C: yonlendirmeyi (seker/kapak) yeniden goster
+            if (kb != null && kb.cKey.wasPressedThisFrame && !HomeOpen)
+                Board.Coach(COLevels.HasTimers(Board.Def) ? COIntroCard.Timer : COLevels.HasLids(Board.Def) ? COIntroCard.Lid : COIntroCard.Sugar);
+            // Home: siradaki muzik parcasina gec
+            if (kb != null && kb.homeKey.wasPressedThisFrame) { COAudio.DebugNextTrack(); Debug.Log("Cay Ocagi muzik: " + COAudio.NowPlaying); }
+            // End: cozucu bolumu kendisi oynar (mekanikleri uctan uca denemek icin)
+            if (kb != null && kb.endKey.wasPressedThisFrame && !HomeOpen) Board.DebugAutoSolve();
+            // F1: +100 seker (ozellikleri denemek icin)
+            if (kb != null && kb.f1Key.wasPressedThisFrame)
+            {
+                COSave.coins += 100; COSave.Save();
+                Hud.AnimateCoinsTo(COSave.coins);
+                home.Refresh();
+                COToast.Show("+100 şeker (test)", 1f);
+            }
+            // gelistirme kisayollari: F5 sonraki bolum, F6 bolum 16, F7 bolum 31, F4 bolum 100
+            int jump = 0;
+            if (kb != null && kb.tKey.wasPressedThisFrame) jump = 126;
+            // Y (gecici): 7 Ara 21:50'de editorde silinen test kaydinin bilinen kismini geri yukler
+            if (kb != null && kb.yKey.wasPressedThisFrame)
+            {
+                COSave.level = 107; COSave.coins = 900; COSave.owned = "g_gold,s_iznik,d_teapot";
+                COSave.selGlass = "g_gold"; COSave.selSaucer = "s_iznik"; COSave.selDecor = "d_teapot";
+                COSave.tutorialDone = 31; COSave.dailyLast = COSave.Today; COSave.dailyStreak = 1; COSave.dailyBest = Mathf.Max(1, COSave.dailyBest);
+                COSave.bookSeen = 1; COSave.stars = "";
+                COSave.Save();
+                COToast.Show("Test kaydı geri yüklendi (Bölüm 107)", 2f);
+                ShowHome();
+                COAchievements.Check();
+            }   // v1.2: T = Bolum 126 (demlenen bardak tanitimi)
+            if (kb != null && kb.f5Key.wasPressedThisFrame) jump = Board.LevelNumber + 1;
+            if (kb != null && kb.f6Key.wasPressedThisFrame) jump = 16;
+            if (kb != null && kb.f7Key.wasPressedThisFrame) jump = 31;
+            if (kb != null && kb.pageUpKey.wasPressedThisFrame) jump = 61;       // seker kupu
+            if (kb != null && kb.pageDownKey.wasPressedThisFrame) jump = 101;    // kapakli bardak
+            if (kb != null && kb.f4Key.wasPressedThisFrame) jump = 100;
+            if (kb != null && kb.f3Key.wasPressedThisFrame) jump = 151;              // usta modu
+            if (kb != null && kb.f9Key.wasPressedThisFrame && !HomeOpen) Board.DebugStuck();
+            // N: "Reklamlari kaldir" satin alimini ac/kapat (yalnizca test)
+            if (kb != null && kb.nKey.wasPressedThisFrame)
+            {
+                COSave.noAds = !COSave.noAds;
+                COSave.Save();
+                COToast.Show("noAds = " + COSave.noAds, 1.5f);
+            }
+            // F12: kombo yazilarini dene (Guzel / Harika / Ustalik)
+            if (kb != null && kb.f12Key.wasPressedThisFrame && !HomeOpen) Board.DebugCombo();
+            // F10: gunun cayini yeniden oynanabilir yap · F11: dunu oynamis gibi 6 gunluk seri
+            if (kb != null && kb.f10Key.wasPressedThisFrame)
+            {
+                if (COSave.dailyLast == COSave.Today) { COSave.dailyLast = COSave.Yesterday; COSave.dailyStreak = Mathf.Max(0, COSave.dailyStreak - 1); }
+                COSave.Save(); home.Refresh(); COToast.Show("Günün çayı sıfırlandı (test)", 1f);
+            }
+            if (kb != null && kb.f11Key.wasPressedThisFrame)
+            {
+                COSave.dailyLast = COSave.Yesterday; COSave.dailyStreak = 6; COSave.dailyBest = Mathf.Max(COSave.dailyBest, 6);
+                COSave.Save(); home.Refresh(); COToast.Show("Seri: dün, 6 gün (test)", 1f);
+            }
+            if (jump > 0)
+            {
+                COSave.level = jump; COSave.Save();
+                if (tutorial != null) { Board.TapFilter = null; Destroy(tutorial.gameObject); }
+                foreach (var m in ModalRoot.GetComponentsInChildren<COModal>()) Destroy(m.gameObject);
+                if (HomeOpen) home.Hide();
+                Hud.SetVisible(true);
+                Board.LoadLevel(jump);
+                Board.InputLocked = false;
+                OnLevelStarted();
+            }
+#endif
+        }
+
+#if UNITY_EDITOR
+        // gelistirme: sahnedeki sprite'larin durumunu dosyaya yazar
+        void DumpScene()
+        {
+            var sb = new System.Text.StringBuilder();
+            foreach (var sr in Board.GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                var t = sr.transform;
+                string path = t.name;
+                for (var p = t.parent; p != null && p != Board.transform; p = p.parent) path = p.name + "/" + path;
+                var sg = sr.GetComponentInParent<UnityEngine.Rendering.SortingGroup>();
+                sb.AppendLine(path + " en=" + sr.enabled + "/" + sr.gameObject.activeInHierarchy + " spr=" + (sr.sprite ? sr.sprite.name : "-") +
+                              " col=" + sr.color + " ord=" + sr.sortingOrder + " grp=" + (sg ? sg.sortingOrder.ToString() : "-") +
+                              " mask=" + sr.maskInteraction + " pos=" + t.position + " lscale=" + t.lossyScale + " mat=" + (sr.sharedMaterial ? sr.sharedMaterial.name : "-"));
+            }
+            foreach (var m in Board.GetComponentsInChildren<SpriteMask>(true))
+                sb.AppendLine("MASK " + m.transform.parent.parent.name + " range=" + m.isCustomRangeActive + " " + m.backSortingOrder + ".." + m.frontSortingOrder + " spr=" + (m.sprite ? m.sprite.name : "-"));
+            System.IO.Directory.CreateDirectory("Screenshots");
+            System.IO.File.WriteAllText("Screenshots/dump.txt", sb.ToString());
+            Debug.Log("Cay Ocagi: dump yazildi");
+        }
+#endif
+
+        void OnBack()
+        {
+            if (tutorial != null) return;
+            var modals = ModalRoot.GetComponentsInChildren<COModal>();
+            if (modals.Length > 0)
+            {
+                var top = modals[modals.Length - 1];
+                if (top.BackClosable) top.Close();
+                return;
+            }
+            if (!HomeOpen) { ShowHome(); return; }
+#if UNITY_ANDROID && !UNITY_EDITOR
+            try
+            {
+                using (var up = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+                using (var act = up.GetStatic<AndroidJavaObject>("currentActivity"))
+                    act.Call<bool>("moveTaskToBack", true);
+            }
+            catch (System.Exception) { }
+#endif
+        }
+
+        public int ModalCount() => ModalRoot == null ? 0 : ModalRoot.GetComponentsInChildren<COModal>().Length;
+
+        // ---------------- akis ----------------
+
+        public void Play()
+        {
+            home.Hide();
+            Hud.SetVisible(true);
+            Board.LoadLevel(COSave.level);       // bardaklar dusme animasyonuyla gelir
+            Board.InputLocked = false;
+            OnLevelStarted();
+        }
+
+        // gunun cayi: ilerlemeyi (COSave.level) degistirmez
+        public void PlayDaily()
+        {
+            home.Hide();
+            Hud.SetVisible(true);
+            Board.LoadDaily(COLevels.GetDaily(COSave.Today));
+            Board.InputLocked = false;
+            OnLevelStarted();
+        }
+
+        public void ShowHome()
+        {
+            if (tutorial != null) Destroy(tutorial.gameObject);
+            Board.Deselect();
+            Board.InputLocked = true;
+            Hud.SetVisible(false);
+            Board.LoadLevel(COSave.level);
+            Board.SetGlassesVisible(false);
+            Board.InputLocked = true;
+            home.Show(true);
+            Wake();
+        }
+
+        public void RestartLevel()
+        {
+            if (tutorial != null) Destroy(tutorial.gameObject);
+            Board.Restart();
+            Board.InputLocked = false;
+            OnLevelStarted();
+        }
+
+        void OnLevelStarted()
+        {
+            brewedToastShown = false;
+            var d = Board.Def;
+            if (Board.LevelNumber == 1 && (COSave.tutorialDone & 1) == 0)
+            {
+                tutorial = COTutorial.Run(safe, Board, cam);
+                return;
+            }
+            bool hasHidden = d.h != null && d.h.Length > 0;
+            if (hasHidden && (COSave.tutorialDone & 2) == 0)
+            {
+                COIntroCard.Show(false, () => { COSave.tutorialDone |= 2; COSave.Save(); });
+                return;
+            }
+            if (COLevels.HasMix(d) && (COSave.tutorialDone & 4) == 0)
+            {
+                COIntroCard.Show(true, () => { COSave.tutorialDone |= 4; COSave.Save(); });
+                return;
+            }
+            if (COLevels.HasSugar(d) && (COSave.tutorialDone & 8) == 0)
+            {
+                COIntroCard.Show(COIntroCard.Sugar, () => { COSave.tutorialDone |= 8; COSave.Save(); Board.Coach(COIntroCard.Sugar); });
+                return;
+            }
+            if (COLevels.HasLids(d) && (COSave.tutorialDone & 16) == 0)
+            {
+                COIntroCard.Show(COIntroCard.Lid, () => { COSave.tutorialDone |= 16; COSave.Save(); Board.Coach(COIntroCard.Lid); });
+                return;
+            }
+            // v1.2: demlenen bardak (sayacli kapak)
+            if (COLevels.HasTimers(d) && (COSave.tutorialDone & 32) == 0)
+            {
+                COIntroCard.Show(COIntroCard.Timer, () => { COSave.tutorialDone |= 32; COSave.Save(); Board.Coach(COIntroCard.Timer); });
+            }
+        }
+
+        void OnBrewed()
+        {
+            if (brewedToastShown) return;
+            brewedToastShown = true;
+            COToast.Show(COLoc.T("toast.brewed"), 1.4f);
+        }
+
+        void OnLevelWon()
+        {
+            if (Board.IsDaily) { OnDailyWon(); return; }
+            int n = Board.LevelNumber;
+            bool replay = n < COSave.level && n <= COLevels.Count;
+            bool hard = COLevels.IsHard(Board.Def);
+            int stars = COLevels.StarsFor(Board.Def.par, Board.Moves, Board.Assisted);
+            int reward, bonus;
+            if (replay)
+            {
+                // tekrar oynama: ilerleme degismez, yalnizca kazanilan yeni yildiz basina 5 seker
+                int gained = Mathf.Max(0, stars - COSave.StarsOf(n));
+                reward = gained * 5;
+                bonus = 0;
+            }
+            else
+            {
+                reward = RewardBase + (hard ? RewardHard : 0);
+                bonus = Board.Assisted ? 0 : RewardNoUndo;          // yardimsiz bitirme (geri al / ipucu / +bardak yok)
+                if (bonus > 0) { COSave.streak++; COSave.bestStreak = Mathf.Max(COSave.bestStreak, COSave.streak); }
+                else COSave.streak = 0;
+                COSave.level = Mathf.Max(COSave.level, n + 1);
+            }
+            COSave.coins += reward + bonus;
+            COSave.SetStars(n, stars);
+            COSave.levelsPlayed++;
+            COSave.Save();
+            COGameCenter.Sync();
+            Wake();
+            if (tutorial != null) Destroy(tutorial.gameObject);
+            var unlocked = replay ? null : COCollection.UnlockedAt(n);
+            int mile = !replay && (n == 50 || n == 100 || n == 150) && (COSave.milestones & MileBit(n)) == 0 ? n : 0;
+            int next = replay && n + 1 < COSave.level ? n + 1 : COSave.level;
+            COWin.Show(n, hard, reward, bonus, COSave.streak, stars, () =>
+            {
+                System.Action go0 = () => Board.NextLevel(next, () =>
+                {
+                    Board.InputLocked = false;
+                    Hud.Refresh();
+                    OnLevelStarted();
+                    if (unlocked != null) COToast.Show(COLoc.F("col.unlocked", COLoc.T(unlocked.NameKey)), 2.4f);
+                    COAchievements.Check();
+                    MaybeAskReview(n, replay);
+                });
+                // v1.3: 10. bolumden sonra en az 3 bolumde bir gecis reklami (reklamsiz satin alindiysa hic)
+                System.Action go = () => COAds.AfterLevel(n, go0);
+                // v1.2: her 10 bolumde Cay Defteri'ne yeni sayfa
+                int page = replay ? -1 : COTeaBook.PageForLevel(n);
+                System.Action withBook = page >= 0 ? () => COBookCard.Show(page, go) : go;
+                if (mile > 0) COMilestone.Show(mile, withBook);
+                else withBook();
+            });
+        }
+
+        public static int MileBit(int n) => n == 50 ? 1 : n == 100 ? 2 : 4;
+        public static int MileReward(int n) => n == 50 ? 100 : n == 100 ? 200 : 300;
+
+        // magaza puan istegi: 20. ve 60. bolumden sonra birer kez (Apple kendi sinirlar; veri toplanmaz)
+        void MaybeAskReview(int n, bool replay)
+        {
+            if (replay) return;
+            int bit = n == 20 ? 1 : n == 60 ? 2 : 0;
+            if (bit == 0 || (COSave.rated & bit) != 0) return;
+            COSave.rated |= bit;
+            COSave.Save();
+            StartCoroutine(COAnim.Delay(1.2f, () =>
+            {
+#if UNITY_IOS && !UNITY_EDITOR
+                UnityEngine.iOS.Device.RequestStoreReview();
+#else
+                Debug.Log("Cay Ocagi: magaza puan istegi (editorde gosterilmez)");
+#endif
+            }));
+        }
+
+        // bolum haritasindan secilen bolum (bitmis bolum = tekrar oynama)
+        public void PlayLevel(int n)
+        {
+            home.Hide();
+            Hud.SetVisible(true);
+            Board.LoadLevel(n);
+            Board.SetGlassesVisible(true);
+            Board.InputLocked = false;
+            OnLevelStarted();
+        }
+
+        public void OpenMap()
+        {
+            if (ModalCount() > 0) return;
+            COLevelMap.Show();
+        }
+
+        public void OpenBook()
+        {
+            if (ModalCount() > 0) return;
+            COBookPanel.Show();
+        }
+
+        public void OpenAchievements()
+        {
+            if (ModalCount() > 0) return;
+            COAchPanel.Show();
+        }
+
+        void OnDailyWon()
+        {
+            int reward = 0, bonus = 0;
+            int today = COSave.Today;
+            if (COSave.dailyLast != today)          // gunde bir kez odul
+            {
+                COSave.dailyStreak = COSave.dailyLast == COSave.Yesterday ? COSave.dailyStreak + 1 : 1;
+                COSave.dailyLast = today;
+                COSave.dailyBest = Mathf.Max(COSave.dailyBest, COSave.dailyStreak);
+                reward = DailyBase;
+                bonus = DailyBonus(COSave.dailyStreak);
+                COSave.coins += reward + bonus;
+                COSave.stDaily++;
+            }
+            COSave.levelsPlayed++;
+            COSave.Save();
+            COGameCenter.Sync();
+            Wake();
+            COPush.Reschedule();
+            CODailyWin.Show(reward, bonus, COSave.dailyStreak, () => { ShowHome(); COAchievements.Check(); COPush.AskOnce(); });
+        }
+
+        public bool Spend(int price)
+        {
+            if (COSave.coins < price)
+            {
+                COToast.Show(COLoc.T("buy.short"));
+                COAudio.Error();
+                return false;
+            }
+            COSave.coins -= price;
+            COSave.Save();
+            Hud.AnimateCoinsTo(COSave.coins);
+            home.Refresh();
+            return true;
+        }
+
+        public void OpenCollection()
+        {
+            if (ModalCount() > 0) return;
+            COCollectionPanel.Show();
+        }
+
+        public void RefreshHome() => home.Refresh();
+
+        // "Reklamlari kaldir" teklifi (her 4. gecis reklamindan sonra ve Ayarlar'dan)
+        // acik pencere kapanirken cagrilabilir (ayarlar, kazanma karti): once kapanmasini bekle
+        public void OfferNoAds() => StartCoroutine(OfferNoAdsCo());
+
+        System.Collections.IEnumerator OfferNoAdsCo()
+        {
+            float t = 0;
+            while (ModalCount() > 0 && t < 2f) { t += Time.unscaledDeltaTime; yield return null; }
+            if (COSave.noAds || ModalCount() > 0) yield break;
+            string price = COStore.NoAdsPrice;
+            string body = COLoc.T("iap.noadsB") + (string.IsNullOrEmpty(price) ? "" : "\n" + price);
+            COAsk.Show(COLoc.T("iap.noads"), body, COLoc.T("iap.buy"), () => COStore.BuyNoAds(ok => { Hud.Refresh(); home.Refresh(); }));
+        }
+
+        public void OpenSettings(bool fromGame)
+        {
+            if (ModalCount() > 0) return;
+            Board.Deselect();
+            COSettings.Show(fromGame);
+        }
+
+        public void OnLanguageChanged()
+        {
+            Hud.RefreshTexts();
+            home.Refresh();
+        }
+
+        public void ResetProgress()
+        {
+            COSave.ResetProgress();
+            COSave.Load(false);
+            ShowHome();
+            Hud.Refresh();
+            home.Refresh();
+            COAudio.ApplyAmbience();
+        }
+
+        void OnApplicationPause(bool paused)
+        {
+            AudioListener.pause = paused;              // arka planda ses tamamen durur
+            if (!paused) { Wake(); return; }
+            COSave.Save();
+            COSave.PushCloud();
+            COPush.Reschedule();
+        }
+
+        void OnApplicationQuit()
+        {
+            COSave.Save();
+            COSave.PushCloud();
+            COPush.Reschedule();
+        }
+    }
+}

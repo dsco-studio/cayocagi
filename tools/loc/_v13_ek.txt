@@ -1,0 +1,20 @@
+
+
+# v1.3 (Hesap B): reklam ve satin alma metinleri
+NEW.update({
+    'ad.watch': ('Reklam izle', 'Watch an ad', 'Werbung ansehen', 'Reklama bax'),
+    'ad.free': ('Reklamla ücretsiz al', 'Free with an ad', 'Gratis mit Werbung', 'Reklamla pulsuz al'),
+    'ad.notReady': ('Reklam şu an hazır değil, biraz sonra dene', 'No ad available right now, try again soon', 'Gerade keine Werbung verfügbar, versuch es gleich nochmal', 'Hazırda reklam yoxdur, bir az sonra yoxla'),
+    'ad.hintB': ('Kısa bir reklam izleyip ipucunu ücretsiz alabilirsin.', 'Watch a short ad to get this hint for free.', 'Sieh dir kurz Werbung an und erhalte den Tipp gratis.', 'Qısa reklama baxıb ipucunu pulsuz ala bilərsən.'),
+    'iap.noads': ('Reklamları kaldır', 'Remove ads', 'Werbung entfernen', 'Reklamları sil'),
+    'iap.noadsB': ('Bölüm aralarındaki reklamlar bir daha çıkmaz. Ödüllü reklamlar yalnızca sen istersen.', 'No more ads between levels. Rewarded ads stay optional.', 'Keine Werbung mehr zwischen den Levels. Belohnte Werbung bleibt freiwillig.', 'Bölmələr arasında reklam bir daha çıxmaz. Mükafatlı reklamlar istəyə bağlıdır.'),
+    'iap.buy': ('Satın al', 'Buy', 'Kaufen', 'Satın al'),
+    'iap.restore': ('Alımları geri yükle', 'Restore purchases', 'Käufe wiederherstellen', 'Alışları bərpa et'),
+    'iap.done': ('Teşekkürler! Reklamlar kaldırıldı.', 'Thank you! Ads removed.', 'Danke! Werbung entfernt.', 'Təşəkkürlər! Reklamlar silindi.'),
+    'iap.restored': ('Satın alımlar geri yüklendi', 'Purchases restored', 'Käufe wiederhergestellt', 'Alışlar bərpa edildi'),
+    'iap.none': ('Geri yüklenecek satın alım bulunamadı', 'No purchases to restore', 'Keine Käufe zum Wiederherstellen', 'Bərpa ediləcək alış tapılmadı'),
+    'iap.fail': ('Satın alma tamamlanamadı', 'Purchase could not be completed', 'Kauf konnte nicht abgeschlossen werden', 'Alış tamamlanmadı'),
+    'iap.owned': ('Reklamsız', 'Ad-free', 'Werbefrei', 'Reklamsız'),
+    'iap.unavailable': ('Mağazaya şu an bağlanılamıyor', 'Store is unavailable right now', 'Store gerade nicht erreichbar', 'Mağazaya hazırda qoşulmaq olmur'),
+    'set.adPrivacy': ('Reklam gizliliği', 'Ad privacy', 'Werbe-Datenschutz', 'Reklam məxfiliyi'),
+})

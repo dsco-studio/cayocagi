@@ -1,0 +1,381 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace CayOcagi
+{
+    // Oyun ici arayuz: ust cubuk (ayarlar, bolum, seker), alt cubuk (geri al, bastan, +bardak),
+    // takildin uyarisi.
+    public class COHud : MonoBehaviour
+    {
+        // v1.2 ekonomi: seker birikiyordu, yardimlar neredeyse bedavaydi -> fiyatlar artirildi
+        public const int UndoPackPrice = 60;
+        public const int GlassPrice = 120;
+        public const int HintPrice = 50;
+
+        COBoard board;
+        RectTransform root;
+        Text levelText, coinText, undoCount, glassPriceText, stuckTitle, stuckBody;
+        Text undoLabel, restartLabel, glassLabel;
+        Image hardBadge, undoBadge, glassBadge;
+        Text hardText;
+        Button undoBtn, restartBtn, glassBtn, hintBtn;
+        Text hintPriceText, hintLabel;
+        Image hintBadge;
+        RectTransform coinPill, stuckCard;
+        CanvasGroup group, stuckGroup;
+        Coroutine stuckCo, pulseCo;
+        int shownCoins;
+        Coroutine coinCo;
+
+        public RectTransform CoinTarget => coinPill;
+
+        RectTransform moveRow;
+        readonly Image[] moveStars = new Image[3];
+        Text moveText;
+        int lastMoves = -1, lastPar = -1; bool lastAssisted;
+
+        // hamle / hedef: 3 yildiz icin <= ceil(par*1.2)+2, 2 yildiz icin <= ceil(par*1.6)
+        void RefreshMoves()
+        {
+            var d = board.Def;
+            if (d == null || moveText == null) return;
+            int par = d.par, m = board.Moves;
+            bool asst = board.Assisted;
+            if (m == lastMoves && par == lastPar && asst == lastAssisted) return;
+            lastMoves = m; lastPar = par; lastAssisted = asst;
+            moveRow.gameObject.SetActive(par > 0);
+            if (par <= 0) return;
+            int stars = COLevels.StarsFor(par, m, asst);
+            int t3 = Mathf.CeilToInt(par * 1.2f) + 2, t2 = Mathf.CeilToInt(par * 1.6f);
+            int target = m <= t3 && !asst ? t3 : m <= t2 ? t2 : 0;
+            moveText.text = target > 0 ? m + " / " + target : m.ToString();
+            for (int i = 0; i < 3; i++)
+                moveStars[i].color = i < stars ? COColors.Gold : COColors.A(COColors.Cream, 0.25f);
+        }
+
+        void Update() => RefreshMoves();
+
+        public static COHud Create(RectTransform safe, COBoard board)
+        {
+            var rt = COUI.Rect(safe, "Hud");
+            COUI.Stretch(rt);
+            var h = rt.gameObject.AddComponent<COHud>();
+            h.root = rt;
+            h.board = board;
+            h.Build();
+            return h;
+        }
+
+        void Build()
+        {
+            group = COUI.Group(gameObject);
+
+            // ---- ust cubuk ----
+            COUI.RoundButton(root, "Ayarlar", "settings", 116, COColors.Cream, COColors.Ink, () => COApp.I.OpenSettings(true))
+                .transform.SetAsLastSibling();
+            COUI.Place((RectTransform)root.Find("Ayarlar"), new Vector2(0, 1), new Vector2(96, -92), new Vector2(116, 116));
+
+            var plate = COUI.Img(root, "BolumPlakasi", COArt.Pill, COColors.A(COColors.Cream, 0.96f));
+            COUI.Place(plate.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -92), new Vector2(380, 104));
+            var plateSh = COUI.Img(plate.transform, "Golge", COArt.Pill, new Color(0, 0, 0, 0.18f));
+            COUI.Stretch(plateSh.rectTransform, 0, -8, 0, 8);
+            plateSh.transform.SetAsFirstSibling();
+            var pb = COUI.Img(plate.transform, "Cerceve", COArt.PillBorder, COColors.A(COColors.Gold, 0.7f));
+            COUI.Stretch(pb.rectTransform);
+            levelText = COUI.Txt(plate.transform, "", 46, COColors.Ink, true);
+            COUI.Stretch(levelText.rectTransform, 10, 2, 10, 0);
+
+            // v1.2: hamle sayaci + yildiz hedefi (bolum plakasinin altinda)
+            var mv = COUI.Img(root, "Hamle", COArt.Pill, COColors.A(COColors.Night, 0.72f));
+            moveRow = mv.rectTransform;
+            COUI.Place(moveRow, new Vector2(0.5f, 1), new Vector2(0, -170), new Vector2(300, 58));
+            for (int i = 0; i < 3; i++)
+            {
+                var st = COUI.Icon(moveRow, "star", new Vector2(34, 34), COColors.Gold);
+                COUI.Place(st.rectTransform, new Vector2(0, 0.5f), new Vector2(40 + i * 34, 1), new Vector2(34, 34));
+                moveStars[i] = st;
+            }
+            moveText = COUI.Txt(moveRow, "", 30, COColors.Cream, true, TextAnchor.MiddleLeft);
+            COUI.Place(moveText.rectTransform, new Vector2(0, 0.5f), new Vector2(150, 1), new Vector2(140, 50), new Vector2(0, 0.5f));
+
+            hardBadge = COUI.Img(root, "ZorRozeti", COArt.Pill, COColors.Tea);
+            COUI.Place(hardBadge.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -232), new Vector2(150, 54));
+            hardText = COUI.Txt(hardBadge.transform, COLoc.T("hud.hard"), 30, COColors.Cream, true);
+            COUI.Stretch(hardText.rectTransform, 0, 1, 0, 0);
+
+            var coin = COUI.Img(root, "Seker", COArt.Pill, COColors.A(COColors.Cream, 0.96f));
+            coinPill = coin.rectTransform;
+            COUI.Place(coinPill, new Vector2(1, 1), new Vector2(-150, -92), new Vector2(230, 96));
+            var cb = COUI.Img(coin.transform, "Cerceve", COArt.PillBorder, COColors.A(COColors.Gold, 0.7f));
+            COUI.Stretch(cb.rectTransform);
+            var coinIcon = COUI.Icon(coin.transform, "sugar", new Vector2(76, 76), Color.white);
+            COUI.Place(coinIcon.rectTransform, new Vector2(0, 0.5f), new Vector2(46, 2), new Vector2(76, 76));
+            coinText = COUI.Txt(coin.transform, "0", 44, COColors.Ink, true, TextAnchor.MiddleCenter);
+            COUI.Stretch(coinText.rectTransform, 80, 2, 14, 0);
+
+            // ---- alt cubuk ----
+            float y = 150, d = 146, gap = 222;
+            undoBtn = COUI.RoundButton(root, "GeriAl", "undo", d, COColors.Cream, COColors.TeaDark, OnUndo);
+            COUI.Place((RectTransform)undoBtn.transform, new Vector2(0.5f, 0), new Vector2(-gap * 1.5f, y), new Vector2(d, d));
+            undoCount = COUI.Badge(undoBtn.transform.Find("Yuz"), COColors.Tea, COColors.Cream, out undoBadge);
+
+            restartBtn = COUI.RoundButton(root, "Bastan", "restart", d, COColors.Cream, COColors.TeaDark, OnRestart);
+            COUI.Place((RectTransform)restartBtn.transform, new Vector2(0.5f, 0), new Vector2(-gap * 0.5f, y), new Vector2(d, d));
+
+            hintBtn = COUI.RoundButton(root, "Ipucu", "hint", d, COColors.Cream, COColors.TeaDark, OnHint);
+            COUI.Place((RectTransform)hintBtn.transform, new Vector2(0.5f, 0), new Vector2(gap * 0.5f, y), new Vector2(d, d));
+            hintPriceText = COUI.Badge(hintBtn.transform.Find("Yuz"), COColors.Gold, COColors.Ink, out hintBadge);
+            hintBadge.rectTransform.sizeDelta = new Vector2(96, 58);
+
+            glassBtn = COUI.RoundButton(root, "Bardak", "addglass", d, COColors.Cream, COColors.TeaDark, OnGlass);
+            COUI.Place((RectTransform)glassBtn.transform, new Vector2(0.5f, 0), new Vector2(gap * 1.5f, y), new Vector2(d, d));
+            glassPriceText = COUI.Badge(glassBtn.transform.Find("Yuz"), COColors.Gold, COColors.Ink, out glassBadge);
+            glassBadge.rectTransform.sizeDelta = new Vector2(96, 58);
+
+            undoLabel = SmallLabel(undoBtn.transform, COLoc.T("hud.undo"));
+            restartLabel = SmallLabel(restartBtn.transform, COLoc.T("hud.restart"));
+            glassLabel = SmallLabel(glassBtn.transform, COLoc.T("hud.glass"));
+            hintLabel = SmallLabel(hintBtn.transform, COLoc.T("hud.hint"));
+
+            // ---- takildin karti ----
+            var sc = COUI.Card(root, "TakildinKarti", new Vector2(860, 200), COColors.A(COColors.Cream, 0.98f), 0.3f);
+            stuckCard = (RectTransform)sc.transform.parent;
+            COUI.Place(stuckCard, new Vector2(0.5f, 0), new Vector2(0, 390), new Vector2(860, 196));
+            stuckTitle = COUI.Txt(sc.transform, "", 44, COColors.TeaDark, true);
+            COUI.Place(stuckTitle.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -52), new Vector2(800, 60));
+            stuckBody = COUI.Txt(sc.transform, "", 32, COColors.InkSoft);
+            COUI.Place(stuckBody.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 62), new Vector2(790, 90));
+            stuckGroup = COUI.Group(stuckCard.gameObject);
+            stuckGroup.alpha = 0;
+            stuckGroup.blocksRaycasts = false;
+            stuckCard.gameObject.SetActive(false);
+
+            board.Changed += Refresh;
+            board.LoopDetected += OnLoop;
+            board.StuckChanged += OnStuckChanged;
+            Refresh();
+        }
+
+        Text SmallLabel(Transform parent, string s)
+        {
+            var t = COUI.Txt(parent, s, 30, COColors.Cream, true);
+            COUI.Place(t.rectTransform, new Vector2(0.5f, 0), new Vector2(0, -34), new Vector2(240, 44));
+            var o = t.gameObject.AddComponent<Outline>();
+            o.effectColor = new Color(0.12f, 0.06f, 0.03f, 0.75f);
+            o.effectDistance = new Vector2(2, -2);
+            var s2 = t.gameObject.AddComponent<Shadow>();
+            s2.effectColor = new Color(0, 0, 0, 0.45f);
+            s2.effectDistance = new Vector2(0, -4);
+            return t;
+        }
+
+        void OnDestroy()
+        {
+            if (board != null)
+            {
+                board.Changed -= Refresh;
+                board.LoopDetected -= OnLoop;
+                board.StuckChanged -= OnStuckChanged;
+            }
+        }
+
+        public void RefreshTexts()
+        {
+            hardText.text = COLoc.T("hud.hard");
+            undoLabel.text = COLoc.T("hud.undo");
+            restartLabel.text = COLoc.T("hud.restart");
+            glassLabel.text = COLoc.T("hud.glass");
+            hintLabel.text = COLoc.T("hud.hint");
+            Refresh();
+        }
+
+        public void Refresh()
+        {
+            if (board.Def == null) return;
+            levelText.text = COLevels.Title(board.Def, board.LevelNumber);
+            hardBadge.gameObject.SetActive(COLevels.IsHard(board.Def));
+            lastMoves = -1; RefreshMoves();
+            undoCount.text = board.UndosLeft > 0 ? board.UndosLeft.ToString() : "+";
+            undoBadge.color = board.UndosLeft > 0 ? COColors.Tea : COColors.Gold;
+            undoCount.color = board.UndosLeft > 0 ? COColors.Cream : COColors.Ink;
+            glassBadge.gameObject.SetActive(!board.ExtraGlassUsed);
+            glassPriceText.text = GlassPrice.ToString();
+            hintPriceText.text = HintPrice.ToString();
+            SetDim(glassBtn, board.ExtraGlassUsed);
+            SetDim(undoBtn, !board.CanUndo);
+            if (coinCo == null) { shownCoins = COSave.coins; coinText.text = shownCoins.ToString(); }
+        }
+
+        static void SetDim(Button b, bool dim)
+        {
+            var g = COUI.Group(b.gameObject);
+            g.alpha = dim ? 0.55f : 1f;
+        }
+
+        // ---- butonlar ----
+
+        void OnUndo()
+        {
+            if (board.Won) return;
+            if (!board.CanUndo) { COToast.Show(COLoc.T("undo.nothing")); return; }
+            if (board.UndosLeft <= 0)
+            {
+                COConfirm.Show(COLoc.T("undo.buy"), COLoc.T("undo.none"), "undo", UndoPackPrice, () =>
+                {
+                    if (COApp.I.Spend(UndoPackPrice)) { board.AddUndos(5); board.Undo(); }
+                });
+                return;
+            }
+            board.Undo();
+        }
+
+        void OnRestart()
+        {
+            if (board.Won) return;
+            StartCoroutine(COAnim.Punch(restartBtn.transform, 0.1f, 0.25f));
+            COApp.I.RestartLevel();
+        }
+
+        void OnHint()
+        {
+            if (board.Won || board.TapFilter != null) return;   // ogretici sirasinda kapali
+            if (board.HintPending) return;
+            if (COSave.coins < HintPrice)
+            {
+                // v1.3: seker yetmiyorsa kisa bir odullu reklamla ucretsiz ipucu
+                if (!COAds.RewardedReady) { COToast.Show(COLoc.T("buy.short")); COAudio.Error(); return; }
+                COAsk.Show(COLoc.T("buy.short"), COLoc.T("ad.hintB"), COLoc.T("ad.watch"), () =>
+                    COAds.ShowRewarded(ok =>
+                    {
+                        if (!ok || board.Won) return;
+                        board.RequestHint(found => { if (!found && !board.Won) COToast.Show(COLoc.T("hint.none"), 2f); });
+                    }));
+                return;
+            }
+            board.RequestHint(ok =>
+            {
+                if (ok) COApp.I.Spend(HintPrice);
+                else if (!board.Won) COToast.Show(COLoc.T("hint.none"), 2f);
+            });
+        }
+
+        void OnGlass()
+        {
+            if (board.Won) return;
+            if (board.ExtraGlassUsed) { COToast.Show(COLoc.T("glass.used")); return; }
+            COConfirm.Show(COLoc.T("glass.buy"), "", "addglass", GlassPrice, () =>
+            {
+                if (COApp.I.Spend(GlassPrice)) board.AddEmptyGlass();
+            },
+            // v1.3: ya da odullu reklam izleyerek ucretsiz
+            COAds.RewardedReady ? (System.Action)(() => COAds.ShowRewarded(ok => { if (ok && !board.Won) board.AddEmptyGlass(); })) : null);
+        }
+
+        // ---- seker sayaci ----
+
+        public void AnimateCoinsTo(int target, float delay = 0f)
+        {
+            if (coinCo != null) StopCoroutine(coinCo);
+            coinCo = StartCoroutine(CoinRoutine(target, delay));
+        }
+
+        IEnumerator CoinRoutine(int target, float delay)
+        {
+            if (delay > 0) yield return new WaitForSecondsRealtime(delay);
+            int from = shownCoins;
+            float dur = Mathf.Clamp(Mathf.Abs(target - from) * 0.04f, 0.25f, 0.9f);
+            int last = from;
+            yield return COAnim.Run(dur, t =>
+            {
+                int v = Mathf.RoundToInt(Mathf.Lerp(from, target, COAnim.OutCubic(t)));
+                if (v != last && target > from && (v % 2 == 0)) COAudio.Coin();
+                last = v;
+                coinText.text = v.ToString();
+            });
+            shownCoins = target;
+            coinText.text = target.ToString();
+            StartCoroutine(COAnim.Punch(coinPill, 0.15f, 0.3f));
+            coinCo = null;
+        }
+
+        public void PunchCoins()
+        {
+            StartCoroutine(COAnim.Punch(coinPill, 0.2f, 0.35f));
+        }
+
+        // ---- donguye girdi: ipucu butonu nabiz atar ----
+        void OnLoop()
+        {
+            COToast.Show(COLoc.T("loop.nudge"), 2.6f);
+            StartCoroutine(HintPulse());
+        }
+
+        IEnumerator HintPulse()
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                yield return COAnim.Punch(hintBtn.transform, 0.14f, 0.45f);
+                yield return new WaitForSecondsRealtime(0.25f);
+            }
+        }
+
+        // ---- takildin ----
+
+        void OnStuckChanged()
+        {
+            if (stuckCo != null) StopCoroutine(stuckCo);
+            if (pulseCo != null) { StopCoroutine(pulseCo); pulseCo = null; }
+            stuckCo = StartCoroutine(StuckRoutine(board.IsStuck && !board.Won));
+        }
+
+        IEnumerator StuckRoutine(bool show)
+        {
+            if (show)
+            {
+                yield return new WaitForSecondsRealtime(0.7f);   // dokme animasyonu bitsin
+                if (!board.IsStuck) yield break;
+                stuckTitle.text = COLoc.T("stuck.title");
+                stuckBody.text = COLoc.T("stuck.body");
+                stuckCard.gameObject.SetActive(true);
+                COAudio.Play("sfx_error", 0.4f, 0f, 0.8f);
+                yield return COAnim.Run(0.35f, t =>
+                {
+                    stuckGroup.alpha = t;
+                    stuckCard.anchoredPosition = new Vector2(0, Mathf.LerpUnclamped(330, 390, COAnim.OutBack(t)));
+                });
+                pulseCo = StartCoroutine(Pulse());
+            }
+            else if (stuckCard.gameObject.activeSelf)
+            {
+                yield return COAnim.Run(0.2f, t => stuckGroup.alpha = 1f - t);
+                stuckCard.gameObject.SetActive(false);
+            }
+            stuckCo = null;
+        }
+
+        IEnumerator Pulse()
+        {
+            while (true)
+            {
+                yield return COAnim.Punch(undoBtn.transform, 0.08f, 0.4f);
+                if (!board.ExtraGlassUsed) yield return COAnim.Punch(glassBtn.transform, 0.08f, 0.4f);
+                yield return new WaitForSecondsRealtime(1.2f);
+            }
+        }
+
+        public void SetVisible(bool v, bool animate = true)
+        {
+            StopCoroutine(nameof(FadeTo));
+            if (!animate) { group.alpha = v ? 1 : 0; group.blocksRaycasts = v; return; }
+            StartCoroutine(FadeTo(v ? 1f : 0f));
+        }
+
+        IEnumerator FadeTo(float a)
+        {
+            group.blocksRaycasts = a > 0.5f;
+            float from = group.alpha;
+            yield return COAnim.Run(0.25f, t => group.alpha = Mathf.Lerp(from, a, t));
+        }
+    }
+}

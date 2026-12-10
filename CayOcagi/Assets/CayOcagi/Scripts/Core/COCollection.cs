@@ -1,0 +1,125 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace CayOcagi
+{
+    // "Cay Ocagim" koleksiyonu: bardak stilleri, tabaklar, masalar. Seker harcama alani.
+    // Her urun bir bolum sarti (ve istege bagli yildiz sarti) ile acilir, sekerle alinir, secilir.
+    public static class COCollection
+    {
+        public enum Kind { Glass = 0, Saucer = 1, Table = 2, Decor = 3 }
+
+        public class Item
+        {
+            public string id;       // kayit kimligi (COSave.owned)
+            public Kind kind;
+            public string sprite;   // Resources/Art adi (oyunda kullanilan)
+            public int price;       // 0 = varsayilan, bedava
+            public int level;       // bu bolum bitirilince acilir
+            public int stars;       // gereken toplam yildiz (0 = yok)
+            public string NameKey => "col." + id;
+            public string Thumb => "thumb_" + id;
+        }
+
+        // her 10 bolumde bir urun; fiyatlar ilerledikce artar
+        public static readonly Item[] All =
+        {
+            new Item { id = "g_classic", kind = Kind.Glass,  sprite = "glass",         price = 0 },
+            new Item { id = "g_gold",    kind = Kind.Glass,  sprite = "glass_gold",    price = 150, level = 10 },
+            new Item { id = "g_etched",  kind = Kind.Glass,  sprite = "glass_etched",  price = 250, level = 30 },
+            new Item { id = "g_frost",   kind = Kind.Glass,  sprite = "glass_frost",   price = 400, level = 60, stars = 120 },
+
+            new Item { id = "s_red",     kind = Kind.Saucer, sprite = "saucer",        price = 0 },
+            new Item { id = "s_navy",    kind = Kind.Saucer, sprite = "saucer_navy",   price = 200, level = 20 },
+            new Item { id = "s_iznik",   kind = Kind.Saucer, sprite = "saucer_iznik",  price = 300, level = 40 },
+            new Item { id = "s_silver",  kind = Kind.Saucer, sprite = "saucer_silver", price = 450, level = 70, stars = 150 },
+
+            new Item { id = "t_oak",     kind = Kind.Table,  sprite = "bg_garden",     price = 0 },
+            new Item { id = "t_walnut",  kind = Kind.Table,  sprite = "bg_walnut",     price = 350, level = 50 },
+            new Item { id = "t_mosaic",  kind = Kind.Table,  sprite = "bg_mosaic",     price = 500, level = 80 },
+            new Item { id = "t_kilim",   kind = Kind.Table,  sprite = "bg_kilim",      price = 600, level = 90, stars = 200 },
+            // v1.1: mevsimlik ortuler ve masa susleri
+            new Item { id = "t_spring",  kind = Kind.Table,  sprite = "bg_spring",     price = 650, level = 110 },
+            new Item { id = "t_winter",  kind = Kind.Table,  sprite = "bg_winter",     price = 700, level = 130, stars = 250 },
+
+            new Item { id = "d_none",      kind = Kind.Decor, sprite = "",                price = 0 },
+            new Item { id = "d_sugarbowl", kind = Kind.Decor, sprite = "decor_sugarbowl", price = 250, level = 25 },
+            new Item { id = "d_teapot",    kind = Kind.Decor, sprite = "decor_teapot",    price = 350, level = 45 },
+            new Item { id = "d_samovar",   kind = Kind.Decor, sprite = "decor_samovar",   price = 500, level = 75, stars = 150 },
+        };
+
+        static readonly string[] defaults = { "g_classic", "s_red", "t_oak", "d_none" };
+
+        public static IEnumerable<Item> Of(Kind k)
+        {
+            foreach (var it in All) if (it.kind == k) yield return it;
+        }
+
+        public static Item Find(string id)
+        {
+            foreach (var it in All) if (it.id == id) return it;
+            return null;
+        }
+
+        public static int CompletedLevels => COSave.level - 1;
+
+        public static bool LevelOk(Item it) => CompletedLevels >= it.level;
+        public static bool StarsOk(Item it) => it.stars <= 0 || COSave.TotalStars() >= it.stars;
+        public static bool Unlocked(Item it) => LevelOk(it) && StarsOk(it);
+
+        public static bool Owned(Item it)
+        {
+            if (it.price <= 0) return true;
+            foreach (var s in COSave.owned.Split(','))
+                if (s == it.id) return true;
+            return false;
+        }
+
+        public static void Own(Item it)
+        {
+            if (Owned(it)) return;
+            COSave.owned = string.IsNullOrEmpty(COSave.owned) ? it.id : COSave.owned + "," + it.id;
+            COSave.Save();
+        }
+
+        public static string SelectedId(Kind k)
+        {
+            string id = k == Kind.Glass ? COSave.selGlass : k == Kind.Saucer ? COSave.selSaucer : k == Kind.Table ? COSave.selTable : COSave.selDecor;
+            var it = Find(id);
+            return it != null && it.kind == k && Owned(it) ? id : defaults[(int)k];
+        }
+
+        public static Item Selected(Kind k) => Find(SelectedId(k));
+
+        public static void Select(Item it)
+        {
+            if (!Owned(it)) return;
+            if (it.kind == Kind.Glass) COSave.selGlass = it.id;
+            else if (it.kind == Kind.Saucer) COSave.selSaucer = it.id;
+            else if (it.kind == Kind.Table) COSave.selTable = it.id;
+            else COSave.selDecor = it.id;
+            COSave.Save();
+            if (COBoard.I != null) COBoard.I.ApplySkin();
+        }
+
+        public static string GlassSprite => Selected(Kind.Glass).sprite;
+        public static string SaucerSprite => Selected(Kind.Saucer).sprite;
+        public static string TableSprite => Selected(Kind.Table).sprite;
+        public static string DecorSprite => Selected(Kind.Decor).sprite;
+
+        // acilmis, alinmamis ve sekeri yeten urun sayisi (ana sayfa rozeti; surekli dirdir etmesin)
+        public static int NewCount()
+        {
+            int n = 0;
+            foreach (var it in All) if (Unlocked(it) && !Owned(it) && COSave.coins >= it.price) n++;
+            return n;
+        }
+
+        // bu bolumu bitirince yeni acilan urun var mi
+        public static Item UnlockedAt(int completedLevel)
+        {
+            foreach (var it in All) if (it.price > 0 && it.level == completedLevel && StarsOk(it)) return it;
+            return null;
+        }
+    }
+}

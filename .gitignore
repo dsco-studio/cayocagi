@@ -1,0 +1,28 @@
+# Çay Ocağı arşiv deposu — GİZLİ ANAHTARLAR ASLA YÜKLENMEZ
+gizli/
+*.keystore
+*.jks
+*.p8
+*.p12
+keystore.txt
+
+# Unity'nin yeniden ürettikleri
+CayOcagi/Library/
+CayOcagi/Temp/
+CayOcagi/Logs/
+CayOcagi/obj/
+CayOcagi/UserSettings/
+CayOcagi/Build/
+CayOcagi/Screenshots/
+CayOcagi/*.csproj
+CayOcagi/*.slnx
+CayOcagi/*.sln
+CayOcagi/.utmp/
+
+# Derleme çıktıları (yeniden üretilebilir)
+Build/
+ios-ci/
+
+# Eski geçici paketler
+_b_*.tgz
+*.tgz
