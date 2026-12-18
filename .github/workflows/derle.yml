@@ -18,7 +18,7 @@ on:
         required: true
         default: webgl
         type: choice
-        options: [webgl, android, ios]
+        options: [webgl, android, ios, ekran]
       surum_kodu:
         description: "Android versionCode / iOS build numarası (boşsa projedeki)"
         required: false
@@ -49,6 +49,7 @@ jobs:
             webgl)   echo "platform=WebGL"   >> $GITHUB_OUTPUT ;;
             android) echo "platform=Android" >> $GITHUB_OUTPUT ;;
             ios)     echo "platform=iOS"     >> $GITHUB_OUTPUT ;;
+            ekran)   echo "platform=StandaloneLinux64" >> $GITHUB_OUTPUT ;;
           esac
 
       - name: Kodu al
@@ -59,7 +60,7 @@ jobs:
         uses: RageAgainstThePixel/unity-setup@v3   # v3: Hub yerine resmi unity cli (Hub 4.x yol sorunu yok)
         with:
           version-file: CayOcagi/ProjectSettings/ProjectVersion.txt
-          build-targets: ${{ steps.h.outputs.platform }}
+          build-targets: ${{ inputs.hedef == 'ekran' && '' || steps.h.outputs.platform }}
           cache-installation: true
 
       - name: Unity lisansını etkinleştir
@@ -89,7 +90,7 @@ jobs:
           set -o pipefail
           "$UNITY_EDITOR_PATH" -batchmode -nographics -quit \
             -projectPath "$GITHUB_WORKSPACE/CayOcagi" \
-            -buildTarget ${{ steps.h.outputs.platform }} \
+            -buildTarget ${{ inputs.hedef == 'ekran' && 'Linux64' || steps.h.outputs.platform }} \
             -executeMethod CayOcagi.EditorTools.COCIBuild.Run \
             -ciHedef ${{ inputs.hedef }} \
             -logFile - 2>&1 | tee unity.log
@@ -104,7 +105,24 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+      - name: Ekran turu (sanal ekranda oyunu oynat, her ekranin goruntusunu al)
+        if: inputs.hedef == 'ekran'
+        run: |
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri imagemagick >/dev/null || true
+          chmod +x build/Linux/CayOcagi.x86_64
+          mkdir -p ekran
+          timeout 1200 xvfb-run -a -s "-screen 0 720x1560x24" build/Linux/CayOcagi.x86_64 -ekranTuru "$PWD/ekran" -screen-width 720 -screen-height 1560 -screen-fullscreen 0 -force-glcore -logFile "$PWD/ekran/oyuncu.log" || true
+          grep -E "TASMA" ekran/oyuncu.log > ekran/tasma.txt || true
+          cd ekran
+          ls *.png | head -3; ls *.png | wc -l
+          mogrify -format jpg -quality 80 -resize 540x *.png && rm -f *.png || true
+          git init -q -b ekran
+          git add -A
+          git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "Ekran turu ${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ekran
+
       - name: Çıktıyı yükle
+        if: inputs.hedef != 'ekran'
         uses: actions/upload-artifact@v4
         with:
           name: CayOcagi-${{ inputs.hedef }}-${{ github.run_number }}

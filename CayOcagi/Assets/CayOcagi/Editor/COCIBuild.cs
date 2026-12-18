@@ -39,6 +39,7 @@ namespace CayOcagi.EditorTools
                 {
                     case "android": rep = Android(); break;
                     case "ios": rep = Ios(); break;
+                    case "ekran": rep = Linux(); break;
                     default: rep = WebGL(); break;
                 }
             }
@@ -73,6 +74,25 @@ namespace CayOcagi.EditorTools
                 locationPathName = dir,
                 target = BuildTarget.WebGL,
                 targetGroup = BuildTargetGroup.WebGL,
+                options = BuildOptions.None,
+            });
+        }
+
+        // v2.0 test: ekran turu icin Linux oyuncusu (CI'da sanal ekranda calistirilip goruntu alinir)
+        static BuildReport Linux()
+        {
+            PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x);
+            PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
+            PlayerSettings.resizableWindow = true;
+            PlayerSettings.defaultScreenWidth = 720; PlayerSettings.defaultScreenHeight = 1560;
+            string dir = Path.Combine(OutRoot, "Linux");
+            Directory.CreateDirectory(dir);
+            return BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            {
+                scenes = Scenes,
+                locationPathName = Path.Combine(dir, "CayOcagi.x86_64"),
+                target = BuildTarget.StandaloneLinux64,
+                targetGroup = BuildTargetGroup.Standalone,
                 options = BuildOptions.None,
             });
         }

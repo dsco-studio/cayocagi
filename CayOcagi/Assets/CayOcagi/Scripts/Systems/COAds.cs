@@ -43,8 +43,8 @@ namespace CayOcagi
 
         public static void Init()
         {
-#if UNITY_WEBGL && !UNITY_EDITOR
-            return;                                 // tarayici onizlemesi: Google reklam SDK'si WebGL desteklemiyor
+#if (UNITY_WEBGL || UNITY_STANDALONE) && !UNITY_EDITOR
+            return;                                 // tarayici/masaustu onizlemesi: Google reklam SDK'si desteklemiyor
 #endif
             if (started) return;
             started = true;

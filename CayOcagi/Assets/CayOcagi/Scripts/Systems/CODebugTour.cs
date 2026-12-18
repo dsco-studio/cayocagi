@@ -12,6 +12,17 @@ namespace CayOcagi
     // Sonunda "TASMA_BITTI|adet" yazar. Oyuncu bu modu hic gormez.
     public static class CODebugTour
     {
+        // ekran turu (CI, Linux oyuncusu): -ekranTuru <klasor>  -> her dil/ekran icin PNG
+        public static string ShotDir
+        {
+            get
+            {
+                var a = Environment.GetCommandLineArgs();
+                for (int i = 0; i < a.Length - 1; i++) if (a[i] == "-ekranTuru") return a[i + 1];
+                return null;
+            }
+        }
+
         public static bool Wanted
         {
             get
@@ -19,6 +30,7 @@ namespace CayOcagi
 #if UNITY_EDITOR
                 return false;
 #else
+                if (ShotDir != null) return true;
                 string u = Application.absoluteURL ?? "";
                 return u.Contains("tasma=1");
 #endif
@@ -59,6 +71,13 @@ namespace CayOcagi
                 Step("kazandin", () => COWin.Show(12, true, 40, 8, 5, 3, null)),
                 Step("kutlama", () => COMilestone.Show(500, null)),
                 Step("oyun", () => app.PlayLevel(5)),
+                Step("oyun_zor", () => app.PlayLevel(6)),
+                Step("oyun_cokzor", () => app.PlayLevel(24)),
+                Step("oyun_bugu", () => app.PlayLevel(16)),
+                Step("oyun_seker", () => app.PlayLevel(61)),
+                Step("oyun_kapak", () => app.PlayLevel(101)),
+                Step("oyun_demleme", () => app.PlayLevel(126)),
+                Step("oyun_buyuk", () => app.PlayLevel(480)),
                 Step("hamle_bitti", () => COOutOfMoves.Show()),
                 Step("onay", () => COConfirm.Show(COLoc2.T("shop.title"), COLoc2.T("strainer.body"), "strainer", 200, () => { }, () => { })),
             };
@@ -75,6 +94,13 @@ namespace CayOcagi
                     try { st.Value(); } catch (Exception e) { Debug.Log("TASMA_HATA|" + lang + "|" + st.Key + "|" + e.Message); }
                     yield return new WaitForSecondsRealtime(1.3f);
                     Audit(lang, st.Key);
+                    if (ShotDir != null)
+                    {
+                        System.IO.Directory.CreateDirectory(ShotDir);
+                        ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(ShotDir, lang + "_" + st.Key + ".png"));
+                        yield return new WaitForEndOfFrame();
+                        yield return new WaitForSecondsRealtime(0.4f);
+                    }
                     foreach (Transform c in app.ModalRoot) if (!before.Contains(c)) UnityEngine.Object.Destroy(c.gameObject);
                     yield return new WaitForSecondsRealtime(0.25f);
                 }
@@ -85,6 +111,7 @@ namespace CayOcagi
             COSave.Save();
             app.OnLanguageChanged();
             Debug.Log("TASMA_BITTI|" + count);
+            if (ShotDir != null) { yield return new WaitForSecondsRealtime(1f); Application.Quit(); }
         }
 
         static KeyValuePair<string, Action> Step(string n, Action a) => new KeyValuePair<string, Action>(n, a);
