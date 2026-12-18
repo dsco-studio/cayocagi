@@ -1,0 +1,150 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace CayOcagi
+{
+    // v2.0 test: yazi tasmasi turu. Yalnizca WebGL adresinde "tasma=1" varsa (ya da editorde) calisir.
+    // 4 dilde her ekrani acar, her Text'in sigdigi satir sayisini olcer, tasanlari konsola yazar:
+    //   TASMA|dil|ekran|yol|satir/kapasite|punto|kutu|metin
+    // Sonunda "TASMA_BITTI|adet" yazar. Oyuncu bu modu hic gormez.
+    public static class CODebugTour
+    {
+        public static bool Wanted
+        {
+            get
+            {
+#if UNITY_EDITOR
+                return false;
+#else
+                string u = Application.absoluteURL ?? "";
+                return u.Contains("tasma=1");
+#endif
+            }
+        }
+
+        static int count;
+        static readonly HashSet<string> seen = new HashSet<string>();
+
+        public static IEnumerator Run()
+        {
+            yield return new WaitForSecondsRealtime(3f);
+            var app = COApp.I;
+            string oldLang = COSave.lang;
+            var steps = new List<KeyValuePair<string, Action>>
+            {
+                Step("ana_sayfa", () => { }),
+                Step("yolculuk", () => COJourneyMap.Show()),
+                Step("durak_karti", () => COStopCard.Show(2, null)),
+                Step("bolum_haritasi", () => COLevelMap.Show(1, 40, "Rize")),
+                Step("carsi", () => COShop.Show()),
+                Step("hediye", () => COGift.Show()),
+                Step("ayarlar", () => COSettings.Show(false)),
+                Step("istatistik", () => COStatsPanel.Show()),
+                Step("rozetler", () => app.OpenAchievements()),
+                Step("koleksiyon", () => app.OpenCollection()),
+                Step("cay_kitabi", () => COBookPanel.Show()),
+                Step("cay_karti", () => COBookCard.Show(0)),
+                Step("nasil_oynanir", () => COHowTo.Show()),
+                Step("tanitim0", () => COIntroCard.Show(0, null)),
+                Step("tanitim1", () => COIntroCard.Show(1, null)),
+                Step("tanitim2", () => COIntroCard.Show(2, null)),
+                Step("tanitim3", () => COIntroCard.Show(3, null)),
+                Step("tanitim4", () => COIntroCard.Show(4, null)),
+                Step("tanitim5", () => COIntroCard.Show(5, null)),
+                Step("gunun_cayi", () => CODailyCard.Show()),
+                Step("gunun_cayi_kazan", () => CODailyWin.Show(40, 10, 3, null)),
+                Step("kazandin", () => COWin.Show(12, true, 40, 8, 5, 3, null)),
+                Step("kutlama", () => COMilestone.Show(500, null)),
+                Step("oyun", () => app.PlayLevel(5)),
+                Step("hamle_bitti", () => COOutOfMoves.Show()),
+                Step("onay", () => COConfirm.Show(COLoc2.T("shop.title"), COLoc2.T("strainer.body"), "strainer", 200, () => { }, () => { })),
+            };
+            count = 0; seen.Clear();
+            foreach (var lang in COLoc.Langs)
+            {
+                COSave.lang = lang;
+                app.OnLanguageChanged();
+                app.ShowHome();
+                yield return new WaitForSecondsRealtime(1.2f);
+                foreach (var st in steps)
+                {
+                    var before = Children(app.ModalRoot);
+                    try { st.Value(); } catch (Exception e) { Debug.Log("TASMA_HATA|" + lang + "|" + st.Key + "|" + e.Message); }
+                    yield return new WaitForSecondsRealtime(1.3f);
+                    Audit(lang, st.Key);
+                    foreach (Transform c in app.ModalRoot) if (!before.Contains(c)) UnityEngine.Object.Destroy(c.gameObject);
+                    yield return new WaitForSecondsRealtime(0.25f);
+                }
+                app.ShowHome();
+                yield return new WaitForSecondsRealtime(0.8f);
+            }
+            COSave.lang = oldLang;
+            app.OnLanguageChanged();
+            Debug.Log("TASMA_BITTI|" + count);
+        }
+
+        static KeyValuePair<string, Action> Step(string n, Action a) => new KeyValuePair<string, Action>(n, a);
+
+        static HashSet<Transform> Children(Transform t)
+        {
+            var h = new HashSet<Transform>();
+            foreach (Transform c in t) h.Add(c);
+            return h;
+        }
+
+        static void Audit(string lang, string screen)
+        {
+            foreach (var tx in UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None))
+            {
+                if (!tx.isActiveAndEnabled || string.IsNullOrEmpty(tx.text) || tx.color.a < 0.05f) continue;
+                if (tx.GetComponent<COTapThrough>() != null) continue;
+                bool hidden = false;
+                foreach (var cg in tx.GetComponentsInParent<CanvasGroup>()) if (cg.alpha < 0.05f) { hidden = true; break; }
+                if (hidden) continue;
+                var r = tx.rectTransform.rect;
+                if (r.width < 4f) continue;
+                var set = tx.GetGenerationSettings(new Vector2(r.width, r.height));
+                set.verticalOverflow = VerticalWrapMode.Overflow;
+                set.horizontalOverflow = HorizontalWrapMode.Wrap;
+                var gen = new TextGenerator();
+                gen.Populate(tx.text, set);
+                int lines = gen.lineCount;
+                float lh = tx.fontSize * tx.lineSpacing * 1.32f;
+                int cap = Mathf.Max(1, Mathf.FloorToInt((r.height + tx.fontSize * 0.45f) / lh));
+                string why = null;
+                if (lines > cap) why = lines + "/" + cap;
+                else
+                {
+                    // tek bir kelime kutudan genis mi
+                    var one = tx.GetGenerationSettings(new Vector2(r.width, r.height));
+                    one.horizontalOverflow = HorizontalWrapMode.Overflow;
+                    foreach (var w in tx.text.Split(' ', '\n'))
+                    {
+                        if (w.Length < 2) continue;
+                        float pw = gen.GetPreferredWidth(w, one) / Mathf.Max(0.0001f, tx.pixelsPerUnit);
+                        if (pw > r.width * 1.02f) { why = "kelime:" + w; break; }
+                    }
+                }
+                if (why == null) continue;
+                string key = lang + "|" + Path(tx.transform) + "|" + tx.text;
+                if (!seen.Add(key)) continue;
+                count++;
+                Debug.Log("TASMA|" + lang + "|" + screen + "|" + Path(tx.transform) + "|" + why + "|" + tx.fontSize + "|" +
+                          Mathf.RoundToInt(r.width) + "x" + Mathf.RoundToInt(r.height) + "|" + tx.text.Replace("\n", "⏎"));
+            }
+        }
+
+        static string Path(Transform t)
+        {
+            string p = t.name;
+            for (int i = 0; i < 4 && t.parent != null; i++) { t = t.parent; p = t.name + "/" + p; }
+            return p;
+        }
+    }
+
+    // isaretleyici: olcumden muaf tutulacak yazilar icin (su an kullanilmiyor)
+    public class COTapThrough : MonoBehaviour { }
+}

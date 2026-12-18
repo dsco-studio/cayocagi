@@ -79,6 +79,7 @@ namespace CayOcagi
             StartCoroutine(COAnim.Delay(2.5f, () => COAds.Init()));              // v1.3: onay penceresi acilis animasyonundan sonra
             Wake();
             StartCoroutine(BootCover());                                          // v2.0: logolu acilistan yumusak gecis
+            if (CODebugTour.Wanted) StartCoroutine(CODebugTour.Run());            // v2.0 test: ?tasma=1 yazi tasmasi turu
         }
 
         // Acilis ekraninin (Unity splash) aynisi: logolu cini zemin. Oyun ilk karede bununla baslar, sonra ana sayfaya
