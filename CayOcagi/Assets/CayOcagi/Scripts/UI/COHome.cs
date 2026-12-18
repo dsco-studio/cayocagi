@@ -17,6 +17,10 @@ namespace CayOcagi
         Image glow, divider;
         CanvasGroup group;
         float steamTimer;
+        // v2.0: arka planda bulunulan duragin resmi + yolculuk karti
+        RawImage cityBg;
+        Text cityName, cityLevels;
+        RectTransform cityFill;
 
         public static COHome Create(RectTransform canvasRoot, RectTransform safe)
         {
@@ -31,6 +35,17 @@ namespace CayOcagi
         void Build()
         {
             group = COUI.Group(gameObject);
+
+            // v2.0: duragin resmi (ekrani kaplar) + ustte/altta okunurluk icin koyu gecis
+            cityBg = new GameObject("SehirResmi", typeof(RectTransform)).AddComponent<RawImage>();
+            cityBg.transform.SetParent(root, false);
+            COUI.Stretch(cityBg.rectTransform);
+            cityBg.raycastTarget = false;
+            var shade = new GameObject("Golgelendirme", typeof(RectTransform)).AddComponent<RawImage>();
+            shade.transform.SetParent(root, false);
+            COUI.Stretch(shade.rectTransform);
+            shade.raycastTarget = false;
+            shade.texture = ShadeTex();
 
             inner = COUI.Rect(root, "Guvenli");
             COUI.Stretch(inner);
@@ -124,7 +139,66 @@ namespace CayOcagi
             starText = COUI.Txt(star.transform, "0", 44, COColors.Ink, true);
             COUI.Stretch(starText.rectTransform, 76, 2, 14, 0);
 
+            // v2.0: eski cay sahnesi yerine sehir resmi; ortada yolculuk karti
+            heroRt.gameObject.SetActive(false);
+            glow.gameObject.SetActive(false);
+            steamRoot.gameObject.SetActive(false);
+            var jc = COUI.Card(inner, "YolculukKarti", new Vector2(820, 250), COColors.A(COColors.Cream, 0.95f), 0.3f);
+            var jrt = (RectTransform)jc.transform.parent;
+            COUI.Place(jrt, new Vector2(0.5f, 0.5f), new Vector2(0, -60), new Vector2(820, 250));
+            var jb = jrt.gameObject.AddComponent<Button>();
+            jb.transition = Selectable.Transition.None;
+            jb.onClick.AddListener(() => COApp.I.OpenMap());
+            var pin = COUI.Icon(jc.transform, "pin", new Vector2(130, 130), Color.white);
+            COUI.Place(pin.rectTransform, new Vector2(0, 0.5f), new Vector2(90, 10), new Vector2(130, 130));
+            cityName = COUI.Txt(jc.transform, "", 54, COColors.Ink, true, TextAnchor.MiddleLeft);
+            COUI.Place(cityName.rectTransform, new Vector2(0, 1), new Vector2(170, -28), new Vector2(600, 70), new Vector2(0, 1));
+            cityLevels = COUI.Txt(jc.transform, "", 30, COColors.InkSoft, true, TextAnchor.MiddleLeft);
+            COUI.Place(cityLevels.rectTransform, new Vector2(0, 1), new Vector2(170, -98), new Vector2(600, 46), new Vector2(0, 1));
+            var bar = COUI.Img(jc.transform, "Cubuk", COArt.Pill, COColors.CreamDark);
+            COUI.Place(bar.rectTransform, new Vector2(0, 0), new Vector2(170, 40), new Vector2(600, 34), new Vector2(0, 0));
+            var fill = COUI.Img(bar.transform, "Dolu", COArt.Pill, COColors.Gold);
+            cityFill = fill.rectTransform;
+            cityFill.anchorMin = Vector2.zero; cityFill.anchorMax = new Vector2(0.1f, 1);
+            cityFill.offsetMin = cityFill.offsetMax = Vector2.zero;
+            var mi = COUI.Icon(jc.transform, "map", new Vector2(80, 80), Color.white);
+            COUI.Place(mi.rectTransform, new Vector2(1, 0.5f), new Vector2(-60, 40), new Vector2(80, 80));
+
             Refresh();
+        }
+
+        // ust %28 ve alt %30 koyu, orta acik dikey gecis
+        static Texture2D shadeTex;
+        static Texture2D ShadeTex()
+        {
+            if (shadeTex != null) return shadeTex;
+            const int H = 256;
+            shadeTex = new Texture2D(1, H, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            for (int y = 0; y < H; y++)
+            {
+                float v = y / (H - 1f);                                   // 0 = alt, 1 = ust
+                float a = Mathf.Max(Mathf.Clamp01((0.30f - v) / 0.30f) * 0.70f, Mathf.Clamp01((v - 0.72f) / 0.28f) * 0.62f);
+                shadeTex.SetPixel(0, y, new Color(0.05f, 0.03f, 0.02f, a + 0.06f));
+            }
+            shadeTex.Apply();
+            return shadeTex;
+        }
+
+        void RefreshCity()
+        {
+            int stop = COJourney.CurrentStop;
+            var spr = COArt.Get(COJourney.Image(stop));
+            if (spr != null)
+            {
+                cityBg.texture = spr.texture;
+                float a = root.rect.width / Mathf.Max(1f, root.rect.height), ta = 1080f / 1920f;
+                cityBg.uvRect = a < ta ? new Rect(0.5f - a / ta * 0.5f, 0, a / ta, 1) : new Rect(0, 0.5f - ta / a * 0.5f, 1, ta / a);
+            }
+            cityName.text = COJourney.Name(stop);
+            int a0 = COJourney.StartOf(stop), b0 = COJourney.EndOf(stop);
+            int doneHere = Mathf.Clamp(COJourney.CompletedLevels - a0 + 1, 0, b0 - a0 + 1);
+            cityLevels.text = COLoc2.F("map.range", a0, b0) + "  ·  " + doneHere + "/" + (b0 - a0 + 1);
+            cityFill.anchorMax = new Vector2(Mathf.Max(0.04f, COJourney.Progress(stop)), 1);
         }
 
         Text SideLabel(Transform parent)
@@ -143,6 +217,7 @@ namespace CayOcagi
         public void Refresh()
         {
             COUI.RefreshTeaCup(heroRt);
+            RefreshCity();
             colLabel.text = COLoc.T("col.btn");
             int nc = COCollection.NewCount();
             colBadge.gameObject.SetActive(nc > 0);
@@ -187,9 +262,9 @@ namespace CayOcagi
             // gunun cayi hazirsa butonun arkasinda yumusak altin nabiz
             float dk = COSave.DailyDoneToday ? 0f : 0.25f + 0.2f * Mathf.Sin(Time.unscaledTime * 2.4f);
             dailyGlow.color = new Color(1f, 0.8f, 0.4f, dk);
-            // buhar
+            // buhar (v2.0: cay sahnesi gizliyse yok)
             steamTimer -= Time.unscaledDeltaTime;
-            if (steamTimer <= 0f)
+            if (steamTimer <= 0f && steamRoot.gameObject.activeInHierarchy)
             {
                 steamTimer = Random.Range(0.45f, 0.8f);
                 StartCoroutine(Wisp());

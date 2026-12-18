@@ -18,6 +18,15 @@ namespace CayOcagi
             { "oom.home", new[] { "Ana sayfa", "Home", "Startseite", "Ana səhifə" } },
             { "win.moves", new[] { "Kalan hamle bonusu  +{0}", "Moves left bonus  +{0}", "Bonus für übrige Züge  +{0}", "Qalan gediş bonusu  +{0}" } },
             { "ad.fail", new[] { "Reklam şu an hazır değil, birazdan tekrar dene.", "No ad available right now, try again soon.", "Gerade keine Werbung verfügbar, versuch es gleich nochmal.", "Reklam hazırda yoxdur, bir azdan yenidən sına." } },
+            // cay yolculugu
+            { "map.journey", new[] { "Çay Yolculuğu", "Tea Journey", "Tee-Reise", "Çay Səyahəti" } },
+            { "map.journeySub", new[] { "Rize'den İstanbul'a · {0}/{1} bölüm", "From Rize to Istanbul · {0}/{1} levels", "Von Rize nach Istanbul · {0}/{1} Level", "Rizədən İstanbula · {0}/{1} bölmə" } },
+            { "map.range", new[] { "Bölüm {0}–{1}", "Levels {0}–{1}", "Level {0}–{1}", "Bölmə {0}–{1}" } },
+            { "map.here", new[] { "Buradasın", "You are here", "Du bist hier", "Buradasan" } },
+            { "map.locked", new[] { "Bölüm {0}'e gelince açılır", "Opens at level {0}", "Öffnet bei Level {0}", "{0}-cü bölmədə açılır" } },
+            { "stop.title", new[] { "{0}'ya vardın!", "You reached {0}!", "Du hast {0} erreicht!", "{0}-ya çatdın!" } },
+            { "btn.great", new[] { "Harika!", "Great!", "Super!", "Əla!" } },
+            { "purse", new[] { "Şeker kesesi +{0}", "Sugar purse +{0}", "Zuckerbeutel +{0}", "Qənd kisəsi +{0}" } },
             { "hud.vhard", new[] { "ÇOK ZOR", "SUPER HARD", "SEHR SCHWER", "ÇOX ÇƏTİN" } },
             { "win.vhard", new[] { "Çok zor bölüm bitti!", "Super hard level done!", "Sehr schweres Level geschafft!", "Çox çətin bölmə bitdi!" } },
         };

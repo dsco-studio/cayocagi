@@ -37,6 +37,12 @@ namespace CayOcagi
         public static bool reduceMotion;
         public static int stPours, stGlasses, stBrews, stHints, stUndos, stDaily, stSeconds;
         public static int bookSeen;           // bit maskesi: okunmus Cay Defteri kartlari
+        // v2.0: tasima bayragi (1 = eski kayit yeni ekonomiye tasindi), cay yolculugu (odulu verilen duraklar, bit),
+        // guclendirici stoklari, 30 gunluk hediye takvimi
+        public static int v2;
+        public static int journey;
+        public static int bUndo, bStrainer, bGlass, bHint, bMoves3, bFog, bStartGlass;
+        public static int giftDay, giftLast;   // siradaki gun (0..29), son alinan tarih (yyyyMMdd)
         // kayit yuklenmeden (or. editorde Play sirasinda kod yeniden derlenince statikler sifirlanir) ASLA yazma:
         // yoksa varsayilan degerler oyuncunun kaydinin ustune yazilir (7 Ara 21:50'de editorde yasandi).
         public static bool Loaded;
@@ -50,6 +56,7 @@ namespace CayOcagi
             public int stPours, stGlasses, stBrews, stHints, stUndos, stDaily, stSeconds, bookSeen;
             public bool remindAsked, noAds;
             public long savedAt;
+            public int v2, journey, bUndo, bStrainer, bGlass, bHint, bMoves3, bFog, bStartGlass, giftDay, giftLast;
         }
 
         static Snap ToSnap() => new Snap
@@ -60,6 +67,8 @@ namespace CayOcagi
             sugarMelted = sugarMelted, lidsOpened = lidsOpened, combo3 = combo3, remindAsked = remindAsked, noAds = noAds, savedAt = savedAt,
             stPours = stPours, stGlasses = stGlasses, stBrews = stBrews, stHints = stHints, stUndos = stUndos, stDaily = stDaily,
             stSeconds = stSeconds, bookSeen = bookSeen,
+            v2 = v2, journey = journey, bUndo = bUndo, bStrainer = bStrainer, bGlass = bGlass, bHint = bHint, bMoves3 = bMoves3,
+            bFog = bFog, bStartGlass = bStartGlass, giftDay = giftDay, giftLast = giftLast,
         };
 
         static void FromSnap(Snap n)
@@ -72,7 +81,22 @@ namespace CayOcagi
             noAds = noAds || n.noAds;          // satin alim hicbir zaman geri alinmaz
             stPours = n.stPours; stGlasses = n.stGlasses; stBrews = n.stBrews; stHints = n.stHints; stUndos = n.stUndos;
             stDaily = n.stDaily; stSeconds = n.stSeconds; bookSeen = n.bookSeen;
+            v2 = n.v2; journey = n.journey; bUndo = n.bUndo; bStrainer = n.bStrainer; bGlass = n.bGlass; bHint = n.bHint;
+            bMoves3 = n.bMoves3; bFog = n.bFog; bStartGlass = n.bStartGlass; giftDay = n.giftDay; giftLast = n.giftLast;
             totalStarsCache = -1;
+            Migrate(false);                    // iCloud'dan gelen eski (1.x) kayit da yeni ekonomiye tasinir
+        }
+
+        // v2.0 tasima: 1.x oyuncusunun sekeri x3 (eski odul ~10/bolum, yenisi 25+), baslangic guclendiricileri.
+        // Gecilmis duraklarin odulu ilk kazanmada COJourney tarafindan verilir. Yeni oyuncu: 300 seker.
+        public const int StartCoins = 300;
+        static void Migrate(bool freshInstall)
+        {
+            if (v2 != 0) return;
+            if (freshInstall) coins = StartCoins;
+            else coins = coins * 3;
+            bUndo += 3; bStrainer += 1; bGlass += 2; bHint += 2; bMoves3 += 1; bFog += 1; bStartGlass += 1;
+            v2 = 1;
         }
 
         static long Score(Snap n)
@@ -183,6 +207,14 @@ namespace CayOcagi
             stDaily = PlayerPrefs.GetInt(P + "sDaily", 0);
             stSeconds = PlayerPrefs.GetInt(P + "sSec", 0);
             bookSeen = PlayerPrefs.GetInt(P + "book", 0);
+            v2 = PlayerPrefs.GetInt(P + "v2", 0);
+            journey = PlayerPrefs.GetInt(P + "jrny", 0);
+            bUndo = PlayerPrefs.GetInt(P + "bUndo", 0); bStrainer = PlayerPrefs.GetInt(P + "bStr", 0); bGlass = PlayerPrefs.GetInt(P + "bGlass", 0);
+            bHint = PlayerPrefs.GetInt(P + "bHint", 0); bMoves3 = PlayerPrefs.GetInt(P + "bMv3", 0); bFog = PlayerPrefs.GetInt(P + "bFog", 0);
+            bStartGlass = PlayerPrefs.GetInt(P + "bSGl", 0);
+            giftDay = PlayerPrefs.GetInt(P + "gDay", 0); giftLast = PlayerPrefs.GetInt(P + "gLast", 0);
+            bool fresh = !PlayerPrefs.HasKey(P + "level");
+            Migrate(fresh);
             totalStarsCache = -1;
             Loaded = true;
             if (cloud) CloudMerge();
@@ -238,6 +270,12 @@ namespace CayOcagi
             PlayerPrefs.SetInt(P + "sDaily", stDaily);
             PlayerPrefs.SetInt(P + "sSec", stSeconds);
             PlayerPrefs.SetInt(P + "book", bookSeen);
+            PlayerPrefs.SetInt(P + "v2", v2);
+            PlayerPrefs.SetInt(P + "jrny", journey);
+            PlayerPrefs.SetInt(P + "bUndo", bUndo); PlayerPrefs.SetInt(P + "bStr", bStrainer); PlayerPrefs.SetInt(P + "bGlass", bGlass);
+            PlayerPrefs.SetInt(P + "bHint", bHint); PlayerPrefs.SetInt(P + "bMv3", bMoves3); PlayerPrefs.SetInt(P + "bFog", bFog);
+            PlayerPrefs.SetInt(P + "bSGl", bStartGlass);
+            PlayerPrefs.SetInt(P + "gDay", giftDay); PlayerPrefs.SetInt(P + "gLast", giftLast);
             PlayerPrefs.Save();
         }
 

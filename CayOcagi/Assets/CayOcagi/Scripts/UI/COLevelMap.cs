@@ -11,10 +11,15 @@ namespace CayOcagi
         const int Cols = 5;
         const float Cell = 158, RowH = 190;
         RectTransform current;
+        int from = 1, to;                 // v2.0: duragin bolum araligi
+        string cityTitle;
 
-        public static void Show()
+        public static void Show() => Show(1, 0, null);
+
+        public static void Show(int from, int to, string title)
         {
             var m = Spawn<COLevelMap>("Bolumler");
+            m.from = Mathf.Max(1, from); m.to = to; m.cityTitle = title;
             m.Build();
         }
 
@@ -38,7 +43,7 @@ namespace CayOcagi
             var st = COUI.Txt(pill.transform, COSave.TotalStars() + "/" + COLevels.Count * 3, 30, COColors.Ink, true);
             COUI.Stretch(st.rectTransform, 64, 2, 8, 0);
 
-            Title(COLoc.T("map.title"), -170, 62);
+            Title(string.IsNullOrEmpty(cityTitle) ? COLoc.T("map.title") : cityTitle, -170, 62);
             Body(COLoc.T("map.sub"), -222, 50, 30).alignment = TextAnchor.MiddleCenter;
 
             var view = COUI.Img(cardBg.transform, "Gorunum", COArt.Px, new Color(0, 0, 0, 0), true);
@@ -54,12 +59,13 @@ namespace CayOcagi
             sr.movementType = ScrollRect.MovementType.Clamped;
             sr.decelerationRate = 0.12f;
 
-            int n = COLevels.Count;
+            int n = to > 0 ? Mathf.Min(to, COLevels.Count) : COLevels.Count;
             int done = Mathf.Min(COSave.level - 1, n);
-            int rows = (n + Cols - 1) / Cols;
-            for (int i = 1; i <= n; i++)
+            int cnt = n - from + 1;
+            int rows = (cnt + Cols - 1) / Cols;
+            for (int i = from; i <= n; i++)
             {
-                int r = (i - 1) / Cols, c = (i - 1) % Cols;
+                int r = (i - from) / Cols, c = (i - from) % Cols;
                 var pos = new Vector2((c - (Cols - 1) * 0.5f) * Cell, -RowH * 0.5f - r * RowH);
                 Cell1(content, i, pos, i <= done, i == done + 1);
             }
@@ -67,7 +73,7 @@ namespace CayOcagi
             var foot = COUI.Txt(content, COLoc.T("map.master"), 28, COColors.InkSoft);
             COUI.Place(foot.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -rows * RowH - 50), new Vector2(780, 70));
             content.sizeDelta = new Vector2(0, h);
-            StartCoroutine(ScrollToCurrent(content, vrt, done));
+            StartCoroutine(ScrollToCurrent(content, vrt, Mathf.Max(0, done - from + 1)));
         }
 
         void Cell1(RectTransform content, int i, Vector2 pos, bool finished, bool isNext)

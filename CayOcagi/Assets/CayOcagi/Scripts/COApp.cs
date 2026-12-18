@@ -422,6 +422,9 @@ namespace CayOcagi
                 COSave.level = Mathf.Max(COSave.level, n + 1);
             }
             COSave.coins += reward + bonus;
+            // v2.0: her 10 bolumde kucuk seker kesesi
+            int purse = !replay && n % COJourney.PurseEvery == 0 ? COJourney.PurseCoins : 0;
+            COSave.coins += purse;
             COSave.SetStars(n, stars);
             COSave.levelsPlayed++;
             COSave.Save();
@@ -446,7 +449,11 @@ namespace CayOcagi
                 System.Action go = () => COAds.AfterLevel(n, go0);
                 // v1.2: her 10 bolumde Cay Defteri'ne yeni sayfa
                 int page = replay ? -1 : COTeaBook.PageForLevel(n);
-                System.Action withBook = page >= 0 ? () => COBookCard.Show(page, go) : go;
+                System.Action withBook0 = page >= 0 ? () => COBookCard.Show(page, go) : go;
+                // v2.0: duraga varildiysa once durak kutlamasi (odul ClaimReached icinde verilir)
+                int stop = replay ? -1 : COJourney.ClaimReached();
+                System.Action withBook = stop >= 0 ? () => COStopCard.Show(stop, () => { Hud.AnimateCoinsTo(COSave.coins); withBook0(); }) : withBook0;
+                if (purse > 0) COToast.Show(COLoc2.F("purse", purse), 1.8f);
                 if (mile > 0) COMilestone.Show(mile, withBook);
                 else withBook();
             });
@@ -487,7 +494,7 @@ namespace CayOcagi
         public void OpenMap()
         {
             if (ModalCount() > 0) return;
-            COLevelMap.Show();
+            COJourneyMap.Show();            // v2.0: cay yolculugu (duraga dokununca bolumleri acilir)
         }
 
         public void OpenBook()
