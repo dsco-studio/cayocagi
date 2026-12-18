@@ -9,7 +9,10 @@ namespace CayOcagi
     public class COApp : MonoBehaviour
     {
         public const string PrivacyUrl = "https://dsco-studio.github.io/cayocagi/privacy.html";
-        public const int RewardBase = 10, RewardHard = 10, RewardNoUndo = 5;
+        public const int RewardBase = 10, RewardHard = 10, RewardNoUndo = 5;   // v1.x (artik kullanilmiyor)
+        // v2.0 kazanma odulu: normal / zor / cok zor + kalan hamle basina 5 (en fazla 8 hamle)
+        public static readonly int[] TierReward = { 25, 40, 60 };
+        public const int PerMoveLeft = 5, MovesBonusCap = 8;
         public const int DailyBase = 25;
         // seri bonusu: gun sayisi x 5, en fazla +50
         public static int DailyBonus(int streak) => Mathf.Clamp(streak * 5, 0, 50);
@@ -54,6 +57,7 @@ namespace CayOcagi
             BuildCanvas();
 
             Board.LevelWon += OnLevelWon;
+            Board.MovesRanOut += () => COOutOfMoves.Show();          // v2.0: hamle siniri
             Board.Brewed += OnBrewed;
             Board.ComboHit += (c, p) =>
             {
@@ -410,9 +414,10 @@ namespace CayOcagi
             }
             else
             {
-                reward = RewardBase + (hard ? RewardHard : 0);
-                bonus = Board.Assisted ? 0 : RewardNoUndo;          // yardimsiz bitirme (geri al / ipucu / +bardak yok)
-                if (bonus > 0) { COSave.streak++; COSave.bestStreak = Mathf.Max(COSave.bestStreak, COSave.streak); }
+                // v2.0: zorluk odulu + kalan hamle bonusu; "temiz seri" yine yardimsiz bitirmeyle
+                reward = TierReward[COLevels.TierOf(Board.Def)];
+                bonus = Board.MoveLimit > 0 ? PerMoveLeft * Mathf.Min(Board.MovesLeft, MovesBonusCap) : 0;
+                if (!Board.Assisted) { COSave.streak++; COSave.bestStreak = Mathf.Max(COSave.bestStreak, COSave.streak); }
                 else COSave.streak = 0;
                 COSave.level = Mathf.Max(COSave.level, n + 1);
             }

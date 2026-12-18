@@ -168,7 +168,7 @@ namespace CayOcagi
             float y = -830;
             if (bonus > 0)
             {
-                var b = Body(COLoc.F("win.bonus", bonus), y, 46, 32);
+                var b = Body(COLoc2.F("win.moves", bonus), y, 46, 32);
                 b.alignment = TextAnchor.MiddleCenter;
                 b.color = COColors.GreenDark;
                 y -= 50;

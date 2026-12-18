@@ -13,6 +13,7 @@ namespace CayOcagi
         public string tag;     // "", "hard", "intro_hidden", "intro_mix", "intro_sugar", "intro_lid", "daily"
         public int par;        // cozucunun buldugu hamle sayisi
         public int[] l;        // kapakli bardaklar: bardak,anahtarRenk,bardak,anahtarRenk...
+        public int m;          // v2.0: hamle siniri (0 = par'dan hesaplanir)
     }
 
     [Serializable]
@@ -145,7 +146,22 @@ namespace CayOcagi
             return false;
         }
 
-        public static bool IsHard(LevelDef d) => d.tag == "hard";
+        public static bool IsHard(LevelDef d) => d != null && (d.tag == "hard" || d.tag == "vhard");
+        public static bool IsVeryHard(LevelDef d) => d != null && d.tag == "vhard";
+
+        // v2.0: 0 normal, 1 zor, 2 cok zor (bolum verisindeki tag'den)
+        public static int TierOf(LevelDef d) => d == null || IsDaily(d) ? 0 : d.tag == "vhard" ? 2 : d.tag == "hard" ? 1 : 0;
+
+        // v2.0: hamle siniri. Veride m varsa o (zorluk botunun ayari), yoksa kisa cozumden (par) cömert bir pay.
+        // Gunun cayi ve par'i bilinmeyen bolumler sinirsiz (0).
+        public static int MoveLimit(LevelDef d)
+        {
+            if (d == null || IsDaily(d) || d.par <= 0) return 0;
+            if (d.m > 0) return d.m;
+            int t = TierOf(d);
+            float f = t == 2 ? 1.25f : t == 1 ? 1.4f : 1.7f;
+            return Mathf.CeilToInt(d.par * f) + (t == 2 ? 2 : t == 1 ? 3 : 5);
+        }
 
         public static bool HasSugar(LevelDef d)
         {

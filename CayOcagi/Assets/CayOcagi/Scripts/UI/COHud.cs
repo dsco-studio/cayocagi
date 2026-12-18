@@ -33,25 +33,37 @@ namespace CayOcagi
         RectTransform moveRow;
         readonly Image[] moveStars = new Image[3];
         Text moveText;
-        int lastMoves = -1, lastPar = -1; bool lastAssisted;
+        int lastMoves = -1, lastPar = -1, lastLimit = -1, lastLeftPunch = -1; bool lastAssisted;
 
         // hamle / hedef: 3 yildiz icin <= ceil(par*1.2)+2, 2 yildiz icin <= ceil(par*1.6)
         void RefreshMoves()
         {
             var d = board.Def;
             if (d == null || moveText == null) return;
-            int par = d.par, m = board.Moves;
+            int par = d.par, m = board.Moves, lim = board.MoveLimit;
             bool asst = board.Assisted;
-            if (m == lastMoves && par == lastPar && asst == lastAssisted) return;
-            lastMoves = m; lastPar = par; lastAssisted = asst;
-            moveRow.gameObject.SetActive(par > 0);
-            if (par <= 0) return;
-            int stars = COLevels.StarsFor(par, m, asst);
-            int t3 = Mathf.CeilToInt(par * 1.2f) + 2, t2 = Mathf.CeilToInt(par * 1.6f);
-            int target = m <= t3 && !asst ? t3 : m <= t2 ? t2 : 0;
-            moveText.text = target > 0 ? m + " / " + target : m.ToString();
+            if (m == lastMoves && par == lastPar && asst == lastAssisted && lim == lastLimit) return;
+            lastMoves = m; lastPar = par; lastAssisted = asst; lastLimit = lim;
+            moveRow.gameObject.SetActive(par > 0 || lim > 0);
+            if (par <= 0 && lim <= 0) return;
+            int stars = par > 0 ? COLevels.StarsFor(par, m, asst) : 0;
             for (int i = 0; i < 3; i++)
-                moveStars[i].color = i < stars ? COColors.Gold : COColors.A(COColors.Cream, 0.25f);
+                moveStars[i].color = i < stars ? Color.white : COColors.A(COColors.Cream, 0.25f);
+            if (lim > 0)
+            {
+                // v2.0: kalan hamle (5 ve alti kirmizi)
+                int left = board.MovesLeft;
+                moveText.text = left.ToString();
+                moveText.color = left <= 5 ? new Color(1f, 0.55f, 0.45f) : COColors.Cream;
+                if (left <= 5 && left != lastLeftPunch && left < 999) { lastLeftPunch = left; StartCoroutine(COAnim.Punch(moveText.transform, 0.18f, 0.25f)); }
+            }
+            else
+            {
+                int t3 = Mathf.CeilToInt(par * 1.2f) + 2, t2 = Mathf.CeilToInt(par * 1.6f);
+                int target = m <= t3 && !asst ? t3 : m <= t2 ? t2 : 0;
+                moveText.text = target > 0 ? m + " / " + target : m.ToString();
+                moveText.color = COColors.Cream;
+            }
         }
 
         void Update() => RefreshMoves();
@@ -89,15 +101,18 @@ namespace CayOcagi
             // v1.2: hamle sayaci + yildiz hedefi (bolum plakasinin altinda)
             var mv = COUI.Img(root, "Hamle", COArt.Pill, COColors.A(COColors.Night, 0.72f));
             moveRow = mv.rectTransform;
-            COUI.Place(moveRow, new Vector2(0.5f, 1), new Vector2(0, -170), new Vector2(300, 58));
+            COUI.Place(moveRow, new Vector2(0.5f, 1), new Vector2(0, -172), new Vector2(330, 66));
+            // v2.0: kum saati + kalan hamle (solda), yildiz hedefi (sagda)
+            var hg = COUI.Icon(moveRow, "moves", new Vector2(52, 52), Color.white);
+            COUI.Place(hg.rectTransform, new Vector2(0, 0.5f), new Vector2(38, 2), new Vector2(52, 52));
+            moveText = COUI.Txt(moveRow, "", 38, COColors.Cream, true, TextAnchor.MiddleLeft);
+            COUI.Place(moveText.rectTransform, new Vector2(0, 0.5f), new Vector2(70, 2), new Vector2(120, 56), new Vector2(0, 0.5f));
             for (int i = 0; i < 3; i++)
             {
-                var st = COUI.Icon(moveRow, "star", new Vector2(34, 34), COColors.Gold);
-                COUI.Place(st.rectTransform, new Vector2(0, 0.5f), new Vector2(40 + i * 34, 1), new Vector2(34, 34));
+                var st = COUI.Icon(moveRow, "star", new Vector2(40, 40), Color.white);
+                COUI.Place(st.rectTransform, new Vector2(0, 0.5f), new Vector2(214 + i * 38, 2), new Vector2(40, 40));
                 moveStars[i] = st;
             }
-            moveText = COUI.Txt(moveRow, "", 30, COColors.Cream, true, TextAnchor.MiddleLeft);
-            COUI.Place(moveText.rectTransform, new Vector2(0, 0.5f), new Vector2(150, 1), new Vector2(140, 50), new Vector2(0, 0.5f));
 
             hardBadge = COUI.Img(root, "ZorRozeti", COArt.Pill, COColors.Tea);
             COUI.Place(hardBadge.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -232), new Vector2(150, 54));
@@ -195,6 +210,8 @@ namespace CayOcagi
             if (board.Def == null) return;
             levelText.text = COLevels.Title(board.Def, board.LevelNumber);
             hardBadge.gameObject.SetActive(COLevels.IsHard(board.Def));
+            hardText.text = COLevels.IsVeryHard(board.Def) ? COLoc2.T("hud.vhard") : COLoc.T("hud.hard");
+            hardBadge.color = COLevels.IsVeryHard(board.Def) ? COColors.TeaDark : COColors.Tea;
             lastMoves = -1; RefreshMoves();
             undoCount.text = board.UndosLeft > 0 ? board.UndosLeft.ToString() : "+";
             undoBadge.color = board.UndosLeft > 0 ? COColors.Tea : COColors.Gold;

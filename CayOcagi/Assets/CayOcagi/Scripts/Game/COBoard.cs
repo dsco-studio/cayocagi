@@ -15,6 +15,23 @@ namespace CayOcagi
         public LevelDef Def { get; private set; }
         public int LevelNumber { get; private set; }
         public int Moves { get; private set; }
+        // v2.0: hamle siniri (0 = sinirsiz). Hamle bitince MovesRanOut bir kez tetiklenir; +hamle eklenince yeniden kurulur.
+        public int MoveLimit { get; private set; }
+        public int MovesLeft => MoveLimit > 0 ? Mathf.Max(0, MoveLimit - Moves) : 999;
+        public bool OutOfMoves => MoveLimit > 0 && Moves >= MoveLimit && !Won;
+        public int ExtraMovesBought { get; private set; }     // bu denemede alinan +5 hamle paketi sayisi
+        public int ExtraMovesByAd { get; private set; }
+        public event Action MovesRanOut;
+        bool outFired;
+
+        public void AddMoves(int n, bool byAd)
+        {
+            MoveLimit += n;
+            if (byAd) ExtraMovesByAd++; else ExtraMovesBought++;
+            outFired = false;
+            InputLocked = false;
+            Changed?.Invoke();
+        }
         public int UndosLeft { get; private set; }
         public bool UsedUndo { get; private set; }
         public bool ExtraGlassUsed { get; private set; }
@@ -255,6 +272,9 @@ namespace CayOcagi
             lidHistory.Clear();
             selected = -1;
             Moves = 0;
+            MoveLimit = COLevels.MoveLimit(def);
+            ExtraMovesBought = 0; ExtraMovesByAd = 0;
+            outFired = false;
             UsedUndo = false;
             ExtraGlassUsed = false;
             UsedHint = false;
@@ -398,7 +418,7 @@ namespace CayOcagi
 
         public void OnTap(Vector2 screenPos)
         {
-            if (InputLocked || Won) return;
+            if (InputLocked || Won || OutOfMoves) return;
             ClearHint();
             Vector3 w = cam.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, 10f));
             int hit = HitTest(w);
@@ -957,6 +977,13 @@ namespace CayOcagi
                 IsStuck = stuck;
                 StuckChanged?.Invoke();
             }
+            // v2.0: hamle bitti (son dokme animasyonu da bittikten sonra)
+            if (OutOfMoves && !outFired && !AnyBusy())
+            {
+                outFired = true;
+                Deselect();
+                MovesRanOut?.Invoke();
+            }
         }
 
         IEnumerator WinSequence()
@@ -997,6 +1024,7 @@ namespace CayOcagi
             UsedUndo = true;
             COSave.stUndos++;
             Moves = Mathf.Max(0, Moves - 1);
+            if (!OutOfMoves) outFired = false;
             Deselect();
             for (int i = 0; i < glasses.Count; i++)
             {
