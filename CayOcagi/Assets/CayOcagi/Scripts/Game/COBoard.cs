@@ -24,6 +24,15 @@ namespace CayOcagi
         public event Action MovesRanOut;
         bool outFired;
 
+        // bolum oncesi guclendirici: ucretsiz hamle (fiyat sayacini etkilemez)
+        public void AddMovesFree(int n)
+        {
+            if (MoveLimit <= 0) return;
+            MoveLimit += n;
+            outFired = false;
+            Changed?.Invoke();
+        }
+
         public void AddMoves(int n, bool byAd)
         {
             MoveLimit += n;
@@ -1075,6 +1084,18 @@ namespace CayOcagi
         {
             UndosLeft += n;
             Changed?.Invoke();
+        }
+
+        // bolum oncesi guclendirici: +1 Bardak hakkini harcamadan bos bardak
+        public bool AddStartGlass()
+        {
+            if (Won || AnyBusy() || Moves > 0) return false;
+            bool used = ExtraGlassUsed;
+            ExtraGlassUsed = false;
+            bool ok = AddEmptyGlass();
+            ExtraGlassUsed = used;
+            Changed?.Invoke();
+            return ok;
         }
 
         public bool AddEmptyGlass()

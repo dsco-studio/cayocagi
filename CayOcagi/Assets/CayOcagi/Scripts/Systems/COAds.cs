@@ -188,6 +188,15 @@ namespace CayOcagi
     public static class COStore
     {
         public const string NoAdsId = "com.dsco.cayocagi.noads";
+        // v2.0 urunleri (magazalarda ayni kimliklerle acilacak; fiyatlar Lokum Ustasi ile ayni)
+        public const string MasterId = "com.dsco.cayocagi.master";        // tuketilmeyen: reklamsiz + 6000 seker + her guclendiriciden 3
+        public const string SugarS = "com.dsco.cayocagi.sugar_small";      // tuketilen: 2000 seker
+        public const string SugarM = "com.dsco.cayocagi.sugar_medium";     // 6500
+        public const string SugarL = "com.dsco.cayocagi.sugar_large";      // 20000
+        public const int MasterCoins = 6000, MasterBoosters = 3;
+        public static int CoinsOf(string id) => id == SugarS ? 2000 : id == SugarM ? 6500 : id == SugarL ? 20000 : 0;
+        // magaza fiyati yuklenemezse gosterilecek (ABD dolari; TL fiyatlari magazada elle girilir)
+        public static string FallbackPrice(string id) => id == NoAdsId ? "$2.99" : id == MasterId ? "$4.99" : id == SugarS ? "$0.99" : id == SugarM ? "$2.99" : id == SugarL ? "$6.99" : "";
         static StoreController sc;
         static bool initStarted, connected;
         static Action<bool> pending;      // satin alma sonucu bekleyen
@@ -214,7 +223,14 @@ namespace CayOcagi
                 sc.OnStoreDisconnected += d => { connected = false; Debug.LogWarning("Cay Ocagi IAP baglanti koptu: " + d.Message); };
                 await sc.Connect();
                 connected = true;
-                sc.FetchProducts(new List<ProductDefinition> { new ProductDefinition(NoAdsId, ProductType.NonConsumable) });
+                sc.FetchProducts(new List<ProductDefinition>
+                {
+                    new ProductDefinition(NoAdsId, ProductType.NonConsumable),
+                    new ProductDefinition(MasterId, ProductType.NonConsumable),
+                    new ProductDefinition(SugarS, ProductType.Consumable),
+                    new ProductDefinition(SugarM, ProductType.Consumable),
+                    new ProductDefinition(SugarL, ProductType.Consumable),
+                });
             }
             catch (Exception e)
             {
@@ -233,6 +249,25 @@ namespace CayOcagi
                 var p = NoAdsProduct;
                 return p != null && p.availableToPurchase ? p.metadata.localizedPriceString : "";
             }
+        }
+
+        public static string Price(string id)
+        {
+            var p = sc != null ? sc.GetProductById(id) : null;
+            return p != null && p.availableToPurchase ? p.metadata.localizedPriceString : FallbackPrice(id);
+        }
+
+        public static bool MasterOwned => COSave.owned.Contains("iap_master");
+
+        // v2.0: genel satin alma (seker paketleri, usta paketi)
+        public static void Buy(string id, Action<bool> done)
+        {
+            if (id == NoAdsId) { BuyNoAds(done); return; }
+            if (id == MasterId && MasterOwned) { done?.Invoke(true); return; }
+            var p = sc != null ? sc.GetProductById(id) : null;
+            if (!connected || p == null || !p.availableToPurchase) { COToast.Show(COLoc.T("iap.unavailable"), 2f); done?.Invoke(false); return; }
+            pending = done;
+            sc.PurchaseProduct(p);
         }
 
         public static void BuyNoAds(Action<bool> done)
@@ -264,8 +299,29 @@ namespace CayOcagi
             return false;
         }
 
+        static bool Has(Order o, string id)
+        {
+            if (o?.CartOrdered == null) return false;
+            foreach (var it in o.CartOrdered.Items())
+                if (it?.Product?.definition?.id == id) return true;
+            return false;
+        }
+
         static void OnPending(PendingOrder order)
         {
+            // v2.0: seker paketleri (her onayda bir kez verilir) ve usta paketi
+            int coins = CoinsOf(SugarS) * (Has(order, SugarS) ? 1 : 0) + CoinsOf(SugarM) * (Has(order, SugarM) ? 1 : 0) + CoinsOf(SugarL) * (Has(order, SugarL) ? 1 : 0);
+            bool master = Has(order, MasterId) && !MasterOwned;
+            if (coins > 0 || master)
+            {
+                if (coins > 0) COSave.coins += coins;
+                if (master) GrantMaster();
+                COSave.Save();
+                COSave.PushCloud();
+                COToast.Show(COLoc.T("iap.done"), 2.4f);
+                if (pending != null) { pending(true); pending = null; }
+                if (COApp.I != null) { COApp.I.RefreshHome(); COApp.I.Hud.AnimateCoinsTo(COSave.coins); }
+            }
             if (HasNoAds(order))
             {
                 bool fresh = !COSave.noAds;
@@ -281,18 +337,31 @@ namespace CayOcagi
         static void OnFetched(Orders orders)
         {
             foreach (var o in orders.ConfirmedOrders)
+            {
                 if (HasNoAds(o)) Grant();
+                if (Has(o, MasterId) && !MasterOwned) { GrantMaster(); COSave.Save(); }
+            }
             FinishRestore();
         }
 
         static void FinishRestore()
         {
             if (restoreCb == null) return;
-            bool has = COSave.noAds;
+            bool has = COSave.noAds || MasterOwned;
             COToast.Show(COLoc.T(has ? "iap.restored" : "iap.none"), 2f);
             if (COApp.I != null) COApp.I.RefreshHome();
             var cb = restoreCb; restoreCb = null;
             cb(has);
+        }
+
+        // usta paketi: reklamsiz + seker + guclendiriciler (bir kez; owned listesinde "iap_master")
+        static void GrantMaster()
+        {
+            COSave.owned = string.IsNullOrEmpty(COSave.owned) ? "iap_master" : COSave.owned + ",iap_master";
+            COSave.coins += MasterCoins;
+            COSave.bUndo += MasterBoosters; COSave.bStrainer += MasterBoosters; COSave.bGlass += MasterBoosters; COSave.bHint += MasterBoosters;
+            COSave.bMoves3 += MasterBoosters; COSave.bStartGlass += MasterBoosters;
+            Grant();
         }
 
         static void Grant()

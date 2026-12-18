@@ -23,6 +23,7 @@ namespace CayOcagi
         Button undoBtn, restartBtn, glassBtn, hintBtn;
         Text hintPriceText, hintLabel;
         Button strainBtn; Image strainBadge; Text strainPriceText;     // v2.0
+        RectTransform startBar; Button startMoves, startGlass; Text startMovesN, startGlassN; int startLevelKey = -1; bool startGlassUsedNow;
         Image hintBadge;
         RectTransform coinPill, stuckCard;
         CanvasGroup group, stuckGroup;
@@ -160,6 +161,26 @@ namespace CayOcagi
             glassLabel = SmallLabel(glassBtn.transform, COLoc.T("hud.glass"));
             hintLabel = SmallLabel(hintBtn.transform, COLoc.T("hud.hint"));
 
+            // ---- v2.0: bolum oncesi guclendiriciler (ilk dokmeye kadar gorunur) ----
+            startBar = COUI.Rect(root, "BaslangicGuclendirici");
+            COUI.Place(startBar, new Vector2(0.5f, 0), new Vector2(0, 330), new Vector2(640, 110));
+            startMoves = StartChip("moves", COLoc2.T("b.moves3"), -160, out startMovesN, () =>
+            {
+                if (COSave.bMoves3 <= 0 || board.Moves > 0) return;
+                COSave.bMoves3--; COSave.Save();
+                board.AddMovesFree(3);
+                COFx.I.Sparkles(Camera.main.ScreenToWorldPoint(startMoves.transform.position) + Vector3.forward * 10, COColors.Gold, 8, 0.6f);
+                Refresh();
+            });
+            startGlass = StartChip("teapot", COLoc2.T("b.startglass"), 160, out startGlassN, () =>
+            {
+                if (COSave.bStartGlass <= 0 || board.Moves > 0 || startGlassUsedNow) return;
+                if (!board.AddStartGlass()) return;
+                startGlassUsedNow = true;
+                COSave.bStartGlass--; COSave.Save();
+                Refresh();
+            });
+
             // ---- takildin karti ----
             var sc = COUI.Card(root, "TakildinKarti", new Vector2(860, 200), COColors.A(COColors.Cream, 0.98f), 0.3f);
             stuckCard = (RectTransform)sc.transform.parent;
@@ -177,6 +198,23 @@ namespace CayOcagi
             board.LoopDetected += OnLoop;
             board.StuckChanged += OnStuckChanged;
             Refresh();
+        }
+
+        Button StartChip(string icon, string label, float x, out Text count, System.Action a)
+        {
+            var b = COUI.Btn(startBar, "Cip", new Vector2(300, 100), COColors.A(COColors.Cream, 0.95f), a);
+            COUI.Place((RectTransform)b.transform, new Vector2(0.5f, 0.5f), new Vector2(x, 0), new Vector2(300, 100));
+            var face = b.transform.Find("Yuz");
+            var ic = COUI.Icon(face, icon, new Vector2(72, 72), Color.white);
+            COUI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(50, 4), new Vector2(72, 72));
+            var t = COUI.Txt(face, label, 24, COColors.Ink, true, TextAnchor.MiddleLeft);
+            COUI.Place(t.rectTransform, new Vector2(0, 0.5f), new Vector2(94, 4), new Vector2(150, 80), new Vector2(0, 0.5f));
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 16; t.resizeTextMaxSize = 24;
+            var badge = COUI.Img(face, "Sayi", COArt.Circle, COColors.Green);
+            COUI.Place(badge.rectTransform, new Vector2(1, 1), new Vector2(-12, -12), new Vector2(52, 52));
+            count = COUI.Txt(badge.transform, "0", 26, COColors.Cream, true);
+            COUI.Stretch(count.rectTransform, 0, 2, 0, 0);
+            return b;
         }
 
         Text SmallLabel(Transform parent, string s)
@@ -230,6 +268,18 @@ namespace CayOcagi
             StockBadge(hintBadge, hintPriceText, COSave.bHint, HintPrice);
             StockBadge(strainBadge, strainPriceText, COSave.bStrainer, StrainerPrice);
             SetDim(strainBtn, !board.HasHidden);
+            // bolum oncesi guclendiriciler: yalniz hamle sinirli bolumde, ilk dokmeden once ve stok varsa
+            int key = board.LevelNumber * 1000 + board.GlassCount;
+            if (board.Moves == 0 && startLevelKey != board.LevelNumber) { startLevelKey = board.LevelNumber; startGlassUsedNow = false; }
+            bool showStart = board.Moves == 0 && board.MoveLimit > 0 && !board.Won && board.TapFilter == null && (COSave.bMoves3 > 0 || (COSave.bStartGlass > 0 && !startGlassUsedNow));
+            startBar.gameObject.SetActive(showStart);
+            if (showStart)
+            {
+                startMoves.gameObject.SetActive(COSave.bMoves3 > 0);
+                startGlass.gameObject.SetActive(COSave.bStartGlass > 0 && !startGlassUsedNow);
+                startMovesN.text = COSave.bMoves3.ToString();
+                startGlassN.text = COSave.bStartGlass.ToString();
+            }
             SetDim(glassBtn, board.ExtraGlassUsed);
             SetDim(undoBtn, !board.CanUndo);
             if (coinCo == null) { shownCoins = COSave.coins; coinText.text = shownCoins.ToString(); }

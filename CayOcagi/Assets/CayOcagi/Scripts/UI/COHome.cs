@@ -21,6 +21,7 @@ namespace CayOcagi
         RawImage cityBg;
         Text cityName, cityLevels;
         RectTransform cityFill;
+        Text giftLabel, shopLabel; Image giftDot;
 
         public static COHome Create(RectTransform canvasRoot, RectTransform safe)
         {
@@ -139,6 +140,16 @@ namespace CayOcagi
             starText = COUI.Txt(star.transform, "0", 44, COColors.Ink, true);
             COUI.Stretch(starText.rectTransform, 76, 2, 14, 0);
 
+            // v2.0: hediye takvimi (sol) ve carsi (sag), alt dugmelerin ustunde
+            var gift = COUI.RoundButton(inner, "Hediye", "gift", 130, COColors.Cream, COColors.TeaDark, () => { if (COApp.I.ModalCount() == 0) COGift.Show(); });
+            COUI.Place((RectTransform)gift.transform, new Vector2(0.5f, 0), new Vector2(-395, 400), new Vector2(130, 130));
+            giftLabel = SideLabel(gift.transform);
+            giftDot = COUI.Img(gift.transform.Find("Yuz"), "Nokta", COArt.Circle, COColors.Tea);
+            COUI.Place(giftDot.rectTransform, new Vector2(1, 1), new Vector2(-14, -14), new Vector2(40, 40));
+            var shop = COUI.RoundButton(inner, "Carsi", "shop", 130, COColors.Cream, COColors.TeaDark, () => { if (COApp.I.ModalCount() == 0) COShop.Show(); });
+            COUI.Place((RectTransform)shop.transform, new Vector2(0.5f, 0), new Vector2(395, 400), new Vector2(130, 130));
+            shopLabel = SideLabel(shop.transform);
+
             // v2.0: eski cay sahnesi yerine sehir resmi; ortada yolculuk karti
             heroRt.gameObject.SetActive(false);
             glow.gameObject.SetActive(false);
@@ -218,6 +229,9 @@ namespace CayOcagi
         {
             COUI.RefreshTeaCup(heroRt);
             RefreshCity();
+            giftLabel.text = COLoc2.T("home.gift");
+            shopLabel.text = COLoc2.T("home.shop");
+            giftDot.gameObject.SetActive(COGift.Ready);
             colLabel.text = COLoc.T("col.btn");
             int nc = COCollection.NewCount();
             colBadge.gameObject.SetActive(nc > 0);
