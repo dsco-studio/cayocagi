@@ -1,13 +1,13 @@
-# Çay Ocağı — bulutta Unity derlemesi (GameCI, Ubuntu)
+# Çay Ocağı — bulutta Unity derlemesi (GitHub Actions, Ubuntu)
 # Elle başlatılır: GitHub > Actions > "Çay Ocağı derle" > Run workflow > hedef seç.
 #   webgl   : tarayıcıda oynanabilir önizleme (reklam/satın alma çalışmaz)
 #   android : Google Play AAB (imza anahtarı gizli bilgilerden)
-#   ios     : Xcode projesi (Codemagic / cayocagi-ios derler)
+#   ios     : Xcode projesi (Mac'te Codemagic / cayocagi-ios derler)
 # Gerekli gizli bilgiler (Settings > Secrets and variables > Actions):
-#   UNITY_LICENSE  : bilgisayardaki C:\ProgramData\Unity\Unity_lic.ulf dosyasının tüm içeriği
-#   UNITY_EMAIL    : Unity hesabı e-postası
+#   UNITY_USERNAME : Unity hesabı e-postası
 #   UNITY_PASSWORD : Unity hesabı şifresi
 #   (android için ayrıca) ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASS, ANDROID_KEYALIAS_NAME, ANDROID_KEYALIAS_PASS
+# Unity kişisel lisansı her derlemede e-posta/şifre ile etkinleştirilir ve iş bitince iade edilir.
 name: Çay Ocağı derle
 
 on:
@@ -19,6 +19,10 @@ on:
         default: webgl
         type: choice
         options: [webgl, android, ios]
+      surum_kodu:
+        description: "Android versionCode / iOS build numarası (boşsa projedeki)"
+        required: false
+        default: ""
 
 concurrency:
   group: derle-${{ github.ref }}-${{ inputs.hedef }}
@@ -27,25 +31,12 @@ concurrency:
 jobs:
   derle:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - name: Disk yeri aç
         run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
           df -h /
-
-      - name: Kodu al
-        uses: actions/checkout@v4
-        with:
-          lfs: false
-
-      - name: Library önbelleği
-        uses: actions/cache@v4
-        with:
-          path: CayOcagi/Library
-          key: Library-${{ inputs.hedef }}-${{ hashFiles('CayOcagi/Packages/packages-lock.json', 'CayOcagi/ProjectSettings/ProjectVersion.txt') }}
-          restore-keys: |
-            Library-${{ inputs.hedef }}-
 
       - name: Hedefi belirle
         id: h
@@ -56,24 +47,58 @@ jobs:
             ios)     echo "platform=iOS"     >> $GITHUB_OUTPUT ;;
           esac
 
-      - name: Unity ile derle
-        uses: game-ci/unity-builder@v4
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+      - name: Kodu al
+        uses: actions/checkout@v4
+
+      - name: Unity'yi kur
+        id: unity
+        uses: RageAgainstThePixel/unity-setup@v2
         with:
-          projectPath: CayOcagi
-          unityVersion: auto
-          targetPlatform: ${{ steps.h.outputs.platform }}
-          buildName: CayOcagi
-          versioning: None
-          androidExportType: ${{ inputs.hedef == 'android' && 'androidAppBundle' || 'androidPackage' }}
-          androidKeystoreName: ${{ inputs.hedef == 'android' && 'cayocagi-upload.keystore' || '' }}
-          androidKeystoreBase64: ${{ inputs.hedef == 'android' && secrets.ANDROID_KEYSTORE_BASE64 || '' }}
-          androidKeystorePass: ${{ inputs.hedef == 'android' && secrets.ANDROID_KEYSTORE_PASS || '' }}
-          androidKeyaliasName: ${{ inputs.hedef == 'android' && secrets.ANDROID_KEYALIAS_NAME || '' }}
-          androidKeyaliasPass: ${{ inputs.hedef == 'android' && secrets.ANDROID_KEYALIAS_PASS || '' }}
+          version-file: CayOcagi/ProjectSettings/ProjectVersion.txt
+          build-targets: ${{ steps.h.outputs.platform }}
+          cache-installation: true
+
+      - name: Unity lisansını etkinleştir
+        uses: RageAgainstThePixel/activate-unity-license@v2
+        with:
+          license: Personal
+          username: ${{ secrets.UNITY_USERNAME }}
+          password: ${{ secrets.UNITY_PASSWORD }}
+
+      - name: Library önbelleği
+        uses: actions/cache@v4
+        with:
+          path: CayOcagi/Library
+          key: Library-${{ inputs.hedef }}-${{ hashFiles('CayOcagi/Packages/packages-lock.json', 'CayOcagi/ProjectSettings/ProjectVersion.txt') }}
+          restore-keys: |
+            Library-${{ inputs.hedef }}-
+
+      - name: Derle
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ inputs.hedef == 'android' && secrets.ANDROID_KEYSTORE_BASE64 || '' }}
+          ANDROID_KEYSTORE_PASS: ${{ inputs.hedef == 'android' && secrets.ANDROID_KEYSTORE_PASS || '' }}
+          ANDROID_KEYALIAS_NAME: ${{ inputs.hedef == 'android' && secrets.ANDROID_KEYALIAS_NAME || '' }}
+          ANDROID_KEYALIAS_PASS: ${{ inputs.hedef == 'android' && secrets.ANDROID_KEYALIAS_PASS || '' }}
+          ANDROID_VERSION_CODE: ${{ inputs.hedef == 'android' && inputs.surum_kodu || '' }}
+          IOS_BUILD_NUMBER: ${{ inputs.hedef == 'ios' && inputs.surum_kodu || '' }}
+        run: |
+          set -o pipefail
+          "$UNITY_EDITOR_PATH" -batchmode -nographics -quit \
+            -projectPath "$GITHUB_WORKSPACE/CayOcagi" \
+            -buildTarget ${{ steps.h.outputs.platform }} \
+            -executeMethod CayOcagi.EditorTools.COCIBuild.Run \
+            -ciHedef ${{ inputs.hedef }} \
+            -logFile - 2>&1 | tee unity.log
+          grep -E "COCIBuild: SONUC" unity.log
+
+      - name: Derleme günlüğü
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gunluk-${{ inputs.hedef }}-${{ github.run_number }}
+          path: unity.log
+          retention-days: 7
+          if-no-files-found: ignore
 
       - name: Çıktıyı yükle
         uses: actions/upload-artifact@v4
