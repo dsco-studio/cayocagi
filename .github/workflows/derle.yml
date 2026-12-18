@@ -30,7 +30,7 @@ concurrency:
 
 jobs:
   derle:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # 26.04 (latest) imajinda Unity Hub /usr/bin altina kuruluyor, unity-setup bulamiyor
     timeout-minutes: 120
     steps:
       - name: Disk yeri aç
