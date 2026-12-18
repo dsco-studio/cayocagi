@@ -12,5 +12,10 @@ html,body{margin:0;height:100%;background:#2a1a10;overflow:hidden}
 if "co-tam-ekran" not in s:
     s = s.replace("</head>", CSS + "</head>", 1)
 s = s.replace('<title>Unity Web Player | Cay Ocagi</title>', '<title>Çay Ocağı</title>')
+# onbellek kirici: derleme dosyalari ayni adli, tarayici eskisini getirmesin
+import os, time
+v = os.environ.get("GITHUB_RUN_NUMBER") or str(int(time.time()))
+for f in ("WebGL.loader.js", "WebGL.data", "WebGL.framework.js", "WebGL.wasm"):
+    s = s.replace('"/' + f + '"', '"/' + f + '?v=' + v + '"')
 open(p, "w", encoding="utf-8").write(s)
 print("tam ekran stili eklendi:", p)
