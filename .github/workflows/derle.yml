@@ -50,6 +50,19 @@ jobs:
       - name: Kodu al
         uses: actions/checkout@v4
 
+      - name: Unity Hub 4.x yolu
+        # Hub 4.x /usr/bin/unityhub'a kuruluyor; unity-setup@v2 /opt/unityhub/unityhub bekliyor -> onceden kur + baglanti
+        run: |
+          if ! command -v unityhub >/dev/null; then
+            wget -qO - https://hub-dist.unity3d.com/artifactory/api/gpg/key/public | gpg --dearmor | sudo tee /usr/share/keyrings/Unity_Technologies_ApS.gpg >/dev/null
+            echo "deb [signed-by=/usr/share/keyrings/Unity_Technologies_ApS.gpg] https://hub-dist.unity3d.com/artifactory/hub-debian-prod-local stable main" | sudo tee /etc/apt/sources.list.d/unityhub.list
+            sudo apt-get update -qq && sudo apt-get install -y -qq unityhub
+          fi
+          gercek=$(readlink -f "$(command -v unityhub)"); echo "Hub: $gercek"; file "$gercek" || true
+          sudo mkdir -p /opt/unityhub
+          [ -e /opt/unityhub/unityhub ] || sudo ln -s "$gercek" /opt/unityhub/unityhub
+          ls -la /opt/unityhub/
+
       - name: Unity'yi kur
         id: unity
         uses: RageAgainstThePixel/unity-setup@v2
