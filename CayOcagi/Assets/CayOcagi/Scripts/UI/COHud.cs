@@ -9,10 +9,10 @@ namespace CayOcagi
     public class COHud : MonoBehaviour
     {
         // v1.2 ekonomi: seker birikiyordu, yardimlar neredeyse bedavaydi -> fiyatlar artirildi
-        public const int UndoPackPrice = 60;
-        public const int GlassPrice = 120;
-        public const int HintPrice = 50;
-        public const int StrainerPrice = 150;          // v2.0: Suzgec (bugulu katmanlari acar)
+        public const int UndoPackPrice = 240;          // v2.0: 3 geri alma
+        public const int GlassPrice = 200;
+        public const int HintPrice = 80;
+        public const int StrainerPrice = 200;          // v2.0: Suzgec (bugulu katmanlari acar)
 
         COBoard board;
         RectTransform root;

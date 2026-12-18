@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace CayOcagi
 {
-    // "Cay Ocagim" koleksiyonu: bardak stilleri, tabaklar, masalar. Seker harcama alani.
+    // v2.0: fiyatlar x4 (yeni ekonomi). "Cay Ocagim" koleksiyonu: bardak stilleri, tabaklar, masalar. Seker harcama alani.
     // Her urun bir bolum sarti (ve istege bagli yildiz sarti) ile acilir, sekerle alinir, secilir.
     public static class COCollection
     {
@@ -25,27 +25,27 @@ namespace CayOcagi
         public static readonly Item[] All =
         {
             new Item { id = "g_classic", kind = Kind.Glass,  sprite = "glass",         price = 0 },
-            new Item { id = "g_gold",    kind = Kind.Glass,  sprite = "glass_gold",    price = 150, level = 10 },
-            new Item { id = "g_etched",  kind = Kind.Glass,  sprite = "glass_etched",  price = 250, level = 30 },
-            new Item { id = "g_frost",   kind = Kind.Glass,  sprite = "glass_frost",   price = 400, level = 60, stars = 120 },
+            new Item { id = "g_gold",    kind = Kind.Glass,  sprite = "glass_gold",    price = 600, level = 10 },
+            new Item { id = "g_etched",  kind = Kind.Glass,  sprite = "glass_etched",  price = 1000, level = 30 },
+            new Item { id = "g_frost",   kind = Kind.Glass,  sprite = "glass_frost",   price = 1600, level = 60, stars = 120 },
 
             new Item { id = "s_red",     kind = Kind.Saucer, sprite = "saucer",        price = 0 },
-            new Item { id = "s_navy",    kind = Kind.Saucer, sprite = "saucer_navy",   price = 200, level = 20 },
-            new Item { id = "s_iznik",   kind = Kind.Saucer, sprite = "saucer_iznik",  price = 300, level = 40 },
-            new Item { id = "s_silver",  kind = Kind.Saucer, sprite = "saucer_silver", price = 450, level = 70, stars = 150 },
+            new Item { id = "s_navy",    kind = Kind.Saucer, sprite = "saucer_navy",   price = 800, level = 20 },
+            new Item { id = "s_iznik",   kind = Kind.Saucer, sprite = "saucer_iznik",  price = 1200, level = 40 },
+            new Item { id = "s_silver",  kind = Kind.Saucer, sprite = "saucer_silver", price = 1800, level = 70, stars = 150 },
 
             new Item { id = "t_oak",     kind = Kind.Table,  sprite = "bg_garden",     price = 0 },
-            new Item { id = "t_walnut",  kind = Kind.Table,  sprite = "bg_walnut",     price = 350, level = 50 },
-            new Item { id = "t_mosaic",  kind = Kind.Table,  sprite = "bg_mosaic",     price = 500, level = 80 },
-            new Item { id = "t_kilim",   kind = Kind.Table,  sprite = "bg_kilim",      price = 600, level = 90, stars = 200 },
+            new Item { id = "t_walnut",  kind = Kind.Table,  sprite = "bg_walnut",     price = 1400, level = 50 },
+            new Item { id = "t_mosaic",  kind = Kind.Table,  sprite = "bg_mosaic",     price = 2000, level = 80 },
+            new Item { id = "t_kilim",   kind = Kind.Table,  sprite = "bg_kilim",      price = 2400, level = 90, stars = 200 },
             // v1.1: mevsimlik ortuler ve masa susleri
-            new Item { id = "t_spring",  kind = Kind.Table,  sprite = "bg_spring",     price = 650, level = 110 },
-            new Item { id = "t_winter",  kind = Kind.Table,  sprite = "bg_winter",     price = 700, level = 130, stars = 250 },
+            new Item { id = "t_spring",  kind = Kind.Table,  sprite = "bg_spring",     price = 2600, level = 110 },
+            new Item { id = "t_winter",  kind = Kind.Table,  sprite = "bg_winter",     price = 2800, level = 130, stars = 250 },
 
             new Item { id = "d_none",      kind = Kind.Decor, sprite = "",                price = 0 },
-            new Item { id = "d_sugarbowl", kind = Kind.Decor, sprite = "decor_sugarbowl", price = 250, level = 25 },
-            new Item { id = "d_teapot",    kind = Kind.Decor, sprite = "decor_teapot",    price = 350, level = 45 },
-            new Item { id = "d_samovar",   kind = Kind.Decor, sprite = "decor_samovar",   price = 500, level = 75, stars = 150 },
+            new Item { id = "d_sugarbowl", kind = Kind.Decor, sprite = "decor_sugarbowl", price = 1000, level = 25 },
+            new Item { id = "d_teapot",    kind = Kind.Decor, sprite = "decor_teapot",    price = 1400, level = 45 },
+            new Item { id = "d_samovar",   kind = Kind.Decor, sprite = "decor_samovar",   price = 2000, level = 75, stars = 150 },
         };
 
         static readonly string[] defaults = { "g_classic", "s_red", "t_oak", "d_none" };

@@ -12,9 +12,9 @@ namespace CayOcagi
         static readonly (string icon, string key, int price, Action give)[] packs =
         {
             ("undo", "b.undo", 240, () => COSave.bUndo += 3),
-            ("strainer", "b.strainer", 450, () => COSave.bStrainer += 3),
-            ("addglass", "b.glass", 300, () => COSave.bGlass += 3),
-            ("hint", "b.hint", 150, () => COSave.bHint += 3),
+            ("strainer", "b.strainer", 540, () => COSave.bStrainer += 3),
+            ("addglass", "b.glass", 540, () => COSave.bGlass += 3),
+            ("hint", "b.hint", 210, () => COSave.bHint += 3),
             ("moves", "b.moves3", 360, () => COSave.bMoves3 += 3),
             ("teapot", "b.startglass", 300, () => COSave.bStartGlass += 3),
         };

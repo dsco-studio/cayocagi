@@ -13,6 +13,8 @@ for l in d["levels"]:
     o = {"n": l["n"], "g": [",".join(map(str, x)) for x in g], "h": [v for p in h for v in p], "tag": l["tag"], "par": par}
     if l.get("lids"):                       # Hesap B: kapakli bardaklar [bardak, anahtar renk] ciftleri
         o["l"] = [v for p in l["lids"] for v in p]
+    if l.get("m"):                          # v2.0: hamle siniri
+        o["m"] = l["m"]
     out.append(o)
-json.dump({"version": 1, "levels": out}, open(dst, "w"), separators=(",", ":"))
+json.dump({"version": d.get("version", 1), "levels": out}, open(dst, "w"), separators=(",", ":"))
 print(len(out), "bolum yazildi ->", dst)
