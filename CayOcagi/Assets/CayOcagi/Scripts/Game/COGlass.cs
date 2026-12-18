@@ -101,7 +101,7 @@ namespace CayOcagi
             mask.isCustomRangeActive = true;
 
             // v1.2: bos bardagin ici masanin rengini almasin diye cok hafif acik bir ic isik (maskesiz, sivinin altinda)
-            innerSr = MakeSr(body, "IcIsik", COArt.Get("glass_mask", 0, null, ArtPPU), new Color(1f, 0.97f, 0.90f, 0.24f));
+            innerSr = MakeSr(body, "IcIsik", COArt.Get("glass_mask", 0, null, ArtPPU), new Color(1f, 0.97f, 0.90f, 0.05f));   // v2.0: 0.24 dogrusal renk uzayinda sutlu gosteriyordu
 
             liquidRoot = new GameObject("Sivi").transform;
             liquidRoot.SetParent(body, false);

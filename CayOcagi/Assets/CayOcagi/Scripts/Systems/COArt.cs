@@ -99,9 +99,9 @@ namespace CayOcagi
                     float nx = ((x + 0.5f) / BandW - 0.5f) * BandSpan;
                     float a = Mathf.Min(1f, Mathf.Abs(nx));
                     float body = 0.50f + 0.42f * Mathf.Pow(Mathf.Sqrt(Mathf.Max(0f, 1f - a * a)), 0.8f);
-                    body *= 1f - 0.38f * Mathf.Pow(Mathf.Clamp01((a - 0.78f) / 0.22f), 1.4f);
+                    body *= 1f - 0.50f * Mathf.Pow(Mathf.Clamp01((a - 0.70f) / 0.30f), 1.3f);   // v2.0: kenarlar daha koyu (silindir)
                     body += 0.10f * Mathf.Exp(-Mathf.Pow((nx - 0.55f) / 0.25f, 2f));
-                    body += 0.14f * Mathf.Exp(-Mathf.Pow((nx + 0.40f) / 0.10f, 2f));
+                    body += 0.20f * Mathf.Exp(-Mathf.Pow((nx + 0.42f) / 0.08f, 2f));
                     float v = Mathf.Min(1f, body);
                     tex.SetPixel(x, 0, new Color(v, v, v, 1f));
                 }
@@ -140,7 +140,7 @@ namespace CayOcagi
         {
             get
             {
-                if (uiFont == null) uiFont = Resources.Load<Font>("Fonts/Poppins-Medium") ?? Builtin();
+                if (uiFont == null) uiFont = Resources.Load<Font>("Fonts/Baloo2-SemiBold") ?? Builtin();
                 return uiFont;
             }
         }
@@ -149,7 +149,7 @@ namespace CayOcagi
         {
             get
             {
-                if (boldFont == null) boldFont = Resources.Load<Font>("Fonts/Poppins-Bold") ?? Builtin();
+                if (boldFont == null) boldFont = Resources.Load<Font>("Fonts/Baloo2-ExtraBold") ?? Builtin();
                 return boldFont;
             }
         }

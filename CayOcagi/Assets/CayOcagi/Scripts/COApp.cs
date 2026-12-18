@@ -78,6 +78,32 @@ namespace CayOcagi
             COStore.Init();                                                       // v1.3: "Reklamlari kaldir" satin almasi
             StartCoroutine(COAnim.Delay(2.5f, () => COAds.Init()));              // v1.3: onay penceresi acilis animasyonundan sonra
             Wake();
+            StartCoroutine(BootCover());                                          // v2.0: logolu acilistan yumusak gecis
+        }
+
+        // Acilis ekraninin (Unity splash) aynisi: logolu cini zemin. Oyun ilk karede bununla baslar, sonra ana sayfaya
+        // yumusakca gecer; boylece splash bitince siyah kare ya da logosuz zemin gorunmez. (Lokum Ustasi ile ayni.)
+        System.Collections.IEnumerator BootCover()
+        {
+            var tex = Resources.Load<Sprite>("Art/Acilis/acilis_tam");
+            if (tex == null) yield break;
+            var rt = COUI.Rect(canvasRt, "AcilisKapak");
+            COUI.Stretch(rt);
+            var img = rt.gameObject.AddComponent<RawImage>();
+            img.texture = tex.texture;
+            img.raycastTarget = true;                                                // gecis bitene kadar dokunma yok
+            var grp = rt.gameObject.AddComponent<CanvasGroup>();
+            rt.SetAsLastSibling();
+            yield return null;
+            float a = canvasRt.rect.width / Mathf.Max(1f, canvasRt.rect.height), ta = (float)tex.texture.width / tex.texture.height;
+            img.uvRect = a < ta ? new Rect(0.5f - a / ta * 0.5f, 0, a / ta, 1) : new Rect(0, 0.5f - ta / a * 0.5f, 1, ta / a);
+            yield return new WaitForSecondsRealtime(0.45f);
+            for (float t = 0; t < 0.6f; t += Time.unscaledDeltaTime)
+            {
+                grp.alpha = 1f - Mathf.SmoothStep(0f, 1f, t / 0.6f);
+                yield return null;
+            }
+            Destroy(rt.gameObject);
         }
 
         void SetupCamera()

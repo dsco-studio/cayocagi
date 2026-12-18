@@ -25,7 +25,7 @@ namespace CayOcagi.EditorTools
             ti.npotScale = TextureImporterNPOTScale.None;
             // buyuk arka planlar ve koleksiyon onizlemeleri sikistirilir (uygulama boyutu); geri kalan her sey kayipsiz
             string file = Path.GetFileName(assetPath);
-            bool big = file.StartsWith("bg_") || file.StartsWith("thumb_") || file.StartsWith("map_");   // v2.0: harita duraklari
+            bool big = file.StartsWith("bg_") || file.StartsWith("thumb_") || file.StartsWith("map_") || file.StartsWith("acilis_");   // v2.0: harita duraklari
             ti.textureCompression = big ? TextureImporterCompression.CompressedHQ : TextureImporterCompression.Uncompressed;
             ti.filterMode = FilterMode.Bilinear;
             ti.wrapMode = TextureWrapMode.Clamp;
@@ -86,7 +86,7 @@ namespace CayOcagi.EditorTools
             PlayerSettings.iOS.requiresFullScreen = true;                 // iPad coklu gorev olmadan dikey
             PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneAndiPad;
             PlayerSettings.statusBarHidden = true;
-            PlayerSettings.SplashScreen.show = false;
+            COSplashSetup.Apply();                                         // v2.0: D&S Co. logolu acilis (Unity logosu yok)
             PlayerSettings.runInBackground = false;
 
             var icon = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/CayOcagi/Resources/Art/app_icon_1024.png");

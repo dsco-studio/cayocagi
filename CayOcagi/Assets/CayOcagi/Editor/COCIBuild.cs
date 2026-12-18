@@ -31,6 +31,7 @@ namespace CayOcagi.EditorTools
         {
             string hedef = (Arg("-ciHedef") ?? Env("CI_HEDEF") ?? "webgl").ToLowerInvariant();
             Debug.Log("COCIBuild: hedef = " + hedef);
+            COSplashSetup.Apply();
             BuildReport rep;
             try
             {
