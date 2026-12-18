@@ -692,7 +692,7 @@ namespace CayOcagi
             COUI.Place(row.rectTransform, new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(760, 110));
             var ic = COUI.Icon(row.transform, icon, new Vector2(58, 58), COColors.InkSoft);
             COUI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(60, 0), new Vector2(58, 58));
-            var t = COUI.Txt(row.transform, label, 36, COColors.Ink, true, TextAnchor.MiddleLeft);
+            var t = COUI.Fit(COUI.Txt(row.transform, label, 36, COColors.Ink, true, TextAnchor.MiddleLeft), 24);
             COUI.Place(t.rectTransform, new Vector2(0, 0.5f), new Vector2(110, 2), new Vector2(labelW, 70), new Vector2(0, 0.5f));
             // uzun etiket (DE/AZ): tek satirda kalsin, gerekirse yazi kuculsun
             t.horizontalOverflow = HorizontalWrapMode.Overflow;

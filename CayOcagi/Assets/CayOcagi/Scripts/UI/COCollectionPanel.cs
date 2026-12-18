@@ -53,7 +53,7 @@ namespace CayOcagi
                 var k = (COCollection.Kind)i;
                 var b = COUI.Btn(cardBg.transform, "Sekme" + i, new Vector2(196, 92), COColors.CreamDark, () => SetTab(k), null, false);
                 COUI.Place((RectTransform)b.transform, new Vector2(0.5f, 1), new Vector2((i - 1.5f) * 206, -312), new Vector2(196, 92));
-                COUI.Label(b, COLoc.T("col.tab" + i), 32, COColors.InkSoft);
+                COUI.Fit(COUI.Label(b, COLoc.T("col.tab" + i), 32, COColors.InkSoft), 20);
                 tabButtons.Add(b);
             }
 

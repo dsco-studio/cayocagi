@@ -72,7 +72,7 @@ namespace CayOcagi
                 var v = COUI.Txt(tile.transform, items[i].value, 46, COColors.Ink, true, TextAnchor.MiddleLeft);
                 COUI.Place(v.rectTransform, new Vector2(0, 0.5f), new Vector2(96, 20), new Vector2(tw - 112, 60), new Vector2(0, 0.5f));
                 v.resizeTextForBestFit = true; v.resizeTextMinSize = 28; v.resizeTextMaxSize = 46;
-                var l = COUI.Txt(tile.transform, items[i].label, 26, COColors.InkSoft, false, TextAnchor.MiddleLeft);
+                var l = COUI.Fit(COUI.Txt(tile.transform, items[i].label, 26, COColors.InkSoft, false, TextAnchor.MiddleLeft), 18);
                 COUI.Place(l.rectTransform, new Vector2(0, 0.5f), new Vector2(96, -30), new Vector2(tw - 112, 44), new Vector2(0, 0.5f));
                 l.resizeTextForBestFit = true; l.resizeTextMinSize = 18; l.resizeTextMaxSize = 26;
                 // kutucuklar sirayla belirir

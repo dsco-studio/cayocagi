@@ -208,8 +208,8 @@ namespace CayOcagi
             var ic = COUI.Icon(face, icon, new Vector2(72, 72), Color.white);
             COUI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(50, 4), new Vector2(72, 72));
             var t = COUI.Txt(face, label, 24, COColors.Ink, true, TextAnchor.MiddleLeft);
-            COUI.Place(t.rectTransform, new Vector2(0, 0.5f), new Vector2(94, 4), new Vector2(150, 80), new Vector2(0, 0.5f));
-            t.resizeTextForBestFit = true; t.resizeTextMinSize = 16; t.resizeTextMaxSize = 24;
+            COUI.Place(t.rectTransform, new Vector2(0, 0.5f), new Vector2(92, 4), new Vector2(178, 80), new Vector2(0, 0.5f));
+            COUI.Fit(t, 16);
             var badge = COUI.Img(face, "Sayi", COArt.Circle, COColors.Green);
             COUI.Place(badge.rectTransform, new Vector2(1, 1), new Vector2(-12, -12), new Vector2(52, 52));
             count = COUI.Txt(badge.transform, "0", 26, COColors.Cream, true);

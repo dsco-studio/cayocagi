@@ -104,6 +104,16 @@ namespace CayOcagi
             return b;
         }
 
+        // v2.0: tek/az satirlik etiket kutusuna sigmazsa yaziyi kucult (en az min punto). Kutu en az bir satir almali.
+        public static Text Fit(Text t, int min)
+        {
+            t.resizeTextForBestFit = true;
+            t.resizeTextMinSize = Mathf.Min(min, t.fontSize);
+            t.resizeTextMaxSize = t.fontSize;
+            t.verticalOverflow = VerticalWrapMode.Truncate;
+            return t;
+        }
+
         public static Text Label(Button b, string str, int size, Color c, bool bold = true)
         {
             var face = b.transform.Find("Yuz");
