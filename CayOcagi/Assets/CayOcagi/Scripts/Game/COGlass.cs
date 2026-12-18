@@ -138,19 +138,19 @@ namespace CayOcagi
             lidRoot = new GameObject("Kapak").transform;
             lidRoot.SetParent(body, false);
             lidRoot.localPosition = new Vector3(0, RimY, 0);
-            lidSr = MakeSr(lidRoot, "KapakGorsel", COArt.Get("lid", 0, new Vector2(0.5f, 0.25f), ArtPPU), Color.white);
+            lidSr = MakeSr(lidRoot, "KapakGorsel", COArt.Get("lid", 0, new Vector2(0.5f, 0.1527f), ArtPPU)   /* v2.0: yapay zeka kapagi 440x262, agiz cizgisi alttan 40px */, Color.white);
             // boncuk: krem halka uzerinde buyuk renkli cam boncuk (anahtar renk pirincten ayrissin)
             knobRing = MakeSr(lidRoot, "BoncukHalka", COArt.Circle, COColors.Cream);
-            knobRing.transform.localPosition = new Vector3(0, 0.42f, 0);
-            knobRing.transform.localScale = Vector3.one * (0.74f / COArt.Circle.bounds.size.x);
+            knobRing.transform.localPosition = new Vector3(0, 0.85f, 0);   // v2.0: yeni kapagin yuvasi
+            knobRing.transform.localScale = Vector3.one * (0.60f / COArt.Circle.bounds.size.x);
             knobSr = MakeSr(lidRoot, "Boncuk", COArt.Get("lid_knob"), Color.white);
-            knobSr.transform.localPosition = new Vector3(0, 0.42f, 0);
-            knobSr.transform.localScale = Vector3.one * 0.62f;
+            knobSr.transform.localPosition = new Vector3(0, 0.85f, 0);
+            knobSr.transform.localScale = Vector3.one * 0.50f;
             knobSym = MakeSr(knobSr.transform, "Simge", COArt.Icon("sym1"), Color.white);
             knobSym.transform.localScale = Vector3.one * 0.5f;
             var numGo = new GameObject("Sayac");
             numGo.transform.SetParent(lidRoot, false);
-            numGo.transform.localPosition = new Vector3(0, 0.43f, 0);
+            numGo.transform.localPosition = new Vector3(0, 0.86f, 0);
             knobNum = numGo.AddComponent<TextMesh>();
             knobNum.font = COArt.BoldFont;
             numGo.GetComponent<MeshRenderer>().sharedMaterial = COArt.BoldFont.material;

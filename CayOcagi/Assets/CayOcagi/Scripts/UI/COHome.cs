@@ -67,12 +67,12 @@ namespace CayOcagi
             var title = COUI.Img(inner, "Baslik", COArt.Get("home_title"), Color.white);
             title.preserveAspect = true;
             titleRt = title.rectTransform;
-            COUI.Place(titleRt, new Vector2(0.5f, 1), new Vector2(0, -360), new Vector2(900, 250));
+            COUI.Place(titleRt, new Vector2(0.5f, 1), new Vector2(0, -330), new Vector2(940, 420));   // v2.0: yapay zeka logosu (cay bardakli)
             divider = COUI.Img(inner, "Susleme", COArt.Get("home_divider"), Color.white);
             divider.preserveAspect = true;
-            COUI.Place(divider.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -510), new Vector2(720, 57));
+            COUI.Place(divider.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -555), new Vector2(620, 50));
             sub = COUI.Txt(inner, "", 34, new Color(0.97f, 0.91f, 0.78f, 0.92f), true);
-            COUI.Place(sub.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -570), new Vector2(900, 50));
+            COUI.Place(sub.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -605), new Vector2(900, 50));
             var sh = sub.gameObject.AddComponent<Shadow>();
             sh.effectColor = new Color(0, 0, 0, 0.5f);
             sh.effectDistance = new Vector2(0, -3);
