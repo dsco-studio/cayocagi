@@ -25,7 +25,7 @@ namespace CayOcagi.EditorTools
             ti.npotScale = TextureImporterNPOTScale.None;
             // buyuk arka planlar ve koleksiyon onizlemeleri sikistirilir (uygulama boyutu); geri kalan her sey kayipsiz
             string file = Path.GetFileName(assetPath);
-            bool big = file.StartsWith("bg_") || file.StartsWith("thumb_");
+            bool big = file.StartsWith("bg_") || file.StartsWith("thumb_") || file.StartsWith("map_");   // v2.0: harita duraklari
             ti.textureCompression = big ? TextureImporterCompression.CompressedHQ : TextureImporterCompression.Uncompressed;
             ti.filterMode = FilterMode.Bilinear;
             ti.wrapMode = TextureWrapMode.Clamp;

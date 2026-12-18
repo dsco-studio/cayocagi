@@ -126,6 +126,16 @@ namespace CayOcagi
         public static Sprite Px => Get("px");
         public static Sprite Icon(string n) => Get("ic_" + n);
 
+        // v2.0: yapay zeka ile cizilen renkli ikonlar (tools/art2/yerlestir.py). Bunlar renklendirilmez,
+        // istenen rengin yalnizca saydamligi kullanilir. Listede olmayanlar eski beyaz (renklendirilen) simgelerdir.
+        static readonly System.Collections.Generic.HashSet<string> colorIcons = new System.Collections.Generic.HashSet<string>
+        {
+            "undo", "strainer", "addglass", "hint", "settings", "sugar", "star", "lock", "map", "gift", "shop", "video", "music",
+            "sound_on", "sound_off", "home", "moves", "close", "check", "restart", "share", "stats", "book", "collection", "daily",
+            "globe", "vibrate", "eye", "help", "trophy", "purse", "cloth", "pin", "samovar", "teapot", "lantern", "key", "ice", "sparkle2",
+        };
+        public static bool IsColorIcon(string n) => colorIcons.Contains(n);
+
         public static Font UIFont
         {
             get

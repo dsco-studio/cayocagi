@@ -7,7 +7,7 @@ namespace CayOcagi
     // Gorseller tools/art/usta.py ile koddan uretilir (Resources/Art/usta_<ruh hali>.png).
     public static class COUsta
     {
-        public enum Mood { Smile, Talk, Wink, Proud, Think }
+        public enum Mood { Smile, Talk, Wink, Proud, Think, Cheer }
 
         static string Key(Mood m)
         {
@@ -17,6 +17,7 @@ namespace CayOcagi
                 case Mood.Wink: return "usta_wink";
                 case Mood.Proud: return "usta_proud";
                 case Mood.Think: return "usta_think";
+                case Mood.Cheer: return "usta_cheer";
                 default: return "usta_smile";
             }
         }

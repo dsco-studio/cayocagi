@@ -26,6 +26,7 @@ namespace CayOcagi
             new Vector4(1036.9f, 151.6f, 23.76f, 0.85f),
         };
         const float PPU = 100f, RRef = 24f;
+        static bool OldTable => COCollection.TableSprite != "bg_garden";
 
         SpriteRenderer[] lamps;
         Vector3[] basePos;
@@ -89,7 +90,8 @@ namespace CayOcagi
                 if (flickT[i] <= 0f) { flickT[i] = Random.Range(4f, 14f); flick[i] = 1f; }
                 flick[i] = Mathf.Max(0f, flick[i] - dt * 5f);
                 float k = 0.86f + 0.14f * Mathf.Sin(t * speed[i] + phase[i]) - 0.25f * flick[i] * Mathf.Abs(Mathf.Sin(t * 40f));
-                lamps[i].color = new Color(1f, 1f, 1f, Mathf.Clamp01(Lamps[i].w * k));
+                // v2.0: yeni varsayilan masa (bg_garden) kendi fenerleriyle cizildi; eski ip lambalari yalniz eski masalarda
+                lamps[i].color = new Color(1f, 1f, 1f, OldTable ? Mathf.Clamp01(Lamps[i].w * k) : 0f);
             }
             // yapraklar: 6-12 sn'de bir, en fazla 2 tane
             leafTimer -= dt;

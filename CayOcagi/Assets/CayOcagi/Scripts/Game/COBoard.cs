@@ -517,7 +517,7 @@ namespace CayOcagi
             root.position = pos;
             var bg = root.gameObject.AddComponent<SpriteRenderer>();
             bg.sprite = COArt.Circle;
-            bg.color = new Color(0.78f, 0.17f, 0.12f, 1f);
+            bg.color = new Color(1f, 0.95f, 0.86f, 1f);        // v2.0: renkli kirmizi X ikonu krem daire uzerinde
             bg.sortingOrder = 450;
             var ic = new GameObject("Ikon").AddComponent<SpriteRenderer>();
             ic.transform.SetParent(root, false);

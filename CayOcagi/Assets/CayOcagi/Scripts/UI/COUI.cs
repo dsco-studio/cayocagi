@@ -117,6 +117,8 @@ namespace CayOcagi
 
         public static Image Icon(Transform parent, string icon, Vector2 size, Color c)
         {
+            // renkli (v2.0) ikonlar boyanmaz: yalnizca saydamlik alinir; soluk istenmisse (a < 0.5) gri tonlanir
+            if (COArt.IsColorIcon(icon)) c = c.a < 0.5f ? new Color(0.75f, 0.72f, 0.68f, Mathf.Max(c.a, 0.35f)) : new Color(1f, 1f, 1f, c.a);
             var img = Img(parent, "Ikon", COArt.Icon(icon), c);
             img.rectTransform.sizeDelta = size;
             img.preserveAspect = true;
