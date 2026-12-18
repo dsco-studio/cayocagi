@@ -410,6 +410,13 @@ namespace CayOcagi
                 COIntroCard.Show(COIntroCard.Lid, () => { COSave.tutorialDone |= 16; COSave.Save(); Board.Coach(COIntroCard.Lid); });
                 return;
             }
+            // v2.0: hamle siniri ilk kez (ogreticiden sonraki ilk sinirli bolum): kisa aciklama
+            if (Board.MoveLimit > 0 && Board.LevelNumber >= 2 && (COSave.tutorialDone & 64) == 0)
+            {
+                COAsk.Show(COLoc2.T("tip.moves.t"), COLoc2.F("tip.moves.b", PerMoveLeft), COLoc2.T("tip.ok"), () => { }, true);
+                COSave.tutorialDone |= 64; COSave.Save();
+                return;
+            }
             // v1.2: demlenen bardak (sayacli kapak)
             if (COLevels.HasTimers(d) && (COSave.tutorialDone & 32) == 0)
             {
@@ -564,6 +571,7 @@ namespace CayOcagi
             {
                 COToast.Show(COLoc.T("buy.short"));
                 COAudio.Error();
+                if (FindAnyObjectByType<COShop>() == null) COShop.Show();   // v2.0: seker yetmezse Carsi acilir (Lokum gibi)
                 return false;
             }
             COSave.coins -= price;

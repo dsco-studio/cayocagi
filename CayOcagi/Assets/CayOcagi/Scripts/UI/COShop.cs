@@ -12,11 +12,12 @@ namespace CayOcagi
         static readonly (string icon, string key, int price, Action give)[] packs =
         {
             ("undo", "b.undo", 240, () => COSave.bUndo += 3),
-            ("strainer", "b.strainer", 540, () => COSave.bStrainer += 3),
-            ("addglass", "b.glass", 540, () => COSave.bGlass += 3),
-            ("hint", "b.hint", 210, () => COSave.bHint += 3),
-            ("moves", "b.moves3", 360, () => COSave.bMoves3 += 3),
-            ("teapot", "b.startglass.s", 300, () => COSave.bStartGlass += 3),
+            // v2.0 fiyatlar olcumle (tools/ekonomi/olc2.py): ~20 seker = 1 puan kazanma sansi (Lokum'daki oran)
+            ("strainer", "b.strainer", 450, () => COSave.bStrainer += 3),
+            ("addglass", "b.glass", 1000, () => COSave.bGlass += 3),
+            ("hint", "b.hint", 240, () => COSave.bHint += 3),
+            ("moves", "b.moves3", 450, () => COSave.bMoves3 += 3),
+            ("teapot", "b.startglass.s", 900, () => COSave.bStartGlass += 3),
         };
 
         Text coinText;

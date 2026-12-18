@@ -40,6 +40,9 @@ namespace CayOcagi
             { "undo.none3", new[] { "Geri alma hakkın bitti. 3 geri alma al?", "No undos left. Get 3 more?", "Keine Rückgängig mehr. 3 weitere holen?", "Geri alma haqqın bitdi. 3 dənə al?" } },
             // carsi
             { "b.startglass.s", new[] { "Boş bardak", "Empty glass", "Leeres Glas", "Boş stəkan" } },
+            { "tip.moves.t", new[] { "Hamlelerin sayılı!", "Your moves are limited!", "Deine Züge sind begrenzt!", "Gedişlərin sayılıdır!" } },
+            { "tip.moves.b", new[] { "Her bölümde belli sayıda hamlen var. Az hamleyle bitir, kalan her hamle için +{0} şeker kazan!", "Each level has a set number of moves. Finish with moves to spare and earn +{0} sugar for each one left!", "Jedes Level hat eine feste Zahl an Zügen. Bleiben Züge übrig, gibt es +{0} Zucker pro Zug!", "Hər bölmədə müəyyən sayda gedişin var. Az gedişlə bitir, qalan hər gediş üçün +{0} şəkər qazan!" } },
+            { "tip.ok", new[] { "Anladım", "Got it", "Verstanden", "Başa düşdüm" } },
             { "shop.title", new[] { "Çarşı", "Bazaar", "Basar", "Bazar" } },
             { "shop.master", new[] { "Usta Paketi", "Master Bundle", "Meister-Paket", "Usta Paketi" } },
             { "shop.masterB", new[] { "Reklamlar kalkar + {0} şeker + her güçlendiriciden {1} tane", "No ads + {0} sugar + {1} of every booster", "Keine Werbung + {0} Zucker + je {1} Booster", "Reklamsız + {0} qənd + hər gücləndiricidən {1} ədəd" } },

@@ -342,7 +342,8 @@ namespace CayOcagi
             foreach (var o in orders.ConfirmedOrders)
             {
                 if (HasNoAds(o)) Grant();
-                if (Has(o, MasterId) && !MasterOwned) { GrantMaster(); COSave.Save(); }
+                // geri yukleme: yalnizca sahiplik + reklamsiz (seker/guclendirici ilk satin almada verildi; yeniden kurulumda tekrar verilmez)
+                if (Has(o, MasterId) && !MasterOwned) { GrantMaster(false); COSave.Save(); }
             }
             FinishRestore();
         }
@@ -358,12 +359,15 @@ namespace CayOcagi
         }
 
         // usta paketi: reklamsiz + seker + guclendiriciler (bir kez; owned listesinde "iap_master")
-        static void GrantMaster()
+        static void GrantMaster(bool withGoods = true)
         {
             COSave.owned = string.IsNullOrEmpty(COSave.owned) ? "iap_master" : COSave.owned + ",iap_master";
-            COSave.coins += MasterCoins;
-            COSave.bUndo += MasterBoosters; COSave.bStrainer += MasterBoosters; COSave.bGlass += MasterBoosters; COSave.bHint += MasterBoosters;
-            COSave.bMoves3 += MasterBoosters; COSave.bStartGlass += MasterBoosters;
+            if (withGoods)
+            {
+                COSave.coins += MasterCoins;
+                COSave.bUndo += MasterBoosters; COSave.bStrainer += MasterBoosters; COSave.bGlass += MasterBoosters; COSave.bHint += MasterBoosters;
+                COSave.bMoves3 += MasterBoosters; COSave.bStartGlass += MasterBoosters;
+            }
             Grant();
         }
 

@@ -10,8 +10,8 @@ namespace CayOcagi
     {
         // v1.2 ekonomi: seker birikiyordu, yardimlar neredeyse bedavaydi -> fiyatlar artirildi
         public const int UndoPackPrice = 240;          // v2.0: 3 geri alma
-        public const int GlassPrice = 200;
-        public const int HintPrice = 80;
+        public const int GlassPrice = 400;             // v2.0 olcum: +1 bardak kazanma sansini 18-29 puan artirir (en guclu yardim)
+        public const int HintPrice = 100;
         public const int StrainerPrice = 200;          // v2.0: Suzgec (bugulu katmanlari acar)
 
         COBoard board;
@@ -349,7 +349,7 @@ namespace CayOcagi
             if (COSave.coins < HintPrice)
             {
                 // v1.3: seker yetmiyorsa kisa bir odullu reklamla ucretsiz ipucu
-                if (!COAds.RewardedReady) { COToast.Show(COLoc.T("buy.short")); COAudio.Error(); return; }
+                if (!COAds.RewardedReady) { COApp.I.Spend(HintPrice); return; }   // yetmez: uyari + Carsi
                 COAsk.Show(COLoc.T("buy.short"), COLoc.T("ad.hintB"), COLoc.T("ad.watch"), () =>
                     COAds.ShowRewarded(ok =>
                     {

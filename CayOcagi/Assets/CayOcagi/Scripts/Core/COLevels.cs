@@ -72,10 +72,14 @@ namespace CayOcagi
 
         static LevelDef Remix(int number, System.Random rng, bool keepHard)
         {
+            // usta modu: 31..son; gunun cayi: 31..220 arasindan, cok zor olmayan (v2.0: 500 bolum)
             int from = Mathf.Min(31, all.Length);
-            var src = all[from - 1 + rng.Next(all.Length - from + 1)];
+            int to = keepHard ? all.Length : Mathf.Min(220, all.Length);
+            var src = all[from - 1 + rng.Next(to - from + 1)];
+            for (int k = 0; k < 8 && !keepHard && src.tag == "vhard"; k++) src = all[from - 1 + rng.Next(to - from + 1)];
             int[] perm = ColorPermutation(rng);
-            var d = new LevelDef { n = number, h = src.h, tag = keepHard && src.tag == "hard" ? "hard" : "", par = src.par, g = new string[src.g.Length] };
+            // v2.0: usta modunda zorluk etiketi (zor/cok zor) ve hamle siniri korunur
+            var d = new LevelDef { n = number, h = src.h, tag = keepHard && (src.tag == "hard" || src.tag == "vhard") ? src.tag : "", par = src.par, m = keepHard ? src.m : 0, g = new string[src.g.Length] };
             if (src.l != null && src.l.Length > 0)
             {
                 d.l = (int[])src.l.Clone();

@@ -1,0 +1,14 @@
+Çay Ocağı 2.0 — zorluk ve şeker dengesi (18.12.2026, Lokum'daki yöntemle)
+
+Oyuncu modeli ('orta'): hamlelerin %85'i en iyi görünen gruptan, kalanı rastgele; aynı duruma geri dönmez (puzzle.py kuralları).
+  olc2.py   : her bölüm için sınırla / +3 hamle / +5 hamle / +1 boş bardak / sınırsız kazanma oranı  (olc_tum.tsv örnekleri)
+  lim2.py   : sınırsız oyunlarda kazanma adım dağılımı -> adimlar.jsonl, adimlar_yeni.jsonl
+  bant.py   : bölüm zorluk bantları (orta oyuncu sınırsız kazanma): normal 0.35→0.20 alt sınır; zor 0.22-0.45 → 0.12-0.30; çok zor 0.14-0.30 → 0.06-0.18 (151→450)
+  regen.py  : bant dışı bölümleri gen_levels4.build4 ile yeniden üretir (115 bölüm yenilendi)
+  limitler2.py : hamle sınırı = kazanılan oyunların normalde %90, zorda %70, çok zorda %50 içinde bittiği adım (alt/üst sınırlı)
+  sim3.py   : 4 oyuncu tipiyle 500 bölüm şeker simülasyonu (yeni fiyatlar)
+
+Ölçüm sonuçları (yardımın kazanma şansına etkisi, puan): +1 bardak +18..+29 (en güçlü), +5 hamle +9..+18 (hamlesi biten oyuncuların %70-80'ini kurtarır), +3 hamle +3..+15.
+Fiyat oranı Lokum'daki gibi ~20 şeker = 1 puan: +1 bardak 400 (3'lü 1000), boş bardakla başla 3'lü 900, +3 hamle 3'lü 450, süzgeç 200 (3'lü 450), ipucu 100 (3'lü 240), geri al 3'lü 240, +5 hamle 500/700/900.
+Sim sonucu: orta oyuncu ~1.000-1.700 şekerde dolaşır, 500 bölümde ~7 kez şekeri yetmez (paket anı); harcayan ~32 kez; cimri/reklamcı koleksiyonu ~300. bölümde bitirip biriktirir.
+Bölümler değişirse: lim2.py -> limitler2.py -> levels/verify.py -> levels/convert_levels.py; fiyat değişirse sim3.py.

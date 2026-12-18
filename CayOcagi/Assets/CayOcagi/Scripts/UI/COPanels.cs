@@ -652,13 +652,8 @@ namespace CayOcagi
             Row(COLoc.T("set.howto"), "question", y, "›", () => Close(() => COHowTo.Show()));
             y -= step;
             // v1.3: reklamlar ve satin alma
-            Row(COLoc.T("iap.noads"), "video", y, COSave.noAds ? COLoc.T("iap.owned") : (string.IsNullOrEmpty(COStore.NoAdsPrice) ? "›" : COStore.NoAdsPrice), () =>
-            {
-                if (COSave.noAds) { COToast.Show(COLoc.T("iap.done"), 1.6f); return; }
-                Close(() => COApp.I.OfferNoAds());
-            });
-            y -= step;
-            Row(COLoc.T("iap.restore"), "restart", y, "›", () => COStore.Restore(ok => { if (ok) Close(() => Show(fromGame)); }));
+            // v2.0: satin almalar (reklamsiz, geri yukleme, paketler) Carsi'da toplandi
+            Row(COLoc2.T("shop.title"), "shop", y, "›", () => Close(() => COShop.Show()));
             y -= step;
             if (COAds.PrivacyOptionsRequired)
             {
@@ -750,13 +745,14 @@ namespace CayOcagi
     // Evet/hayir sorusu
     public class COAsk : COModal
     {
-        public static void Show(string title, string body, string yes, Action onYes)
+        public static void Show(string title, string body, string yes, Action onYes, bool info = false)
         {
             var m = Spawn<COAsk>("Soru");
-            m.BuildBase(new Vector2(820, 620), true);
+            m.BuildBase(new Vector2(820, info ? 560 : 620), true);
             m.Title(title, -90);
-            m.Body(body, -150, 160, 34).alignment = TextAnchor.UpperCenter;
-            m.MainButton(yes, COColors.Tea, COColors.Cream, 190, 560, () => m.Close(onYes));
+            m.Body(body, -150, 200, 34).alignment = TextAnchor.UpperCenter;
+            m.MainButton(yes, COColors.Tea, COColors.Cream, info ? 120 : 190, 560, () => m.Close(onYes));
+            if (info) return;                                    // v2.0: bilgi karti (vazgec yok)
             var cancel = COUI.Btn(m.cardBg.transform, "Vazgec", new Vector2(360, 80), new Color(0, 0, 0, 0), () => m.Close(), null, false);
             COUI.Place((RectTransform)cancel.transform, new Vector2(0.5f, 0), new Vector2(0, 80), new Vector2(360, 80));
             COUI.Label(cancel, COLoc.T("buy.cancel"), 36, COColors.InkSoft, false);
