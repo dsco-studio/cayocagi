@@ -108,10 +108,17 @@ jobs:
       - name: Ekran turu (sanal ekranda oyunu oynat, her ekranin goruntusunu al)
         if: inputs.hedef == 'ekran'
         run: |
-          sudo apt-get install -y -qq xvfb libgl1-mesa-dri imagemagick >/dev/null || true
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-vulkan-drivers imagemagick >/dev/null || true
           chmod +x build/Linux/CayOcagi.x86_64
           mkdir -p ekran
-          timeout 600 xvfb-run -a -s "-screen 0 720x1560x24" build/Linux/CayOcagi.x86_64 -ekranTuru "$PWD/ekran" -screen-width 720 -screen-height 1560 -screen-fullscreen 0 -force-glcore -logFile "$PWD/ekran/oyuncu.log" || true
+          OYUN="build/Linux/CayOcagi.x86_64 -ekranTuru $PWD/ekran -screen-width 720 -screen-height 1560 -screen-fullscreen 0"
+          # 1) OpenGL, tek is parcacikli cizim
+          timeout 500 xvfb-run -a -s "-screen 0 720x1560x24" $OYUN -force-glcore -force-gfx-direct -logFile "$PWD/ekran/oyuncu.log" || true
+          if ! ls ekran/*.png >/dev/null 2>&1; then
+            # 2) Vulkan (lavapipe yazilim surucusu)
+            timeout 500 xvfb-run -a -s "-screen 0 720x1560x24" $OYUN -force-vulkan -logFile "$PWD/ekran/oyuncu_vk.log" || true
+            cat ekran/oyuncu_vk.log >> ekran/oyuncu.log || true
+          fi
           grep -E "TASMA|EKRAN_TURU" ekran/oyuncu.log > ekran/tasma.txt || true
           cd ekran
           ls *.png | head -3; ls *.png | wc -l
