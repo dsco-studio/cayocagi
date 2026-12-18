@@ -12,6 +12,7 @@ namespace CayOcagi
         public const int UndoPackPrice = 60;
         public const int GlassPrice = 120;
         public const int HintPrice = 50;
+        public const int StrainerPrice = 150;          // v2.0: Suzgec (bugulu katmanlari acar)
 
         COBoard board;
         RectTransform root;
@@ -21,6 +22,7 @@ namespace CayOcagi
         Text hardText;
         Button undoBtn, restartBtn, glassBtn, hintBtn;
         Text hintPriceText, hintLabel;
+        Button strainBtn; Image strainBadge; Text strainPriceText;     // v2.0
         Image hintBadge;
         RectTransform coinPill, stuckCard;
         CanvasGroup group, stuckGroup;
@@ -135,8 +137,13 @@ namespace CayOcagi
             COUI.Place((RectTransform)undoBtn.transform, new Vector2(0.5f, 0), new Vector2(-gap * 1.5f, y), new Vector2(d, d));
             undoCount = COUI.Badge(undoBtn.transform.Find("Yuz"), COColors.Tea, COColors.Cream, out undoBadge);
 
-            restartBtn = COUI.RoundButton(root, "Bastan", "restart", d, COColors.Cream, COColors.TeaDark, OnRestart);
-            COUI.Place((RectTransform)restartBtn.transform, new Vector2(0.5f, 0), new Vector2(-gap * 0.5f, y), new Vector2(d, d));
+            // v2.0: Bastan ust cubukta (ayarlarin yaninda); alt cubukta Suzgec
+            restartBtn = COUI.RoundButton(root, "Bastan", "restart", 100, COColors.Cream, COColors.TeaDark, OnRestart);
+            COUI.Place((RectTransform)restartBtn.transform, new Vector2(0, 1), new Vector2(222, -92), new Vector2(100, 100));
+            strainBtn = COUI.RoundButton(root, "Suzgec", "strainer", d, COColors.Cream, COColors.TeaDark, OnStrainer);
+            COUI.Place((RectTransform)strainBtn.transform, new Vector2(0.5f, 0), new Vector2(-gap * 0.5f, y), new Vector2(d, d));
+            strainPriceText = COUI.Badge(strainBtn.transform.Find("Yuz"), COColors.Gold, COColors.Ink, out strainBadge);
+            strainBadge.rectTransform.sizeDelta = new Vector2(96, 58);
 
             hintBtn = COUI.RoundButton(root, "Ipucu", "hint", d, COColors.Cream, COColors.TeaDark, OnHint);
             COUI.Place((RectTransform)hintBtn.transform, new Vector2(0.5f, 0), new Vector2(gap * 0.5f, y), new Vector2(d, d));
@@ -149,7 +156,7 @@ namespace CayOcagi
             glassBadge.rectTransform.sizeDelta = new Vector2(96, 58);
 
             undoLabel = SmallLabel(undoBtn.transform, COLoc.T("hud.undo"));
-            restartLabel = SmallLabel(restartBtn.transform, COLoc.T("hud.restart"));
+            restartLabel = SmallLabel(strainBtn.transform, COLoc2.T("hud.strainer"));
             glassLabel = SmallLabel(glassBtn.transform, COLoc.T("hud.glass"));
             hintLabel = SmallLabel(hintBtn.transform, COLoc.T("hud.hint"));
 
@@ -199,7 +206,7 @@ namespace CayOcagi
         {
             hardText.text = COLoc.T("hud.hard");
             undoLabel.text = COLoc.T("hud.undo");
-            restartLabel.text = COLoc.T("hud.restart");
+            restartLabel.text = COLoc2.T("hud.strainer");
             glassLabel.text = COLoc.T("hud.glass");
             hintLabel.text = COLoc.T("hud.hint");
             Refresh();
@@ -213,15 +220,27 @@ namespace CayOcagi
             hardText.text = COLevels.IsVeryHard(board.Def) ? COLoc2.T("hud.vhard") : COLoc.T("hud.hard");
             hardBadge.color = COLevels.IsVeryHard(board.Def) ? COColors.TeaDark : COColors.Tea;
             lastMoves = -1; RefreshMoves();
-            undoCount.text = board.UndosLeft > 0 ? board.UndosLeft.ToString() : "+";
-            undoBadge.color = board.UndosLeft > 0 ? COColors.Tea : COColors.Gold;
-            undoCount.color = board.UndosLeft > 0 ? COColors.Cream : COColors.Ink;
+            // v2.0: ucretsiz hak + stok sayisi (yesil), yoksa fiyat (altin)
+            int undoN = board.UndosLeft + COSave.bUndo;
+            undoCount.text = undoN > 0 ? undoN.ToString() : "+";
+            undoBadge.color = undoN > 0 ? COColors.Green : COColors.Gold;
+            undoCount.color = undoN > 0 ? COColors.Cream : COColors.Ink;
             glassBadge.gameObject.SetActive(!board.ExtraGlassUsed);
-            glassPriceText.text = GlassPrice.ToString();
-            hintPriceText.text = HintPrice.ToString();
+            StockBadge(glassBadge, glassPriceText, COSave.bGlass, GlassPrice);
+            StockBadge(hintBadge, hintPriceText, COSave.bHint, HintPrice);
+            StockBadge(strainBadge, strainPriceText, COSave.bStrainer, StrainerPrice);
+            SetDim(strainBtn, !board.HasHidden);
             SetDim(glassBtn, board.ExtraGlassUsed);
             SetDim(undoBtn, !board.CanUndo);
             if (coinCo == null) { shownCoins = COSave.coins; coinText.text = shownCoins.ToString(); }
+        }
+
+        static void StockBadge(Image badge, Text t, int stock, int price)
+        {
+            t.text = stock > 0 ? stock.ToString() : price.ToString();
+            badge.color = stock > 0 ? COColors.Green : COColors.Gold;
+            t.color = stock > 0 ? COColors.Cream : COColors.Ink;
+            badge.rectTransform.sizeDelta = stock > 0 ? new Vector2(66, 58) : new Vector2(96, 58);
         }
 
         static void SetDim(Button b, bool dim)
@@ -236,11 +255,16 @@ namespace CayOcagi
         {
             if (board.Won) return;
             if (!board.CanUndo) { COToast.Show(COLoc.T("undo.nothing")); return; }
+            if (board.UndosLeft <= 0 && COSave.bUndo > 0)
+            {
+                COSave.bUndo--; COSave.Save();
+                board.AddUndos(1);
+            }
             if (board.UndosLeft <= 0)
             {
-                COConfirm.Show(COLoc.T("undo.buy"), COLoc.T("undo.none"), "undo", UndoPackPrice, () =>
+                COConfirm.Show(COLoc.T("undo.buy"), COLoc2.T("undo.none3"), "undo", UndoPackPrice, () =>
                 {
-                    if (COApp.I.Spend(UndoPackPrice)) { board.AddUndos(5); board.Undo(); }
+                    if (COApp.I.Spend(UndoPackPrice)) { board.AddUndos(3); board.Undo(); }
                 });
                 return;
             }
@@ -258,6 +282,15 @@ namespace CayOcagi
         {
             if (board.Won || board.TapFilter != null) return;   // ogretici sirasinda kapali
             if (board.HintPending) return;
+            if (COSave.bHint > 0)
+            {
+                board.RequestHint(ok =>
+                {
+                    if (ok) { COSave.bHint--; COSave.Save(); Refresh(); }
+                    else if (!board.Won) COToast.Show(COLoc.T("hint.none"), 2f);
+                });
+                return;
+            }
             if (COSave.coins < HintPrice)
             {
                 // v1.3: seker yetmiyorsa kisa bir odullu reklamla ucretsiz ipucu
@@ -281,12 +314,33 @@ namespace CayOcagi
         {
             if (board.Won) return;
             if (board.ExtraGlassUsed) { COToast.Show(COLoc.T("glass.used")); return; }
+            if (COSave.bGlass > 0)
+            {
+                if (board.AddEmptyGlass()) { COSave.bGlass--; COSave.Save(); Refresh(); }
+                return;
+            }
             COConfirm.Show(COLoc.T("glass.buy"), "", "addglass", GlassPrice, () =>
             {
                 if (COApp.I.Spend(GlassPrice)) board.AddEmptyGlass();
             },
             // v1.3: ya da odullu reklam izleyerek ucretsiz
             COAds.RewardedReady ? (System.Action)(() => COAds.ShowRewarded(ok => { if (ok && !board.Won) board.AddEmptyGlass(); })) : null);
+        }
+
+        void OnStrainer()
+        {
+            if (board.Won || board.TapFilter != null) return;
+            if (!board.HasHidden) { COToast.Show(COLoc2.T("strainer.none"), 1.8f); return; }
+            if (COSave.bStrainer > 0)
+            {
+                if (board.RevealHidden()) { COSave.bStrainer--; COSave.Save(); Refresh(); }
+                return;
+            }
+            COConfirm.Show(COLoc2.T("strainer.buy"), COLoc2.T("strainer.body"), "strainer", StrainerPrice, () =>
+            {
+                if (COApp.I.Spend(StrainerPrice)) board.RevealHidden();
+            },
+            COAds.RewardedReady ? (System.Action)(() => COAds.ShowRewarded(ok => { if (ok && !board.Won) board.RevealHidden(); })) : null);
         }
 
         // ---- seker sayaci ----

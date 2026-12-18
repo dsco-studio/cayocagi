@@ -80,7 +80,7 @@ namespace CayOcagi
         float lastCompleteTime;
         int stream0Order = 395;
 
-        public const int UndosPerLevel = 5;
+        public const int UndosPerLevel = 1;            // v2.0: bolum basina 1 ucretsiz, sonrasi stok / seker
 
         public static COBoard Create(Transform parent, Camera cam)
         {
@@ -1023,7 +1023,8 @@ namespace CayOcagi
             UndosLeft--;
             UsedUndo = true;
             COSave.stUndos++;
-            Moves = Mathf.Max(0, Moves - 1);
+            // v2.0: hamle sinirli bolumde geri alma hamleyi iade etmez (hata duzeltir, hamle kazandirmaz)
+            if (MoveLimit <= 0) Moves = Mathf.Max(0, Moves - 1);
             if (!OutOfMoves) outFired = false;
             Deselect();
             for (int i = 0; i < glasses.Count; i++)
@@ -1034,6 +1035,35 @@ namespace CayOcagi
                 StartCoroutine(COAnim.Punch(glasses[i].transform, 0.04f, 0.2f));
             }
             COAudio.Play("sfx_select", 0.6f, 0f, 0.85f);
+            IsStuck = false;
+            CheckEnd();
+            StuckChanged?.Invoke();
+            Changed?.Invoke();
+            return true;
+        }
+
+        // v2.0 Suzgec: tum bugulu (gizli) katmanlari acar
+        public bool HasHidden
+        {
+            get { foreach (var g in state) foreach (var u in g) if (CORules.IsHidden(u)) return true; return false; }
+        }
+
+        public bool RevealHidden()
+        {
+            if (Won || AnyBusy() || !HasHidden) return false;
+            Deselect();
+            for (int i = 0; i < state.Count; i++)
+            {
+                bool any = false;
+                for (int k = 0; k < state[i].Count; k++)
+                    if (CORules.IsHidden(state[i][k])) { state[i][k] = CORules.Col(state[i][k]); any = true; }
+                if (!any) continue;
+                glasses[i].Render(state[i]);
+                StartCoroutine(COAnim.Punch(glasses[i].transform, 0.08f, 0.3f));
+                COFx.I.Sparkles(glasses[i].RimWorld, COColors.Gold, 6, 0.6f);
+            }
+            COAudio.Play("sfx_reveal", 0.8f);
+            UsedHint = true;
             IsStuck = false;
             CheckEnd();
             StuckChanged?.Invoke();

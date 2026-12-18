@@ -27,6 +27,12 @@ namespace CayOcagi
             { "stop.title", new[] { "{0}'ya vardın!", "You reached {0}!", "Du hast {0} erreicht!", "{0}-ya çatdın!" } },
             { "btn.great", new[] { "Harika!", "Great!", "Super!", "Əla!" } },
             { "purse", new[] { "Şeker kesesi +{0}", "Sugar purse +{0}", "Zuckerbeutel +{0}", "Qənd kisəsi +{0}" } },
+            // guclendiriciler
+            { "hud.strainer", new[] { "Süzgeç", "Strainer", "Sieb", "Süzgəc" } },
+            { "strainer.none", new[] { "Bu bölümde buğulu katman yok.", "No foggy layers in this level.", "Keine beschlagenen Schichten in diesem Level.", "Bu bölmədə buğulu qat yoxdur." } },
+            { "strainer.buy", new[] { "Süzgeç", "Strainer", "Sieb", "Süzgəc" } },
+            { "strainer.body", new[] { "Bütün buğulu katmanlar açılır.", "Reveals every foggy layer.", "Deckt alle beschlagenen Schichten auf.", "Bütün buğulu qatlar açılır." } },
+            { "undo.none3", new[] { "Geri alma hakkın bitti. 3 geri alma al?", "No undos left. Get 3 more?", "Keine Rückgängig mehr. 3 weitere holen?", "Geri alma haqqın bitdi. 3 dənə al?" } },
             { "hud.vhard", new[] { "ÇOK ZOR", "SUPER HARD", "SEHR SCHWER", "ÇOX ÇƏTİN" } },
             { "win.vhard", new[] { "Çok zor bölüm bitti!", "Super hard level done!", "Sehr schweres Level geschafft!", "Çox çətin bölmə bitdi!" } },
         };
