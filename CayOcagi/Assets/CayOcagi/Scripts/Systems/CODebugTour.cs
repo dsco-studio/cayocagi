@@ -82,6 +82,7 @@ namespace CayOcagi
                 yield return new WaitForSecondsRealtime(0.8f);
             }
             COSave.lang = oldLang;
+            COSave.Save();
             app.OnLanguageChanged();
             Debug.Log("TASMA_BITTI|" + count);
         }
@@ -109,7 +110,8 @@ namespace CayOcagi
                 if (tx.resizeTextForBestFit)
                 {
                     // kucultmeli yazi: yalnizca kesilmisse (tum harfler gorunmuyorsa) tasma say
-                    var cg2 = tx.cachedTextGenerator;
+                    var cg2 = new TextGenerator();                      // cizilmemis (kaydirma disi) yazilar icin de olc
+                    cg2.Populate(tx.text, tx.GetGenerationSettings(new Vector2(r.width, r.height)));
                     int need = tx.text.Replace("\n", "").Replace(" ", "").Length;
                     int vis = 0;
                     for (int ci = 0; ci < cg2.characterCountVisible && ci < tx.text.Length; ci++) if (tx.text[ci] != ' ' && tx.text[ci] != '\n') vis++;
