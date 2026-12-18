@@ -112,7 +112,7 @@ jobs:
           chmod +x build/Linux/CayOcagi.x86_64
           mkdir -p ekran
           timeout 1200 xvfb-run -a -s "-screen 0 720x1560x24" build/Linux/CayOcagi.x86_64 -ekranTuru "$PWD/ekran" -screen-width 720 -screen-height 1560 -screen-fullscreen 0 -force-glcore -logFile "$PWD/ekran/oyuncu.log" || true
-          grep -E "TASMA" ekran/oyuncu.log > ekran/tasma.txt || true
+          grep -E "TASMA|EKRAN_TURU" ekran/oyuncu.log > ekran/tasma.txt || true
           cd ekran
           ls *.png | head -3; ls *.png | wc -l
           mogrify -format jpg -quality 80 -resize 540x *.png && rm -f *.png || true

@@ -94,6 +94,7 @@ namespace CayOcagi
                     try { st.Value(); } catch (Exception e) { Debug.Log("TASMA_HATA|" + lang + "|" + st.Key + "|" + e.Message); }
                     yield return new WaitForSecondsRealtime(1.3f);
                     Audit(lang, st.Key);
+                    if (ShotDir != null) Debug.Log("EKRAN_TURU: " + lang + " " + st.Key);
                     if (ShotDir != null)
                     {
                         System.IO.Directory.CreateDirectory(ShotDir);

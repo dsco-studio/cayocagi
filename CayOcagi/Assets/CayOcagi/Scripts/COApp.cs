@@ -36,6 +36,7 @@ namespace CayOcagi
         static void Boot()
         {
             if (I != null) return;
+            if (CODebugTour.ShotDir != null) { QualitySettings.vSyncCount = 0; Debug.Log("EKRAN_TURU: basladi"); }   // sanal ekran 0 Hz: vsync beklemesin
             var go = new GameObject("CayOcagi");
             DontDestroyOnLoad(go);
             I = go.AddComponent<COApp>();
@@ -44,7 +45,7 @@ namespace CayOcagi
 
         void Init()
         {
-            Application.targetFrameRate = 60;
+            Application.targetFrameRate = CODebugTour.ShotDir != null ? 20 : 60;
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
             COSave.Load();
 
