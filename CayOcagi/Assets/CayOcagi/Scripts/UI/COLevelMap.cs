@@ -70,7 +70,7 @@ namespace CayOcagi
                 Cell1(content, i, pos, i <= done, i == done + 1);
             }
             float h = rows * RowH + 120;
-            var foot = COUI.Txt(content, COLoc.T("map.master"), 28, COColors.InkSoft);
+            var foot = COUI.Txt(content, COLoc2.T("map.master"), 28, COColors.InkSoft);
             COUI.Place(foot.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -rows * RowH - 50), new Vector2(780, 70));
             content.sizeDelta = new Vector2(0, h);
             StartCoroutine(ScrollToCurrent(content, vrt, Mathf.Max(0, done - from + 1)));

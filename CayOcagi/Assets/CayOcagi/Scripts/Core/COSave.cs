@@ -94,7 +94,13 @@ namespace CayOcagi
         {
             if (v2 != 0) return;
             if (freshInstall) coins = StartCoins;
-            else coins = coins * 3;
+            else
+            {
+                coins = coins * 3;
+                // 1.x'te 150'den sonrasi Usta moduydu; 2.0'da 151-500 yeni normal bolumler: oradan baslat
+                if (level > 151) level = 151;
+                if (stars.Length > 150) stars = stars.Substring(0, 150);
+            }
             bUndo += 3; bStrainer += 1; bGlass += 2; bHint += 2; bMoves3 += 1; bFog += 1; bStartGlass += 1;
             v2 = 1;
         }

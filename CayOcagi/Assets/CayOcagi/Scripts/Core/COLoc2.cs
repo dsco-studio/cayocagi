@@ -9,6 +9,11 @@ namespace CayOcagi
         static readonly Dictionary<string, string[]> t = new Dictionary<string, string[]>
         {
             // hamle siniri
+            // 1.x metinlerinin 2.0 karsiliklari (500 bolum)
+            { "map.master", new[] { "500'den sonra Usta modu: bilinen bölümler yeni renklerle", "After 500, Master mode: known levels in new colors", "Nach Level 500: Meistermodus mit bekannten Leveln in neuen Farben", "500-dən sonra Usta rejimi: tanış bölmələr yeni rənglərlə" } },
+            { "ach.l150.d", new[] { "150 bölüm bitir", "Finish 150 levels", "Schließe 150 Level ab", "150 bölmə bitir" } },
+            { "mile.t500", new[] { "Çay Ustası oldun!", "You're a Tea Master!", "Du bist Teemeister!", "Çay ustası oldun!" } },
+            { "mile.b500", new[] { "Rize'den İstanbul'a bütün yolu tamamladın. Usta modu açıldı: bildiğin bulmacalar yeni renklerle seni bekliyor.", "You made the whole journey from Rize to Istanbul. Master mode is open: familiar puzzles in new colors.", "Du hast die ganze Reise von Rize nach Istanbul geschafft. Der Meistermodus ist offen: bekannte Rätsel in neuen Farben.", "Rizədən İstanbula bütün yolu tamamladın. Usta rejimi açıldı: tanış tapmacalar yeni rənglərlə səni gözləyir." } },
             { "hud.moves", new[] { "hamle", "moves", "Züge", "gediş" } },
             { "oom.title", new[] { "Hamlen bitti!", "Out of moves!", "Keine Züge mehr!", "Gedişlərin bitdi!" } },
             { "oom.body", new[] { "Çaylar neredeyse hazır. +5 hamleyle kaldığın yerden devam et.", "The tea is almost ready. Get +5 moves and keep going.", "Der Tee ist fast fertig. Hol dir +5 Züge und mach weiter.", "Çaylar az qala hazırdır. +5 gedişlə qaldığın yerdən davam et." } },

@@ -73,3 +73,11 @@
 - Platform köprüsü `Systems/COPlatform.cs` + `Plugins/iOS/COPlatform.mm`: Hareketi Azalt, paylaşım sayfası, Game Center. Game Center kimlikleri PROJE_DURUMU günlüğünde (20:30 kaydı).
 
 - Gizli dosyalar `C:\Cay Ocagi\gizli\` (imzalama anahtarı + şifre). Asla paylaşma/commit etme; COBuild.cs şifreyi oradan okur ve proje ayarlarına kaydetmez.
+
+## 2.0 notları (bulut oturumu, Aralık 2026)
+- Tasarım: `TASARIM_2.md` (hamle sınırı, 500 bölüm, Rize→İstanbul çay yolculuğu, Çarşı, hediye takvimi; ONARIM YOK).
+- 2.0 metinleri `Core/COLoc2.cs` içinde ELLE yazılır (4 dil); `COLoc2.T/F` bulamazsa `COLoc.T`'ye düşer. `COLoc.cs` hâlâ üretilmiş dosya.
+- Bulutta Unity'siz tip denetimi: `/home/claude/unityref/derle_kontrol.sh <Assets> <ios|android|webgl|editor>` (bulut ortamı sıfırlanırsa referans DLL'leri yeniden kopyalamak gerekir).
+- Renkli (AI) ikonlar `COArt.IsColorIcon` ile boyanmadan çizilir; görsel yerleştirme `tools/art2/yerlestir.py` (kaynaklar bulutta `/home/claude/cay_art`).
+- Bölümler: `tools/levels/gen_levels4.py gen a b` → `merge` → `limits` → `verify.py levels4.json` → `convert_levels.py` (alan `m` = hamle sınırı).
+- Yeni IAP kimlikleri: `com.dsco.cayocagi.master` (kalıcı), `sugar_small/medium/large` (tüketilir) — mağazalarda açılmalı.

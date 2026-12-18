@@ -371,12 +371,12 @@ namespace CayOcagi
             COSave.coins += reward;
             COSave.milestones |= COApp.MileBit(n);
             COSave.Save();
-            BuildBase(new Vector2(860, n == 150 ? 940 : 860), false);
+            BuildBase(new Vector2(860, n >= 150 ? 940 : 860), false);
             Badge(COColors.TeaDark, COArt.Icon("trophy"), 130, COColors.Gold);
-            var title = Title(COLoc.T("mile.t" + n), -170, 62);
+            var title = Title(COLoc2.T("mile.t" + n), -170, 62);
             title.color = COColors.TeaDark;
-            Body(COLoc.T("mile.b" + n), -230, n == 150 ? 180 : 110, 32).alignment = TextAnchor.UpperCenter;
-            float y0 = n == 150 ? -420 : -350;
+            Body(COLoc2.T("mile.b" + n), -230, n >= 150 ? 180 : 110, 32).alignment = TextAnchor.UpperCenter;
+            float y0 = n >= 150 ? -420 : -350;
             var row = COUI.Img(cardBg.transform, "OdulSatiri", COArt.Pill, COColors.CreamDark);
             COUI.Place(row.rectTransform, new Vector2(0.5f, 1), new Vector2(0, y0 - 60), new Vector2(360, 120));
             var sg = COUI.Icon(row.transform, "sugar", new Vector2(96, 96), Color.white);

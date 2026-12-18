@@ -60,8 +60,8 @@ def spec4(n):
     return s
 
 
-def build4(n, rng, candidates=20):
-    s = spec4(n)
+def build4(n, rng, candidates=20, s=None):
+    s = s or spec4(n)
     best = None
     for _ in range(candidates * 4):
         gl = G2.deal2(G2.make_units2(s, rng), s, rng)
@@ -155,7 +155,12 @@ if __name__ == "__main__":
             if n in done:
                 continue
             t = time.time()
-            lv = build4(n, random.Random(SEED * 1000 + n))
+            try:
+                lv = build4(n, random.Random(SEED * 1000 + n))
+            except RuntimeError:
+                # tek bos bardakla cozulebilir bolum cikmadi: 2 bos bardakla tekrar (zorluk hamle siniriyla korunur)
+                sp = spec4(n); sp["empty"] = max(2, sp["empty"])
+                lv = build4(n, random.Random(SEED * 1000 + n + 7), s=sp)
             done[n] = lv
             json.dump([done[k] for k in sorted(done)], open(fn, "w"))
             print(f"{n:3d} bardak={len(lv['glasses'])} par={lv['par']:3d} rate={lv['rate']:.2f} hedef={lv['target']:.2f} {lv['tag']} {time.time()-t:.1f}s", flush=True)
@@ -164,7 +169,7 @@ if __name__ == "__main__":
         levels = {l["n"]: l for l in old if l["n"] <= 150}
         for l in levels.values():
             l["tag"] = tag_for(l["n"], l.get("tag", ""))
-        for fn in sorted(f for f in os.listdir(".") if f.startswith("gen4_")):
+        for fn in sorted(f for f in os.listdir(".") if f.startswith("gen4_") and f.endswith(".json")):
             for l in json.load(open(fn)):
                 levels[l["n"]] = l
         missing = [n for n in range(1, TOTAL + 1) if n not in levels]

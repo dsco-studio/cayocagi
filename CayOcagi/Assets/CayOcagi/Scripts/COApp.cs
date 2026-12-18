@@ -432,7 +432,7 @@ namespace CayOcagi
             Wake();
             if (tutorial != null) Destroy(tutorial.gameObject);
             var unlocked = replay ? null : COCollection.UnlockedAt(n);
-            int mile = !replay && (n == 50 || n == 100 || n == 150) && (COSave.milestones & MileBit(n)) == 0 ? n : 0;
+            int mile = !replay && (n == 50 || n == 100 || n == COLevels.Count) && (COSave.milestones & MileBit(n)) == 0 ? n : 0;
             int next = replay && n + 1 < COSave.level ? n + 1 : COSave.level;
             COWin.Show(n, hard, reward, bonus, COSave.streak, stars, () =>
             {
@@ -459,8 +459,8 @@ namespace CayOcagi
             });
         }
 
-        public static int MileBit(int n) => n == 50 ? 1 : n == 100 ? 2 : 4;
-        public static int MileReward(int n) => n == 50 ? 100 : n == 100 ? 200 : 300;
+        public static int MileBit(int n) => n == 50 ? 1 : n == 100 ? 2 : n == 150 ? 4 : 8;   // 8 = v2.0 son bolum (500)
+        public static int MileReward(int n) => n == 50 ? 300 : n == 100 ? 600 : 2000;   // v2.0 ekonomisi (x3)
 
         // magaza puan istegi: 20. ve 60. bolumden sonra birer kez (Apple kendi sinirlar; veri toplanmaz)
         void MaybeAskReview(int n, bool replay)

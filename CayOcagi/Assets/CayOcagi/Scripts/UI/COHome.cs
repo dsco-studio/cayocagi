@@ -195,16 +195,23 @@ namespace CayOcagi
             return shadeTex;
         }
 
+        Vector2 lastRootSize;
+
+        // sehir resmini ekrani kaplayacak sekilde kirp (ekran boyutu ilk karede henuz bilinmeyebilir: Update'te de bakilir)
+        void FitCity()
+        {
+            var sz = root.rect.size;
+            if (cityBg.texture == null || sz.x < 1f || sz.y < 1f) return;
+            lastRootSize = sz;
+            float a = sz.x / sz.y, ta = (float)cityBg.texture.width / cityBg.texture.height;
+            cityBg.uvRect = a < ta ? new Rect(0.5f - a / ta * 0.5f, 0, a / ta, 1) : new Rect(0, 0.5f - ta / a * 0.5f, 1, ta / a);
+        }
+
         void RefreshCity()
         {
             int stop = COJourney.CurrentStop;
             var spr = COArt.Get(COJourney.Image(stop));
-            if (spr != null)
-            {
-                cityBg.texture = spr.texture;
-                float a = root.rect.width / Mathf.Max(1f, root.rect.height), ta = 1080f / 1920f;
-                cityBg.uvRect = a < ta ? new Rect(0.5f - a / ta * 0.5f, 0, a / ta, 1) : new Rect(0, 0.5f - ta / a * 0.5f, 1, ta / a);
-            }
+            if (spr != null) { cityBg.texture = spr.texture; FitCity(); }
             cityName.text = COJourney.Name(stop);
             int a0 = COJourney.StartOf(stop), b0 = COJourney.EndOf(stop);
             int doneHere = Mathf.Clamp(COJourney.CompletedLevels - a0 + 1, 0, b0 - a0 + 1);
@@ -270,6 +277,7 @@ namespace CayOcagi
         void Update()
         {
             if (group.alpha < 0.05f) return;
+            if (root.rect.size != lastRootSize) FitCity();
             // nefes alan isik
             float k = 0.27f + 0.05f * Mathf.Sin(Time.unscaledTime * 1.3f);
             glow.color = new Color(1f, 0.77f, 0.43f, k);

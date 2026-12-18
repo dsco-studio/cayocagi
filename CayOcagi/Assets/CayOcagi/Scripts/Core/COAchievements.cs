@@ -17,8 +17,8 @@ namespace CayOcagi
             public int reward;
             public Func<bool> done;
             public Func<float> progress;      // 0..1 (panelde ilerleme cubugu)
-            public string Title => COLoc.T("ach." + id + ".t");
-            public string Desc => COLoc.T("ach." + id + ".d");
+            public string Title => COLoc2.T("ach." + id + ".t");
+            public string Desc => COLoc2.T("ach." + id + ".d");
         }
 
         static int Completed => Mathf.Min(COSave.level - 1, COLevels.Count);
