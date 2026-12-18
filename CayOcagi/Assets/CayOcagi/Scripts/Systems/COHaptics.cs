@@ -18,7 +18,11 @@ namespace CayOcagi
         // Android: titresim izni (VIBRATE) manifeste, kodda Handheld.Vibrate referansi varsa eklenir.
         // Hicbir zaman calismaz; yalnizca izni tetikler (gercek titresim asagidaki kisa Vibrator cagrisiyla).
         static bool neverTrue;
+#if UNITY_ANDROID || UNITY_IOS
         static void PermissionHint() { if (neverTrue) Handheld.Vibrate(); }
+#else
+        static void PermissionHint() { }   // WebGL/masaustu: Handheld yok
+#endif
 
         public static void Play(Kind kind)
         {
