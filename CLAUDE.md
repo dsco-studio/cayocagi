@@ -81,3 +81,6 @@
 - Renkli (AI) ikonlar `COArt.IsColorIcon` ile boyanmadan çizilir; görsel yerleştirme `tools/art2/yerlestir.py` (kaynaklar bulutta `/home/claude/cay_art`).
 - Bölümler: `tools/levels/gen_levels4.py gen a b` → `merge` → `limits` → `verify.py levels4.json` → `convert_levels.py` (alan `m` = hamle sınırı).
 - Yeni IAP kimlikleri: `com.dsco.cayocagi.master` (kalıcı), `sugar_small/medium/large` (tüketilir) — mağazalarda açılmalı.
+- Bulut derlemesi: `gh api -X POST repos/dsco-studio/cayocagi/actions/workflows/derle.yml/dispatches -f ref=main -f 'inputs[hedef]=webgl'`; durumu `.../actions/workflows/derle.yml/runs` ile izle (genel runs listesinde GitHub Pages çalışmaları da var, karışır). WebGL önizleme: https://dsco-studio.github.io/cayocagi/ (`?tasma=1` = yazı taşması turu, sonuç tarayıcı konsolunda).
+- Ekonomi/zorluk araçları ve rakamlar: `tools/ekonomi/OKU.txt`.
+
