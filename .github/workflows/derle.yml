@@ -49,7 +49,7 @@ jobs:
             webgl)   echo "platform=WebGL"   >> $GITHUB_OUTPUT ;;
             android) echo "platform=Android" >> $GITHUB_OUTPUT ;;
             ios)     echo "platform=iOS"     >> $GITHUB_OUTPUT ;;
-            ekran)   echo "platform=StandaloneLinux64" >> $GITHUB_OUTPUT ;;
+            ekran)   echo "platform=WebGL" >> $GITHUB_OUTPUT ;;
           esac
 
       - name: Kodu al
@@ -60,7 +60,7 @@ jobs:
         uses: RageAgainstThePixel/unity-setup@v3   # v3: Hub yerine resmi unity cli (Hub 4.x yol sorunu yok)
         with:
           version-file: CayOcagi/ProjectSettings/ProjectVersion.txt
-          build-targets: ${{ inputs.hedef == 'ekran' && '' || steps.h.outputs.platform }}
+          build-targets: ${{ steps.h.outputs.platform }}
           cache-installation: true
 
       - name: Unity lisansını etkinleştir
@@ -90,7 +90,7 @@ jobs:
           set -o pipefail
           "$UNITY_EDITOR_PATH" -batchmode -nographics -quit \
             -projectPath "$GITHUB_WORKSPACE/CayOcagi" \
-            -buildTarget ${{ inputs.hedef == 'ekran' && 'Linux64' || steps.h.outputs.platform }} \
+            -buildTarget ${{ steps.h.outputs.platform }} \
             -executeMethod CayOcagi.EditorTools.COCIBuild.Run \
             -ciHedef ${{ inputs.hedef }} \
             -logFile - 2>&1 | tee unity.log
@@ -105,24 +105,15 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-      - name: Ekran turu (sanal ekranda oyunu oynat, her ekranin goruntusunu al)
+      - name: Ekran turu (WebGL'i basliksiz Chrome'da oynat, her ekranin goruntusunu al)
         if: inputs.hedef == 'ekran'
         run: |
-          sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-vulkan-drivers imagemagick >/dev/null || true
-          chmod +x build/Linux/CayOcagi.x86_64
           mkdir -p ekran
-          OYUN="build/Linux/CayOcagi.x86_64 -ekranTuru $PWD/ekran -screen-width 720 -screen-height 1560 -screen-fullscreen 0"
-          # 1) OpenGL, tek is parcacikli cizim
-          timeout 500 xvfb-run -a -s "-screen 0 720x1560x24" $OYUN -force-glcore -force-gfx-direct -logFile "$PWD/ekran/oyuncu.log" || true
-          if ! ls ekran/*.png >/dev/null 2>&1; then
-            # 2) Vulkan (lavapipe yazilim surucusu)
-            timeout 500 xvfb-run -a -s "-screen 0 720x1560x24" $OYUN -force-vulkan -logFile "$PWD/ekran/oyuncu_vk.log" || true
-            cat ekran/oyuncu_vk.log >> ekran/oyuncu.log || true
-          fi
-          grep -E "TASMA|EKRAN_TURU" ekran/oyuncu.log > ekran/tasma.txt || true
-          cd ekran
-          ls *.png | head -3; ls *.png | wc -l
-          mogrify -format jpg -quality 80 -resize 540x *.png && rm -f *.png || true
+          (cd build/WebGL && python3 -m http.server 8000 >/dev/null 2>&1 &)
+          cd tools/ci && npm init -y >/dev/null && npm i playwright@1 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          timeout 2400 node ekran_turu.js "http://localhost:8000/?tasma=1&ekran=1" "$GITHUB_WORKSPACE/ekran" || true
+          cd "$GITHUB_WORKSPACE/ekran"
+          ls | wc -l
           git init -q -b ekran
           git add -A
           git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "Ekran turu ${{ github.run_number }}"

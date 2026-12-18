@@ -37,6 +37,9 @@ namespace CayOcagi
             }
         }
 
+        // WebGL ekran turu: ?ekran=1 -> her ekranda konsola EKRAN_CEK yazar, disaridaki Chrome goruntuyu alir
+        static bool WebShots => (Application.absoluteURL ?? "").Contains("ekran=1");
+
         static int count;
         static readonly HashSet<string> seen = new HashSet<string>();
 
@@ -104,6 +107,7 @@ namespace CayOcagi
                     yield return new WaitForSecondsRealtime(1.3f);
                     Audit(lang, st.Key);
                     if (ShotDir != null) Debug.Log("EKRAN_TURU: " + lang + " " + st.Key);
+                    if (WebShots) { Debug.Log("EKRAN_CEK|" + lang + "_" + st.Key); yield return new WaitForSecondsRealtime(2.5f); }
                     if (ShotDir != null)
                     {
                         System.IO.Directory.CreateDirectory(ShotDir);
