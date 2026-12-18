@@ -39,6 +39,7 @@ namespace CayOcagi
             { "strainer.body", new[] { "Bütün buğulu katmanlar açılır.", "Reveals every foggy layer.", "Deckt alle beschlagenen Schichten auf.", "Bütün buğulu qatlar açılır." } },
             { "undo.none3", new[] { "Geri alma hakkın bitti. 3 geri alma al?", "No undos left. Get 3 more?", "Keine Rückgängig mehr. 3 weitere holen?", "Geri alma haqqın bitdi. 3 dənə al?" } },
             // carsi
+            { "b.startglass.s", new[] { "Boş bardak", "Empty glass", "Leeres Glas", "Boş stəkan" } },
             { "shop.title", new[] { "Çarşı", "Bazaar", "Basar", "Bazar" } },
             { "shop.master", new[] { "Usta Paketi", "Master Bundle", "Meister-Paket", "Usta Paketi" } },
             { "shop.masterB", new[] { "Reklamlar kalkar + {0} şeker + her güçlendiriciden {1} tane", "No ads + {0} sugar + {1} of every booster", "Keine Werbung + {0} Zucker + je {1} Booster", "Reklamsız + {0} qənd + hər gücləndiricidən {1} ədəd" } },

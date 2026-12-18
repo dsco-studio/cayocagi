@@ -16,7 +16,7 @@ namespace CayOcagi
             ("addglass", "b.glass", 540, () => COSave.bGlass += 3),
             ("hint", "b.hint", 210, () => COSave.bHint += 3),
             ("moves", "b.moves3", 360, () => COSave.bMoves3 += 3),
-            ("teapot", "b.startglass", 300, () => COSave.bStartGlass += 3),
+            ("teapot", "b.startglass.s", 300, () => COSave.bStartGlass += 3),
         };
 
         Text coinText;
