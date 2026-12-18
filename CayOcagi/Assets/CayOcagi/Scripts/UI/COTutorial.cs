@@ -14,6 +14,14 @@ namespace CayOcagi
         Image ring;
         Coroutine moveCo;
         Text bubbleText;
+        string bubbleKey;                                   // v2.0: dil degisince balon yazisi yenilensin
+
+        void ShowBubbleKey(string key) { bubbleKey = key; ShowBubble(COLoc.T(key)); }
+
+        public void RefreshLanguage()
+        {
+            if (bubbleKey != null && bubbleText != null) bubbleText.text = COLoc.T(bubbleKey);
+        }
         CanvasGroup pointerGroup, bubbleGroup;
         int guidedPours;
         int from = -1, to = -1;
@@ -82,7 +90,7 @@ namespace CayOcagi
         IEnumerator Begin()
         {
             yield return new WaitForSecondsRealtime(0.9f);
-            ShowBubble(COLoc.T("tut.1"));
+            ShowBubbleKey("tut.1");
             NextStep();
         }
 
@@ -115,7 +123,7 @@ namespace CayOcagi
             {
                 StartCoroutine(After(1.0f, () =>
                 {
-                    ShowBubble(COLoc.T("tut.2"));
+                    ShowBubbleKey("tut.2");
                     NextStep();
                 }));
             }

@@ -604,6 +604,8 @@ namespace CayOcagi
 
         public void OnLanguageChanged()
         {
+            var tut = FindAnyObjectByType<COTutorial>();
+            if (tut != null) tut.RefreshLanguage();
             Hud.RefreshTexts();
             home.Refresh();
         }
