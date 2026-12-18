@@ -49,14 +49,17 @@ namespace CayOcagi
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
             COSave.Load();
 
+            if (CODebugTour.ShotDir != null) Debug.Log("EKRAN_TURU: init kayit");
             SetupCamera();
             EnsureEventSystem();
             COAudio.Create(transform);
             COFx.Create(transform);
 
+            if (CODebugTour.ShotDir != null) Debug.Log("EKRAN_TURU: init ses_fx");
             Board = COBoard.Create(transform, cam);
             BuildCanvas();
 
+            if (CODebugTour.ShotDir != null) Debug.Log("EKRAN_TURU: init tahta_arayuz");
             Board.LevelWon += OnLevelWon;
             Board.MovesRanOut += () => COOutOfMoves.Show();          // v2.0: hamle siniri
             Board.Brewed += OnBrewed;
@@ -71,15 +74,18 @@ namespace CayOcagi
             Board.LoadLevel(COSave.level);
             Board.SetGlassesVisible(false);
             Board.InputLocked = true;
+            if (CODebugTour.ShotDir != null) Debug.Log("EKRAN_TURU: init bolum");
             Hud.SetVisible(false, false);
             home.Show(true);
             COAudio.ApplyAmbience();
             StartCoroutine(COAnim.Delay(1.5f, () => COAchievements.Check()));   // onceki ilerlemeye gore kazanilmis rozetler
             StartCoroutine(COGameCenter.Authenticate());                          // v1.2: Game Center (yalnizca iOS)
+            if (CODebugTour.ShotDir != null) Debug.Log("EKRAN_TURU: init ana_sayfa");
             COStore.Init();                                                       // v1.3: "Reklamlari kaldir" satin almasi
             StartCoroutine(COAnim.Delay(2.5f, () => COAds.Init()));              // v1.3: onay penceresi acilis animasyonundan sonra
             Wake();
             StartCoroutine(BootCover());                                          // v2.0: logolu acilistan yumusak gecis
+            if (CODebugTour.ShotDir != null) { Debug.Log("EKRAN_TURU: init bitti"); StartCoroutine(CODebugTour.Heartbeat()); }
             if (CODebugTour.Wanted) StartCoroutine(CODebugTour.Run());            // v2.0 test: ?tasma=1 yazi tasmasi turu
         }
 

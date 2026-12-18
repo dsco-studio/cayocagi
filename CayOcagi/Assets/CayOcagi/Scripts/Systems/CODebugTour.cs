@@ -40,6 +40,15 @@ namespace CayOcagi
         static int count;
         static readonly HashSet<string> seen = new HashSet<string>();
 
+        public static IEnumerator Heartbeat()
+        {
+            while (true)
+            {
+                Debug.Log("EKRAN_TURU: kalp " + Time.frameCount + " kare, " + Mathf.RoundToInt(Time.realtimeSinceStartup) + " sn");
+                yield return new WaitForSecondsRealtime(5f);
+            }
+        }
+
         public static IEnumerator Run()
         {
             yield return new WaitForSecondsRealtime(3f);
