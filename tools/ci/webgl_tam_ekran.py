@@ -9,6 +9,15 @@ html,body{margin:0;height:100%;background:#2a1a10;overflow:hidden}
 #unity-footer{display:none!important}
 </style>
 """
+if len(sys.argv) > 2 and sys.argv[2] == "--tur":
+    # ekran turu: gorunum zaten telefon oraninda, tuvali dogrudan pencereye yay
+    CSS = """<style id="co-tam-ekran">
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#2a1a10}
+#unity-container{position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;transform:none!important}
+#unity-canvas{width:100vw!important;height:100vh!important}
+#unity-footer{display:none!important}
+</style>
+"""
 if "co-tam-ekran" not in s:
     s = s.replace("</head>", CSS + "</head>", 1)
 s = s.replace('<title>Unity Web Player | Cay Ocagi</title>', '<title>Çay Ocağı</title>')

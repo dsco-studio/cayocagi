@@ -84,6 +84,8 @@ namespace CayOcagi
     // Defter: tum sayfalar (kilitliler hangi bolumde acilacagini soyler)
     public class COBookPanel : COModal
     {
+        static readonly string[] Icons = { "globe", "pin", "leaf", "key", "teapot", "tea", "tea", "eye", "sugar", "samovar", "leaf", "lantern", "leaf", "tea", "gift" };
+
         public static void Show()
         {
             var m = Spawn<COBookPanel>("CayDefteri");
@@ -111,45 +113,52 @@ namespace CayOcagi
             var sr = view.gameObject.AddComponent<ScrollRect>();
             sr.content = content; sr.viewport = vrt; sr.horizontal = false; sr.scrollSensitivity = 30;
 
-            const float rowH = 132;
-            float y = -8;
+            // 3 sutunlu defter sayfalari: acik sayfa = resimli kart, kilitli = muhurlu kart
+            const int cols = 3;
+            const float cw = 262, ch = 318, gx = 274, gy = 334;
+            int rows = (COTeaBook.Count + cols - 1) / cols;
             for (int i = 0; i < COTeaBook.Count; i++)
             {
                 int idx = i;
                 bool open = COTeaBook.Unlocked(i);
                 bool unseen = open && !COTeaBook.Seen(i);
-                var b = COUI.Btn(content, "Sayfa" + (i + 1), new Vector2(820, rowH - 16),
-                                 open ? COColors.A(COColors.Gold, unseen ? 0.34f : 0.18f) : COColors.A(COColors.CreamDark, 0.55f),
+                int r = i / cols, c = i % cols;
+                var pos = new Vector2((c - 1) * gx, -10 - r * gy);
+                var b = COUI.Btn(content, "Sayfa" + (i + 1), new Vector2(cw, ch),
+                                 open ? new Color(1f, 0.97f, 0.9f) : new Color(0.86f, 0.81f, 0.73f),
                                  open ? (Action)(() => Close(() => COBookCard.Show(idx))) : () => COToast.Show(COLoc.F("book.locked", COTeaBook.UnlockLevel(idx)), 1.6f),
-                                 COArt.Round, false);
-                COUI.Place((RectTransform)b.transform, new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(820, rowH - 16), new Vector2(0.5f, 1));
+                                 COArt.CardBg, true);
+                COUI.Place((RectTransform)b.transform, new Vector2(0.5f, 1), pos, new Vector2(cw, ch), new Vector2(0.5f, 1));
                 var face = b.transform.Find("Yuz");
-                var circ = COUI.Img(face, "No", COArt.Circle, open ? COColors.TeaDark : COColors.A(COColors.InkSoft, 0.25f));
-                COUI.Place(circ.rectTransform, new Vector2(0, 0.5f), new Vector2(70, 0), new Vector2(84, 84));
-                if (open)
+                var brd = COUI.Img(face, "Cerceve", COArt.CardBorder, COColors.A(open ? COColors.Gold : COColors.InkSoft, open ? 0.9f : 0.35f));
+                COUI.Stretch(brd.rectTransform);
+                // ust: ikon madalyonu
+                var med = COUI.Img(face, "Madalyon", COArt.Circle, open ? COColors.Night : COColors.A(COColors.InkSoft, 0.45f));
+                COUI.Place(med.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -84), new Vector2(128, 128));
+                COUI.Stretch(COUI.Img(med.transform, "Halka", COArt.Ring, open ? COColors.Gold : COColors.A(COColors.Cream, 0.5f)).rectTransform);
+                var ic = COUI.Icon(med.transform, open ? Icons[i % Icons.Length] : "lock", new Vector2(76, 76), Color.white);
+                ic.rectTransform.anchoredPosition = new Vector2(0, 2);
+                // sayfa numarasi kurdelesi
+                var rib = COUI.Img(face, "No", COArt.Pill, open ? COColors.TeaDark : COColors.A(COColors.InkSoft, 0.6f));
+                COUI.Place(rib.rectTransform, new Vector2(0, 1), new Vector2(46, -30), new Vector2(64, 40));
+                var no = COUI.Txt(rib.transform, (i + 1).ToString(), 26, COColors.Cream, true);
+                COUI.Stretch(no.rectTransform, 0, 2, 0, 0);
+                var t = COUI.Txt(face, open ? COTeaBook.Title(i) : COLoc.F("book.locked", COTeaBook.UnlockLevel(i)),
+                                 30, open ? COColors.Ink : COColors.InkSoft, true);
+                COUI.Place(t.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 74), new Vector2(cw - 28, 96));
+                t.resizeTextForBestFit = true; t.resizeTextMinSize = 20; t.resizeTextMaxSize = 30;
+                t.lineSpacing = 0.9f;
+                if (unseen)
                 {
-                    var no = COUI.Txt(circ.transform, (i + 1).ToString(), 38, COColors.Cream, true);
-                    COUI.Stretch(no.rectTransform, 0, 2, 0, 0);
+                    var nb = COUI.Img(face, "Yeni", COArt.Pill, COColors.Green);
+                    COUI.Place(nb.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 26), new Vector2(150, 42));
+                    var nt = COUI.Txt(nb.transform, COLoc.T("book.unread"), 22, COColors.Cream, true);
+                    COUI.Stretch(nt.rectTransform, 8, 2, 8, 0);
+                    COUI.Fit(nt, 14);
+                    b.gameObject.AddComponent<COMapPulse>();
                 }
-                else
-                {
-                    var lk = COUI.Icon(circ.transform, "lock", new Vector2(44, 44), COColors.Cream);
-                    lk.rectTransform.anchoredPosition = Vector2.zero;
-                }
-                var t = COUI.Txt(face, open ? COTeaBook.Title(i) : COLoc.T("book.lockedT"), 36, open ? COColors.Ink : COColors.InkSoft, true, TextAnchor.MiddleLeft);
-                COUI.Place(t.rectTransform, new Vector2(0, 0.5f), new Vector2(130, 18), new Vector2(560, 50), new Vector2(0, 0.5f));
-                t.resizeTextForBestFit = true; t.resizeTextMinSize = 24; t.resizeTextMaxSize = 36;
-                var d = COUI.Txt(face, open ? (unseen ? COLoc.T("book.unread") : COLoc.F("book.page", i + 1, COTeaBook.Count))
-                                            : COLoc.F("book.locked", COTeaBook.UnlockLevel(i)),
-                                 26, unseen ? COColors.GreenDark : COColors.InkSoft, unseen, TextAnchor.MiddleLeft);
-                COUI.Place(d.rectTransform, new Vector2(0, 0.5f), new Vector2(130, -24), new Vector2(560, 40), new Vector2(0, 0.5f));
-                if (open)
-                {
-                    var arrow = COUI.Txt(face, "›", 64, COColors.TeaDark, true);
-                    COUI.Place(arrow.rectTransform, new Vector2(1, 0.5f), new Vector2(-50, 6), new Vector2(60, 80));
-                }
-                y -= rowH;
             }
+            float y = -(rows * gy + 20);
             content.sizeDelta = new Vector2(0, -y + 10);
         }
     }

@@ -21,7 +21,7 @@ namespace CayOcagi
             BackClosable = dimClose;
             var rt = (RectTransform)transform;
             COUI.Stretch(rt);
-            COUI.Dim(rt, 0.55f, dimClose ? (Action)(() => Close()) : () => { });
+            COUI.Dim(rt, 0.72f, dimClose ? (Action)(() => Close()) : () => { });
             cardBg = COUI.Card(rt, "Kart", size, COColors.Cream);
             card = (RectTransform)cardBg.transform.parent;
             COUI.Place(card, new Vector2(0.5f, 0.5f), new Vector2(0, 20), size);
@@ -781,7 +781,8 @@ namespace CayOcagi
             m.MainButton(COLoc.T("intro.ok"), COColors.Green, COColors.Cream, 80, 520, () => m.Close(done));
         }
 
-        // mekanigin kucuk gorsel anlatimi (tanitim karti ve "Nasil oynanir" sayfalari)
+        // mekanigin kucuk gorsel anlatimi (tanitim karti ve "Nasil oynanir" sayfalari):
+        // kodla cizilmis daireler yerine tabakli minik ince belli bardaklar
         public static void BuildStage(RectTransform stage, int kind)
         {
             if (kind == Mix)
@@ -790,82 +791,90 @@ namespace CayOcagi
                 Sign(stage, -120, "+");
                 Chip(stage, 0, Liquid.Su, false);
                 Sign(stage, 120, "=");
-                Chip(stage, 240, Liquid.Tavsan, false).gameObject.AddComponent<COBob>();
+                Done(Chip(stage, 240, Liquid.Tavsan, false)).gameObject.AddComponent<COBob>();
             }
             else if (kind == Sugar)
             {
-                Chip(stage, -240, Liquid.Tavsan, false);
+                Chip(stage, -240, Liquid.Tavsan, false, 0.45f);
                 Sign(stage, -120, "+");
-                var sc = Chip(stage, 0, Liquid.Seker, false);
-                var si = COUI.Icon(sc.transform, "sugar", new Vector2(110, 110), Color.white);
-                si.rectTransform.anchoredPosition = new Vector2(0, 4);
+                var cube = COUI.Icon(stage, "sugar", new Vector2(150, 150), Color.white);
+                cube.rectTransform.anchoredPosition = new Vector2(0, 0);
+                cube.gameObject.AddComponent<COBob>();
                 Sign(stage, 120, "=");
-                Chip(stage, 240, Liquid.Tavsan, false).gameObject.AddComponent<COBob>();
+                Done(Chip(stage, 240, Liquid.Tavsan, false)).gameObject.AddComponent<COBob>();
             }
-            else if (kind == Lid)
+            else if (kind == Lid || kind == Timer)
             {
-                var ring = COUI.Img(stage, "Halka", COArt.Circle, COColors.CreamDark);
-                COUI.Place(ring.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-150, 0), new Vector2(170, 170));
-                var lid = COUI.Img(ring.transform, "Kapak", COArt.Get("lid"), Color.white);
+                int liq = kind == Lid ? Liquid.Elma : Liquid.Adacayi;
+                var g = Chip(stage, -170, liq, false, 0.5f);
+                var lid = COUI.Img(g, "Kapak", COArt.Get("lid"), Color.white);
                 lid.preserveAspect = true;
-                COUI.Place(lid.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -6), new Vector2(150, 56));
-                var knob = COUI.Img(ring.transform, "Boncuk", COArt.Get("lid_knob"), Liquid.ColorOf(Liquid.Elma));
-                COUI.Place(knob.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, 30), new Vector2(40, 40));
-                ring.gameObject.AddComponent<COBob>();
-                var arrow = COUI.Icon(stage, "play", new Vector2(80, 80), COColors.InkSoft);
-                arrow.rectTransform.anchoredPosition = Vector2.zero;
-                Chip(stage, 150, Liquid.Elma, false);
-                var ck = COUI.Icon(stage, "check", new Vector2(64, 64), COColors.Cream);
-                ck.rectTransform.anchoredPosition = new Vector2(150, 0);
-            }
-            else if (kind == Timer)
-            {
-                var ring = COUI.Img(stage, "Halka", COArt.Circle, COColors.CreamDark);
-                COUI.Place(ring.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-150, 0), new Vector2(170, 170));
-                var lid = COUI.Img(ring.transform, "Kapak", COArt.Get("lid"), Color.white);
-                lid.preserveAspect = true;
-                COUI.Place(lid.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -6), new Vector2(150, 56));
-                var knob = COUI.Img(ring.transform, "Boncuk", COArt.Get("lid_knob"), new Color(1f, 0.86f, 0.45f));
-                COUI.Place(knob.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, 34), new Vector2(64, 64));
-                var num = COUI.Txt(knob.transform, "3", 40, new Color(0.25f, 0.12f, 0.04f), true);
-                COUI.Stretch(num.rectTransform, 0, 2, 0, 0);
-                ring.gameObject.AddComponent<COBob>();
-                var arrow = COUI.Icon(stage, "play", new Vector2(80, 80), COColors.InkSoft);
-                arrow.rectTransform.anchoredPosition = Vector2.zero;
-                Chip(stage, 150, Liquid.Adacayi, false);
-                var ck = COUI.Icon(stage, "check", new Vector2(64, 64), COColors.Cream);
-                ck.rectTransform.anchoredPosition = new Vector2(150, 0);
+                COUI.Place(lid.rectTransform, new Vector2(0.5f, 1), new Vector2(0, 46), new Vector2(150, 90));
+                var knob = COUI.Img(lid.transform, "Boncuk", COArt.Get("lid_knob"), kind == Lid ? Liquid.ColorOf(Liquid.Elma) : new Color(1f, 0.86f, 0.45f));
+                COUI.Place(knob.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 54), new Vector2(kind == Lid ? 40 : 58, kind == Lid ? 40 : 58));
+                if (kind == Timer)
+                {
+                    var num = COUI.Txt(knob.transform, "3", 36, new Color(0.25f, 0.12f, 0.04f), true);
+                    COUI.Stretch(num.rectTransform, 0, 2, 0, 0);
+                }
+                g.gameObject.AddComponent<COBob>();
+                Arrow(stage);
+                Done(Chip(stage, 170, liq, false));
             }
             else if (kind == Basic)
             {
-                Chip(stage, -150, Liquid.Tavsan, false).gameObject.AddComponent<COBob>();
-                var arrow = COUI.Icon(stage, "play", new Vector2(80, 80), COColors.InkSoft);
-                arrow.rectTransform.anchoredPosition = Vector2.zero;
-                Chip(stage, 150, Liquid.Tavsan, false);
-                var ck = COUI.Icon(stage, "check", new Vector2(64, 64), COColors.Cream);
-                ck.rectTransform.anchoredPosition = new Vector2(150, 0);
+                Chip(stage, -170, Liquid.Tavsan, false, 0.4f).gameObject.AddComponent<COBob>();
+                Arrow(stage);
+                Done(Chip(stage, 170, Liquid.Tavsan, false));
             }
             else
             {
-                Chip(stage, -150, Liquid.Elma, true).gameObject.AddComponent<COBob>();
-                var arrow = COUI.Icon(stage, "play", new Vector2(80, 80), COColors.InkSoft);
-                arrow.rectTransform.anchoredPosition = Vector2.zero;
-                Chip(stage, 150, Liquid.Elma, false);
+                Chip(stage, -170, Liquid.Elma, true).gameObject.AddComponent<COBob>();
+                Arrow(stage);
+                Chip(stage, 170, Liquid.Elma, false);
             }
         }
 
-        static Image Chip(RectTransform parent, float x, int liquid, bool steamy)
+        static void Arrow(RectTransform stage)
         {
-            var ring = COUI.Img(parent, "Halka", COArt.Circle, COColors.CreamDark);
-            COUI.Place(ring.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(x, 0), new Vector2(170, 170));
-            var c = COUI.Img(ring.transform, "Renk", COArt.Circle, steamy ? new Color(0.56f, 0.60f, 0.66f) : Liquid.ColorOf(liquid));
-            COUI.Stretch(c.rectTransform, 14, 14, 14, 14);
+            var arrow = COUI.Icon(stage, "play", new Vector2(72, 72), COColors.InkSoft);
+            arrow.rectTransform.anchoredPosition = new Vector2(0, 10);
+        }
+
+        // tamamlanmis bardak: sag ustte yesil onay rozeti
+        static RectTransform Done(RectTransform glass)
+        {
+            var b = COUI.Img(glass, "Onay", COArt.Circle, COColors.Green);
+            COUI.Place(b.rectTransform, new Vector2(1, 1), new Vector2(4, -6), new Vector2(58, 58));
+            COUI.Stretch(COUI.Img(b.transform, "H", COArt.Ring, COColors.Cream).rectTransform);
+            var ck = COUI.Icon(b.transform, "check", new Vector2(38, 38), COColors.Cream);
+            ck.rectTransform.anchoredPosition = Vector2.zero;
+            return glass;
+        }
+
+        // tabak + bardak + renkli sivi (dolu orani 'fill'); bugulu ise gri sis ve "?"
+        static RectTransform Chip(RectTransform parent, float x, int liquid, bool steamy, float fill = 0.82f)
+        {
+            var root = COUI.Rect(parent, "Bardak");
+            COUI.Place(root, new Vector2(0.5f, 0.5f), new Vector2(x, 0), new Vector2(110, 220));
+            var saucer = COUI.Img(root, "Tabak", COArt.Get("saucer"), Color.white);
+            saucer.preserveAspect = true;
+            COUI.Place(saucer.rectTransform, new Vector2(0.5f, 0), new Vector2(0, -16), new Vector2(170, 52));
+            const float GW = 104, GH = 208;
+            var liq = COUI.Img(root, "Sivi", COArt.Get("glass_mask"), steamy ? new Color(0.62f, 0.66f, 0.72f) : Liquid.ColorOf(liquid));
+            liq.type = Image.Type.Filled;
+            liq.fillMethod = Image.FillMethod.Vertical;
+            liq.fillOrigin = (int)Image.OriginVertical.Bottom;
+            liq.fillAmount = fill;
+            COUI.Place(liq.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(GW, GH));
+            var glass = COUI.Img(root, "Cam", COArt.Get("glass"), Color.white);
+            COUI.Place(glass.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(GW, GH));
             if (steamy)
             {
-                var s = COUI.Icon(ring.transform, "question", new Vector2(90, 90), new Color(1, 1, 1, 0.92f));
-                s.rectTransform.anchoredPosition = Vector2.zero;
+                var q = COUI.Icon(root, "question", new Vector2(64, 64), new Color(1, 1, 1, 0.95f));
+                COUI.Place(q.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 70), new Vector2(64, 64));
             }
-            return ring;
+            return root;
         }
 
         static void Sign(RectTransform parent, float x, string s)

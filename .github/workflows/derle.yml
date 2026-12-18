@@ -109,7 +109,7 @@ jobs:
         if: inputs.hedef == 'ekran'
         run: |
           mkdir -p ekran
-          python3 tools/ci/webgl_tam_ekran.py build/WebGL/index.html
+          python3 tools/ci/webgl_tam_ekran.py build/WebGL/index.html --tur
           (cd build/WebGL && python3 -m http.server 8000 >/dev/null 2>&1 &)
           cd tools/ci && npm init -y >/dev/null && npm i playwright@1 >/dev/null && npx playwright install --with-deps chromium >/dev/null
           timeout 2400 node ekran_turu.js "http://localhost:8000/?tasma=1&ekran=1" "$GITHUB_WORKSPACE/ekran" || true

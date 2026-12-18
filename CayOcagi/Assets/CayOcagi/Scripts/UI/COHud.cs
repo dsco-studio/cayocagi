@@ -121,6 +121,7 @@ namespace CayOcagi
             COUI.Place(hardBadge.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -232), new Vector2(150, 54));
             hardText = COUI.Txt(hardBadge.transform, COLoc.T("hud.hard"), 30, COColors.Cream, true);
             COUI.Stretch(hardText.rectTransform, 0, 1, 0, 0);
+            hardText.horizontalOverflow = HorizontalWrapMode.Overflow;
 
             var coin = COUI.Img(root, "Seker", COArt.Pill, COColors.A(COColors.Cream, 0.96f));
             coinPill = coin.rectTransform;
@@ -262,6 +263,7 @@ namespace CayOcagi
             hardBadge.gameObject.SetActive(COLevels.IsHard(board.Def));
             hardText.text = COLevels.IsVeryHard(board.Def) ? COLoc2.T("hud.vhard") : COLoc.T("hud.hard");
             hardBadge.color = COLevels.IsVeryHard(board.Def) ? COColors.TeaDark : COColors.Tea;
+            hardBadge.rectTransform.sizeDelta = new Vector2(Mathf.Max(150, hardText.preferredWidth + 44), 54);
             lastMoves = -1; RefreshMoves();
             // v2.0: ucretsiz hak + stok sayisi (yesil), yoksa fiyat (altin)
             int undoN = board.UndosLeft + COSave.bUndo;
