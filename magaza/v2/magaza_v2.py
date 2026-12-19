@@ -203,3 +203,33 @@ if __name__ == "__main__":
             compose(lang, i, 1080, 1920).save(f"{OUT}/play_{lang}_{i+1}.png")
         header(lang).save(f"{OUT}/play_{lang}_one_cikan_1024x500.png")
         print(lang, "tamam")
+
+def header_asc(lang, W=3840, H=1646):
+    """App Store urun sayfasi basligi (Header): manzara + ortada logo/serit + yaninda Usta.
+    Telefonda yanlar kirpilabildigi icin her sey ortadaki ~%55'lik bantta."""
+    A = Image.open(HERE + "/pano_a.png").convert("RGB")
+    can = cover(A, W, H).convert("RGBA")
+    g = Image.new("L", (W, H))
+    for y in range(0, H, 2):
+        for x in range(0, W, 8):
+            d = ((x - W * 0.5) / (W * 0.42)) ** 2 + ((y - H * 0.45) / (H * 0.55)) ** 2
+            g.putpixel((x, y), round(max(0, 1 - d) * 110))
+    g = g.resize((W // 8, H // 2)).resize((W, H), Image.BILINEAR)
+    dk = Image.new("RGBA", (W, H), (40, 16, 4, 255)); dk.putalpha(g); can.alpha_composite(dk)
+    cx = W * 0.38
+    logo = Image.open(ART + "home_title.png").convert("RGBA")
+    lw = round(W * 0.36); logo = logo.resize((lw, round(logo.height * lw / logo.width)), Image.LANCZOS)
+    ls, lp = shadowed(logo, 18, (0, 14), 0.6)
+    lx = round(cx - lw / 2); ly = round(H * 0.16)
+    can.alpha_composite(ls, (lx - lp, ly - lp))
+    rib = Image.open(ART + "ui_ribbon_red.png").convert("RGBA")
+    rw = round(W * 0.30); rib = rib.resize((rw, round(rib.height * rw / rib.width)), Image.LANCZOS)
+    ry = ly + logo.height - round(H * 0.02)
+    can.alpha_composite(rib, (round(cx - rw / 2), ry))
+    t = fit_text(TAG[lang], rw * 0.62, round(H * 0.075), CREAM, (255, 232, 196), 6)
+    can.alpha_composite(t, (round(cx - t.width / 2), ry + round(rib.height * 0.32) - t.height // 2))
+    u = Image.open(ART + "usta_cheer.png").convert("RGBA")
+    uh = round(H * 0.80); uw = round(u.width * uh / u.height); u = u.resize((uw, uh), Image.LANCZOS)
+    us, up = shadowed(u, 18, (0, 14), 0.5)
+    can.alpha_composite(us, (round(W * 0.765 - uw / 2) - up, H - uh + round(H * 0.03) - up))
+    return can.convert("RGB")
