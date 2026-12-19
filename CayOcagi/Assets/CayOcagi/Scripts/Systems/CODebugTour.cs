@@ -93,8 +93,12 @@ namespace CayOcagi
                 Step("hamle_bitti", () => COOutOfMoves.Show()),
                 Step("onay", () => COConfirm.Show(COLoc2.T("shop.title"), COLoc2.T("strainer.body"), "strainer", 200, () => { }, () => { })),
                 Step("ogretici", () => { COSave.tutorialDone &= ~1; app.PlayLevel(1); }),
+                // magaza gorselleri icin temiz oyun ekranlari (tanitim kartsiz, baslangic guclendiricisiz)
+                Step("magaza_oyun1", () => { Clean(); app.PlayLevel(480); }),
+                Step("magaza_oyun2", () => { Clean(); app.PlayLevel(126); }),
+                Step("magaza_oyun3", () => { Clean(); app.PlayLevel(61); }),
             };
-            int oldTut = COSave.tutorialDone;
+            int oldTut = COSave.tutorialDone, oldM3 = COSave.bMoves3, oldSG = COSave.bStartGlass;
             count = 0; seen.Clear();
             foreach (var lang in COLoc.Langs)
             {
@@ -124,12 +128,14 @@ namespace CayOcagi
                 yield return new WaitForSecondsRealtime(0.8f);
             }
             COSave.lang = oldLang;
-            COSave.tutorialDone = oldTut;
+            COSave.tutorialDone = oldTut; COSave.bMoves3 = oldM3; COSave.bStartGlass = oldSG;
             COSave.Save();
             app.OnLanguageChanged();
             Debug.Log("TASMA_BITTI|" + count);
             if (ShotDir != null) { yield return new WaitForSecondsRealtime(1f); Application.Quit(); }
         }
+
+        static void Clean() { COSave.tutorialDone = 0x7FFFFFFF; COSave.bMoves3 = 0; COSave.bStartGlass = 0; }
 
         static KeyValuePair<string, Action> Step(string n, Action a) => new KeyValuePair<string, Action>(n, a);
 
