@@ -22,6 +22,7 @@ namespace CayOcagi
         Text cityName, cityLevels;
         RectTransform cityFill;
         Text giftLabel, shopLabel; Image giftDot;
+        Text stopLabel; Image cityThumb;
 
         public static COHome Create(RectTransform canvasRoot, RectTransform safe)
         {
@@ -72,18 +73,20 @@ namespace CayOcagi
             divider.preserveAspect = true;
             COUI.Place(divider.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -540), new Vector2(560, 40));
             // alt baslik: manzara uzerinde okunur kalsin diye koyu yari saydam serit
-            var subBg = COUI.Img(inner, "AltBaslikZemin", COArt.Pill, new Color(0.16f, 0.08f, 0.03f, 0.62f));
-            COUI.Place(subBg.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -598), new Vector2(520, 62));
-            sub = COUI.Txt(inner, "", 34, new Color(1f, 0.93f, 0.76f, 1f), true);
-            COUI.Place(sub.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -600), new Vector2(900, 50));
+            // alt baslik: logonun altinda kirmizi kumas serit
+            var subBg = COUI.Img(inner, "AltBaslikZemin", COArt.RibbonRed, Color.white);
+            COUI.Place(subBg.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -612), new Vector2(640, 150));
+            sub = COUI.Txt(inner, "", 36, new Color(1f, 0.95f, 0.82f, 1f), true);
+            COUI.Place(sub.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -598), new Vector2(900, 54));
             var sh = sub.gameObject.AddComponent<Outline>();
             sh.effectColor = new Color(0.12f, 0.05f, 0.01f, 0.8f);
             sh.effectDistance = new Vector2(2, -2);
 
             // oyna
-            var play = COUI.Btn(inner, "Oyna", new Vector2(560, 180), COColors.Green, () => COApp.I.Play());
+            // alt duzen (alttan yukari): 4 yuvarlak dugme satiri, ustunde genis Oyna, onun ustunde yolculuk karti
+            var play = COUI.Btn(inner, "Oyna", new Vector2(660, 190), COColors.Green, () => COApp.I.Play());
             playRt = (RectTransform)play.transform;
-            COUI.Place(playRt, new Vector2(0.5f, 0), new Vector2(0, 175), new Vector2(560, 180));
+            COUI.Place(playRt, new Vector2(0.5f, 0), new Vector2(0, 500), new Vector2(660, 190));
             var face = play.transform.Find("Yuz");
             playText = COUI.Txt(face, "", 68, COColors.Cream, true);
             COUI.Place(playText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, 28), new Vector2(520, 84));
@@ -94,10 +97,10 @@ namespace CayOcagi
 
             // Oyna'nin solunda: Gunluk Cay
             dailyGlow = COUI.Img(inner, "GunlukIsik", COArt.Get("fx_glow"), new Color(1f, 0.8f, 0.4f, 0f));
-            COUI.Place(dailyGlow.rectTransform, new Vector2(0.5f, 0), new Vector2(-395, 190), new Vector2(300, 300));
-            var daily = COUI.RoundButton(inner, "GunlukCay", "daily", 150, COColors.Cream, COColors.TeaDark, () => CODailyCard.Show());
+            COUI.Place(dailyGlow.rectTransform, new Vector2(0.5f, 0), new Vector2(-390, 250), new Vector2(290, 290));
+            var daily = COUI.RoundButton(inner, "GunlukCay", "daily", 140, COColors.Cream, COColors.TeaDark, () => CODailyCard.Show());
             dailyRt = (RectTransform)daily.transform;
-            COUI.Place(dailyRt, new Vector2(0.5f, 0), new Vector2(-395, 190), new Vector2(150, 150));
+            COUI.Place(dailyRt, new Vector2(0.5f, 0), new Vector2(-390, 250), new Vector2(140, 140));
             dailyLabel = SideLabel(daily.transform);
             dailyBadge = COUI.Img(daily.transform.Find("Yuz"), "Durum", COArt.Pill, COColors.Gold);
             COUI.Place(dailyBadge.rectTransform, new Vector2(0.5f, 1f), new Vector2(0, 4), new Vector2(124, 50));
@@ -106,8 +109,8 @@ namespace CayOcagi
             dailyCheck = COUI.Icon(dailyBadge.transform, "check", new Vector2(34, 34), COColors.Cream);
 
             // Oyna'nin saginda: Koleksiyon
-            var col = COUI.RoundButton(inner, "Koleksiyon", "collection", 150, COColors.Cream, COColors.TeaDark, () => COApp.I.OpenCollection());
-            COUI.Place((RectTransform)col.transform, new Vector2(0.5f, 0), new Vector2(395, 190), new Vector2(150, 150));
+            var col = COUI.RoundButton(inner, "Koleksiyon", "collection", 140, COColors.Cream, COColors.TeaDark, () => COApp.I.OpenCollection());
+            COUI.Place((RectTransform)col.transform, new Vector2(0.5f, 0), new Vector2(390, 250), new Vector2(140, 140));
             colLabel = SideLabel(col.transform);
             colBadgeText = COUI.Badge(col.transform.Find("Yuz"), COColors.Tea, COColors.Cream, out colBadge);
 
@@ -144,39 +147,62 @@ namespace CayOcagi
             COUI.Stretch(starText.rectTransform, 76, 2, 14, 0);
 
             // v2.0: hediye takvimi (sol) ve carsi (sag), alt dugmelerin ustunde
-            var gift = COUI.RoundButton(inner, "Hediye", "gift", 130, COColors.Cream, COColors.TeaDark, () => { if (COApp.I.ModalCount() == 0) COGift.Show(); });
-            COUI.Place((RectTransform)gift.transform, new Vector2(0.5f, 0), new Vector2(-395, 436), new Vector2(130, 130));
+            var gift = COUI.RoundButton(inner, "Hediye", "gift", 140, COColors.Cream, COColors.TeaDark, () => { if (COApp.I.ModalCount() == 0) COGift.Show(); });
+            COUI.Place((RectTransform)gift.transform, new Vector2(0.5f, 0), new Vector2(-130, 250), new Vector2(140, 140));
             giftLabel = SideLabel(gift.transform);
             giftDot = COUI.Img(gift.transform.Find("Yuz"), "Nokta", COArt.Circle, COColors.Tea);
             COUI.Place(giftDot.rectTransform, new Vector2(1, 1), new Vector2(-14, -14), new Vector2(40, 40));
-            var shop = COUI.RoundButton(inner, "Carsi", "shop", 130, COColors.Cream, COColors.TeaDark, () => { if (COApp.I.ModalCount() == 0) COShop.Show(); });
-            COUI.Place((RectTransform)shop.transform, new Vector2(0.5f, 0), new Vector2(395, 436), new Vector2(130, 130));
+            var shop = COUI.RoundButton(inner, "Carsi", "shop", 140, COColors.Cream, COColors.TeaDark, () => { if (COApp.I.ModalCount() == 0) COShop.Show(); });
+            COUI.Place((RectTransform)shop.transform, new Vector2(0.5f, 0), new Vector2(130, 250), new Vector2(140, 140));
             shopLabel = SideLabel(shop.transform);
 
             // v2.0: eski cay sahnesi yerine sehir resmi; ortada yolculuk karti
             heroRt.gameObject.SetActive(false);
             glow.gameObject.SetActive(false);
             steamRoot.gameObject.SetActive(false);
-            var jc = COUI.Card(inner, "YolculukKarti", new Vector2(820, 250), COColors.A(COColors.Cream, 0.95f), 0.3f);
-            var jrt = (RectTransform)jc.transform.parent;
-            COUI.Place(jrt, new Vector2(0.5f, 0.5f), new Vector2(0, -60), new Vector2(820, 250));
+            // yolculuk karti: ceviz levha, solda sehir madalyonu, ortada durak + ilerleme, sagda "haritaya git"
+            var jrt = COUI.Rect(inner, "YolculukKarti");
+            COUI.Place(jrt, new Vector2(0.5f, 0), new Vector2(0, 790), new Vector2(900, 236));
+            var jsh = COUI.Img(jrt, "Golge", COArt.Shadow, new Color(0, 0, 0, 0.45f));
+            COUI.Stretch(jsh.rectTransform, -30, -44, -30, -18);
+            var jc = COUI.Img(jrt, "Levha", COArt.Get("ui_plaque", 56f), Color.white, true);
+            COUI.Stretch(jc.rectTransform);
             var jb = jrt.gameObject.AddComponent<Button>();
+            jb.targetGraphic = jc;
             jb.transition = Selectable.Transition.None;
-            jb.onClick.AddListener(() => COApp.I.OpenMap());
-            var pin = COUI.Icon(jc.transform, "pin", new Vector2(130, 130), Color.white);
-            COUI.Place(pin.rectTransform, new Vector2(0, 0.5f), new Vector2(90, 10), new Vector2(130, 130));
-            cityName = COUI.Txt(jc.transform, "", 54, COColors.Ink, true, TextAnchor.MiddleLeft);
-            COUI.Place(cityName.rectTransform, new Vector2(0, 1), new Vector2(170, -28), new Vector2(600, 70), new Vector2(0, 1));
-            cityLevels = COUI.Txt(jc.transform, "", 30, COColors.InkSoft, true, TextAnchor.MiddleLeft);
-            COUI.Place(cityLevels.rectTransform, new Vector2(0, 1), new Vector2(170, -98), new Vector2(600, 46), new Vector2(0, 1));
-            var bar = COUI.Img(jc.transform, "Cubuk", COArt.Pill, COColors.CreamDark);
-            COUI.Place(bar.rectTransform, new Vector2(0, 0), new Vector2(170, 40), new Vector2(600, 34), new Vector2(0, 0));
+            jb.onClick.AddListener(() => { StartCoroutine(COAnim.Punch(jrt, 0.06f)); COApp.I.OpenMap(); });
+            // sehir madalyonu
+            var med = COUI.Img(jc.transform, "Madalyon", COArt.Circle, COColors.Night);
+            COUI.Place(med.rectTransform, new Vector2(0, 0.5f), new Vector2(128, 4), new Vector2(178, 178));
+            med.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+            cityThumb = COUI.Img(med.transform, "Sehir", COArt.Px, Color.white);
+            COUI.Stretch(cityThumb.rectTransform);
+            cityThumb.preserveAspect = false;
+            var mring = COUI.Img(jc.transform, "Halka", COArt.Get("portrait_ring"), Color.white);
+            mring.preserveAspect = true;
+            COUI.Place(mring.rectTransform, new Vector2(0, 0.5f), new Vector2(128, 4), new Vector2(214, 214));
+            stopLabel = COUI.Txt(jc.transform, "", 26, new Color(0.98f, 0.82f, 0.48f), true, TextAnchor.MiddleLeft);
+            COUI.Place(stopLabel.rectTransform, new Vector2(0, 1), new Vector2(248, -40), new Vector2(480, 36), new Vector2(0, 1));
+            cityName = COUI.Txt(jc.transform, "", 56, COColors.Cream, true, TextAnchor.MiddleLeft);
+            COUI.Place(cityName.rectTransform, new Vector2(0, 1), new Vector2(248, -72), new Vector2(480, 70), new Vector2(0, 1));
+            var cno = cityName.gameObject.AddComponent<Shadow>();
+            cno.effectColor = new Color(0, 0, 0, 0.5f); cno.effectDistance = new Vector2(0, -3);
+            var bar = COUI.Img(jc.transform, "Cubuk", COArt.Pill, new Color(0.10f, 0.05f, 0.03f, 0.75f));
+            COUI.Place(bar.rectTransform, new Vector2(0, 0), new Vector2(248, 38), new Vector2(470, 48), new Vector2(0, 0));
             var fill = COUI.Img(bar.transform, "Dolu", COArt.Pill, COColors.Gold);
             cityFill = fill.rectTransform;
             cityFill.anchorMin = Vector2.zero; cityFill.anchorMax = new Vector2(0.1f, 1);
-            cityFill.offsetMin = cityFill.offsetMax = Vector2.zero;
-            var mi = COUI.Icon(jc.transform, "map", new Vector2(80, 80), Color.white);
-            COUI.Place(mi.rectTransform, new Vector2(1, 0.5f), new Vector2(-60, 40), new Vector2(80, 80));
+            cityFill.offsetMin = new Vector2(4, 4); cityFill.offsetMax = new Vector2(-4, -4);
+            cityLevels = COUI.Txt(bar.transform, "", 28, COColors.Cream, true);
+            COUI.Stretch(cityLevels.rectTransform, 0, 2, 0, 0);
+            var clo = cityLevels.gameObject.AddComponent<Outline>();
+            clo.effectColor = new Color(0.1f, 0.04f, 0.01f, 0.8f); clo.effectDistance = new Vector2(2, -2);
+            // sag: harita dugmesi (altin daire + ok)
+            var go = COUI.Img(jc.transform, "Git", COArt.Circle, COColors.Gold);
+            COUI.Place(go.rectTransform, new Vector2(1, 0.5f), new Vector2(-84, 4), new Vector2(104, 104));
+            COUI.Stretch(COUI.Img(go.transform, "H", COArt.Ring, COColors.GoldDark).rectTransform);
+            var gi = COUI.Icon(go.transform, "map", new Vector2(62, 62), Color.white);
+            gi.rectTransform.anchoredPosition = new Vector2(0, 2);
 
             Refresh();
         }
@@ -216,10 +242,23 @@ namespace CayOcagi
             var spr = COArt.Get(COJourney.Image(stop));
             if (spr != null) { cityBg.texture = spr.texture; FitCity(); }
             cityName.text = COJourney.Name(stop);
+            if (spr != null) { cityThumb.sprite = spr; cityThumb.preserveAspect = false; FitThumb(spr); }
             int a0 = COJourney.StartOf(stop), b0 = COJourney.EndOf(stop);
             int doneHere = Mathf.Clamp(COJourney.CompletedLevels - a0 + 1, 0, b0 - a0 + 1);
-            cityLevels.text = COLoc2.F("map.range", a0, b0) + "  ·  " + doneHere + "/" + (b0 - a0 + 1);
-            cityFill.anchorMax = new Vector2(Mathf.Max(0.04f, COJourney.Progress(stop)), 1);
+            stopLabel.text = COLoc2.F("home.stop", stop + 1, COJourney.Count) + "  ·  " + COLoc2.F("map.range", a0, b0);
+            cityLevels.text = doneHere + " / " + (b0 - a0 + 1);
+            cityFill.anchorMax = new Vector2(Mathf.Max(0.08f, COJourney.Progress(stop)), 1);
+        }
+
+        // sehir resmini madalyonda kare kirp (dikey resim: ortadan kare)
+        void FitThumb(Sprite spr)
+        {
+            var rt = cityThumb.rectTransform;
+            float ar = spr.rect.width / spr.rect.height;
+            float d = 178f;
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = ar < 1 ? new Vector2(d, d / ar) : new Vector2(d * ar, d);
+            rt.anchoredPosition = new Vector2(0, ar < 1 ? -d * 0.15f : 0);
         }
 
         Text SideLabel(Transform parent)
@@ -259,7 +298,7 @@ namespace CayOcagi
             if (COLoc.Turkic) s = s.Replace('i', 'İ').Replace('ı', 'I');   // Turkce/Azerice buyuk harf
             sub.text = Spaced(s.ToUpperInvariant());
             var subBg = sub.transform.parent.Find("AltBaslikZemin") as RectTransform;
-            if (subBg != null) subBg.sizeDelta = new Vector2(Mathf.Min(900, sub.preferredWidth + 90), 62);
+            if (subBg != null) { float w = Mathf.Clamp(sub.preferredWidth + 320, 600, 960); subBg.sizeDelta = new Vector2(w, Mathf.Min(150, w * 0.24f)); }
             playText.text = COLoc.T("home.play");
             int n = COSave.level;
             levelText.text = COLevels.IsMaster(n) ? COLoc.F("master", n - COLevels.Count) : COLoc.F("level", n);

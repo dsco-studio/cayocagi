@@ -72,4 +72,11 @@ namespace CayOcagi
             a?.Invoke();
         }
     }
+
+    // yavas donus (kutlama isinlari)
+    public class COSpin : MonoBehaviour
+    {
+        public float Speed = 12f;
+        void Update() { transform.Rotate(0, 0, -Speed * Time.unscaledDeltaTime); }
+    }
 }

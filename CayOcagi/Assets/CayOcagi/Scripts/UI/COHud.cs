@@ -165,8 +165,8 @@ namespace CayOcagi
             // ---- v2.0: bolum oncesi guclendiriciler (ilk dokmeye kadar gorunur) ----
             startBar = COUI.Rect(root, "BaslangicGuclendirici");
             // bardaklarin ustune binmesin: ust cubugun altinda (zor rozetinin altinda) dursun
-            COUI.Place(startBar, new Vector2(0.5f, 1), new Vector2(0, -336), new Vector2(640, 110));
-            startMoves = StartChip("moves", COLoc2.T("b.moves3"), -160, out startMovesN, () =>
+            COUI.Place(startBar, new Vector2(0.5f, 1), new Vector2(0, -366), new Vector2(640, 170));
+            startMoves = StartChip("moves", COLoc2.T("b.moves3"), -130, out startMovesN, () =>
             {
                 if (COSave.bMoves3 <= 0 || board.Moves > 0) return;
                 COSave.bMoves3--; COSave.Save();
@@ -174,7 +174,7 @@ namespace CayOcagi
                 COFx.I.Sparkles(Camera.main.ScreenToWorldPoint(startMoves.transform.position) + Vector3.forward * 10, COColors.Gold, 8, 0.6f);
                 Refresh();
             });
-            startGlass = StartChip("teapot", COLoc2.T("b.startglass"), 160, out startGlassN, () =>
+            startGlass = StartChip("teapot", COLoc2.T("b.startglass.s"), 130, out startGlassN, () =>
             {
                 if (COSave.bStartGlass <= 0 || board.Moves > 0 || startGlassUsedNow) return;
                 if (!board.AddStartGlass()) return;
@@ -202,20 +202,29 @@ namespace CayOcagi
             Refresh();
         }
 
+        // bolum oncesi guclendirici: parlayan yuvarlak dugme + sayi rozeti + alt yazi (ust cubugun altinda)
         Button StartChip(string icon, string label, float x, out Text count, System.Action a)
         {
-            var b = COUI.Btn(startBar, "Cip", new Vector2(300, 100), COColors.A(COColors.Cream, 0.95f), a);
-            COUI.Place((RectTransform)b.transform, new Vector2(0.5f, 0.5f), new Vector2(x, 0), new Vector2(300, 100));
+            var glow = COUI.Img(startBar, "Isik", COArt.Get("fx_glow"), new Color(1f, 0.82f, 0.4f, 0.55f));
+            COUI.Place(glow.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(x, 10), new Vector2(240, 240));
+            var b = COUI.RoundButton(startBar, "Cip", icon, 136, COColors.Cream, COColors.TeaDark, a);
+            COUI.Place((RectTransform)b.transform, new Vector2(0.5f, 0.5f), new Vector2(x, 10), new Vector2(136, 136));
+            glow.transform.SetParent(b.transform, true);
+            glow.transform.SetAsFirstSibling();
+            b.gameObject.AddComponent<COMapPulse>();
             var face = b.transform.Find("Yuz");
-            var ic = COUI.Icon(face, icon, new Vector2(72, 72), Color.white);
-            COUI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(50, 4), new Vector2(72, 72));
-            var t = COUI.Txt(face, label, 24, COColors.Ink, true, TextAnchor.MiddleLeft);
-            COUI.Place(t.rectTransform, new Vector2(0, 0.5f), new Vector2(92, 4), new Vector2(178, 80), new Vector2(0, 0.5f));
-            COUI.Fit(t, 16);
-            var badge = COUI.Img(face, "Sayi", COArt.Circle, COColors.Green);
-            COUI.Place(badge.rectTransform, new Vector2(1, 1), new Vector2(-12, -12), new Vector2(52, 52));
-            count = COUI.Txt(badge.transform, "0", 26, COColors.Cream, true);
+            var badge = COUI.Img(face, "Sayi", COArt.Pill, COColors.Green);
+            badge.rectTransform.anchorMin = badge.rectTransform.anchorMax = new Vector2(0.86f, 0.86f);
+            badge.rectTransform.sizeDelta = new Vector2(60, 54);
+            count = COUI.Txt(badge.transform, "0", 30, COColors.Cream, true);
             COUI.Stretch(count.rectTransform, 0, 2, 0, 0);
+            var t = COUI.Txt(b.transform, label, 28, COColors.Cream, true);
+            t.name = "Yazi";
+            COUI.Place(t.rectTransform, new Vector2(0.5f, 0), new Vector2(0, -30), new Vector2(250, 40));
+            COUI.Fit(t, 16);
+            var o = t.gameObject.AddComponent<Outline>();
+            o.effectColor = new Color(0.12f, 0.06f, 0.03f, 0.85f);
+            o.effectDistance = new Vector2(2, -2);
             return b;
         }
 
@@ -250,10 +259,10 @@ namespace CayOcagi
             glassLabel.text = COLoc.T("hud.glass");
             hintLabel.text = COLoc.T("hud.hint");
             // v2.0: bolum oncesi cipler de dil degisince yenilensin
-            var ml = startMoves != null ? startMoves.transform.Find("Yuz/Yazi") : null;
+            var ml = startMoves != null ? startMoves.transform.Find("Yazi") : null;
             if (ml) ml.GetComponent<Text>().text = COLoc2.T("b.moves3");
-            var gl = startGlass != null ? startGlass.transform.Find("Yuz/Yazi") : null;
-            if (gl) gl.GetComponent<Text>().text = COLoc2.T("b.startglass");
+            var gl = startGlass != null ? startGlass.transform.Find("Yazi") : null;
+            if (gl) gl.GetComponent<Text>().text = COLoc2.T("b.startglass.s");
             Refresh();
         }
 
@@ -287,6 +296,10 @@ namespace CayOcagi
                 startGlass.gameObject.SetActive(COSave.bStartGlass > 0 && !startGlassUsedNow);
                 startMovesN.text = COSave.bMoves3.ToString();
                 startGlassN.text = COSave.bStartGlass.ToString();
+                // tek guclendirici varsa ortada dursun
+                bool both = startMoves.gameObject.activeSelf && startGlass.gameObject.activeSelf;
+                ((RectTransform)startMoves.transform).anchoredPosition = new Vector2(both ? -130 : 0, 10);
+                ((RectTransform)startGlass.transform).anchoredPosition = new Vector2(both ? 130 : 0, 10);
             }
             SetDim(glassBtn, board.ExtraGlassUsed);
             SetDim(undoBtn, !board.CanUndo);

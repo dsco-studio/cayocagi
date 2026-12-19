@@ -221,10 +221,18 @@ namespace CayOcagi
         {
             var row = COUI.Rect(cardBg.transform, "UstaSatiri");
             COUI.Place(row, new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(720, 124));
-            var bub = COUI.Img(row, "Balon", COArt.Pill, COColors.A(COColors.CreamDark, 0.85f));
-            COUI.Place(bub.rectTransform, new Vector2(0, 0.5f), new Vector2(110, 0), new Vector2(600, 118), new Vector2(0, 0.5f));
-            var t = COUI.Txt(bub.transform, text, 32, COColors.Ink, true, TextAnchor.MiddleLeft);
-            COUI.Stretch(t.rectTransform, 46, 10, 26, 6);
+            // konusma balonu: ince ceviz cerceveli parsomen + Ustaya bakan kuyruk
+            var tail = COUI.Img(row, "Kuyruk", COArt.Px, new Color(0.45f, 0.22f, 0.14f, 1f));
+            COUI.Place(tail.rectTransform, new Vector2(0, 0.5f), new Vector2(140, -6), new Vector2(30, 30));
+            tail.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
+            var bub = COUI.Img(row, "Balon", COArt.Panel, Color.white);
+            bub.pixelsPerUnitMultiplier = 2.4f;
+            COUI.Place(bub.rectTransform, new Vector2(0, 0.5f), new Vector2(140, 0), new Vector2(580, 118), new Vector2(0, 0.5f));
+            var tailIn = COUI.Img(row, "KuyrukIc", COArt.Px, new Color(0.95f, 0.84f, 0.68f, 1f));
+            COUI.Place(tailIn.rectTransform, new Vector2(0, 0.5f), new Vector2(144, -6), new Vector2(20, 20));
+            tailIn.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
+            var t = COUI.Txt(bub.transform, text, 32, COColors.Ink, true, TextAnchor.MiddleCenter);
+            COUI.Stretch(t.rectTransform, 28, 12, 24, 10);
             t.resizeTextForBestFit = true; t.resizeTextMinSize = 22; t.resizeTextMaxSize = 32;
             t.lineSpacing = 0.92f;
             var p = COUsta.Portrait(row, mood, 124);
@@ -277,6 +285,10 @@ namespace CayOcagi
         // ust: koyu daire, altin halka, icinde gorsel (karttan tasar)
         protected Image Badge(Color bg, Sprite icon, float iconSize, Color? iconColor = null)
         {
+            // arkada yavasca donen altin isinlar (kutlama hissi)
+            var rays = COUI.Img(cardBg.transform, "Isinlar", COArt.Get("fx_rays"), new Color(1f, 0.85f, 0.45f, 0.55f));
+            COUI.Place(rays.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -110), new Vector2(640, 640));
+            if (!COSave.reduceMotion) rays.gameObject.AddComponent<COSpin>();
             var badge = COUI.Img(cardBg.transform, "Rozet", COArt.Circle, bg);
             COUI.Place(badge.rectTransform, new Vector2(0.5f, 1), new Vector2(0, 10), new Vector2(240, 240));
             COUI.GoldRing(badge.transform);
@@ -300,13 +312,15 @@ namespace CayOcagi
         {
             var lbl = Body(COLoc.T("win.reward"), labelY, 46, 32);
             lbl.alignment = TextAnchor.MiddleCenter;
-            var row = COUI.Img(cardBg.transform, "OdulSatiri", COArt.Pill, COColors.CreamDark);
-            COUI.Place(row.rectTransform, new Vector2(0.5f, 1), new Vector2(0, rowY), new Vector2(360, 120));
+            var row = COUI.Img(cardBg.transform, "OdulSatiri", COArt.Get("ui_plaque", 56f), Color.white, true);
+            COUI.Place(row.rectTransform, new Vector2(0.5f, 1), new Vector2(0, rowY), new Vector2(400, 136));
             var sg = COUI.Icon(row.transform, "sugar", new Vector2(96, 96), Color.white);
-            COUI.Place(sg.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-82, 2), new Vector2(96, 96));
+            COUI.Place(sg.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-92, 4), new Vector2(96, 96));
             rewardIcon = sg.rectTransform;
-            rewardText = COUI.Txt(row.transform, "+0", 60, COColors.Ink, true, TextAnchor.MiddleLeft);
-            COUI.Place(rewardText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(64, 2), new Vector2(190, 90));
+            rewardText = COUI.Txt(row.transform, "+0", 60, COColors.Cream, true, TextAnchor.MiddleLeft);
+            COUI.Place(rewardText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(56, 4), new Vector2(200, 90));
+            var rto = rewardText.gameObject.AddComponent<Shadow>();
+            rto.effectColor = new Color(0, 0, 0, 0.55f); rto.effectDistance = new Vector2(0, -3);
         }
 
         protected IEnumerator CountUp(int total)

@@ -9,7 +9,7 @@ namespace CayOcagi
     // Her kart: onizleme, ad, durum (Secili / Sec / fiyat / kilit).
     public class COCollectionPanel : COModal
     {
-        const float CardW = 860 * 0.5f - 34, CardH = 500;
+        const float CardW = 860 * 0.5f - 34, CardH = 540;
         COCollection.Kind tab = COCollection.Kind.Glass;
         readonly List<Button> tabButtons = new List<Button>();
         RectTransform content;
@@ -113,24 +113,32 @@ namespace CayOcagi
             bool unlocked = COCollection.Unlocked(it);
             bool selected = COCollection.SelectedId(it.kind) == it.id;
 
-            var bg = COUI.Img(content, it.id, COArt.Round, selected ? COColors.A(COColors.Gold, 0.22f) : COColors.A(COColors.CreamDark, 0.55f));
+            var bg = COUI.Img(content, it.id, COArt.CardBg, selected ? new Color(1f, 0.93f, 0.72f) : new Color(1f, 0.97f, 0.90f));
             var rt = bg.rectTransform;
-            var br = COUI.Img(rt, "Cerceve", COArt.CardBorder, selected ? COColors.Gold : COColors.A(COColors.Gold, 0.35f));
-            COUI.Stretch(br.rectTransform);
-
-            var th = COUI.Img(rt, "Onizleme", COArt.Get(it.Thumb), unlocked || owned ? Color.white : new Color(0.55f, 0.52f, 0.5f, 1f));
+            // gorsel: kartin ustunu kaplayan yuvarlak koseli pencere (kirpilmis), altin ince cerceve
+            const float TW = CardW - 28, TH = 316;
+            var win = COUI.Img(rt, "Pencere", COArt.Round, Color.white);
+            COUI.Place(win.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -14), new Vector2(TW, TH), new Vector2(0.5f, 1));
+            win.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+            var th = COUI.Img(win.transform, "Onizleme", COArt.Get(it.Thumb), unlocked || owned ? Color.white : new Color(0.45f, 0.42f, 0.40f, 1f));
             th.preserveAspect = true;
-            COUI.Place(th.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -18), new Vector2(300, 300), new Vector2(0.5f, 1));
+            COUI.Place(th.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -10), new Vector2(TW, TW));
+            var wf = COUI.Img(rt, "PencereCerceve", COArt.CardBorder, COColors.A(COColors.GoldDark, 0.7f));
+            COUI.Place(wf.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -14), new Vector2(TW, TH), new Vector2(0.5f, 1));
+            var br = COUI.Img(rt, "Cerceve", COArt.CardBorder, selected ? COColors.Gold : COColors.A(COColors.GoldDark, 0.5f));
+            COUI.Stretch(br.rectTransform, selected ? -4 : 0, selected ? -4 : 0, selected ? -4 : 0, selected ? -4 : 0);
             if (!unlocked && !owned)
             {
-                var lk = COUI.Img(th.transform, "Kilit", COArt.Circle, COColors.A(COColors.Ink, 0.82f));
+                var lk = COUI.Img(win.transform, "Kilit", COArt.Circle, COColors.A(COColors.Ink, 0.78f));
                 COUI.Place(lk.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(110, 110));
+                COUI.Stretch(COUI.Img(lk.transform, "H", COArt.Ring, COColors.A(COColors.Gold, 0.8f)).rectTransform);
                 var li = COUI.Icon(lk.transform, "lock", new Vector2(58, 58), COColors.Cream);
                 li.rectTransform.anchoredPosition = new Vector2(0, 2);
             }
 
             var name = COUI.Txt(rt, COLoc.T(it.NameKey), 32, COColors.Ink, true);
-            COUI.Place(name.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -350), new Vector2(CardW - 20, 50));
+            COUI.Place(name.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -360), new Vector2(CardW - 20, 50));
+            COUI.Fit(name, 22);
 
             // durum / eylem
             var act = new Vector2(CardW - 70, 96);
@@ -140,9 +148,8 @@ namespace CayOcagi
                 var p = COUI.Img(rt, "Secili", COArt.Pill, COColors.Green);
                 COUI.Place(p.rectTransform, new Vector2(0.5f, 0), actPos, new Vector2(CardW - 90, 80));
                 var ck = COUI.Icon(p.transform, "check", new Vector2(44, 44), COColors.Cream);
-                COUI.Place(ck.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-70, 2), new Vector2(44, 44));
                 var t = COUI.Txt(p.transform, COLoc.T("col.selected"), 34, COColors.Cream, true, TextAnchor.MiddleLeft);
-                COUI.Place(t.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(40, 2), new Vector2(170, 60));
+                COUI.CenterRow(ck, t, 8, CardW - 170);
             }
             else if (owned)
             {
@@ -157,9 +164,8 @@ namespace CayOcagi
                 COUI.Place((RectTransform)b.transform, new Vector2(0.5f, 0), actPos, act);
                 var face = b.transform.Find("Yuz");
                 var sg = COUI.Icon(face, "sugar", new Vector2(60, 60), Color.white);
-                COUI.Place(sg.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-58, 6), new Vector2(60, 60));
                 var pt = COUI.Txt(face, it.price.ToString(), 42, afford ? COColors.Cream : COColors.InkSoft, true, TextAnchor.MiddleLeft);
-                COUI.Place(pt.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(46, 6), new Vector2(130, 70));
+                COUI.CenterRow(sg, pt, 8, CardW - 160, 6);
             }
             else
             {

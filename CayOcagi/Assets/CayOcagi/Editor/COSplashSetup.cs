@@ -39,7 +39,8 @@ namespace CayOcagi.EditorTools
             PlayerSettings.SplashScreen.backgroundPortrait = bg;
             PlayerSettings.SplashScreen.overlayOpacity = 0f;
             PlayerSettings.SplashScreen.blurBackgroundImage = false;
-            PlayerSettings.SplashScreen.logos = new[] { PlayerSettings.SplashScreenLogo.Create(2f, logo) };
+            // amblem zemine gomulu: ayrica logo eklemek ikinci (ust uste) amblem gosteriyordu
+            PlayerSettings.SplashScreen.logos = new PlayerSettings.SplashScreenLogo[0];
         }
     }
 }

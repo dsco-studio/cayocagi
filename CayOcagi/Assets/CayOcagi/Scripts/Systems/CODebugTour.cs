@@ -92,7 +92,9 @@ namespace CayOcagi
                 Step("oyun_buyuk", () => app.PlayLevel(480)),
                 Step("hamle_bitti", () => COOutOfMoves.Show()),
                 Step("onay", () => COConfirm.Show(COLoc2.T("shop.title"), COLoc2.T("strainer.body"), "strainer", 200, () => { }, () => { })),
+                Step("ogretici", () => { COSave.tutorialDone &= ~1; app.PlayLevel(1); }),
             };
+            int oldTut = COSave.tutorialDone;
             count = 0; seen.Clear();
             foreach (var lang in COLoc.Langs)
             {
@@ -122,6 +124,7 @@ namespace CayOcagi
                 yield return new WaitForSecondsRealtime(0.8f);
             }
             COSave.lang = oldLang;
+            COSave.tutorialDone = oldTut;
             COSave.Save();
             app.OnLanguageChanged();
             Debug.Log("TASMA_BITTI|" + count);

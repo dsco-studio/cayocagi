@@ -41,16 +41,29 @@ namespace CayOcagi
 
         void Build()
         {
-            // konusma balonu
-            var bg = COUI.Card(root, "Balon", new Vector2(900, 170), COColors.A(COColors.Cream, 0.98f), 0.25f);
-            bubble = (RectTransform)bg.transform.parent;
-            COUI.Place(bubble, new Vector2(0.5f, 1), new Vector2(0, -330), new Vector2(900, 170));
+            // konusma balonu: solda Usta madalyonu, sagda ceviz cerceveli parsomen balon + Ustaya bakan kuyruk
+            bubble = COUI.Rect(root, "Balon");
+            COUI.Place(bubble, new Vector2(0.5f, 1), new Vector2(0, -336), new Vector2(960, 200));
+            var bsh = COUI.Img(bubble, "Golge", COArt.Shadow, new Color(0.08f, 0.03f, 0.01f, 0.45f));
+            COUI.Place(bsh.rectTransform, new Vector2(1, 0.5f), new Vector2(-350, -10), new Vector2(760, 230));
+            var bg = COUI.Img(bubble, "Zemin", COArt.Panel, Color.white);
+            bg.pixelsPerUnitMultiplier = 1.8f;
+            COUI.Place(bg.rectTransform, new Vector2(1, 0.5f), new Vector2(-350, 0), new Vector2(700, 190));
+            // kuyruk: zemin renginde dondurulmus kare, cercevenin solundan Ustaya dogru
+            var tail = COUI.Img(bubble, "Kuyruk", COArt.Px, new Color(0.45f, 0.24f, 0.13f, 1f));
+            COUI.Place(tail.rectTransform, new Vector2(1, 0.5f), new Vector2(-700, -8), new Vector2(44, 44));
+            tail.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
+            tail.transform.SetSiblingIndex(bg.transform.GetSiblingIndex());
+            var tailIn = COUI.Img(bubble, "KuyrukIc", COArt.Px, new Color(0.95f, 0.84f, 0.68f, 1f));
+            COUI.Place(tailIn.rectTransform, new Vector2(1, 0.5f), new Vector2(-694, -8), new Vector2(30, 30));
+            tailIn.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
             bubbleText = COUI.Txt(bg.transform, "", 38, COColors.Ink, true);
-            COUI.Stretch(bubbleText.rectTransform, 200, 10, 40, 10);
-            bubbleText.resizeTextForBestFit = true; bubbleText.resizeTextMinSize = 26; bubbleText.resizeTextMaxSize = 38;
+            COUI.Stretch(bubbleText.rectTransform, 40, 24, 36, 24);
+            bubbleText.resizeTextForBestFit = true; bubbleText.resizeTextMinSize = 24; bubbleText.resizeTextMaxSize = 38;
+            bubbleText.lineSpacing = 0.95f;
             // v1.2: Caycı Usta anlatir
-            usta = COUsta.Portrait(bubble, COUsta.Mood.Talk, 190);
-            COUI.Place(usta, new Vector2(0, 0.5f), new Vector2(96, 14), new Vector2(190, 190));
+            usta = COUsta.Portrait(bubble, COUsta.Mood.Talk, 200);
+            COUI.Place(usta, new Vector2(0, 0.5f), new Vector2(112, 0), new Vector2(200, 200));
             bubbleGroup = COUI.Group(bubble.gameObject);
             bubbleGroup.blocksRaycasts = false;
             bubbleGroup.alpha = 0;

@@ -160,7 +160,7 @@ namespace CayOcagi
             BuildBase(new Vector2(900, 1560), true);
             var badge = COUI.Img(cardBg.transform, "Rozet", COArt.Circle, COColors.Night);
             COUI.Place(badge.rectTransform, new Vector2(0.5f, 1), new Vector2(0, 10), new Vector2(240, 240));
-            COUI.Stretch(COUI.Img(badge.transform, "Halka", COArt.Ring, COColors.Gold).rectTransform);
+            COUI.GoldRing(badge.transform);
             var bi = COUI.Icon(badge.transform, "trophy", new Vector2(120, 120), COColors.Gold);
             bi.rectTransform.anchoredPosition = new Vector2(0, 4);
             StartCoroutine(COAnim.Pop(badge.transform, 0.5f, 0.3f));
@@ -180,54 +180,62 @@ namespace CayOcagi
             var sr = view.gameObject.AddComponent<ScrollRect>();
             sr.content = content; sr.viewport = vrt; sr.horizontal = false; sr.scrollSensitivity = 30;
 
-            const float rowH = 150;
-            float y = -10;
-            // kazanilanlar once
+            // 3 sutunlu madalya izgarasi: kazanilan = parlak altin madalyon, kilitli = tas madalyon + ilerleme
+            const int cols = 3;
+            const float tw = 264, th = 372, gx = 276, gy = 386;
             var list = new List<COAchievements.Ach>(COAchievements.All);
             list.Sort((a, b) => (COAchievements.Has(b.id) ? 1 : 0).CompareTo(COAchievements.Has(a.id) ? 1 : 0));
-            foreach (var a in list)
+            for (int i = 0; i < list.Count; i++)
             {
+                var a = list[i];
                 bool has = COAchievements.Has(a.id);
-                var row = COUI.Img(content, a.id, COArt.CardBg, has ? new Color(1f, 0.95f, 0.82f) : new Color(0.93f, 0.89f, 0.82f));
-                COUI.Place(row.rectTransform, new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(820, rowH - 14), new Vector2(0.5f, 1));
-                var rb = COUI.Img(row.transform, "Cerceve", COArt.CardBorder, COColors.A(has ? COColors.Gold : COColors.InkSoft, has ? 0.95f : 0.3f));
-                COUI.Stretch(rb.rectTransform);
-                // madalya: odule gore bronz / gumus / altin
-                Color tier = a.reward >= 80 ? COColors.Gold : a.reward >= 60 ? new Color(0.78f, 0.80f, 0.84f) : new Color(0.80f, 0.52f, 0.28f);
-                var circ = COUI.Img(row.transform, "Ikon", COArt.Circle, has ? COColors.Night : COColors.A(COColors.InkSoft, 0.35f));
-                COUI.Place(circ.rectTransform, new Vector2(0, 0.5f), new Vector2(76, 0), new Vector2(108, 108));
-                var ring = COUI.Img(circ.transform, "Halka", COArt.Ring, has ? tier : COColors.A(COColors.Cream, 0.6f));
-                COUI.Stretch(ring.rectTransform, -3, -3, -3, -3);
-                var ic = COUI.Icon(circ.transform, a.icon, new Vector2(62, 62), has ? COColors.Gold : COColors.A(COColors.Cream, 0.4f));
-                ic.rectTransform.anchoredPosition = new Vector2(0, 2);
-                var t = COUI.Fit(COUI.Txt(row.transform, a.Title, 36, COColors.Ink, true, TextAnchor.MiddleLeft), 26);
-                COUI.Place(t.rectTransform, new Vector2(0, 0.5f), new Vector2(146, 22), new Vector2(470, 50), new Vector2(0, 0.5f));
-                var d = COUI.Fit(COUI.Txt(row.transform, a.Desc, 28, COColors.InkSoft, false, TextAnchor.MiddleLeft), 20);
-                COUI.Place(d.rectTransform, new Vector2(0, 0.5f), new Vector2(146, -22), new Vector2(470, 44), new Vector2(0, 0.5f));
+                int r = i / cols, c = i % cols;
+                var tile = COUI.Img(content, a.id, COArt.CardBg, has ? new Color(1f, 0.94f, 0.78f) : new Color(1f, 0.97f, 0.91f));
+                COUI.Place(tile.rectTransform, new Vector2(0.5f, 1), new Vector2((c - 1) * gx, -8 - r * gy), new Vector2(tw, th), new Vector2(0.5f, 1));
+                var tb = COUI.Img(tile.transform, "Cerceve", COArt.CardBorder, has ? COColors.Gold : COColors.A(COColors.GoldDark, 0.4f));
+                COUI.Stretch(tb.rectTransform);
+                // madalyon
+                var med = COUI.Img(tile.transform, "Madalyon", COArt.Node(has ? "gold" : "locked"), Color.white);
+                med.preserveAspect = true;
+                COUI.Place(med.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -92), new Vector2(170, 170));
+                var inner = COUI.Img(med.transform, "Ic", COArt.Circle, has ? COColors.Night : COColors.A(COColors.Ink, 0.55f));
+                COUI.Place(inner.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, has ? 0 : 6), new Vector2(76, 76));
+                var ic = COUI.Icon(inner.transform, a.icon, new Vector2(50, 50), has ? COColors.Gold : COColors.A(COColors.Cream, 0.75f));
+                ic.rectTransform.anchoredPosition = new Vector2(0, 1);
+                if (has) med.gameObject.AddComponent<COBob>();
+                var t = COUI.Txt(tile.transform, a.Title, 30, COColors.Ink, true);
+                COUI.Place(t.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -206), new Vector2(tw - 24, 40), new Vector2(0.5f, 1));
+                COUI.Fit(t, 18);
+                var d = COUI.Txt(tile.transform, a.Desc, 23, COColors.InkSoft, false);
+                COUI.Place(d.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -248), new Vector2(tw - 26, 56), new Vector2(0.5f, 1));
+                d.resizeTextForBestFit = true; d.resizeTextMinSize = 16; d.resizeTextMaxSize = 23; d.lineSpacing = 0.9f;
+                // alt: kazanildi seridi ya da ilerleme cubugu + odul
                 if (has)
                 {
-                    var ck = COUI.Img(row.transform, "Tamam", COArt.Circle, COColors.Green);
-                    COUI.Place(ck.rectTransform, new Vector2(1, 0.5f), new Vector2(-70, 0), new Vector2(74, 74));
-                    var ci = COUI.Icon(ck.transform, "check", new Vector2(44, 44), COColors.Cream);
-                    ci.rectTransform.anchoredPosition = Vector2.zero;
+                    var ok = COUI.Img(tile.transform, "Tamam", COArt.Pill, COColors.Green);
+                    COUI.Place(ok.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 40), new Vector2(tw - 50, 50));
+                    var ck = COUI.Icon(ok.transform, "check", new Vector2(34, 34), COColors.Cream);
+                    var ot = COUI.Txt(ok.transform, "+" + a.reward, 28, COColors.Cream, true);
+                    COUI.CenterRow(ck, ot, 6);
                 }
                 else
                 {
-                    // ilerleme cubugu + odul
-                    var bar = COUI.Img(row.transform, "Cubuk", COArt.Pill, COColors.A(COColors.Ink, 0.12f));
-                    COUI.Place(bar.rectTransform, new Vector2(1, 0.5f), new Vector2(-104, -26), new Vector2(150, 22));
-                    var fill = COUI.Img(bar.transform, "Dolu", COArt.Pill, COColors.Tea);
                     float p = Mathf.Clamp01(a.progress());
-                    fill.rectTransform.anchorMin = Vector2.zero; fill.rectTransform.anchorMax = new Vector2(Mathf.Max(0.12f, p), 1);
-                    fill.rectTransform.offsetMin = fill.rectTransform.offsetMax = Vector2.zero;
+                    var bar = COUI.Img(tile.transform, "Cubuk", COArt.Pill, COColors.A(COColors.Ink, 0.14f));
+                    COUI.Place(bar.rectTransform, new Vector2(0.5f, 0), new Vector2(-34, 40), new Vector2(150, 34));
+                    var fill = COUI.Img(bar.transform, "Dolu", COArt.Pill, COColors.Tea);
+                    fill.rectTransform.anchorMin = Vector2.zero; fill.rectTransform.anchorMax = new Vector2(Mathf.Max(0.18f, p), 1);
+                    fill.rectTransform.offsetMin = new Vector2(3, 3); fill.rectTransform.offsetMax = new Vector2(-3, -3);
                     fill.enabled = p > 0.001f;
-                    var sg = COUI.Icon(row.transform, "sugar", new Vector2(44, 44), Color.white);
-                    COUI.Place(sg.rectTransform, new Vector2(1, 0.5f), new Vector2(-148, 18), new Vector2(44, 44));
-                    var rw = COUI.Txt(row.transform, "+" + a.reward, 30, COColors.Ink, true, TextAnchor.MiddleLeft);
-                    COUI.Place(rw.rectTransform, new Vector2(1, 0.5f), new Vector2(-80, 18), new Vector2(90, 44));
+                    var pt = COUI.Txt(bar.transform, Mathf.FloorToInt(p * 100) + "%", 22, COColors.Ink, true);
+                    COUI.Stretch(pt.rectTransform, 0, 1, 0, 0);
+                    var rwp = COUI.Img(tile.transform, "Odul", COArt.Pill, COColors.A(COColors.Gold, 0.35f));
+                    COUI.Place(rwp.rectTransform, new Vector2(0.5f, 0), new Vector2(82, 40), new Vector2(82, 40));
+                    var rw = COUI.Txt(rwp.transform, "+" + a.reward, 22, COColors.Ink, true);
+                    COUI.Stretch(rw.rectTransform, 0, 1, 0, 0);
                 }
-                y -= rowH;
             }
+            float y = -(((list.Count + cols - 1) / cols) * gy + 20);
             content.sizeDelta = new Vector2(0, -y + 10);
         }
     }

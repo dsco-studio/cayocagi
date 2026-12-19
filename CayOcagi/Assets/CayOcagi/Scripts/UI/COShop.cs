@@ -158,9 +158,25 @@ namespace CayOcagi
     // v2.0: 30 gunluk hediye takvimi. Gunde bir kez; 7., 14., 21. ve 30. gun buyuk hediye.
     public class COGift : COModal
     {
-        public static readonly int[] Rewards = { 50, 50, 50, 50, 50, 50, 150, 60, 60, 60, 60, 60, 60, 200, 70, 70, 70, 70, 70, 70, 250, 80, 80, 80, 80, 80, 80, 80, 80, 400 };
+        // 30 gunluk takvim: seker ve guclendiriciler karisik; 7., 14., 21. ve 30. gun buyuk sandik
+        // (seker + her guclendiriciden 1). tur: s=seker u=geri al h=ipucu f=suzgec g=+1 bardak m=+3 hamle e=bos bardak
+        struct Day { public char k; public int n; public Day(char k, int n) { this.k = k; this.n = n; } }
+        static readonly Day[] Days =
+        {
+            new Day('s', 50), new Day('u', 1), new Day('s', 60), new Day('h', 1), new Day('s', 70), new Day('f', 1), new Day('s', 150),
+            new Day('s', 60), new Day('m', 1), new Day('s', 70), new Day('u', 2), new Day('s', 80), new Day('h', 2), new Day('s', 200),
+            new Day('s', 70), new Day('e', 1), new Day('s', 80), new Day('f', 1), new Day('s', 90), new Day('m', 1), new Day('s', 250),
+            new Day('s', 80), new Day('u', 2), new Day('s', 90), new Day('h', 2), new Day('s', 100), new Day('g', 1), new Day('s', 100),
+            new Day('f', 2), new Day('s', 400),
+        };
+        public static int Count => Days.Length;
         public static bool Ready => COSave.giftLast != COSave.Today;
         static bool Big(int d) => d == 6 || d == 13 || d == 20 || d == 29;
+
+        static string IconOf(char k) => k == 'u' ? "undo" : k == 'h' ? "hint" : k == 'f' ? "strainer" : k == 'g' ? "addglass" : k == 'm' ? "moves" : k == 'e' ? "teapot" : "sugar";
+        static string NameOf(char k) => k == 'u' ? COLoc2.T("b.undo") : k == 'h' ? COLoc2.T("b.hint") : k == 'f' ? COLoc2.T("b.strainer")
+                                       : k == 'g' ? COLoc2.T("b.glass") : k == 'm' ? COLoc2.T("b.moves3") : k == 'e' ? COLoc2.T("b.startglass.s") : "";
+        static string Label(Day x) => x.k == 's' ? x.n.ToString() : "×" + x.n;
 
         public static void Show()
         {
@@ -170,7 +186,7 @@ namespace CayOcagi
 
         void Build()
         {
-            BuildBase(new Vector2(940, 1500), true);
+            BuildBase(new Vector2(940, 1520), true);
             var close = COUI.RoundButton(cardBg.transform, "Kapat", "close", 92, COColors.CreamDark, COColors.Ink, () => Close());
             COUI.Place((RectTransform)close.transform, new Vector2(1, 1), new Vector2(-70, -70), new Vector2(92, 92));
             var gi = COUI.Icon(cardBg.transform, "gift", new Vector2(150, 150), Color.white);
@@ -180,48 +196,80 @@ namespace CayOcagi
 
             int today = COSave.giftDay;
             bool ready = Ready;
-            const int cols = 6; const float cw = 140, ch = 150;
-            for (int d = 0; d < Rewards.Length; d++)
+            const int cols = 6; const float cw = 138, ch = 158;
+            for (int d = 0; d < Days.Length; d++)
             {
                 int r = d / cols, c = d % cols;
-                bool done = d < today, isToday = d == today;
-                Color bg = done ? COColors.A(COColors.Green, 0.85f) : isToday && ready ? COColors.Gold : COColors.A(COColors.CreamDark, Big(d) ? 1f : 0.8f);
-                var cell = COUI.Img(cardBg.transform, "Gun" + d, COArt.Round, bg);
-                COUI.Place(cell.rectTransform, new Vector2(0.5f, 1), new Vector2((c - (cols - 1) * 0.5f) * cw, -350 - r * ch), new Vector2(cw - 12, ch - 12), new Vector2(0.5f, 1));
-                var dl = COUI.Txt(cell.transform, (d + 1).ToString(), 24, done ? COColors.Cream : COColors.InkSoft, true);
-                COUI.Place(dl.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -6), new Vector2(100, 34), new Vector2(0.5f, 1));
-                var ic = COUI.Icon(cell.transform, done ? "check" : Big(d) ? "gift" : "sugar", new Vector2(Big(d) ? 70 : 56, Big(d) ? 70 : 56), Color.white);
-                COUI.Place(ic.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -6), new Vector2(70, 70));
-                var am = COUI.Txt(cell.transform, Rewards[d].ToString(), 24, done ? COColors.Cream : COColors.Ink, true);
-                COUI.Place(am.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 6), new Vector2(120, 32), new Vector2(0.5f, 0));
+                bool done = d < today, isToday = d == today, big = Big(d);
+                var x = Days[d];
+                Color bg = big ? new Color(0.96f, 0.86f, 0.70f) : x.k == 's' ? new Color(1f, 0.97f, 0.90f) : new Color(0.90f, 0.95f, 0.88f);
+                var cell = COUI.Img(cardBg.transform, "Gun" + d, COArt.CardBg, bg);
+                COUI.Place(cell.rectTransform, new Vector2(0.5f, 1), new Vector2((c - (cols - 1) * 0.5f) * cw, -330 - r * ch), new Vector2(cw - 10, ch - 12), new Vector2(0.5f, 1));
+                var brd = COUI.Img(cell.transform, "Cerceve", COArt.CardBorder,
+                    isToday && ready ? COColors.Gold : big ? COColors.A(COColors.TeaDark, 0.8f) : COColors.A(COColors.GoldDark, 0.45f));
+                COUI.Stretch(brd.rectTransform, isToday && ready ? -4 : 0, isToday && ready ? -4 : 0, isToday && ready ? -4 : 0, isToday && ready ? -4 : 0);
+                // gun seridi
+                var rib = COUI.Img(cell.transform, "Gun", COArt.Pill, big ? COColors.TeaDark : isToday && ready ? COColors.Green : COColors.A(COColors.InkSoft, 0.75f));
+                COUI.Place(rib.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -6), new Vector2(76, 32), new Vector2(0.5f, 1));
+                var dl = COUI.Txt(rib.transform, (d + 1).ToString(), 22, COColors.Cream, true);
+                COUI.Stretch(dl.rectTransform, 0, 1, 0, 0);
+                var ic = COUI.Icon(cell.transform, big ? "gift" : IconOf(x.k), new Vector2(big ? 74 : 60, big ? 74 : 60), Color.white);
+                COUI.Place(ic.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -2), new Vector2(big ? 74 : 60, big ? 74 : 60));
+                var am = COUI.Txt(cell.transform, Label(x), 26, COColors.Ink, true);
+                COUI.Place(am.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 6), new Vector2(124, 32), new Vector2(0.5f, 0));
+                if (done)
+                {
+                    // alinmis: soluk + yesil onay
+                    var veil = COUI.Img(cell.transform, "Ortu", COArt.CardBg, new Color(0.25f, 0.18f, 0.10f, 0.45f));
+                    COUI.Stretch(veil.rectTransform);
+                    var ok = COUI.Img(cell.transform, "Onay", COArt.Circle, COColors.Green);
+                    COUI.Place(ok.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -2), new Vector2(64, 64));
+                    COUI.Stretch(COUI.Img(ok.transform, "H", COArt.Ring, COColors.Cream).rectTransform);
+                    var ck = COUI.Icon(ok.transform, "check", new Vector2(40, 40), COColors.Cream);
+                    ck.rectTransform.anchoredPosition = Vector2.zero;
+                }
                 if (isToday && ready) cell.gameObject.AddComponent<COMapPulse>();
             }
 
             if (ready)
             {
-                int amount = Rewards[Mathf.Clamp(today, 0, Rewards.Length - 1)];
-                MainButton(COLoc2.F("gift.claim", amount), COColors.Green, COColors.Cream, 230, 600, () => Claim(1));
+                var t = Days[Mathf.Clamp(today, 0, Days.Length - 1)];
+                MainButton(ClaimText(t, 1), COColors.Green, COColors.Cream, 230, 640, () => Claim(1));
                 if (COAds.RewardedReady)
                 {
-                    var ad = MainButton("", COColors.Gold, COColors.Ink, 90, 600, () =>
+                    var ad = MainButton("", COColors.Gold, COColors.Ink, 90, 640, () =>
                         COAds.ShowRewarded(ok => { if (ok) Claim(2); }));
-                    COConfirm.AdLabel(ad.transform.Find("Yuz"), COLoc2.F("gift.double", amount * 2));
+                    COConfirm.AdLabel(ad.transform.Find("Yuz"), COLoc2.F("gift.double2", ClaimShort(t, 2)));
                 }
             }
-            else Body(COLoc2.T("gift.tomorrow"), -1240, 60, 32).alignment = TextAnchor.MiddleCenter;
+            else Body(COLoc2.T("gift.tomorrow"), -1180, 60, 32).alignment = TextAnchor.MiddleCenter;
         }
+
+        static string ClaimShort(Day t, int mult) => t.k == 's' ? COLoc2.F("gift.sugar", t.n * mult) : "+" + (t.n * mult) + " " + NameOf(t.k);
+        static string ClaimText(Day t, int mult) => COLoc2.F("gift.take", ClaimShort(t, mult));
 
         void Claim(int mult)
         {
             if (!Ready) return;
-            int d = Mathf.Clamp(COSave.giftDay, 0, Rewards.Length - 1);
-            COSave.coins += Rewards[d] * mult;
-            if (Big(d)) { COSave.bUndo++; COSave.bHint++; COSave.bGlass++; }
-            COSave.giftDay = (COSave.giftDay + 1) % Rewards.Length;
+            int d = Mathf.Clamp(COSave.giftDay, 0, Days.Length - 1);
+            var t = Days[d];
+            int n = t.n * mult;
+            switch (t.k)
+            {
+                case 'u': COSave.bUndo += n; break;
+                case 'h': COSave.bHint += n; break;
+                case 'f': COSave.bStrainer += n; break;
+                case 'g': COSave.bGlass += n; break;
+                case 'm': COSave.bMoves3 += n; break;
+                case 'e': COSave.bStartGlass += n; break;
+                default: COSave.coins += n; break;
+            }
+            if (Big(d)) { COSave.bUndo++; COSave.bHint++; COSave.bGlass++; COSave.bStrainer++; }
+            COSave.giftDay = (COSave.giftDay + 1) % Days.Length;
             COSave.giftLast = COSave.Today;
             COSave.Save();
             COAudio.Play("sfx_coin", 0.9f);
-            COToast.Show(COLoc2.F("gift.got", Rewards[d] * mult), 1.8f);
+            COToast.Show(ClaimShort(t, mult) + (Big(d) ? "  ·  " + COLoc2.T("gift.chest") : ""), 2.2f);
             COApp.I.RefreshHome();
             Close();
         }
