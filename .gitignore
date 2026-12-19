@@ -26,3 +26,4 @@ ios-ci/
 # Eski geçici paketler
 _b_*.tgz
 *.tgz
+magaza/v2/out/

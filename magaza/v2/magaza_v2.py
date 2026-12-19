@@ -12,9 +12,9 @@ CREAM = (255, 246, 226); GOLD1 = (255, 214, 120); GOLD2 = (222, 150, 40); INK = 
 # (ekran, zemin, usta, egim, usta tarafi)
 SCENES = [
     ("ana_sayfa", "map_1", "usta_cheer", -4, "R"),
-    ("oyun_zor", "map_2", "usta_talk", 4, "L"),
+    ("magaza_oyun1", "map_2", "usta_talk", 4, "L"),
     ("bolum_haritasi", "map_3", "usta_smile", -4, "R"),
-    ("oyun_kapak", "map_4", "usta_think", 4, "L"),
+    ("magaza_oyun2", "map_4", "usta_think", 4, "L"),
     ("kazandin", "map_5", "usta_proud", -4, "R"),
     ("koleksiyon", "map_6", "usta_wink", 4, "L"),
     ("hediye", "map_7", "usta_cheer", -4, "R"),
@@ -157,7 +157,7 @@ def compose(lang, idx, W, H):
     # usta (her karede degil: 1, 3, 5, 7)
     if idx % 2 == 1: return can.convert("RGB")
     u = Image.open(ART + usta + ".png").convert("RGBA")
-    uw = round(W * 0.46); u = u.resize((uw, round(u.height * uw / u.width)), Image.LANCZOS)
+    uw = round(W * (0.46 if H / W > 2 else 0.36)); u = u.resize((uw, round(u.height * uw / u.width)), Image.LANCZOS)
     if side == "L": u = u.transpose(Image.FLIP_LEFT_RIGHT)
     us, upad = shadowed(u, round(W * 0.012), (0, round(W * 0.01)), 0.5)
     ux = (W - uw - round(W * 0.02)) if side == "R" else round(W * 0.02)
