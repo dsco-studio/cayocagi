@@ -1,0 +1,538 @@
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+
+    "memorysetup-bucket-allocator-granularity=16"
+
+    "memorysetup-bucket-allocator-bucket-count=8"
+
+    "memorysetup-bucket-allocator-block-size=4194304"
+
+    "memorysetup-bucket-allocator-block-count=1"
+
+    "memorysetup-main-allocator-block-size=16777216"
+
+    "memorysetup-thread-allocator-block-size=16777216"
+
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+
+    "memorysetup-cache-allocator-block-size=4194304"
+
+    "memorysetup-typetree-allocator-block-size=2097152"
+
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+
+    "memorysetup-profiler-bucket-allocator-block-size=4194304"
+
+    "memorysetup-profiler-bucket-allocator-block-count=1"
+
+    "memorysetup-profiler-allocator-block-size=16777216"
+
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+
+    "memorysetup-temp-allocator-size-main=4194304"
+
+    "memorysetup-job-temp-allocator-block-size=2097152"
+
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+
+    "memorysetup-temp-allocator-size-background-worker=32768"
+
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+
+CodeReloadManager initialized
+
+Input System module state changed to: Initialized.
+
+[Physics::Module] Initialized fallback backend.
+
+[Physics::Module] Id: 0xdecafbad
+
+Loading player data from data.unity3d
+
+Initialize engine version: 6000.6.12f1 (ab2f669eaf9f)
+
+[EntityIdStore] init: page-table path, blockCount=262144, entitiesPerBlock=1024, top-level=2097152 bytes, sizeof(Block)=16512 (lazily allocated per committed block)
+
+[Subsystems] Discovering subsystems at path UnitySubsystems
+
+Creating WebGL 2.0 context.
+Renderer: WebKit WebGL
+
+Vendor:   WebKit
+
+Version:  OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))
+
+GLES:     3
+
+ EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic NV_shader_noperspective_interpolation OES_texture_float_linear WEBGL_clip_cull_distance WEBGL_compressed_texture_astc WEBGL_compressed_texture_etc WEBGL_compressed_texture_etc1 WEBGL_compressed_texture_s3tc WEBGL_compressed_texture_s3tc_srgb WEBGL_debug_renderer_info WEBGL_debug_shaders WEBGL_lose_context WEBGL_multi_draw WEBGL_polygon_mode GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_conservative_depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_NV_shader_noperspective_interpolation GL_OES_texture_float_linear GL_WEBGL_clip_cull_distance GL_WEBGL_co
+
+mpressed_texture_astc GL_WEBGL_compressed_texture_etc GL_WEBGL_compressed_texture_etc1 GL_WEBGL_compressed_texture_s3tc GL_WEBGL_compressed_texture_s3tc_srgb GL_WEBGL_debug_renderer_info GL_WEBGL_debug_shaders GL_WEBGL_lose_context GL_WEBGL_multi_draw GL_WEBGL_polygon_mode
+
+OPENGL LOG: Creating OpenGL ES 3.0 graphics device ; Context level  <OpenGL ES 3.0> ; Context handle 1
+
+[Physics::Module] Selected backend (deferred post-plugins).
+
+[Physics::Module] Name: PhysX
+
+[Physics::Module] Id: 0xf2b8ea05
+
+[Physics::Module] SDK Version: 4.1.2
+
+[Physics::Module] Integration Version: 1.0.0
+
+[Physics::Module] Threading Mode: Single-Threaded
+
+Input System initialize...
+
+UnloadTime: 1.699999 ms
+
+Manual synchronization of Unity Application.persistentDataPath via JS_FileSystem_Sync() is deprecated and will be later removed in a future Unity version. The persistent data directory will be automatically synchronized instead on file modification. Pass config.autoSyncPersistentDataPath = true; to configuration in createUnityInstance() to opt in to the new behavior.
+getFrequency() is not supported for compressed sound.
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+EKRAN_CEK|tr_ana_sayfa
+
+Audio context resumed after 6.804 seconds.
+EKRAN_CEK|tr_yolculuk
+
+Trying to get length of sound which is not loaded yet.
+Trying to get metadata of sound which is not loaded.
+EKRAN_CEK|tr_durak_karti
+
+EKRAN_CEK|tr_bolum_haritasi
+
+EKRAN_CEK|tr_carsi
+
+EKRAN_CEK|tr_hediye
+
+EKRAN_CEK|tr_ayarlar
+
+EKRAN_CEK|tr_istatistik
+
+EKRAN_CEK|tr_rozetler
+
+EKRAN_CEK|tr_koleksiyon
+
+EKRAN_CEK|tr_cay_kitabi
+
+Trying to get length of sound which is not loaded yet.
+Trying to get metadata of sound which is not loaded.
+EKRAN_CEK|tr_cay_karti
+
+EKRAN_CEK|tr_nasil_oynanir
+
+EKRAN_CEK|tr_tanitim0
+
+EKRAN_CEK|tr_tanitim1
+
+EKRAN_CEK|tr_tanitim2
+
+EKRAN_CEK|tr_tanitim3
+
+EKRAN_CEK|tr_tanitim4
+
+EKRAN_CEK|tr_tanitim5
+
+EKRAN_CEK|tr_gunun_cayi
+
+EKRAN_CEK|tr_gunun_cayi_kazan
+
+Trying to get length of sound which is not loaded yet.
+Trying to get metadata of sound which is not loaded.
+Trying to get length of sound which is not loaded yet.
+Trying to get metadata of sound which is not loaded.
+EKRAN_CEK|tr_kazandin
+
+EKRAN_CEK|tr_kutlama
+
+EKRAN_CEK|tr_oyun
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|tr_oyun_zor
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|tr_oyun_cokzor
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|tr_oyun_bugu
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|tr_oyun_seker
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|tr_oyun_kapak
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|tr_oyun_demleme
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|tr_oyun_buyuk
+
+Trying to get length of sound which is not loaded yet.
+Trying to get metadata of sound which is not loaded.
+EKRAN_CEK|tr_hamle_bitti
+
+EKRAN_CEK|tr_onay
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|tr_ogretici
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|tr_magaza_oyun1
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|tr_magaza_oyun2
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|tr_magaza_oyun3
+
+EKRAN_CEK|en_ana_sayfa
+
+EKRAN_CEK|en_yolculuk
+
+EKRAN_CEK|en_durak_karti
+
+EKRAN_CEK|en_bolum_haritasi
+
+EKRAN_CEK|en_carsi
+
+EKRAN_CEK|en_hediye
+
+EKRAN_CEK|en_ayarlar
+
+EKRAN_CEK|en_istatistik
+
+EKRAN_CEK|en_rozetler
+
+EKRAN_CEK|en_koleksiyon
+
+EKRAN_CEK|en_cay_kitabi
+
+EKRAN_CEK|en_cay_karti
+
+EKRAN_CEK|en_nasil_oynanir
+
+EKRAN_CEK|en_tanitim0
+
+EKRAN_CEK|en_tanitim1
+
+EKRAN_CEK|en_tanitim2
+
+EKRAN_CEK|en_tanitim3
+
+EKRAN_CEK|en_tanitim4
+
+EKRAN_CEK|en_tanitim5
+
+EKRAN_CEK|en_gunun_cayi
+
+EKRAN_CEK|en_gunun_cayi_kazan
+
+EKRAN_CEK|en_kazandin
+
+EKRAN_CEK|en_kutlama
+
+EKRAN_CEK|en_oyun
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|en_oyun_zor
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|en_oyun_cokzor
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|en_oyun_bugu
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|en_oyun_seker
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|en_oyun_kapak
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|en_oyun_demleme
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|en_oyun_buyuk
+
+EKRAN_CEK|en_hamle_bitti
+
+EKRAN_CEK|en_onay
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|en_ogretici
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|en_magaza_oyun1
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|en_magaza_oyun2
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|en_magaza_oyun3
+
+EKRAN_CEK|de_ana_sayfa
+
+EKRAN_CEK|de_yolculuk
+
+EKRAN_CEK|de_durak_karti
+
+EKRAN_CEK|de_bolum_haritasi
+
+EKRAN_CEK|de_carsi
+
+EKRAN_CEK|de_hediye
+
+EKRAN_CEK|de_ayarlar
+
+EKRAN_CEK|de_istatistik
+
+EKRAN_CEK|de_rozetler
+
+EKRAN_CEK|de_koleksiyon
+
+EKRAN_CEK|de_cay_kitabi
+
+EKRAN_CEK|de_cay_karti
+
+EKRAN_CEK|de_nasil_oynanir
+
+EKRAN_CEK|de_tanitim0
+
+EKRAN_CEK|de_tanitim1
+
+EKRAN_CEK|de_tanitim2
+
+EKRAN_CEK|de_tanitim3
+
+EKRAN_CEK|de_tanitim4
+
+EKRAN_CEK|de_tanitim5
+
+EKRAN_CEK|de_gunun_cayi
+
+EKRAN_CEK|de_gunun_cayi_kazan
+
+EKRAN_CEK|de_kazandin
+
+EKRAN_CEK|de_kutlama
+
+EKRAN_CEK|de_oyun
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|de_oyun_zor
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|de_oyun_cokzor
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|de_oyun_bugu
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|de_oyun_seker
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|de_oyun_kapak
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|de_oyun_demleme
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|de_oyun_buyuk
+
+EKRAN_CEK|de_hamle_bitti
+
+EKRAN_CEK|de_onay
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|de_ogretici
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|de_magaza_oyun1
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|de_magaza_oyun2
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|de_magaza_oyun3
+
+EKRAN_CEK|az_ana_sayfa
+
+EKRAN_CEK|az_yolculuk
+
+EKRAN_CEK|az_durak_karti
+
+EKRAN_CEK|az_bolum_haritasi
+
+EKRAN_CEK|az_carsi
+
+EKRAN_CEK|az_hediye
+
+EKRAN_CEK|az_ayarlar
+
+EKRAN_CEK|az_istatistik
+
+EKRAN_CEK|az_rozetler
+
+EKRAN_CEK|az_koleksiyon
+
+EKRAN_CEK|az_cay_kitabi
+
+EKRAN_CEK|az_cay_karti
+
+EKRAN_CEK|az_nasil_oynanir
+
+EKRAN_CEK|az_tanitim0
+
+EKRAN_CEK|az_tanitim1
+
+EKRAN_CEK|az_tanitim2
+
+EKRAN_CEK|az_tanitim3
+
+EKRAN_CEK|az_tanitim4
+
+EKRAN_CEK|az_tanitim5
+
+EKRAN_CEK|az_gunun_cayi
+
+EKRAN_CEK|az_gunun_cayi_kazan
+
+EKRAN_CEK|az_kazandin
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|az_kutlama
+
+EKRAN_CEK|az_oyun
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|az_oyun_zor
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|az_oyun_cokzor
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|az_oyun_bugu
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|az_oyun_seker
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|az_oyun_kapak
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|az_oyun_demleme
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|az_oyun_buyuk
+
+EKRAN_CEK|az_hamle_bitti
+
+EKRAN_CEK|az_onay
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|az_ogretici
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|az_magaza_oyun1
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|az_magaza_oyun2
+
+Coroutine couldn't be started because the the game object 'AnaSayfa' is inactive!
+
+EKRAN_CEK|az_magaza_oyun3
+
+TASMA_BITTI|0
+
