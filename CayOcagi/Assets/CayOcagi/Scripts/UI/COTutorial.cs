@@ -88,6 +88,9 @@ namespace CayOcagi
 
             board.Poured += OnPoured;
             board.TapFilter = Allow;
+            // ogretici sirasinda bolum oncesi guclendiriciler gizlensin (balonla cakismasin)
+            var hud = FindAnyObjectByType<COHud>();
+            if (hud != null) hud.Refresh();
             StartCoroutine(Begin());
         }
 
