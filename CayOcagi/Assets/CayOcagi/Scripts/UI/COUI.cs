@@ -73,8 +73,15 @@ namespace CayOcagi
             var bg = Img(root, "Zemin", COArt.CardBg, c, true);
             Stretch(bg.rectTransform);
             // ince altin cerceve
-            var br = Img(bg.transform, "Cerceve", COArt.CardBorder, COColors.A(COColors.Gold, 0.55f));
+            var br = Img(bg.transform, "Cerceve", COArt.CardBorder, COColors.A(COColors.GoldDark, 0.85f));
             Stretch(br.rectTransform);
+            // ic ikinci ince cizgi: cerceveli, islenmis kart gorunumu
+            if (size.x >= 400 && size.y >= 300)
+            {
+                var br2 = Img(bg.transform, "IcCerceve", COArt.CardBorder, COColors.A(COColors.Gold, 0.45f));
+                Stretch(br2.rectTransform, 16, 16, 16, 16);
+                br2.rectTransform.localScale = Vector3.one;
+            }
             return bg;
         }
 

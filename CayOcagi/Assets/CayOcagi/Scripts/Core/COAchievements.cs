@@ -188,15 +188,21 @@ namespace CayOcagi
             foreach (var a in list)
             {
                 bool has = COAchievements.Has(a.id);
-                var row = COUI.Img(content, a.id, COArt.Round, has ? COColors.A(COColors.Gold, 0.20f) : COColors.A(COColors.CreamDark, 0.55f));
+                var row = COUI.Img(content, a.id, COArt.CardBg, has ? new Color(1f, 0.95f, 0.82f) : new Color(0.93f, 0.89f, 0.82f));
                 COUI.Place(row.rectTransform, new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(820, rowH - 14), new Vector2(0.5f, 1));
-                var circ = COUI.Img(row.transform, "Ikon", COArt.Circle, has ? COColors.Gold : COColors.A(COColors.InkSoft, 0.25f));
-                COUI.Place(circ.rectTransform, new Vector2(0, 0.5f), new Vector2(76, 0), new Vector2(100, 100));
-                var ic = COUI.Icon(circ.transform, a.icon, new Vector2(58, 58), has ? COColors.Night : COColors.Cream);
-                ic.rectTransform.anchoredPosition = Vector2.zero;
-                var t = COUI.Txt(row.transform, a.Title, 36, COColors.Ink, true, TextAnchor.MiddleLeft);
+                var rb = COUI.Img(row.transform, "Cerceve", COArt.CardBorder, COColors.A(has ? COColors.Gold : COColors.InkSoft, has ? 0.95f : 0.3f));
+                COUI.Stretch(rb.rectTransform);
+                // madalya: odule gore bronz / gumus / altin
+                Color tier = a.reward >= 80 ? COColors.Gold : a.reward >= 60 ? new Color(0.78f, 0.80f, 0.84f) : new Color(0.80f, 0.52f, 0.28f);
+                var circ = COUI.Img(row.transform, "Ikon", COArt.Circle, has ? COColors.Night : COColors.A(COColors.InkSoft, 0.35f));
+                COUI.Place(circ.rectTransform, new Vector2(0, 0.5f), new Vector2(76, 0), new Vector2(108, 108));
+                var ring = COUI.Img(circ.transform, "Halka", COArt.Ring, has ? tier : COColors.A(COColors.Cream, 0.6f));
+                COUI.Stretch(ring.rectTransform, -3, -3, -3, -3);
+                var ic = COUI.Icon(circ.transform, a.icon, new Vector2(62, 62), has ? COColors.Gold : COColors.A(COColors.Cream, 0.4f));
+                ic.rectTransform.anchoredPosition = new Vector2(0, 2);
+                var t = COUI.Fit(COUI.Txt(row.transform, a.Title, 36, COColors.Ink, true, TextAnchor.MiddleLeft), 26);
                 COUI.Place(t.rectTransform, new Vector2(0, 0.5f), new Vector2(146, 22), new Vector2(470, 50), new Vector2(0, 0.5f));
-                var d = COUI.Txt(row.transform, a.Desc, 28, COColors.InkSoft, false, TextAnchor.MiddleLeft);
+                var d = COUI.Fit(COUI.Txt(row.transform, a.Desc, 28, COColors.InkSoft, false, TextAnchor.MiddleLeft), 20);
                 COUI.Place(d.rectTransform, new Vector2(0, 0.5f), new Vector2(146, -22), new Vector2(470, 44), new Vector2(0, 0.5f));
                 if (has)
                 {

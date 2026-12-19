@@ -71,11 +71,14 @@ namespace CayOcagi
             divider = COUI.Img(inner, "Susleme", COArt.Get("home_divider"), Color.white);
             divider.preserveAspect = true;
             COUI.Place(divider.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -540), new Vector2(560, 40));
-            sub = COUI.Txt(inner, "", 34, new Color(0.97f, 0.91f, 0.78f, 0.92f), true);
+            // alt baslik: manzara uzerinde okunur kalsin diye koyu yari saydam serit
+            var subBg = COUI.Img(inner, "AltBaslikZemin", COArt.Pill, new Color(0.16f, 0.08f, 0.03f, 0.62f));
+            COUI.Place(subBg.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -598), new Vector2(520, 62));
+            sub = COUI.Txt(inner, "", 34, new Color(1f, 0.93f, 0.76f, 1f), true);
             COUI.Place(sub.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -600), new Vector2(900, 50));
-            var sh = sub.gameObject.AddComponent<Shadow>();
-            sh.effectColor = new Color(0, 0, 0, 0.5f);
-            sh.effectDistance = new Vector2(0, -3);
+            var sh = sub.gameObject.AddComponent<Outline>();
+            sh.effectColor = new Color(0.12f, 0.05f, 0.01f, 0.8f);
+            sh.effectDistance = new Vector2(2, -2);
 
             // oyna
             var play = COUI.Btn(inner, "Oyna", new Vector2(560, 180), COColors.Green, () => COApp.I.Play());
@@ -142,12 +145,12 @@ namespace CayOcagi
 
             // v2.0: hediye takvimi (sol) ve carsi (sag), alt dugmelerin ustunde
             var gift = COUI.RoundButton(inner, "Hediye", "gift", 130, COColors.Cream, COColors.TeaDark, () => { if (COApp.I.ModalCount() == 0) COGift.Show(); });
-            COUI.Place((RectTransform)gift.transform, new Vector2(0.5f, 0), new Vector2(-395, 400), new Vector2(130, 130));
+            COUI.Place((RectTransform)gift.transform, new Vector2(0.5f, 0), new Vector2(-395, 436), new Vector2(130, 130));
             giftLabel = SideLabel(gift.transform);
             giftDot = COUI.Img(gift.transform.Find("Yuz"), "Nokta", COArt.Circle, COColors.Tea);
             COUI.Place(giftDot.rectTransform, new Vector2(1, 1), new Vector2(-14, -14), new Vector2(40, 40));
             var shop = COUI.RoundButton(inner, "Carsi", "shop", 130, COColors.Cream, COColors.TeaDark, () => { if (COApp.I.ModalCount() == 0) COShop.Show(); });
-            COUI.Place((RectTransform)shop.transform, new Vector2(0.5f, 0), new Vector2(395, 400), new Vector2(130, 130));
+            COUI.Place((RectTransform)shop.transform, new Vector2(0.5f, 0), new Vector2(395, 436), new Vector2(130, 130));
             shopLabel = SideLabel(shop.transform);
 
             // v2.0: eski cay sahnesi yerine sehir resmi; ortada yolculuk karti
@@ -255,6 +258,8 @@ namespace CayOcagi
             string s = COLoc.T("app.sub");
             if (COLoc.Turkic) s = s.Replace('i', 'İ').Replace('ı', 'I');   // Turkce/Azerice buyuk harf
             sub.text = Spaced(s.ToUpperInvariant());
+            var subBg = sub.transform.parent.Find("AltBaslikZemin") as RectTransform;
+            if (subBg != null) subBg.sizeDelta = new Vector2(Mathf.Min(900, sub.preferredWidth + 90), 62);
             playText.text = COLoc.T("home.play");
             int n = COSave.level;
             levelText.text = COLevels.IsMaster(n) ? COLoc.F("master", n - COLevels.Count) : COLoc.F("level", n);

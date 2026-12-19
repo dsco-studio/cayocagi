@@ -221,10 +221,11 @@ namespace CayOcagi
             var row = COUI.Rect(cardBg.transform, "UstaSatiri");
             COUI.Place(row, new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(720, 124));
             var bub = COUI.Img(row, "Balon", COArt.Pill, COColors.A(COColors.CreamDark, 0.85f));
-            COUI.Place(bub.rectTransform, new Vector2(0, 0.5f), new Vector2(110, 0), new Vector2(600, 104), new Vector2(0, 0.5f));
+            COUI.Place(bub.rectTransform, new Vector2(0, 0.5f), new Vector2(110, 0), new Vector2(600, 118), new Vector2(0, 0.5f));
             var t = COUI.Txt(bub.transform, text, 32, COColors.Ink, true, TextAnchor.MiddleLeft);
-            COUI.Stretch(t.rectTransform, 46, 4, 26, 0);
+            COUI.Stretch(t.rectTransform, 46, 10, 26, 6);
             t.resizeTextForBestFit = true; t.resizeTextMinSize = 22; t.resizeTextMaxSize = 32;
+            t.lineSpacing = 0.92f;
             var p = COUsta.Portrait(row, mood, 124);
             COUI.Place(p, new Vector2(0, 0.5f), new Vector2(62, 0), new Vector2(124, 124));
             if (!COSave.reduceMotion) StartCoroutine(COAnim.Pop(p, 0.45f, 0.5f));
@@ -485,13 +486,13 @@ namespace CayOcagi
             bool done = COSave.DailyDoneToday;
             int bonus = COApp.DailyBonus(streak + 1);          // bir sonraki demlemenin bonusu
             var row = COUI.Img(cardBg.transform, "Odul", COArt.Pill, COColors.CreamDark);
-            COUI.Place(row.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -650), new Vector2(460, 104));
-            var lbl = COUI.Txt(row.transform, COLoc.T("daily.reward"), 32, COColors.InkSoft, true, TextAnchor.MiddleLeft);
-            COUI.Place(lbl.rectTransform, new Vector2(0, 0.5f), new Vector2(40, 2), new Vector2(160, 60), new Vector2(0, 0.5f));
+            COUI.Place(row.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -650), new Vector2(540, 104));
+            var lbl = COUI.Fit(COUI.Txt(row.transform, COLoc.T("daily.reward"), 32, COColors.InkSoft, true, TextAnchor.MiddleLeft), 20);
+            COUI.Place(lbl.rectTransform, new Vector2(0, 0.5f), new Vector2(36, 2), new Vector2(190, 60), new Vector2(0, 0.5f));
             var sg = COUI.Icon(row.transform, "sugar", new Vector2(80, 80), Color.white);
-            COUI.Place(sg.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-6, 2), new Vector2(80, 80));
+            COUI.Place(sg.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(10, 2), new Vector2(80, 80));
             var val = COUI.Txt(row.transform, COApp.DailyBase + (bonus > 0 ? "  +" + bonus : ""), 46, COColors.Ink, true, TextAnchor.MiddleLeft);
-            COUI.Place(val.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(44, 2), new Vector2(200, 70), new Vector2(0, 0.5f));
+            COUI.Place(val.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(58, 2), new Vector2(200, 70), new Vector2(0, 0.5f));
 
             if (!done)
             {
@@ -600,6 +601,9 @@ namespace CayOcagi
         void Build()
         {
             float h = fromGame ? 1620 : 1470;
+            // uzun ekranli telefonlarda tum satirlar kaydirmadan sigsin
+            float refH = Screen.width > 0 && (float)Screen.width / Screen.height <= 0.6f ? 1080f * Screen.height / Screen.width : 1920f;
+            h += Mathf.Clamp(refH - 300 - h, 0, 260);
             BuildBase(new Vector2(880, h), true);
             Title(COLoc.T("set.title"), -80, 60);
             var close = COUI.RoundButton(cardBg.transform, "Kapat", "close", 92, COColors.CreamDark, COColors.Ink, () => Close());
@@ -809,7 +813,7 @@ namespace CayOcagi
                 var g = Chip(stage, -170, liq, false, 0.5f);
                 var lid = COUI.Img(g, "Kapak", COArt.Get("lid"), Color.white);
                 lid.preserveAspect = true;
-                COUI.Place(lid.rectTransform, new Vector2(0.5f, 1), new Vector2(0, 46), new Vector2(150, 90));
+                COUI.Place(lid.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 186), new Vector2(120, 72), new Vector2(0.5f, 0));
                 var knob = COUI.Img(lid.transform, "Boncuk", COArt.Get("lid_knob"), kind == Lid ? Liquid.ColorOf(Liquid.Elma) : new Color(1f, 0.86f, 0.45f));
                 COUI.Place(knob.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 54), new Vector2(kind == Lid ? 40 : 58, kind == Lid ? 40 : 58));
                 if (kind == Timer)
@@ -845,7 +849,7 @@ namespace CayOcagi
         static RectTransform Done(RectTransform glass)
         {
             var b = COUI.Img(glass, "Onay", COArt.Circle, COColors.Green);
-            COUI.Place(b.rectTransform, new Vector2(1, 1), new Vector2(4, -6), new Vector2(58, 58));
+            COUI.Place(b.rectTransform, new Vector2(1, 0), new Vector2(6, 180), new Vector2(56, 56));
             COUI.Stretch(COUI.Img(b.transform, "H", COArt.Ring, COColors.Cream).rectTransform);
             var ck = COUI.Icon(b.transform, "check", new Vector2(38, 38), COColors.Cream);
             ck.rectTransform.anchoredPosition = Vector2.zero;
@@ -859,20 +863,20 @@ namespace CayOcagi
             COUI.Place(root, new Vector2(0.5f, 0.5f), new Vector2(x, 0), new Vector2(110, 220));
             var saucer = COUI.Img(root, "Tabak", COArt.Get("saucer"), Color.white);
             saucer.preserveAspect = true;
-            COUI.Place(saucer.rectTransform, new Vector2(0.5f, 0), new Vector2(0, -16), new Vector2(170, 52));
-            const float GW = 104, GH = 208;
+            COUI.Place(saucer.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(160, 48), new Vector2(0.5f, 0));
+            const float GW = 90, GH = 180;
             var liq = COUI.Img(root, "Sivi", COArt.Get("glass_mask"), steamy ? new Color(0.62f, 0.66f, 0.72f) : Liquid.ColorOf(liquid));
             liq.type = Image.Type.Filled;
             liq.fillMethod = Image.FillMethod.Vertical;
             liq.fillOrigin = (int)Image.OriginVertical.Bottom;
             liq.fillAmount = fill;
-            COUI.Place(liq.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(GW, GH));
+            COUI.Place(liq.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 14), new Vector2(GW, GH), new Vector2(0.5f, 0));
             var glass = COUI.Img(root, "Cam", COArt.Get("glass"), Color.white);
-            COUI.Place(glass.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(GW, GH));
+            COUI.Place(glass.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 14), new Vector2(GW, GH), new Vector2(0.5f, 0));
             if (steamy)
             {
                 var q = COUI.Icon(root, "question", new Vector2(64, 64), new Color(1, 1, 1, 0.95f));
-                COUI.Place(q.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 70), new Vector2(64, 64));
+                COUI.Place(q.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 80), new Vector2(64, 64), new Vector2(0.5f, 0));
             }
             return root;
         }
