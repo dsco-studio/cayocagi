@@ -120,8 +120,25 @@ jobs:
           git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "Ekran turu ${{ github.run_number }}"
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ekran
 
+      - name: iOS Xcode projesini 'ios-xcode' dalina koy (90 MB parcalar; cayocagi-ios deposu Mac'te derler)
+        if: inputs.hedef == 'ios'
+        run: |
+          X="$GITHUB_WORKSPACE/ios-xcode"; mkdir -p "$X/xcode"; cd build/iOS
+          pk() { tar "${@:2}" | gzip -1 | split -b 90m -d -a 2 - "$X/xcode/$1.tgz.part-"; }
+          pk 01_source -cf - Il2CppOutputProject/Source
+          pk 02_il2cpp -cf - Il2CppOutputProject/IL2CPP
+          pk 03_frameworks -cf - Frameworks
+          pk 04_rest --exclude=./Il2CppOutputProject/Source --exclude=./Il2CppOutputProject/IL2CPP --exclude=./Frameworks -cf - .
+          echo "dosya sayisi: $(find . -type f | wc -l)" > "$X/xcode/OKU.txt"
+          ls -la "$X/xcode"
+          cd "$X"
+          git init -q -b ios-xcode
+          git add -A
+          git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "iOS Xcode ${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ios-xcode
+
       - name: Çıktıyı yükle
-        if: inputs.hedef != 'ekran'
+        if: inputs.hedef != 'ekran' && inputs.hedef != 'ios'
         uses: actions/upload-artifact@v4
         with:
           name: CayOcagi-${{ inputs.hedef }}-${{ github.run_number }}
