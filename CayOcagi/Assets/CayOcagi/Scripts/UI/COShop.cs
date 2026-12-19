@@ -106,12 +106,16 @@ namespace CayOcagi
                 var crt = (RectTransform)c.transform.parent;
                 COUI.Place(crt, new Vector2(0.5f, 1), new Vector2(x, y - (i / 3) * 340), new Vector2(270, 320), new Vector2(0.5f, 1));
                 var ic = COUI.Icon(c.transform, pk.icon, new Vector2(100, 100), Color.white);
-                COUI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -66), new Vector2(100, 100));
-                var x3 = COUI.Txt(ic.transform, "x3", 30, COColors.TeaDark, true);
-                COUI.Place(x3.rectTransform, new Vector2(1, 0), new Vector2(0, 8), new Vector2(60, 40));
-                var tt = COUI.Txt(c.transform, COLoc2.T(pk.key), 26, COColors.Ink, true);
-                COUI.Place(tt.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -140), new Vector2(250, 70));
-                tt.resizeTextForBestFit = true; tt.resizeTextMinSize = 18; tt.resizeTextMaxSize = 26;
+                COUI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -98), new Vector2(104, 104));
+                // adet rozeti: ikonun sag altinda koyu kirmizi hap + krem "×3"
+                var xb = COUI.Img(ic.transform, "Adet", COArt.Pill, COColors.TeaDark);
+                COUI.Place(xb.rectTransform, new Vector2(1, 0), new Vector2(22, 4), new Vector2(76, 46));
+                COUI.Stretch(COUI.Img(xb.transform, "H", COArt.PillBorder, COColors.A(COColors.Gold, 0.9f)).rectTransform);
+                var x3 = COUI.Txt(xb.transform, "×3", 32, COColors.Cream, true);
+                COUI.Stretch(x3.rectTransform, 0, 2, 0, 0);
+                var tt = COUI.Txt(c.transform, COLoc2.T(pk.key), 28, COColors.Ink, true);
+                COUI.Place(tt.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -184), new Vector2(250, 56));
+                tt.resizeTextForBestFit = true; tt.resizeTextMinSize = 18; tt.resizeTextMaxSize = 28;
                 // "?" : ne ise yaradigini kisaca gosterir (+1 bardak / baslangic bardagi farki gibi)
                 string dk = pk.key + ".d";
                 var qb = COUI.RoundButton(c.transform, "Bilgi", "question", 56, COColors.Cream, COColors.TeaDark, () => COToast.Show(COLoc2.T(dk), 2.6f));
