@@ -175,38 +175,42 @@ namespace CayOcagi
             Clean();
             app.OnLanguageChanged();
             app.ShowHome();
-            yield return new WaitForSeconds(3f);          // acilis kapagi gecsin
+            COAchievements.Check();                       // ilerlemeye gore rozet bildirimleri kayittan once gelip gecsin
+            yield return new WaitForSeconds(7f);          // acilis kapagi + rozet bildirimleri gecsin
             ClearModals();
+            yield return null;
 
             Debug.Log("VIDEO_BASLA");
             // A: demlenen bardaklar
             Clean(); app.PlayLevel(126);
             yield return new WaitForSeconds(0.6f);
-            yield return app.Board.VideoPlay(3, 0.1f);
+            yield return app.Board.VideoPlay(4, 0.1f);
             // B: buglu bardaklar
-            ClearModals(); Clean(); app.PlayLevel(16);
+            ClearModals(); yield return null; Clean(); app.PlayLevel(16);
             yield return new WaitForSeconds(0.6f);
-            yield return app.Board.VideoPlay(2, 0.1f);
+            yield return app.Board.VideoPlay(3, 0.1f);
             // C: kesme seker
-            ClearModals(); Clean(); app.PlayLevel(61);
+            ClearModals(); yield return null; Clean(); app.PlayLevel(61);
             yield return new WaitForSeconds(0.6f);
-            yield return app.Board.VideoPlay(2, 0.1f);
+            yield return app.Board.VideoPlay(3, 0.1f);
             // D: kisa bolum bastan sona + kazandin karti
-            ClearModals(); Clean(); app.PlayLevel(4);
+            ClearModals(); yield return null; Clean(); app.PlayLevel(4);
             yield return new WaitForSeconds(0.6f);
             yield return app.Board.VideoPlay(30, 0.1f);
             yield return new WaitForSeconds(3.2f);
             // E: yolculuk haritasi
-            ClearModals(); app.ShowHome();
+            ClearModals(); yield return null;
+            app.ShowHome();
             yield return null;
-            ClearModals();
+            ClearModals(); yield return null;
             COJourneyMap.Show();
             yield return new WaitForSeconds(2.2f);
             // F: carsi
-            ClearModals(); COShop.Show();
+            ClearModals(); yield return null;
+            COShop.Show();
             yield return new WaitForSeconds(2.2f);
             // G: ana sayfa
-            ClearModals();
+            ClearModals(); yield return null;
             yield return new WaitForSeconds(1.8f);
             Debug.Log("VIDEO_BITTI");
         }
