@@ -46,7 +46,8 @@ namespace CayOcagi
                     Close(() => { board.AddMoves(ExtraMoves, true); COAudio.Play("sfx_buy", 0.8f); });
                 });
             });
-            COConfirm.AdLabel(ad.transform.Find("Yuz"), COLoc2.T("oom.ad"));
+            // gorsel: [reklam klaketi]  ⌛ +5
+            COUI.IconRow(ad.transform.Find("Yuz"), 78, COColors.Ink, "@adfilm", " ", "@moves", "+" + ExtraMoves);
             if (!adLeft || !COAds.RewardedReady) COUI.Group(ad.gameObject).alpha = 0.55f;
 
             // 2) sekerle al: yetmiyorsa ayni dugme Carsi'ya goturur
@@ -59,12 +60,10 @@ namespace CayOcagi
             });
             var face = buy.transform.Find("Yuz");
             buyFace = face.GetComponent<Image>();
-            buyLbl = COUI.Txt(face, COLoc2.T("oom.buy"), 42, COColors.Cream, true, TextAnchor.MiddleLeft);
-            COUI.Place(buyLbl.rectTransform, new Vector2(0, 0.5f), new Vector2(50, 2), new Vector2(330, 80), new Vector2(0, 0.5f));
-            var sg = COUI.Icon(face, "sugar", new Vector2(70, 70), Color.white);
-            COUI.Place(sg.rectTransform, new Vector2(1, 0.5f), new Vector2(-190, 2), new Vector2(70, 70));
-            buyPrice = COUI.Txt(face, price.ToString(), 46, COColors.Cream, true, TextAnchor.MiddleLeft);
-            COUI.Place(buyPrice.rectTransform, new Vector2(1, 0.5f), new Vector2(-80, 2), new Vector2(140, 80));
+            // gorsel: ⌛ +5   [seker] 500
+            var row = COUI.IconRow(face, 72, COColors.Cream, "@moves", "+" + ExtraMoves, " ", " ", "@sugar", price.ToString());
+            buyLbl = row.GetChild(1).GetComponent<Text>();
+            buyPrice = row.GetChild(3).GetComponent<Text>();
 
             // seker yetmiyorsa: aciklama + "Carsi'dan seker al" kisayolu
             shortText = COUI.Txt(cardBg.transform, "", 28, COColors.TeaDark, true);

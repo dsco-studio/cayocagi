@@ -213,7 +213,7 @@ namespace CayOcagi
                 COUI.Place(rib.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -6), new Vector2(76, 32), new Vector2(0.5f, 1));
                 var dl = COUI.Txt(rib.transform, (d + 1).ToString(), 22, COColors.Cream, true);
                 COUI.Stretch(dl.rectTransform, 0, 1, 0, 0);
-                var ic = COUI.Icon(cell.transform, big ? "gift" : IconOf(x.k), new Vector2(big ? 74 : 60, big ? 74 : 60), Color.white);
+                var ic = COUI.Icon(cell.transform, big ? "chest" : IconOf(x.k), new Vector2(big ? 74 : 60, big ? 74 : 60), Color.white);
                 COUI.Place(ic.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -2), new Vector2(big ? 74 : 60, big ? 74 : 60));
                 var am = COUI.Txt(cell.transform, Label(x), 26, COColors.Ink, true);
                 COUI.Place(am.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 6), new Vector2(124, 32), new Vector2(0.5f, 0));

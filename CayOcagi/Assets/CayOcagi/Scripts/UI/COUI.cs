@@ -112,6 +112,50 @@ namespace CayOcagi
             trt.anchoredPosition = new Vector2(-total / 2f + iw + gap + tw / 2f, dy);
         }
 
+        // ikon ve kisa yazilardan olusan satir (yazi yerine gorsel): "@ikon" ikon, digerleri yazi; " " bosluk.
+        // Hepsi olculup kutunun tam ortasina dizilir.
+        public static RectTransform IconRow(Transform parent, float h, Color textColor, params string[] parts)
+        {
+            var row = Rect(parent, "IkonSatiri");
+            row.anchorMin = row.anchorMax = new Vector2(0.5f, 0.5f);
+            row.anchoredPosition = new Vector2(0, 4);
+            var items = new System.Collections.Generic.List<RectTransform>();
+            var widths = new System.Collections.Generic.List<float>();
+            foreach (var p in parts)
+            {
+                if (p == " ") { items.Add(null); widths.Add(h * 0.45f); continue; }
+                if (p.StartsWith("@"))
+                {
+                    var ic = Icon(row, p.Substring(1), new Vector2(h, h), COArt.IsColorIcon(p.Substring(1)) ? Color.white : textColor);
+                    items.Add(ic.rectTransform); widths.Add(h);
+                }
+                else
+                {
+                    var t = Txt(row, p, Mathf.RoundToInt(h * 0.72f), textColor, true);
+                    t.horizontalOverflow = HorizontalWrapMode.Overflow;
+                    float w = t.preferredWidth + 4;
+                    t.rectTransform.sizeDelta = new Vector2(w, h);
+                    var o = t.gameObject.AddComponent<Shadow>();
+                    o.effectColor = new Color(0, 0, 0, 0.25f); o.effectDistance = new Vector2(0, -2);
+                    items.Add(t.rectTransform); widths.Add(w);
+                }
+            }
+            const float gap = 6f;
+            float total = 0; foreach (var w in widths) total += w; total += gap * (widths.Count - 1);
+            float x = -total / 2f;
+            for (int i = 0; i < items.Count; i++)
+            {
+                if (items[i] != null)
+                {
+                    items[i].anchorMin = items[i].anchorMax = items[i].pivot = new Vector2(0.5f, 0.5f);
+                    items[i].anchoredPosition = new Vector2(x + widths[i] / 2f, 0);
+                }
+                x += widths[i] + gap;
+            }
+            row.sizeDelta = new Vector2(total, h);
+            return row;
+        }
+
         // pencere zemini: ceviz cerceveli parsomen (9 dilim), altinda yumusak golge
         public static Image Panel(Transform parent, string name, Vector2 size)
         {
