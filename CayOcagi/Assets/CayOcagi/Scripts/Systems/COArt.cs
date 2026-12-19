@@ -138,7 +138,7 @@ namespace CayOcagi
         {
             "undo", "strainer", "addglass", "hint", "settings", "sugar", "star", "lock", "map", "gift", "shop", "video", "music",
             "sound_on", "sound_off", "home", "moves", "close", "check", "restart", "share", "stats", "book", "collection", "daily",
-            "globe", "vibrate", "eye", "help", "trophy", "purse", "tea", "leaf", "coin_base", "cloth", "pin", "samovar", "teapot", "lantern", "key", "ice", "sparkle2",
+            "globe", "vibrate", "eye", "help", "trophy", "purse", "tea", "leaf", "coin_base", "cloth", "pin", "samovar", "teapot", "emptyglass", "lantern", "key", "ice", "sparkle2",
         };
         public static bool IsColorIcon(string n) => colorIcons.Contains(n);
 

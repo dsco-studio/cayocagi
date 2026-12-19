@@ -17,7 +17,7 @@ namespace CayOcagi
             ("addglass", "b.glass", 1000, () => COSave.bGlass += 3),
             ("hint", "b.hint", 240, () => COSave.bHint += 3),
             ("moves", "b.moves3", 450, () => COSave.bMoves3 += 3),
-            ("teapot", "b.startglass.s", 900, () => COSave.bStartGlass += 3),
+            ("emptyglass", "b.startglass.s", 900, () => COSave.bStartGlass += 3),
         };
 
         Text coinText;
@@ -173,7 +173,7 @@ namespace CayOcagi
         public static bool Ready => COSave.giftLast != COSave.Today;
         static bool Big(int d) => d == 6 || d == 13 || d == 20 || d == 29;
 
-        static string IconOf(char k) => k == 'u' ? "undo" : k == 'h' ? "hint" : k == 'f' ? "strainer" : k == 'g' ? "addglass" : k == 'm' ? "moves" : k == 'e' ? "teapot" : "sugar";
+        static string IconOf(char k) => k == 'u' ? "undo" : k == 'h' ? "hint" : k == 'f' ? "strainer" : k == 'g' ? "addglass" : k == 'm' ? "moves" : k == 'e' ? "emptyglass" : "sugar";
         static string NameOf(char k) => k == 'u' ? COLoc2.T("b.undo") : k == 'h' ? COLoc2.T("b.hint") : k == 'f' ? COLoc2.T("b.strainer")
                                        : k == 'g' ? COLoc2.T("b.glass") : k == 'm' ? COLoc2.T("b.moves3") : k == 'e' ? COLoc2.T("b.startglass.s") : "";
         static string Label(Day x) => x.k == 's' ? x.n.ToString() : "×" + x.n;
