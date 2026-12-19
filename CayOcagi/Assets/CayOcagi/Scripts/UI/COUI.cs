@@ -85,6 +85,18 @@ namespace CayOcagi
             return bg;
         }
 
+        // buyuk madalyonlar icin yapay zeka altin halka (ebeveyn dairenin ustune, biraz tasarak)
+        public static Image GoldRing(Transform parent)
+        {
+            var r = Img(parent, "Halka", COArt.Get("portrait_ring"), Color.white);
+            r.preserveAspect = true;
+            var rt = r.rectTransform;
+            rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
+            float pad = ((RectTransform)parent).sizeDelta.x * 0.05f;
+            rt.offsetMin = new Vector2(-pad, -pad); rt.offsetMax = new Vector2(pad, pad);
+            return r;
+        }
+
         // ikon + yazi grubunu bulundugu kutunun tam ortasina hizalar (yazi genisligi olculur)
         public static void CenterRow(Graphic icon, Text t, float gap = 10f, float maxW = 0f, float dy = 2f)
         {

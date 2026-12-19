@@ -279,8 +279,7 @@ namespace CayOcagi
         {
             var badge = COUI.Img(cardBg.transform, "Rozet", COArt.Circle, bg);
             COUI.Place(badge.rectTransform, new Vector2(0.5f, 1), new Vector2(0, 10), new Vector2(240, 240));
-            var ring = COUI.Img(badge.transform, "Halka", COArt.Ring, COColors.Gold);
-            COUI.Stretch(ring.rectTransform);
+            COUI.GoldRing(badge.transform);
             if (icon == null)
             {
                 // secili koleksiyon bardagi + tabagi + buhar

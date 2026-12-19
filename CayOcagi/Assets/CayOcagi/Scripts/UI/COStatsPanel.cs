@@ -30,7 +30,7 @@ namespace CayOcagi
             BuildBase(new Vector2(900, 1480), true);
             var badge = COUI.Img(cardBg.transform, "Rozet", COArt.Circle, COColors.Night);
             COUI.Place(badge.rectTransform, new Vector2(0.5f, 1), new Vector2(0, 10), new Vector2(220, 220));
-            COUI.Stretch(COUI.Img(badge.transform, "Halka", COArt.Ring, COColors.Gold).rectTransform);
+            COUI.GoldRing(badge.transform);
             var bi = COUI.Icon(badge.transform, "stats", new Vector2(110, 110), COColors.Gold);
             bi.rectTransform.anchoredPosition = new Vector2(0, 2);
             StartCoroutine(COAnim.Pop(badge.transform, 0.5f, 0.3f));

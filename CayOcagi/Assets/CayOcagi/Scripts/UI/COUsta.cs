@@ -24,35 +24,48 @@ namespace CayOcagi
 
         public static Sprite Sprite(Mood m) => COArt.Get(Key(m)) ?? COArt.Get("usta_smile");
 
-        // yuvarlak cerceve icinde portre (arka plan: koyu yesil daire + altin halka)
+        // yuvarlak cerceve icinde portre: koyu yesil zemin (daire maske) + yapay zeka altin halka.
+        // Ustanin basi halkanin icinde kalsin diye gorsel ust/yan paylariyla yerlesir, govde alttan kesilir.
         public static RectTransform Portrait(Transform parent, Mood m, float size, bool frame = true)
         {
             var root = COUI.Rect(parent, "CayciUsta");
             root.sizeDelta = new Vector2(size, size);
-            if (frame)
+            if (!frame)
             {
-                var bg = COUI.Img(root, "Daire", COArt.Circle, COColors.Night);
-                COUI.Stretch(bg.rectTransform);
+                var plain = COUI.Img(root, "Usta", Sprite(m), Color.white);
+                plain.preserveAspect = true;
+                COUI.Stretch(plain.rectTransform);
+                return root;
             }
-            var img = COUI.Img(root, "Usta", Sprite(m), Color.white);
+            // golge
+            var sh = COUI.Img(root, "Golge", COArt.Circle, new Color(0.08f, 0.03f, 0.01f, 0.35f));
+            COUI.Place(sh.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -size * 0.05f), new Vector2(size * 1.02f, size * 1.02f));
+            // ic daire (maske)
+            float d = size * 0.80f;
+            var inner = COUI.Img(root, "Ic", COArt.Circle, COColors.Night);
+            COUI.Place(inner.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(d, d));
+            inner.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+            // hafif ic isik: zemini duzluktan kurtarir
+            var glow = COUI.Img(inner.transform, "Isik", COArt.Circle, new Color(0.30f, 0.55f, 0.40f, 0.45f));
+            COUI.Place(glow.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, d * 0.12f), new Vector2(d * 0.85f, d * 0.85f));
+            var img = COUI.Img(inner.transform, "Usta", Sprite(m), Color.white);
             img.preserveAspect = true;
-            COUI.Stretch(img.rectTransform);
-            if (frame)
-            {
-                var ring = COUI.Img(root, "Halka", COArt.Ring, COColors.Gold);
-                COUI.Stretch(ring.rectTransform);
-                // portre dairenin icinde kalsin
-                var mask = root.gameObject.AddComponent<Image>();
-                mask.sprite = COArt.Circle; mask.color = Color.white;
-                var mk = root.gameObject.AddComponent<Mask>();
-                mk.showMaskGraphic = false;
-            }
+            // gorsel: genislik ~ic dairenin %96'si, alt kenara oturur, bas ustte payli
+            var irt = img.rectTransform;
+            irt.anchorMin = irt.anchorMax = new Vector2(0.5f, 0f);
+            irt.pivot = new Vector2(0.5f, 0f);
+            irt.sizeDelta = new Vector2(d * 0.9f, d * 0.9f);
+            irt.anchoredPosition = new Vector2(0, -d * 0.02f);
+            var ring = COUI.Img(root, "Halka", COArt.Get("portrait_ring"), Color.white);
+            ring.preserveAspect = true;
+            COUI.Place(ring.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(size * 1.05f, size * 1.05f));
             return root;
         }
 
         public static void Set(RectTransform portrait, Mood m)
         {
-            var t = portrait != null ? portrait.Find("Usta") : null;
+            if (portrait == null) return;
+            var t = portrait.Find("Ic/Usta") ?? portrait.Find("Usta");
             if (t != null) t.GetComponent<Image>().sprite = Sprite(m);
         }
     }
