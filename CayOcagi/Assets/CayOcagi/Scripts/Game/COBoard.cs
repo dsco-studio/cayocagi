@@ -1294,6 +1294,22 @@ namespace CayOcagi
             UpdateDecorVisible();
         }
 
+        // v2.0 tanitim videosu (?video=1): cozucuyle hamle yap, once bardak secilir sonra dokulur
+        public IEnumerator VideoPlay(int maxMoves, float gap)
+        {
+            for (int m = 0; m < maxMoves && !Won; m++)
+            {
+                while (AnyBusy()) yield return null;
+                if (Won || !COSolver.FirstMove(state, lids, out int f, out int t)) yield break;
+                Deselect();
+                TrySelect(f);
+                yield return new WaitForSeconds(0.32f);
+                while (glasses[t].Busy > 0) yield return null;
+                if (selected == f) DoPour(f, t);
+                yield return new WaitForSeconds(gap);
+            }
+        }
+
 #if UNITY_EDITOR
         // gelistirme: hamle kalmamis bir durum yukle ("hamle kalmadi" kartini denemek icin)
         public void DebugStuck()

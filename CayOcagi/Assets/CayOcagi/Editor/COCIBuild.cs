@@ -40,6 +40,7 @@ namespace CayOcagi.EditorTools
                     case "android": rep = Android(); break;
                     case "ios": rep = Ios(); break;
                     case "ekran": rep = WebGL(); break;   // ekran turu: WebGL + basliksiz Chrome
+                    case "video": rep = WebGL(); break;   // tanitim videosu: WebGL + kare kare kayit
                     default: rep = WebGL(); break;
                 }
             }

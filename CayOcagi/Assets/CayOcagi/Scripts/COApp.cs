@@ -46,6 +46,7 @@ namespace CayOcagi
         void Init()
         {
             Application.targetFrameRate = CODebugTour.ShotDir != null ? 20 : 60;
+            if (CODebugTour.VideoMode) { Application.targetFrameRate = -1; Time.captureFramerate = 30; }   // v2.0 tanitim videosu: sabit 30 kare/sn, rAF ile
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
             COSave.Load();
 
@@ -86,7 +87,8 @@ namespace CayOcagi
             Wake();
             StartCoroutine(BootCover());                                          // v2.0: logolu acilistan yumusak gecis
             if (CODebugTour.ShotDir != null) { Debug.Log("EKRAN_TURU: init bitti"); StartCoroutine(CODebugTour.Heartbeat()); }
-            if (CODebugTour.Wanted) StartCoroutine(CODebugTour.Run());            // v2.0 test: ?tasma=1 yazi tasmasi turu
+            if (CODebugTour.Wanted) StartCoroutine(CODebugTour.Run());
+            if (CODebugTour.VideoMode) StartCoroutine(CODebugTour.VideoRun());       // v2.0: ?video=1 tanitim videosu            // v2.0 test: ?tasma=1 yazi tasmasi turu
         }
 
         // Acilis ekraninin (Unity splash) aynisi: logolu cini zemin. Oyun ilk karede bununla baslar, sonra ana sayfaya

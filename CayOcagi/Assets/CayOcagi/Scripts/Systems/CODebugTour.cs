@@ -135,6 +135,82 @@ namespace CayOcagi
             if (ShotDir != null) { yield return new WaitForSecondsRealtime(1f); Application.Quit(); }
         }
 
+        // ---------------- v2.0 tanitim videosu ----------------
+        // ?video=1&vlang=tr : oyun 30 kare/sn sabit zamanla ilerler (Time.captureFramerate), disaridaki Chrome her kareyi alir.
+        // Sahneler: demleme -> bugu -> seker -> kisa bolum + kazandin -> yolculuk -> carsi -> ana sayfa. Sonunda VIDEO_BITTI.
+        public static bool VideoMode
+        {
+            get
+            {
+#if UNITY_EDITOR
+                return false;
+#else
+                return (Application.absoluteURL ?? "").Contains("video=1");
+#endif
+            }
+        }
+
+        static string UrlParam(string key)
+        {
+            string u = Application.absoluteURL ?? "";
+            int i = u.IndexOf(key + "=");
+            if (i < 0) return null;
+            int j = u.IndexOfAny(new[] { '&', '#' }, i);
+            return j < 0 ? u.Substring(i + key.Length + 1) : u.Substring(i + key.Length + 1, j - i - key.Length - 1);
+        }
+
+        static void ClearModals()
+        {
+            foreach (Transform c in COApp.I.ModalRoot) UnityEngine.Object.Destroy(c.gameObject);
+        }
+
+        public static IEnumerator VideoRun()
+        {
+            var app = COApp.I;
+            string lang = UrlParam("vlang") ?? "en";
+            COSave.lang = lang;
+            COSave.sfx = true;
+            COSave.level = 126;
+            COSave.coins = 2300;
+            Clean();
+            app.OnLanguageChanged();
+            app.ShowHome();
+            yield return new WaitForSeconds(3f);          // acilis kapagi gecsin
+            ClearModals();
+
+            Debug.Log("VIDEO_BASLA");
+            // A: demlenen bardaklar
+            Clean(); app.PlayLevel(126);
+            yield return new WaitForSeconds(0.6f);
+            yield return app.Board.VideoPlay(3, 0.1f);
+            // B: buglu bardaklar
+            ClearModals(); Clean(); app.PlayLevel(16);
+            yield return new WaitForSeconds(0.6f);
+            yield return app.Board.VideoPlay(2, 0.1f);
+            // C: kesme seker
+            ClearModals(); Clean(); app.PlayLevel(61);
+            yield return new WaitForSeconds(0.6f);
+            yield return app.Board.VideoPlay(2, 0.1f);
+            // D: kisa bolum bastan sona + kazandin karti
+            ClearModals(); Clean(); app.PlayLevel(4);
+            yield return new WaitForSeconds(0.6f);
+            yield return app.Board.VideoPlay(30, 0.1f);
+            yield return new WaitForSeconds(3.2f);
+            // E: yolculuk haritasi
+            ClearModals(); app.ShowHome();
+            yield return null;
+            ClearModals();
+            COJourneyMap.Show();
+            yield return new WaitForSeconds(2.2f);
+            // F: carsi
+            ClearModals(); COShop.Show();
+            yield return new WaitForSeconds(2.2f);
+            // G: ana sayfa
+            ClearModals();
+            yield return new WaitForSeconds(1.8f);
+            Debug.Log("VIDEO_BITTI");
+        }
+
         static void Clean() { COSave.tutorialDone = 0x7FFFFFFF; COSave.bMoves3 = 0; COSave.bStartGlass = 0; }
 
         static KeyValuePair<string, Action> Step(string n, Action a) => new KeyValuePair<string, Action>(n, a);

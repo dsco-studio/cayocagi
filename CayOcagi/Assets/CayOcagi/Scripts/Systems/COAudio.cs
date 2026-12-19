@@ -65,6 +65,7 @@ namespace CayOcagi
             if (I == null || !COSave.sfx) return;
             var c = I.Clip(name);
             if (c == null) return;
+            if (CODebugTour.VideoMode) Debug.Log("VSES|" + name + "|" + volume.ToString(System.Globalization.CultureInfo.InvariantCulture) + "|" + pitch.ToString(System.Globalization.CultureInfo.InvariantCulture));
             var s = I.pool[I.next];
             I.next = (I.next + 1) % I.pool.Count;
             s.pitch = pitch * (1f + Random.Range(-pitchJitter, pitchJitter));

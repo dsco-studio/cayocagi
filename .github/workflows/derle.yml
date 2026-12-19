@@ -18,7 +18,7 @@ on:
         required: true
         default: webgl
         type: choice
-        options: [webgl, android, ios, ekran]
+        options: [webgl, android, ios, ekran, video]
       surum_kodu:
         description: "Android versionCode / iOS build numarası (boşsa projedeki)"
         required: false
@@ -33,7 +33,7 @@ jobs:
     permissions:
       contents: write   # webgl dalina itmek icin
     runs-on: ubuntu-24.04   # 26.04 (latest) imajinda Unity Hub /usr/bin altina kuruluyor, unity-setup bulamiyor
-    timeout-minutes: 120
+    timeout-minutes: ${{ inputs.hedef == 'video' && 330 || 120 }}
     steps:
       - name: Disk yeri aç
         run: |
@@ -50,6 +50,7 @@ jobs:
             android) echo "platform=Android" >> $GITHUB_OUTPUT ;;
             ios)     echo "platform=iOS"     >> $GITHUB_OUTPUT ;;
             ekran)   echo "platform=WebGL" >> $GITHUB_OUTPUT ;;
+            video)   echo "platform=WebGL" >> $GITHUB_OUTPUT ;;
           esac
 
       - name: Kodu al
@@ -120,6 +121,28 @@ jobs:
           git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "Ekran turu ${{ github.run_number }}"
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ekran
 
+      - name: Tanitim videosu (oyun kendini oynar, kare kare kayit; TR + EN, 886x1920)
+        if: inputs.hedef == 'video'
+        run: |
+          python3 tools/ci/webgl_tam_ekran.py build/WebGL/index.html --tur
+          (cd build/WebGL && python3 -m http.server 8000 >/dev/null 2>&1 &)
+          cd tools/ci && npm init -y >/dev/null && npm i playwright@1 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          mkdir -p "$GITHUB_WORKSPACE/video"
+          for L in tr en; do
+            timeout 5400 node video_kayit.js "http://localhost:8000/?video=1&vlang=$L" "$RUNNER_TEMP/kare_$L" 443 960 || true
+            ffmpeg -y -loglevel error -framerate 30 -i "$RUNNER_TEMP/kare_$L/%05d.jpg" -vf "scale=886:1920:flags=lanczos,format=yuv420p" \
+              -c:v libx264 -preset slow -crf 18 -movflags +faststart "$GITHUB_WORKSPACE/video/sessiz_$L.mp4" || true
+            cp "$RUNNER_TEMP/kare_$L/sesler.txt" "$GITHUB_WORKSPACE/video/sesler_$L.txt" || true
+            cp "$RUNNER_TEMP/kare_$L/konsol.txt" "$GITHUB_WORKSPACE/video/konsol_$L.txt" || true
+            ls "$RUNNER_TEMP/kare_$L" | wc -l
+          done
+          cd "$GITHUB_WORKSPACE/video"
+          ls -la
+          git init -q -b video
+          git add -A
+          git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "Tanitim videosu ${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" video
+
       - name: iOS Xcode projesini 'ios-xcode' dalina koy (90 MB parcalar; cayocagi-ios deposu Mac'te derler)
         if: inputs.hedef == 'ios'
         run: |
@@ -138,7 +161,7 @@ jobs:
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ios-xcode
 
       - name: Çıktıyı yükle
-        if: inputs.hedef != 'ekran' && inputs.hedef != 'ios'
+        if: inputs.hedef != 'ekran' && inputs.hedef != 'ios' && inputs.hedef != 'video'
         uses: actions/upload-artifact@v4
         with:
           name: CayOcagi-${{ inputs.hedef }}-${{ github.run_number }}
