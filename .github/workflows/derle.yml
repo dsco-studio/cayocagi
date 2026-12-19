@@ -169,6 +169,17 @@ jobs:
           retention-days: 14
           if-no-files-found: error
 
+      - name: AAB'yi 'android' dalina koy (Play Console'a tarayicidan yuklemek icin)
+        if: inputs.hedef == 'android'
+        run: |
+          mkdir -p "$RUNNER_TEMP/aab" && cp build/Android/*.aab "$RUNNER_TEMP/aab/" && cd "$RUNNER_TEMP/aab"
+          ls -la
+          for f in *.aab; do s=$(stat -c%s "$f"); if [ $s -gt 95000000 ]; then split -b 90m -d "$f" "$f.part-" && rm "$f"; fi; done
+          git init -q -b android
+          git add -A
+          git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "Android AAB ${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" android
+
       - name: WebGL'i 'webgl' dalina koy (onizleme / GitHub Pages)
         if: inputs.hedef == 'webgl'
         run: |
