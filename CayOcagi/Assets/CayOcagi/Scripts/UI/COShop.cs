@@ -34,7 +34,7 @@ namespace CayOcagi
             var close = COUI.RoundButton(cardBg.transform, "Kapat", "close", 96, COColors.CreamDark, COColors.Ink, () => Close());
             COUI.Place((RectTransform)close.transform, new Vector2(1, 1), new Vector2(-72, -72), new Vector2(96, 96));
             var badge = COUI.Icon(cardBg.transform, "shop", new Vector2(150, 150), Color.white);
-            COUI.Place(badge.rectTransform, new Vector2(0, 1), new Vector2(110, -90), new Vector2(150, 150));
+            COUI.Place(badge.rectTransform, new Vector2(0, 1), new Vector2(132, -108), new Vector2(140, 140));
             Title(COLoc2.T("shop.title"), -70, 64);
             // seker bakiyesi
             var pill = COUI.Img(cardBg.transform, "Seker", COArt.Pill, COColors.CreamDark);
@@ -176,7 +176,7 @@ namespace CayOcagi
             var gi = COUI.Icon(cardBg.transform, "gift", new Vector2(150, 150), Color.white);
             COUI.Place(gi.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -100), new Vector2(150, 150));
             Title(COLoc2.T("gift.title"), -200, 60);
-            Body(COLoc2.T("gift.body"), -262, 50, 30).alignment = TextAnchor.MiddleCenter;
+            COUI.Fit(Body(COLoc2.T("gift.body"), -262, 50, 30), 20).alignment = TextAnchor.MiddleCenter;
 
             int today = COSave.giftDay;
             bool ready = Ready;

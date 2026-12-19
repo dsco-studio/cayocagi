@@ -60,18 +60,18 @@ namespace CayOcagi
         {
             bool fresh = !COTeaBook.Seen(i);
             COTeaBook.MarkSeen(i);
-            BuildBase(new Vector2(860, 950), onDone == null);
+            BuildBase(new Vector2(860, 880), onDone == null);
             // Caycı Usta anlatir
             var usta = COUsta.Portrait(cardBg.transform, fresh ? COUsta.Mood.Proud : COUsta.Mood.Talk, 250);
             COUI.Place(usta, new Vector2(0.5f, 1), new Vector2(0, 30), new Vector2(250, 250));
             if (!COSave.reduceMotion) StartCoroutine(COAnim.Pop(usta, 0.45f, 0.6f));
 
-            var head = Body(fresh ? COLoc.T("book.new") : COLoc.F("book.page", i + 1, COTeaBook.Count), -262, 44, 28);
+            var head = Body(fresh ? COLoc.T("book.new") : COLoc.F("book.page", i + 1, COTeaBook.Count), -150, 44, 30);
             head.alignment = TextAnchor.MiddleCenter;
             head.color = COColors.TeaDark;
-            var t = Title(COTeaBook.Title(i), -345, 54);
+            var t = Title(COTeaBook.Title(i), -232, 56);
             t.color = COColors.Ink;
-            var body = Body(COTeaBook.Text(i), -400, 330, 34);
+            var body = Body(COTeaBook.Text(i), -290, 330, 34);
             body.alignment = TextAnchor.UpperCenter;
             body.lineSpacing = 1.1f;
             body.resizeTextForBestFit = true; body.resizeTextMinSize = 24; body.resizeTextMaxSize = 34;

@@ -48,6 +48,7 @@ namespace CayOcagi
         protected Button MainButton(string label, Color c, Color tc, float y, float w, Action a)
         {
             var b = COUI.Btn(cardBg.transform, "Buton", new Vector2(w, 128), c, a);
+            if (y < 100) y += 14;   // alt cerceveye binmesin
             COUI.Place((RectTransform)b.transform, new Vector2(0.5f, 0), new Vector2(0, y), new Vector2(w, 128));
             COUI.Label(b, label, 44, tc);
             return b;
@@ -487,12 +488,18 @@ namespace CayOcagi
             int bonus = COApp.DailyBonus(streak + 1);          // bir sonraki demlemenin bonusu
             var row = COUI.Img(cardBg.transform, "Odul", COArt.Pill, COColors.CreamDark);
             COUI.Place(row.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -650), new Vector2(540, 104));
-            var lbl = COUI.Fit(COUI.Txt(row.transform, COLoc.T("daily.reward"), 32, COColors.InkSoft, true, TextAnchor.MiddleLeft), 20);
-            COUI.Place(lbl.rectTransform, new Vector2(0, 0.5f), new Vector2(36, 2), new Vector2(190, 60), new Vector2(0, 0.5f));
-            var sg = COUI.Icon(row.transform, "sugar", new Vector2(80, 80), Color.white);
-            COUI.Place(sg.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(10, 2), new Vector2(80, 80));
-            var val = COUI.Txt(row.transform, COApp.DailyBase + (bonus > 0 ? "  +" + bonus : ""), 46, COColors.Ink, true, TextAnchor.MiddleLeft);
-            COUI.Place(val.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(58, 2), new Vector2(200, 70), new Vector2(0, 0.5f));
+            var lbl = COUI.Txt(row.transform, COLoc.T("daily.reward"), 32, COColors.InkSoft, true);
+            var sg = COUI.Icon(row.transform, "sugar", new Vector2(76, 76), Color.white);
+            var val = COUI.Txt(row.transform, COApp.DailyBase + (bonus > 0 ? "  +" + bonus : ""), 46, COColors.Ink, true);
+            // "Odul  [seker] 25 +5" tek grup halinde ortada
+            COUI.CenterRow(sg, val, 10);
+            lbl.horizontalOverflow = HorizontalWrapMode.Overflow;
+            float lw = Mathf.Min(lbl.preferredWidth, 170);
+            if (lbl.preferredWidth > 170) lbl.fontSize = Mathf.FloorToInt(lbl.fontSize * 170f / lbl.preferredWidth);
+            float shift = (lw + 18) / 2f;
+            sg.rectTransform.anchoredPosition += new Vector2(shift, 0);
+            val.rectTransform.anchoredPosition += new Vector2(shift, 0);
+            COUI.Place(lbl.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(sg.rectTransform.anchoredPosition.x - 38 - 18 - lw / 2f, 2), new Vector2(lw + 6, 60));
 
             if (!done)
             {
@@ -682,7 +689,7 @@ namespace CayOcagi
             COUI.Label(reset, COLoc.T("set.reset"), 30, COColors.TeaDark, false);
 
             var ver = COUI.Txt(cardBg.transform, COLoc.F("set.version", Application.version), 26, COColors.InkSoft);
-            COUI.Place(ver.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 46), new Vector2(700, 40));
+            COUI.Place(ver.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 64), new Vector2(700, 40));
         }
 
         RectTransform RowBase(string label, string icon, float y, float labelW = 330)
@@ -813,7 +820,7 @@ namespace CayOcagi
                 var g = Chip(stage, -170, liq, false, 0.5f);
                 var lid = COUI.Img(g, "Kapak", COArt.Get("lid"), Color.white);
                 lid.preserveAspect = true;
-                COUI.Place(lid.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 186), new Vector2(120, 72), new Vector2(0.5f, 0));
+                COUI.Place(lid.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 176), new Vector2(120, 72), new Vector2(0.5f, 0));
                 var knob = COUI.Img(lid.transform, "Boncuk", COArt.Get("lid_knob"), kind == Lid ? Liquid.ColorOf(Liquid.Elma) : new Color(1f, 0.86f, 0.45f));
                 COUI.Place(knob.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 54), new Vector2(kind == Lid ? 40 : 58, kind == Lid ? 40 : 58));
                 if (kind == Timer)

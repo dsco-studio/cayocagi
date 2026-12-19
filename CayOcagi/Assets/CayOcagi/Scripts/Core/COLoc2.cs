@@ -28,8 +28,8 @@ namespace CayOcagi
             { "map.journeySub", new[] { "Rize'den İstanbul'a · {0}/{1} bölüm", "From Rize to Istanbul · {0}/{1} levels", "Von Rize nach Istanbul · {0}/{1} Level", "Rizədən İstanbula · {0}/{1} bölmə" } },
             { "map.range", new[] { "Bölüm {0}–{1}", "Levels {0}–{1}", "Level {0}–{1}", "Bölmə {0}–{1}" } },
             { "map.here", new[] { "Buradasın", "You are here", "Du bist hier", "Buradasan" } },
-            { "map.locked", new[] { "Bölüm {0}'e gelince açılır", "Opens at level {0}", "Öffnet bei Level {0}", "{0}-cü bölmədə açılır" } },
-            { "stop.title", new[] { "{0}'ya vardın!", "You reached {0}!", "Du hast {0} erreicht!", "{0}-ya çatdın!" } },
+            { "map.locked", new[] { "Bölüm {0}'e gelince açılır", "Opens at level {0}", "Öffnet bei Level {0}", "{0}-ci bölmədə açılır" } },
+            { "stop.title", new[] { "{0} vardın!", "You reached {0}!", "Du hast {0} erreicht!", "{0} çatdın!" } },
             { "btn.great", new[] { "Harika!", "Great!", "Super!", "Əla!" } },
             { "purse", new[] { "Şeker kesesi +{0}", "Sugar purse +{0}", "Zuckerbeutel +{0}", "Qənd kisəsi +{0}" } },
             // guclendiriciler

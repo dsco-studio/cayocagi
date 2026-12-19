@@ -65,6 +65,20 @@ namespace CayOcagi
 
         public static string Name(int stop) => Pick(names[Mathf.Clamp(stop, 0, Count - 1)]);
         public static string Fact(int stop) => Pick(facts[Mathf.Clamp(stop, 0, Count - 1)]);
+        // "-e/-a" hal eki (TR: Samsun'a, Rize'ye; AZ: Samsuna, Rizeyə); diger dillerde ad aynen
+        public static string NameTo(int stop)
+        {
+            string n = Name(stop);
+            if (!COLoc.Turkic || string.IsNullOrEmpty(n)) return n;
+            const string vowels = "aıouAIOUeiöüEİÖÜəƏ";
+            char last = '\0';
+            for (int i = n.Length - 1; i >= 0; i--) if (vowels.IndexOf(n[i]) >= 0) { last = n[i]; break; }
+            bool back = "aıouAIOU".IndexOf(last) >= 0;
+            bool endsVowel = vowels.IndexOf(n[n.Length - 1]) >= 0;
+            if (COLoc.Idx == 0) return n + "'" + (endsVowel ? "y" : "") + (back ? "a" : "e");
+            return n + (endsVowel ? "y" : "") + (back ? "a" : "ə");
+        }
+
         public static string Image(int stop) => "map_" + (Mathf.Clamp(stop, 0, Count - 1) + 1);
 
         public static int StartOf(int stop) => stop <= 0 ? 1 : StopEnd[stop - 1] + 1;

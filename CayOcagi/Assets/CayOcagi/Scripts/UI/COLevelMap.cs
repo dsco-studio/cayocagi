@@ -35,7 +35,7 @@ namespace CayOcagi
 
             // toplam yildiz
             var pill = COUI.Img(cardBg.transform, "Yildiz", COArt.Pill, COColors.CreamDark);
-            COUI.Place(pill.rectTransform, new Vector2(0, 1), new Vector2(140, -70), new Vector2(220, 80));
+            COUI.Place(pill.rectTransform, new Vector2(0, 1), new Vector2(160, -86), new Vector2(220, 80));
             var si = COUI.Icon(pill.transform, "star", new Vector2(54, 54), COColors.Gold);
             COUI.Place(si.rectTransform, new Vector2(0, 0.5f), new Vector2(40, 2), new Vector2(54, 54));
             var st = COUI.Txt(pill.transform, COSave.TotalStars() + "/" + COLevels.Count * 3, 30, COColors.Ink, true);

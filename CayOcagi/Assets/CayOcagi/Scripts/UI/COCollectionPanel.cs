@@ -38,7 +38,7 @@ namespace CayOcagi
 
             // sol ustte seker
             var pill = COUI.Img(cardBg.transform, "Seker", COArt.Pill, COColors.CreamDark);
-            COUI.Place(pill.rectTransform, new Vector2(0, 1), new Vector2(130, -70), new Vector2(200, 80));
+            COUI.Place(pill.rectTransform, new Vector2(0, 1), new Vector2(150, -86), new Vector2(200, 80));
             var sg = COUI.Icon(pill.transform, "sugar", new Vector2(62, 62), Color.white);
             COUI.Place(sg.rectTransform, new Vector2(0, 0.5f), new Vector2(40, 2), new Vector2(62, 62));
             coinText = COUI.Txt(pill.transform, "", 38, COColors.Ink, true);
@@ -167,9 +167,8 @@ namespace CayOcagi
                 var p = COUI.Img(rt, "Kilitli", COArt.Pill, COColors.A(COColors.Ink, 0.10f));
                 COUI.Place(p.rectTransform, new Vector2(0.5f, 0), actPos, new Vector2(CardW - 90, 80));
                 var li = COUI.Icon(p.transform, COCollection.LevelOk(it) ? "star" : "lock", new Vector2(40, 40), COColors.InkSoft);
-                COUI.Place(li.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-82, 2), new Vector2(40, 40));
                 var t = COUI.Txt(p.transform, req, 32, COColors.InkSoft, true, TextAnchor.MiddleLeft);
-                COUI.Place(t.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(26, 2), new Vector2(190, 60));
+                COUI.CenterRow(li, t, 8, CardW - 160);
             }
             return rt;
         }

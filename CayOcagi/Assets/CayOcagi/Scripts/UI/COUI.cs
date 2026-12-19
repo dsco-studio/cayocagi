@@ -85,6 +85,28 @@ namespace CayOcagi
             return bg;
         }
 
+        // ikon + yazi grubunu bulundugu kutunun tam ortasina hizalar (yazi genisligi olculur)
+        public static void CenterRow(Graphic icon, Text t, float gap = 10f, float maxW = 0f, float dy = 2f)
+        {
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            t.alignment = TextAnchor.MiddleCenter;
+            float tw = t.preferredWidth;
+            if (maxW > 0 && tw > maxW)
+            {
+                t.fontSize = Mathf.Max(14, Mathf.FloorToInt(t.fontSize * maxW / tw));
+                tw = t.preferredWidth;
+            }
+            float iw = icon.rectTransform.sizeDelta.x;
+            float total = iw + gap + tw;
+            var irt = icon.rectTransform;
+            irt.anchorMin = irt.anchorMax = new Vector2(0.5f, 0.5f); irt.pivot = new Vector2(0.5f, 0.5f);
+            irt.anchoredPosition = new Vector2(-total / 2f + iw / 2f, dy);
+            var trt = t.rectTransform;
+            trt.anchorMin = trt.anchorMax = new Vector2(0.5f, 0.5f); trt.pivot = new Vector2(0.5f, 0.5f);
+            trt.sizeDelta = new Vector2(tw + 6, Mathf.Max(trt.sizeDelta.y, t.fontSize * 1.6f));
+            trt.anchoredPosition = new Vector2(-total / 2f + iw + gap + tw / 2f, dy);
+        }
+
         // pencere zemini: ceviz cerceveli parsomen (9 dilim), altinda yumusak golge
         public static Image Panel(Transform parent, string name, Vector2 size)
         {
@@ -93,6 +115,7 @@ namespace CayOcagi
             var sh = Img(root, "Golge", COArt.Shadow, new Color(0.10f, 0.04f, 0.01f, 0.40f));
             Stretch(sh.rectTransform, -40, -56, -40, -26);
             var bg = Img(root, "Zemin", COArt.Panel, Color.white, true);
+            bg.pixelsPerUnitMultiplier = 1.3f;   // cerceve ~32 px: icerige yer kalsin
             Stretch(bg.rectTransform);
             return bg;
         }
@@ -106,7 +129,7 @@ namespace CayOcagi
             r.rectTransform.anchorMin = trt.anchorMin; r.rectTransform.anchorMax = trt.anchorMax;
             r.rectTransform.pivot = trt.pivot;
             float w = Mathf.Clamp(title.preferredWidth + 260, 520, 820);
-            r.rectTransform.sizeDelta = new Vector2(w, w * 0.27f);
+            r.rectTransform.sizeDelta = new Vector2(w, Mathf.Min(w * 0.27f, 150f));
             r.rectTransform.anchoredPosition = trt.anchoredPosition + new Vector2(0, -4);
             r.transform.SetSiblingIndex(title.transform.GetSiblingIndex());
             title.color = COColors.Cream;

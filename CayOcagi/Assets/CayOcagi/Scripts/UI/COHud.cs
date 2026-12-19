@@ -164,7 +164,8 @@ namespace CayOcagi
 
             // ---- v2.0: bolum oncesi guclendiriciler (ilk dokmeye kadar gorunur) ----
             startBar = COUI.Rect(root, "BaslangicGuclendirici");
-            COUI.Place(startBar, new Vector2(0.5f, 0), new Vector2(0, 330), new Vector2(640, 110));
+            // bardaklarin ustune binmesin: ust cubugun altinda (zor rozetinin altinda) dursun
+            COUI.Place(startBar, new Vector2(0.5f, 1), new Vector2(0, -336), new Vector2(640, 110));
             startMoves = StartChip("moves", COLoc2.T("b.moves3"), -160, out startMovesN, () =>
             {
                 if (COSave.bMoves3 <= 0 || board.Moves > 0) return;

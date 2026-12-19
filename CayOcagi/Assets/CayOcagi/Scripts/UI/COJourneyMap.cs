@@ -20,19 +20,16 @@ namespace CayOcagi
         void Build()
         {
             BuildBase(new Vector2(960, 1720), true);
-            cardBg.sprite = COArt.CardBg;
-            cardBg.color = COColors.Night;
             var close = COUI.RoundButton(cardBg.transform, "Kapat", "close", 96, COColors.Cream, COColors.Ink, () => Close());
             COUI.Place((RectTransform)close.transform, new Vector2(1, 1), new Vector2(-72, -72), new Vector2(96, 96));
-            var t = Title(COLoc2.T("map.journey"), -70, 60);
-            t.color = COColors.Cream;
+            var t = Title(COLoc2.T("map.journey"), -78, 60);
             var sub = Body(COLoc2.F("map.journeySub", COJourney.CompletedLevels, COJourney.EndOf(COJourney.Count - 1)), -132, 50, 30);
-            sub.color = COColors.A(COColors.Cream, 0.8f);
+            sub.color = COColors.InkSoft;
 
             var view = COUI.Img(cardBg.transform, "Gorunum", COArt.Px, new Color(0, 0, 0, 0), true);
             var vrt = view.rectTransform;
             vrt.anchorMin = Vector2.zero; vrt.anchorMax = Vector2.one;
-            vrt.offsetMin = new Vector2(20, 24); vrt.offsetMax = new Vector2(-20, -200);
+            vrt.offsetMin = new Vector2(40, 40); vrt.offsetMax = new Vector2(-40, -200);
             view.gameObject.AddComponent<RectMask2D>();
             var content = COUI.Rect(vrt, "Icerik");
             content.anchorMin = new Vector2(0, 1); content.anchorMax = new Vector2(1, 1);
@@ -58,7 +55,7 @@ namespace CayOcagi
         void Panel(RectTransform content, int stop, float y, bool current)
         {
             bool unlocked = COJourney.Unlocked(stop), reached = COJourney.Reached(stop);
-            var frame = COUI.Img(content, "Durak" + stop, COArt.Round, current ? COColors.Gold : COColors.A(COColors.Cream, unlocked ? 0.9f : 0.35f), true);
+            var frame = COUI.Img(content, "Durak" + stop, COArt.Round, current ? COColors.Gold : (unlocked ? COColors.GoldDark : COColors.A(COColors.InkSoft, 0.45f)), true);
             COUI.Place(frame.rectTransform, new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(PanelW, PanelH), new Vector2(0.5f, 1));
             var btn = frame.gameObject.AddComponent<Button>();
             btn.transition = Selectable.Transition.None;
@@ -127,7 +124,7 @@ namespace CayOcagi
         {
             for (int i = 0; i < 3; i++)
             {
-                var d = COUI.Img(content, "Nokta", COArt.Circle, lit ? COColors.Gold : COColors.A(COColors.Cream, 0.3f));
+                var d = COUI.Img(content, "Nokta", COArt.Circle, lit ? COColors.Gold : COColors.A(COColors.InkSoft, 0.35f));
                 COUI.Place(d.rectTransform, new Vector2(0.5f, 1), new Vector2(0, yTop - 16 - i * 20), new Vector2(14, 14));
             }
         }
@@ -168,7 +165,7 @@ namespace CayOcagi
             if (spr != null) { raw.texture = spr.texture; float vh = (1080f / (840f / 620f)) / 1920f; raw.uvRect = new Rect(0, 0.55f - vh * 0.5f, 1, vh); }
             var usta = COUsta.Portrait(cardBg.transform, COUsta.Mood.Cheer, 240);
             COUI.Place(usta, new Vector2(0.5f, 1), new Vector2(0, -560), new Vector2(240, 240));
-            Title(COLoc2.F("stop.title", COJourney.Name(stop)), -800, 60);
+            Title(COLoc2.F("stop.title", COJourney.NameTo(stop)), -800, 60);
             Body(COJourney.Fact(stop), -880, 200, 32);
             // odul satiri
             var row = COUI.Rect(cardBg.transform, "Odul");
