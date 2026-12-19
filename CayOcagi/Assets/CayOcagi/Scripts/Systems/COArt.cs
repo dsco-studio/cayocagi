@@ -117,8 +117,8 @@ namespace CayOcagi
         public static Sprite Btn3D => Get("ui_btn", 60f);
         public static Sprite BtnCircle => Get("ui_btn_circle");
         public static Sprite Ring => Get("ui_ring");
-        public static Sprite CardBg => Get("ui_card", 72f);
-        public static Sprite CardBorder => Get("ui_card_border", 72f);
+        public static Sprite CardBg => Get("ui_card2", 60f);          // simetrik kart (eskisi ui_card yamuk 9 dilim veriyordu)
+        public static Sprite CardBorder => Get("ui_card_border2", 60f);
         // 2.0 arayuz takimi 3 (yapay zeka): ceviz cerceveli parsomen pencere, seritler, harita dugumleri
         public static Sprite Panel => Get("ui_panel", 70f);
         public static Sprite RibbonRed => Get("ui_ribbon_red");

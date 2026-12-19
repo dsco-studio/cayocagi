@@ -75,13 +75,6 @@ namespace CayOcagi
             // ince altin cerceve
             var br = Img(bg.transform, "Cerceve", COArt.CardBorder, COColors.A(COColors.GoldDark, 0.85f));
             Stretch(br.rectTransform);
-            // ic ikinci ince cizgi: cerceveli, islenmis kart gorunumu
-            if (size.x >= 400 && size.y >= 300)
-            {
-                var br2 = Img(bg.transform, "IcCerceve", COArt.CardBorder, COColors.A(COColors.Gold, 0.45f));
-                Stretch(br2.rectTransform, 16, 16, 16, 16);
-                br2.rectTransform.localScale = Vector3.one;
-            }
             return bg;
         }
 
@@ -142,7 +135,8 @@ namespace CayOcagi
             r.rectTransform.pivot = trt.pivot;
             float w = Mathf.Clamp(title.preferredWidth + 260, 520, 820);
             r.rectTransform.sizeDelta = new Vector2(w, Mathf.Min(w * 0.27f, 150f));
-            r.rectTransform.anchoredPosition = trt.anchoredPosition + new Vector2(0, -4);
+            // seridin kumas bandi gorselin ust yarisinda (merkezi gorsel merkezinin %18 yukarisi): yazi bandin ortasina gelsin
+            r.rectTransform.anchoredPosition = trt.anchoredPosition + new Vector2(0, -r.rectTransform.sizeDelta.y * 0.18f);
             r.transform.SetSiblingIndex(title.transform.GetSiblingIndex());
             title.color = COColors.Cream;
             var o = title.GetComponent<Outline>();

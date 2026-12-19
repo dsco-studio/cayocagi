@@ -298,7 +298,13 @@ namespace CayOcagi
             if (COLoc.Turkic) s = s.Replace('i', 'İ').Replace('ı', 'I');   // Turkce/Azerice buyuk harf
             sub.text = Spaced(s.ToUpperInvariant());
             var subBg = sub.transform.parent.Find("AltBaslikZemin") as RectTransform;
-            if (subBg != null) { float w = Mathf.Clamp(sub.preferredWidth + 320, 600, 960); subBg.sizeDelta = new Vector2(w, Mathf.Min(150, w * 0.24f)); }
+            if (subBg != null)
+            {
+                float w = Mathf.Clamp(sub.preferredWidth + 320, 600, 960), h = Mathf.Min(150, w * 0.24f);
+                subBg.sizeDelta = new Vector2(w, h);
+                // kumas bandi gorselin ust kisminda: bant ortasi yazinin ortasina gelsin
+                subBg.anchoredPosition = new Vector2(0, sub.rectTransform.anchoredPosition.y - h * 0.18f);
+            }
             playText.text = COLoc.T("home.play");
             int n = COSave.level;
             levelText.text = COLevels.IsMaster(n) ? COLoc.F("master", n - COLevels.Count) : COLoc.F("level", n);

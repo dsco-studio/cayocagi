@@ -1157,7 +1157,12 @@ namespace CayOcagi
             var lsnap = (int[])lids.Clone();
             int movesAt = Moves;
             int from = -1, to = -1;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            // WebGL'de is parcacigi yok: Task.Run hic bitmiyordu (ipucu calismiyordu) -> ayni karede coz
+            var task = System.Threading.Tasks.Task.FromResult(COSolver.FirstMove(snap, lsnap, out from, out to));
+#else
             var task = System.Threading.Tasks.Task.Run(() => COSolver.FirstMove(snap, lsnap, out from, out to));
+#endif
             StartCoroutine(WaitHint(task, movesAt, () => from, () => to, done));
         }
 

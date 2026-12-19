@@ -11,8 +11,8 @@ namespace CayOcagi
         public const string PrivacyUrl = "https://dsco-studio.github.io/cayocagi/privacy.html";
         public const int RewardBase = 10, RewardHard = 10, RewardNoUndo = 5;   // v1.x (artik kullanilmiyor)
         // v2.0 kazanma odulu: normal / zor / cok zor + kalan hamle basina 5 (en fazla 8 hamle)
-        public static readonly int[] TierReward = { 25, 40, 60 };
-        public const int PerMoveLeft = 5, MovesBonusCap = 8;
+        public static readonly int[] TierReward = { 35, 50, 70 };   // 19.12: hamle bonusu kisildi, temel odul biraz artti
+        public const int PerMoveLeft = 2, MovesBonusCap = 10;   // 19.12: bonus fazlaydi (en cok 40 -> 20)
         public const int DailyBase = 25;
         // seri bonusu: gun sayisi x 5, en fazla +50
         public static int DailyBonus(int streak) => Mathf.Clamp(streak * 5, 0, 50);
