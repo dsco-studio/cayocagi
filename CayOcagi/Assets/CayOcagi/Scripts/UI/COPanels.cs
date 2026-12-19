@@ -22,7 +22,7 @@ namespace CayOcagi
             var rt = (RectTransform)transform;
             COUI.Stretch(rt);
             COUI.Dim(rt, 0.72f, dimClose ? (Action)(() => Close()) : () => { });
-            cardBg = COUI.Card(rt, "Kart", size, COColors.Cream);
+            cardBg = COUI.Panel(rt, "Kart", size);
             card = (RectTransform)cardBg.transform.parent;
             COUI.Place(card, new Vector2(0.5f, 0.5f), new Vector2(0, 20), size);
             group = COUI.Group(gameObject);
@@ -142,16 +142,16 @@ namespace CayOcagi
 
         void Build(int level, bool hard, int baseReward, int bonus, int streak, int stars, Action onNext)
         {
-            BuildBase(new Vector2(860, 1190), false);
+            BuildBase(new Vector2(860, 1230), false);
             Badge(hard ? COColors.TeaDark : COColors.Night, null, 230);
 
-            var title = Title(COLoc.T(hard ? "win.hard" : "win.title"), -170, 66);
-            title.color = hard ? COColors.TeaDark : COColors.Ink;
-            var sub = Body(COLevels.Title(null, level), -222, 50, 36);
+            var title = Title(COLoc.T(hard ? "win.hard" : "win.title"), -178, 64);
+            COUI.Ribbon(cardBg.transform, title, !hard);
+            var sub = Body(COLevels.Title(null, level), -268, 50, 36);
             sub.alignment = TextAnchor.MiddleCenter;
 
-            StarRow(-345, stars);
-            RewardRow(-470, -580);
+            StarRow(-385, stars);
+            RewardRow(-510, -620);
 
             // v1.2: Caycı Usta'nin bir sozu
             COUsta.Mood mood; string say;
@@ -163,9 +163,9 @@ namespace CayOcagi
                 mood = r == 1 ? COUsta.Mood.Wink : COUsta.Mood.Smile;
                 say = r == 0 ? "usta.win1" : r == 1 ? "usta.win3" : "usta.win4";
             }
-            UstaSays(-725, mood, COLoc.T(say));
+            UstaSays(-765, mood, COLoc.T(say));
 
-            float y = -830;
+            float y = -870;
             if (bonus > 0)
             {
                 var b = Body(COLoc2.F("win.moves", bonus), y, 46, 32);
@@ -186,7 +186,7 @@ namespace CayOcagi
                 StartCoroutine(FlyCoins(() => Close(onNext)));
             });
             StartCoroutine(CountUp(baseReward + bonus));
-            AdDouble(-580, baseReward + bonus);
+            AdDouble(-620, baseReward + bonus);
         }
 
         // v1.3: odul satirinin saginda "2× (reklam)" butonu: izlenirse ayni odul bir kez daha eklenir
@@ -372,12 +372,12 @@ namespace CayOcagi
             COSave.coins += reward;
             COSave.milestones |= COApp.MileBit(n);
             COSave.Save();
-            BuildBase(new Vector2(860, n >= 150 ? 940 : 860), false);
+            BuildBase(new Vector2(860, n >= 150 ? 980 : 900), false);
             Badge(COColors.TeaDark, COArt.Icon("trophy"), 130, COColors.Gold);
-            var title = Title(COLoc2.T("mile.t" + n), -170, 62);
-            title.color = COColors.TeaDark;
-            Body(COLoc2.T("mile.b" + n), -230, n >= 150 ? 180 : 110, 32).alignment = TextAnchor.UpperCenter;
-            float y0 = n >= 150 ? -420 : -350;
+            var title = Title(COLoc2.T("mile.t" + n), -178, 60);
+            COUI.Ribbon(cardBg.transform, title);
+            Body(COLoc2.T("mile.b" + n), -270, n >= 150 ? 180 : 110, 32).alignment = TextAnchor.UpperCenter;
+            float y0 = n >= 150 ? -460 : -390;
             var row = COUI.Img(cardBg.transform, "OdulSatiri", COArt.Pill, COColors.CreamDark);
             COUI.Place(row.rectTransform, new Vector2(0.5f, 1), new Vector2(0, y0 - 60), new Vector2(360, 120));
             var sg = COUI.Icon(row.transform, "sugar", new Vector2(96, 96), Color.white);

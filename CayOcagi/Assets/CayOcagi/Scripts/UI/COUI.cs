@@ -85,6 +85,38 @@ namespace CayOcagi
             return bg;
         }
 
+        // pencere zemini: ceviz cerceveli parsomen (9 dilim), altinda yumusak golge
+        public static Image Panel(Transform parent, string name, Vector2 size)
+        {
+            var root = Rect(parent, name);
+            root.sizeDelta = size;
+            var sh = Img(root, "Golge", COArt.Shadow, new Color(0.10f, 0.04f, 0.01f, 0.40f));
+            Stretch(sh.rectTransform, -40, -56, -40, -26);
+            var bg = Img(root, "Zemin", COArt.Panel, Color.white, true);
+            Stretch(bg.rectTransform);
+            return bg;
+        }
+
+        // basligin arkasina serit (kirmizi/yesil); yazinin genisligine gore uzar
+        public static Image Ribbon(Transform parent, Text title, bool green = false)
+        {
+            var r = Img(parent, "Serit", green ? COArt.RibbonGreen : COArt.RibbonRed, Color.white);
+            r.preserveAspect = false;
+            var trt = title.rectTransform;
+            r.rectTransform.anchorMin = trt.anchorMin; r.rectTransform.anchorMax = trt.anchorMax;
+            r.rectTransform.pivot = trt.pivot;
+            float w = Mathf.Clamp(title.preferredWidth + 260, 520, 820);
+            r.rectTransform.sizeDelta = new Vector2(w, w * 0.27f);
+            r.rectTransform.anchoredPosition = trt.anchoredPosition + new Vector2(0, -4);
+            r.transform.SetSiblingIndex(title.transform.GetSiblingIndex());
+            title.color = COColors.Cream;
+            var o = title.GetComponent<Outline>();
+            if (o == null) o = title.gameObject.AddComponent<Outline>();
+            o.effectColor = new Color(0.25f, 0.05f, 0.02f, 0.7f);
+            o.effectDistance = new Vector2(2, -2);
+            return r;
+        }
+
         public static Button Btn(Transform parent, string name, Vector2 size, Color c, Action onClick,
                                     Sprite sprite = null, bool shadow = true)
         {

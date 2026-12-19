@@ -20,6 +20,7 @@ namespace CayOcagi
         void Build()
         {
             BuildBase(new Vector2(960, 1720), true);
+            cardBg.sprite = COArt.CardBg;
             cardBg.color = COColors.Night;
             var close = COUI.RoundButton(cardBg.transform, "Kapat", "close", 96, COColors.Cream, COColors.Ink, () => Close());
             COUI.Place((RectTransform)close.transform, new Vector2(1, 1), new Vector2(-72, -72), new Vector2(96, 96));

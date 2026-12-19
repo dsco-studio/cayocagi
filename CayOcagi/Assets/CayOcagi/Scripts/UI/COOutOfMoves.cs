@@ -31,7 +31,7 @@ namespace CayOcagi
 
             var usta = COUsta.Portrait(cardBg.transform, COUsta.Mood.Think, 230);
             COUI.Place(usta, new Vector2(0.5f, 1), new Vector2(0, -150), new Vector2(230, 230));
-            Title(COLoc2.T("oom.title"), -300, 62);
+            COUI.Ribbon(cardBg.transform, Title(COLoc2.T("oom.title"), -300, 60));
             Body(COLoc2.T("oom.body"), -380, 110, 34);
 
             float y = 400 + (adOk ? 150 : 0);

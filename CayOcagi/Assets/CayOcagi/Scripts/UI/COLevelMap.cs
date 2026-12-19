@@ -122,23 +122,30 @@ namespace CayOcagi
             var d = COLevels.Get(i);
             bool hard = COLevels.IsHard(d), vhard = COLevels.IsVeryHard(d);
             bool locked = !finished && !isNext;
-            const float S = 118;
-            Color face = isNext ? COColors.Green : finished ? COColors.Cream : new Color(0.80f, 0.76f, 0.70f, 1f);
-            if (!locked && hard && !isNext) face = vhard ? new Color(0.98f, 0.86f, 0.80f) : new Color(0.99f, 0.91f, 0.85f);
-            // golge
-            var shd = COUI.Img(content, "G" + i, COArt.Circle, new Color(0.08f, 0.04f, 0.02f, 0.45f));
-            COUI.Place(shd.rectTransform, new Vector2(0.5f, 1), pos + new Vector2(0, -10), new Vector2(S + 10, S * 0.8f));
-            var b = COUI.Btn(content, "B" + i, new Vector2(S, S), face, () => Pick(i, locked), COArt.BtnCircle, false);
+            const float S = 124;
+            // yapay zeka madalyon dugumleri: krem (gecilmis), yesil (siradaki), kirmizi/bordo (zor/cok zor), tas (kilitli)
+            string kind = locked ? "locked" : isNext ? "green" : vhard ? "vhard" : hard ? "red" : "cream";
+            if (finished && !hard && COSave.StarsOf(i) >= 3) kind = "gold";
+            float hgt = kind == "locked" ? S * 1.1f : S;
+            var shd = COUI.Img(content, "G" + i, COArt.Circle, new Color(0.08f, 0.04f, 0.02f, 0.40f));
+            COUI.Place(shd.rectTransform, new Vector2(0.5f, 1), pos + new Vector2(0, -12), new Vector2(S + 4, S * 0.75f));
+            var b = COUI.Btn(content, "B" + i, new Vector2(S, hgt), Color.white, () => Pick(i, locked), COArt.Node(kind), false);
             var rt = (RectTransform)b.transform;
-            COUI.Place(rt, new Vector2(0.5f, 1), pos, new Vector2(S, S));
+            COUI.Place(rt, new Vector2(0.5f, 1), pos + new Vector2(0, kind == "locked" ? -S * 0.05f : 0), new Vector2(S, hgt));
             var faceT = b.transform.Find("Yuz");
-            Color ringC = hard ? (vhard ? COColors.TeaDark : COColors.Tea) : isNext ? COColors.Gold : COColors.A(COColors.GoldDark, locked ? 0.55f : 1f);
-            var ring = COUI.Img(faceT, "Halka", COArt.Ring, ringC);
-            COUI.Stretch(ring.rectTransform, -4, -4, -4, -4);
-            var t = COUI.Txt(faceT, i.ToString(), i >= 100 ? 38 : 44, isNext ? COColors.Cream : locked ? COColors.A(COColors.Ink, 0.45f) : COColors.Ink, true);
-            COUI.Stretch(t.rectTransform, 0, 6, 0, 0);
-            // zor bolum: kucuk kirmizi serit
-            if (hard)
+            ((Image)faceT.GetComponent<Image>()).preserveAspect = true;
+            bool light = kind == "cream" || kind == "gold";
+            var t = COUI.Txt(faceT, i.ToString(), i >= 100 ? 38 : 46, light ? COColors.Ink : COColors.Cream, true);
+            COUI.Stretch(t.rectTransform, 0, kind == "locked" ? 30 : 4, 0, kind == "locked" ? 0 : 0);
+            if (!light)
+            {
+                var ol = t.gameObject.AddComponent<Outline>();
+                ol.effectColor = new Color(0.1f, 0.03f, 0.01f, 0.75f);
+                ol.effectDistance = new Vector2(2, -2);
+            }
+            if (kind == "locked") t.color = COColors.A(COColors.Cream, 0.85f);
+            // zor bolum: kucuk kirmizi serit (kilitliyken de gorunsun ama kilidin ustunde)
+            if (hard && !locked)
             {
                 var hb = COUI.Img(faceT, "Zor", COArt.Pill, vhard ? COColors.TeaDark : COColors.Tea);
                 COUI.Place(hb.rectTransform, new Vector2(0.5f, 0), new Vector2(0, -6), new Vector2(84, 30));

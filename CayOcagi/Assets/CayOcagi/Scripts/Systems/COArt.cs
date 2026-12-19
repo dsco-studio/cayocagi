@@ -119,6 +119,12 @@ namespace CayOcagi
         public static Sprite Ring => Get("ui_ring");
         public static Sprite CardBg => Get("ui_card", 72f);
         public static Sprite CardBorder => Get("ui_card_border", 72f);
+        // 2.0 arayuz takimi 3 (yapay zeka): ceviz cerceveli parsomen pencere, seritler, harita dugumleri
+        public static Sprite Panel => Get("ui_panel", 70f);
+        public static Sprite RibbonRed => Get("ui_ribbon_red");
+        public static Sprite RibbonGreen => Get("ui_ribbon_green");
+        public static Sprite Divider => Get("ui_divider");
+        public static Sprite Node(string kind) => Get("node_" + kind);
         public static Sprite PillBorder => Get("ui_pill_border", 60f);
         public static Sprite Pill => Get("ui_pill", 63f);
         public static Sprite Shadow => Get("ui_shadow", 60f);
