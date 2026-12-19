@@ -117,10 +117,13 @@ namespace CayOcagi.EditorTools
             string ksPath = null;
             if (!string.IsNullOrEmpty(ksB64))
             {
-                ksPath = Path.Combine(Path.GetTempPath(), "cayocagi-upload.keystore");
-                File.WriteAllBytes(ksPath, Convert.FromBase64String(ksB64.Trim()));
+                // Unity 6.6 proje disindaki (gecici klasor) anahtar yolunu bulamiyor -> proje kokune yaz (git'te *.keystore yok sayilir)
+                ksPath = Path.GetFullPath("cayocagi-upload.keystore");
+                var bytes = Convert.FromBase64String(ksB64.Trim().Replace("\r", "").Replace("\n", "").Replace(" ", ""));
+                File.WriteAllBytes(ksPath, bytes);
+                Debug.Log("COCIBuild: anahtar " + bytes.Length + " bayt -> " + ksPath + " var=" + File.Exists(ksPath));
                 PlayerSettings.Android.useCustomKeystore = true;
-                PlayerSettings.Android.keystoreName = ksPath;
+                PlayerSettings.Android.keystoreName = "cayocagi-upload.keystore";
                 PlayerSettings.Android.keystorePass = Env("ANDROID_KEYSTORE_PASS");
                 PlayerSettings.Android.keyaliasName = Env("ANDROID_KEYALIAS_NAME");
                 string kp = Env("ANDROID_KEYALIAS_PASS");
