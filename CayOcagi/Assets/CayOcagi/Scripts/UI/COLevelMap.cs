@@ -113,7 +113,7 @@ namespace CayOcagi
         static Vector2 NodePos(int k, float h)
         {
             float y = -(h - PadBottom - k * Step);
-            float x = Mathf.Sin(k * 0.8f) * Swing;
+            float x = Mathf.Sin(k * Mathf.PI / 3f) * Swing;   // duzenli S: 0, +, +, 0, -, -
             return new Vector2(x, y);
         }
 
@@ -122,42 +122,46 @@ namespace CayOcagi
             var d = COLevels.Get(i);
             bool hard = COLevels.IsHard(d), vhard = COLevels.IsVeryHard(d);
             bool locked = !finished && !isNext;
-            const float S = 124;
-            // yapay zeka madalyon dugumleri: krem (gecilmis), yesil (siradaki), kirmizi/bordo (zor/cok zor), tas (kilitli)
+            const float S = 124;            // dairenin capi
+            const float L = S * 1.3f;       // gorsel tuvali (daire tam ortada, kilit/sus payi)
+            // yapay zeka madalyon dugumleri: krem (gecilmis), altin (3 yildiz), yesil (siradaki),
+            // kirmizi/bordo (zor/cok zor), tas (kilitli)
             string kind = locked ? "locked" : isNext ? "green" : vhard ? "vhard" : hard ? "red" : "cream";
             if (finished && !hard && COSave.StarsOf(i) >= 3) kind = "gold";
-            float hgt = kind == "locked" ? S * 1.1f : S;
-            var shd = COUI.Img(content, "G" + i, COArt.Circle, new Color(0.08f, 0.04f, 0.02f, 0.40f));
-            COUI.Place(shd.rectTransform, new Vector2(0.5f, 1), pos + new Vector2(0, -12), new Vector2(S + 4, S * 0.75f));
-            var b = COUI.Btn(content, "B" + i, new Vector2(S, hgt), Color.white, () => Pick(i, locked), COArt.Node(kind), false);
+            var shd = COUI.Img(content, "G" + i, COArt.Circle, new Color(0.08f, 0.04f, 0.02f, 0.38f));
+            COUI.Place(shd.rectTransform, new Vector2(0.5f, 1), pos + new Vector2(0, -S * 0.42f), new Vector2(S * 0.95f, S * 0.32f));
+            var b = COUI.Btn(content, "B" + i, new Vector2(L, L), Color.white, () => Pick(i, locked), COArt.Node(kind), false);
             var rt = (RectTransform)b.transform;
-            COUI.Place(rt, new Vector2(0.5f, 1), pos + new Vector2(0, kind == "locked" ? -S * 0.05f : 0), new Vector2(S, hgt));
+            COUI.Place(rt, new Vector2(0.5f, 1), pos, new Vector2(L, L));
             var faceT = b.transform.Find("Yuz");
-            ((Image)faceT.GetComponent<Image>()).preserveAspect = true;
+            faceT.GetComponent<Image>().preserveAspect = true;
             bool light = kind == "cream" || kind == "gold";
-            var t = COUI.Txt(faceT, i.ToString(), i >= 100 ? 38 : 46, light ? COColors.Ink : COColors.Cream, true);
-            COUI.Stretch(t.rectTransform, 0, kind == "locked" ? 30 : 4, 0, kind == "locked" ? 0 : 0);
+            var t = COUI.Txt(faceT, i.ToString(), i >= 100 ? 40 : 48, light ? COColors.Ink : COColors.Cream, true);
+            t.alignment = TextAnchor.MiddleCenter;
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            t.verticalOverflow = VerticalWrapMode.Overflow;
+            COUI.Place(t.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, kind == "locked" ? 8 : 0), new Vector2(S, S * 0.6f));
             if (!light)
             {
                 var ol = t.gameObject.AddComponent<Outline>();
                 ol.effectColor = new Color(0.1f, 0.03f, 0.01f, 0.75f);
                 ol.effectDistance = new Vector2(2, -2);
             }
-            if (kind == "locked") t.color = COColors.A(COColors.Cream, 0.85f);
-            // zor bolum: kucuk kirmizi serit (kilitliyken de gorunsun ama kilidin ustunde)
+            if (kind == "locked") t.color = COColors.A(COColors.Cream, 0.9f);
+            // zor bolum: dairenin alt kenarinda kucuk kirmizi serit
             if (hard && !locked)
             {
                 var hb = COUI.Img(faceT, "Zor", COArt.Pill, vhard ? COColors.TeaDark : COColors.Tea);
-                COUI.Place(hb.rectTransform, new Vector2(0.5f, 0), new Vector2(0, -6), new Vector2(84, 30));
+                COUI.Place(hb.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -S * 0.5f), new Vector2(78, 30));
                 var ht = COUI.Txt(hb.transform, vhard ? "!!" : "!", 24, COColors.Cream, true);
                 COUI.Stretch(ht.rectTransform);
             }
-            // yeni mekanik isareti
+            // yeni mekanik isareti: dairenin sag ust kenari
             string mech = d.tag == "intro_hidden" ? "question" : d.tag == "intro_mix" ? "tea" : d.tag == "intro_sugar" ? "sugar" : d.tag == "intro_lid" ? "lid" : null;
             if (mech != null)
             {
                 var mb = COUI.Img(faceT, "Mekanik", COArt.Circle, COColors.Night);
-                COUI.Place(mb.rectTransform, new Vector2(1, 1), new Vector2(-8, -8), new Vector2(50, 50));
+                COUI.Place(mb.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(S * 0.38f, S * 0.38f), new Vector2(50, 50));
                 COUI.Stretch(COUI.Img(mb.transform, "H", COArt.Ring, COColors.Gold).rectTransform);
                 var mi = COUI.Icon(mb.transform, mech, new Vector2(32, 32), mech == "sugar" ? Color.white : COColors.Gold);
                 mi.rectTransform.anchoredPosition = Vector2.zero;
@@ -179,7 +183,7 @@ namespace CayOcagi
                 // Usta siradaki bolumun yaninda bekler
                 var u = COUsta.Portrait(content, COUsta.Mood.Smile, 96);
                 float side = pos.x > 0 ? -1 : 1;
-                COUI.Place(u, new Vector2(0.5f, 1), pos + new Vector2(side * 118, 30), new Vector2(96, 96));
+                COUI.Place(u, new Vector2(0.5f, 1), pos + new Vector2(side * 140, 0), new Vector2(96, 96));
             }
         }
 
