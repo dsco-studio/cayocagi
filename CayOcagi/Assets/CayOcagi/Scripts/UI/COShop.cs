@@ -112,6 +112,10 @@ namespace CayOcagi
                 var tt = COUI.Txt(c.transform, COLoc2.T(pk.key), 26, COColors.Ink, true);
                 COUI.Place(tt.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -140), new Vector2(250, 70));
                 tt.resizeTextForBestFit = true; tt.resizeTextMinSize = 18; tt.resizeTextMaxSize = 26;
+                // "?" : ne ise yaradigini kisaca gosterir (+1 bardak / baslangic bardagi farki gibi)
+                string dk = pk.key + ".d";
+                var qb = COUI.RoundButton(c.transform, "Bilgi", "question", 56, COColors.Cream, COColors.TeaDark, () => COToast.Show(COLoc2.T(dk), 2.6f));
+                COUI.Place((RectTransform)qb.transform, new Vector2(1, 1), new Vector2(-34, -34), new Vector2(56, 56));
                 var b = COUI.Btn(c.transform, "Al", new Vector2(220, 92), COColors.Green, () =>
                 {
                     if (!COApp.I.Spend(pk.price)) return;

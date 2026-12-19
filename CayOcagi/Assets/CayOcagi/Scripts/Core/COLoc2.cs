@@ -42,7 +42,7 @@ namespace CayOcagi
             { "strainer.body", new[] { "Bütün buğulu katmanlar açılır.", "Reveals every foggy layer.", "Deckt alle beschlagenen Schichten auf.", "Bütün buğulu qatlar açılır." } },
             { "undo.none3", new[] { "Geri alma hakkın bitti. 3 geri alma al?", "No undos left. Get 3 more?", "Keine Rückgängig mehr. 3 weitere holen?", "Geri alma haqqın bitdi. 3 dənə al?" } },
             // carsi
-            { "b.startglass.s", new[] { "Boş bardak", "Empty glass", "Leeres Glas", "Boş stəkan" } },
+            { "b.startglass.s", new[] { "Başlangıç bardağı", "Starter glass", "Startglas", "Başlanğıc stəkanı" } },
             { "tip.moves.t", new[] { "Hamlelerin sayılı!", "Your moves are limited!", "Deine Züge sind begrenzt!", "Gedişlərin sayılıdır!" } },
             { "tip.moves.b", new[] { "Her bölümde belli sayıda hamlen var. Az hamleyle bitir, kalan her hamle için +{0} şeker kazan!", "Each level has a set number of moves. Finish with moves to spare and earn +{0} sugar for each one left!", "Jedes Level hat eine feste Zahl an Zügen. Bleiben Züge übrig, gibt es +{0} Zucker pro Zug!", "Hər bölmədə müəyyən sayda gedişin var. Az gedişlə bitir, qalan hər gediş üçün +{0} şəkər qazan!" } },
             { "tip.ok", new[] { "Anladım", "Got it", "Verstanden", "Başa düşdüm" } },
@@ -57,7 +57,13 @@ namespace CayOcagi
             { "b.glass", new[] { "+1 Bardak", "+1 Glass", "+1 Glas", "+1 Stəkan" } },
             { "b.hint", new[] { "İpucu", "Hint", "Tipp", "İpucu" } },
             { "b.moves3", new[] { "+3 Hamle", "+3 Moves", "+3 Züge", "+3 Gediş" } },
-            { "b.startglass", new[] { "Boş bardakla başla", "Start with an empty glass", "Mit leerem Glas starten", "Boş stəkanla başla" } },
+            { "b.undo.d", new[] { "Son dökmeyi geri alır.", "Takes back your last pour.", "Nimmt den letzten Guss zurück.", "Son tökməni geri alır." } },
+            { "b.strainer.d", new[] { "Bütün buğulu katmanları açar.", "Reveals all steamy layers.", "Deckt alle beschlagenen Schichten auf.", "Bütün buğulu qatları açır." } },
+            { "b.glass.d", new[] { "Bölümün ortasında, takıldığında +1 boş bardak ekler.", "Adds +1 empty glass mid-level, when you're stuck.", "Fügt mitten im Level +1 leeres Glas hinzu.", "Bölmənin ortasında +1 boş stəkan əlavə edir." } },
+            { "b.hint.d", new[] { "Doğru hamleyi gösterir.", "Shows a good move.", "Zeigt einen guten Zug.", "Düzgün gedişi göstərir." } },
+            { "b.moves3.d", new[] { "Bölüme +3 hamleyle başla.", "Start the level with +3 moves.", "Starte das Level mit +3 Zügen.", "Bölməyə +3 gedişlə başla." } },
+            { "b.startglass.s.d", new[] { "Bölüme baştan +1 boş bardakla başla (ilk hamleden önce).", "Start the level with +1 empty glass (before your first move).", "Starte das Level mit +1 leerem Glas (vor dem ersten Zug).", "Bölməyə əvvəldən +1 boş stəkanla başla (ilk gedişdən əvvəl)." } },
+            { "b.startglass", new[] { "Bölüme +1 boş bardakla başla", "Start the level with +1 empty glass", "Starte das Level mit +1 leerem Glas", "Bölməyə +1 boş stəkanla başla" } },
             // hediye takvimi
             { "gift.title", new[] { "Günlük Hediye", "Daily Gift", "Tagesgeschenk", "Gündəlik Hədiyyə" } },
             { "gift.body", new[] { "Her gün uğra, 30. günde büyük hediye seni bekliyor!", "Drop by every day, a big gift waits on day 30!", "Schau jeden Tag vorbei, an Tag 30 wartet ein großes Geschenk!", "Hər gün gəl, 30-cu gündə böyük hədiyyə səni gözləyir!" } },
