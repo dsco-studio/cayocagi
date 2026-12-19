@@ -85,18 +85,60 @@ def shadowed(im, blur, off, alpha=0.55):
     c.alpha_composite(im, (pad, pad))
     return c, pad
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+_pano = {}
+def panorama(W, H, n):
+    """Iki AI manzarasini (Rize -> Karadeniz, Karadeniz -> Istanbul) yumusak gecisle birlestirir; ustune
+    tum karelerden gecen fener dizisi cizilir. Kareler bu tek resimden kesilir -> magaza sayfasinda butunluk."""
+    key = (W, H, n)
+    if key in _pano: return _pano[key]
+    A = Image.open(HERE + "/pano_a.png").convert("RGB"); B = Image.open(HERE + "/pano_b.png").convert("RGB")
+    need = W * n
+    h = H
+    while True:
+        a = A.resize((round(A.width * h / A.height), h), Image.LANCZOS); b = B.resize((round(B.width * h / B.height), h), Image.LANCZOS)
+        ov = round(a.width * 0.14)
+        tot = a.width + b.width - ov
+        if tot >= need: break
+        h = round(h * need / tot) + 2
+    P = Image.new("RGB", (tot, h)); P.paste(a, (0, 0))
+    m = Image.new("L", (b.width, h), 255)
+    gr = Image.linear_gradient("L").rotate(90).resize((ov, h))   # soldan saga 0->255
+    m.paste(gr.transpose(Image.FLIP_LEFT_RIGHT).point(lambda v: 255 - v), (0, 0))
+    P.paste(b, (a.width - ov, 0), m)
+    # dikeyde H'ye kirp (alt kisim daha onemli), yatayda ortala
+    y0 = max(0, round((h - H) * 0.75)); x0 = (tot - need) // 2
+    P = P.crop((x0, y0, x0 + need, y0 + H))
+    P = ImageEnhance.Color(P).enhance(1.05).convert("RGBA")
+    # ust kararti (baslik okunur)
+    g = Image.new("L", (1, H))
+    for y in range(H): g.putpixel((0, y), round(max(0, 1 - y / (H * 0.40)) ** 1.4 * 170))
+    dark = Image.new("RGBA", (need, H), (40, 16, 4, 255)); dark.putalpha(g.resize((need, H))); P.alpha_composite(dark)
+    # butun karelerden gecen fener dizisi
+    d = ImageDraw.Draw(P)
+    lamp = Image.open(ART + "fx_lamp.png").convert("RGBA")
+    span = W * 1.0; sag = H * 0.035; top = H * 0.004
+    pts = []
+    for x in range(0, need + 1, 6):
+        t = (x % span) / span
+        pts.append((x, top + sag * 4 * t * (1 - t) + H * 0.01))
+    d.line(pts, fill=(70, 40, 20, 255), width=max(3, W // 300))
+    ls = round(W * 0.06)
+    lp = lamp.resize((ls, round(lamp.height * ls / lamp.width)))
+    for k in range(int(need / (span / 4)) + 1):
+        x = k * span / 4 + span / 8
+        t = (x % span) / span; y = top + sag * 4 * t * (1 - t) + H * 0.01
+        gl = Image.open(ART + "fx_glow.png").convert("RGBA").resize((ls * 3, ls * 3))
+        gg = Image.new("RGBA", gl.size, (255, 190, 90, 0)); gg.putalpha(gl.split()[3].point(lambda v: v * 0.55))
+        P.alpha_composite(gg, (round(x - ls * 1.5), round(y - ls)))
+        P.alpha_composite(lp, (round(x - ls / 2), round(y)))
+    _pano[key] = P
+    return P
+
 def compose(lang, idx, W, H):
     scr, bg, usta, tilt, side = SCENES[idx]
     shot = Image.open(f"{SHOT}/{lang}_{scr}.jpg").convert("RGB")
-    can = cover(Image.open(ART + bg + ".png").convert("RGB"), W, H)
-    can = ImageEnhance.Brightness(can.filter(ImageFilter.GaussianBlur(W / 180))).enhance(0.78).convert("RGBA")
-    # ust kararti (baslik okunur) + sicak isik
-    g = Image.new("L", (1, H))
-    for y in range(H): g.putpixel((0, y), round(max(0, 1 - y / (H * 0.42)) * 190))
-    dark = Image.new("RGBA", (W, H), (35, 14, 4, 255)); dark.putalpha(g.resize((W, H))); can.alpha_composite(dark)
-    glow = Image.open(ART + "fx_glow.png").convert("RGBA").resize((round(W * 1.3), round(W * 1.3)))
-    gl = Image.new("RGBA", glow.size, (255, 200, 120, 0)); gl.putalpha(glow.split()[3].point(lambda v: v * 0.45))
-    can.alpha_composite(gl, ((W - glow.width) // 2, round(H * 0.52 - glow.height / 2)))
+    can = panorama(W, H, len(SCENES)).crop((idx * W, 0, idx * W + W, H)).copy()
     # baslik
     l1, l2 = CAP[lang][idx]
     t1 = fit_text(l1, W * 0.92, round(W * 0.105), CREAM, (255, 232, 196), round(W * 0.009))
@@ -112,7 +154,8 @@ def compose(lang, idx, W, H):
     px = (W - phs.width) // 2 + (round(W * 0.05) if side == "L" else -round(W * 0.05))
     py = top + round(H * 0.012) - pad
     can.alpha_composite(phs, (px, py))
-    # usta
+    # usta (her karede degil: 1, 3, 5, 7)
+    if idx % 2 == 1: return can.convert("RGB")
     u = Image.open(ART + usta + ".png").convert("RGBA")
     uw = round(W * 0.46); u = u.resize((uw, round(u.height * uw / u.width)), Image.LANCZOS)
     if side == "L": u = u.transpose(Image.FLIP_LEFT_RIGHT)
@@ -126,10 +169,37 @@ def compose(lang, idx, W, H):
         can.alpha_composite(lf, (round(W * fx - lf.width / 2), round(H * fy)))
     return can.convert("RGB")
 
+TAG = {"tr": "BARDAK SIRALAMA", "en": "TEA SORT PUZZLE", "de": "TEE-SORTIERPUZZLE", "az": "STƏKAN SIRALAMA"}
+
+def header(lang, W=1024, H=500):
+    """Google Play one cikan gorsel: manzara + logo + kirmizi serit + Usta."""
+    A = Image.open(HERE + "/pano_a.png").convert("RGB")
+    can = cover(A, W, H).convert("RGBA")
+    g = Image.new("L", (W, 1))
+    for x in range(W): g.putpixel((x, 0), round(max(0, 1 - abs(x - W * 0.35) / (W * 0.45)) * 120))
+    dk = Image.new("RGBA", (W, H), (40, 16, 4, 255)); dk.putalpha(g.resize((W, H))); can.alpha_composite(dk)
+    logo = Image.open(ART + "home_title.png").convert("RGBA")
+    lw = round(W * 0.58); logo = logo.resize((lw, round(logo.height * lw / logo.width)), Image.LANCZOS)
+    ls, lp = shadowed(logo, 8, (0, 6), 0.6)
+    lx = round(W * 0.35 - lw / 2); ly = round(H * 0.10)
+    can.alpha_composite(ls, (lx - lp, ly - lp))
+    rib = Image.open(ART + "ui_ribbon_red.png").convert("RGBA")
+    rw = round(W * 0.50); rib = rib.resize((rw, round(rib.height * rw / rib.width)), Image.LANCZOS)
+    ry = ly + logo.height - round(H * 0.02)
+    can.alpha_composite(rib, (round(W * 0.35 - rw / 2), ry))
+    t = fit_text(TAG[lang], rw * 0.62, round(H * 0.075), CREAM, (255, 232, 196), 3)
+    can.alpha_composite(t, (round(W * 0.35 - t.width / 2), ry + round(rib.height * 0.32) - t.height // 2))
+    u = Image.open(ART + "usta_cheer.png").convert("RGBA")
+    uw = round(W * 0.38); uh = round(u.height * uw / u.width); u = u.resize((uw, uh), Image.LANCZOS)
+    us, up = shadowed(u, 8, (0, 6), 0.5)
+    can.alpha_composite(us, (W - u.width - round(W * 0.02) - up, H - uh + round(H * 0.04) - up))
+    return can.convert("RGB")
+
 if __name__ == "__main__":
     langs = sys.argv[3].split(",") if len(sys.argv) > 3 else ["tr", "en", "de", "az"]
     for lang in langs:
         for i in range(len(SCENES)):
             compose(lang, i, 1290, 2796).save(f"{OUT}/ios_{lang}_{i+1}.png")
             compose(lang, i, 1080, 1920).save(f"{OUT}/play_{lang}_{i+1}.png")
+        header(lang).save(f"{OUT}/play_{lang}_one_cikan_1024x500.png")
         print(lang, "tamam")

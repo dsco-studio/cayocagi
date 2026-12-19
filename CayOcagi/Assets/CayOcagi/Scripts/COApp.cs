@@ -389,6 +389,8 @@ namespace CayOcagi
 
         void OnLevelStarted()
         {
+            // ogretici yalniz 1. bolumde: baska bolum acilirsa (ornegin haritadan) kalinti balon/isaretci kalmasin
+            if (tutorial != null && (Board.LevelNumber != 1 || Board.IsDaily)) { Board.TapFilter = null; Destroy(tutorial.gameObject); tutorial = null; }
             brewedToastShown = false;
             var d = Board.Def;
             if (Board.LevelNumber == 1 && (COSave.tutorialDone & 1) == 0)
