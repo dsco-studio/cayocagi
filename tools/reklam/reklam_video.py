@@ -105,7 +105,7 @@ first_tap = min(int(p[0]) for p in ses_a if p[1] == "sfx_select")
 
 cap_a = [(0, first_tap + 8, TX["hook"], 132, (255, 226, 138)),
          (first_tap + 12, first_tap + 12 + int(4.2 * FPS), TX["tap"], 120, (255, 255, 255)),
-         (first_tap + 16 + int(4.2 * FPS), end_a, TX["cozy"], 112, (255, 226, 138))]
+         (first_tap + 16 + int(4.2 * FPS), win_f - 4, TX["cozy"], 112, (255, 226, 138))]
 cap_imgs = {}
 
 # ---------------- B: oyun kesitleri ----------------

@@ -19,7 +19,7 @@ nfr = int(round(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries",
 order = ["demleme", "bugu", "seker", "bolum", "kazandin", "yolculuk", "hediye", "ana"]
 nxt = {k: (marks[order[i + 1]] if i + 1 < len(order) else nfr) for i, k in enumerate(order)}
 # (bas ofset sn, en fazla sure sn)
-plan = {"demleme": (0.3, 99), "bugu": (0.15, 99), "seker": (0.15, 99), "bolum": (0.3, 99), "kazandin": (0, 2.4),
+plan = {"demleme": (0.3, 99), "bugu": (0.15, 99), "seker": (0.15, 99), "bolum": (0.3, 99), "kazandin": (1.3, 2.1),
         "yolculuk": (0.1, 1.7), "hediye": (0.1, 1.5), "ana": (0, 1.6)}
 segs = []
 for k in order:
