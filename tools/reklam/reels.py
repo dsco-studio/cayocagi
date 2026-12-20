@@ -131,7 +131,7 @@ def s_hook(i, n):
     s, a = pop(i / FPS - 0.35, 99)
     blend(fr, usta_cheer, W / 2 + 120, H - 470 + 10 * math.sin(i / 9), s, a)
     return fr
-scenes.append((2.8, s_hook, "Türk çay ocağını mobil oyuna çevirdim", 560))
+scenes.append((2.6, s_hook, "Türk çay ocağını mobil oyuna çevirdim", 560))
 
 # 2) bardak: tek bardak, katman katman dolar
 cols = [(28, 52, 200), (66, 197, 245), (230, 123, 47), (58, 214, 181)]   # BGR: tavsan kani, acik cay, mavi, ihlamur
@@ -152,7 +152,7 @@ bgw = (bgw * 0.7).astype(np.uint8)
 def s_glass(i, n):
     fr = bgw.copy()
     t = i / FPS
-    vol = min(4, max(0, (t - 0.5) * 1.6))
+    vol = min(4, max(0, (t - 0.45) * 2.0))
     liq = np.zeros((gl.shape[0], gl.shape[1], 4), np.uint8)
     prev = gl.shape[0]
     for L in range(4):
@@ -169,13 +169,13 @@ def s_glass(i, n):
     cx, cy = W / 2, H / 2 + 120
     blend(fr, liq, cx, cy); blend(fr, gl, cx, cy)
     return fr
-scenes.append((3.2, s_glass, "Önce ince belli bardağı tasarladık", 470))
+scenes.append((2.8, s_glass, "Önce ince belli bardağı tasarladık", 470))
 for L in range(4):
-    events.append(("rel", 2.8, 0.5 + L / 1.6, "sfx_pour_short", 0.55, 1.0 + 0.06 * L))
+    events.append(("rel", 2.6, 0.45 + L / 2.0, "sfx_pour_short", 0.45, 1.0 + 0.06 * L))
 
 # 3) oynanis: oynanabilir kayittan, hafif yakin
 p0 = int([p[0] for p in pses if p[1] == "sfx_select"][0])
-PSTART, PLEN = max(0, p0 - 8), int(5.2 * FPS)
+PSTART, PLEN = max(0, p0 - 8), int(4.2 * FPS)
 def s_play(i, n):
     f = cv2.imread(pframes[min(len(pframes) - 1, PSTART + i)])
     return cover(f, 1.12, 0.5, 0.62)
@@ -186,8 +186,8 @@ for p in pses:
         events.append(("abs_play", k - PSTART, p[1], float(p[2]), float(p[3])))
 
 # 4-6) oyun kesitleri
-for key, txt in [("demleme", "Demlenen bardaklar"), ("bugu", "Buğulu camlar"), ("seker", "Kesme şekerler")]:
-    a = marks[key] + int(0.9 * FPS); L = int(1.9 * FPS)
+for key, txt, dd in [("demleme", "Demlenen bardaklar", 1.4), ("bugu", "Buğulu camlar", 1.2), ("seker", "Kesme şekerler", 1.4)]:
+    a = marks[key] + int(0.9 * FPS); L = int(dd * FPS)
     def s_g(i, n, a=a):
         return game916(gfr[min(len(gfr) - 1, a + i)])
     scenes.append((L / FPS, s_g, txt, 1430))
@@ -199,19 +199,19 @@ for key, txt in [("demleme", "Demlenen bardaklar"), ("bugu", "Buğulu camlar"), 
 def s_ist(i, n):
     t = i / n
     return cover(pano_b, 1.05, 0.25 + 0.5 * t, 0.5)
-scenes.append((3.0, s_ist, "Rize'den İstanbul'a bir çay yolculuğu", 560))
+scenes.append((2.7, s_ist, "Rize'den İstanbul'a bir çay yolculuğu", 560))
 
 # 8) kapanis
 def s_end(i, n):
     t = i / FPS
     fr = cover(pano_a, 1.0, 0.5, 0.5)
     fr = (cv2.GaussianBlur(fr, (0, 0), 12) * 0.5).astype(np.uint8)
-    s, a = pop(t, 99); blend(fr, logo, W / 2, 470, s, a)
-    s, a = pop(t - 0.15, 99); blend(fr, icon, W / 2, 860 + 6 * math.sin(t * 3), s, a)
-    s, a = pop(t - 0.4, 99); blend(fr, usta_proud, W / 2, H - 420, s, a)
+    s, a = pop(t, 99); blend(fr, logo, W / 2, 400, s, a)
+    s, a = pop(t - 0.15, 99); blend(fr, icon, W / 2, 770 + 6 * math.sin(t * 3), s, a)
+    s, a = pop(t - 0.4, 99); blend(fr, usta_proud, W / 2, H - 290, s, a)
     return fr
-END_TXT = [("Çay Ocağı · App Store'da", 1120, 0.35, (255, 226, 138)), ("Link profilde", 1250, 0.6, (255, 255, 255))]
-scenes.append((3.6, s_end, None, 0))
+END_TXT = [("Link profilde", 1040, 0.35, (255, 255, 255)), ("ya da App Store'da ara:", 1160, 0.6, (255, 255, 255)), ("Çay Ocağı: Bardak Sırala", 1280, 0.8, (255, 226, 138))]
+scenes.append((4.0, s_end, None, 0))
 
 # ---------- kareleri yaz ----------
 sil = "/tmp/_reels_v.mp4"
@@ -251,11 +251,15 @@ def load(path):
         idx = np.arange(0, len(a), sr / SR); a = np.stack([np.interp(idx, np.arange(len(a)), a[:, c]) for c in range(2)], 1)
     return a
 
+def load_mp3(p):
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", p, "-ar", str(SR), "-ac", "2", "/tmp/_vo.wav"], check=True)
+    return load("/tmp/_vo.wav")
+
 N = int(fi / FPS * SR)
 mix = np.zeros((N, 2), np.float32)
 mus = load(CAY + "/Audio/mus_cayocagi.wav")
 while len(mus) < N: mus = np.concatenate([mus, mus])
-mus = mus[:N] * 0.5
+mus = mus[:N] * 0.3
 fo = int(1.2 * SR); mus[-fo:] *= np.linspace(1, 0, fo)[:, None]
 mix += mus
 idx_game = {k: starts[3 + j] for j, k in enumerate(["demleme", "bugu", "seker"])}
@@ -266,6 +270,20 @@ for e in events:
     elif e[0] == "abs_game": abs_ev.append((idx_game[e[1]] + e[2], e[3], e[4], e[5]))
 abs_ev.append((starts[-1] + 2, "sfx_star", 0.8, 1.0))
 abs_ev.append((starts[-1] + int(0.5 * FPS), "sfx_coin", 0.6, 1.0))
+VO = os.environ.get("VO")
+if VO:
+    vo = load_mp3(VO)
+    for sc, dly, a0, a1 in [(0, 0.35, 0.0, 1.98), (1, 0.3, 2.2, 4.3), (2, 0.3, 4.4, 7.72), (3, 0.15, 7.92, 9.12), (4, 0.1, 9.22, 10.12),
+                            (5, 0.1, 10.25, 11.12), (6, 0.3, 11.45, 13.75), (7, 0.3, 13.97, 15.75)]:
+        seg = vo[int(a0 * SR):int(a1 * SR)].copy()
+        fl = int(0.03 * SR); seg[:fl] *= np.linspace(0, 1, fl)[:, None]; seg[-fl:] *= np.linspace(1, 0, fl)[:, None]
+        s0 = int((starts[sc] / FPS + dly) * SR); e0 = min(N, s0 + len(seg))
+        mix[s0:e0] += seg[:e0 - s0] * 1.1
+    VO2 = os.environ.get("VO2")
+    if VO2:
+        v2 = load_mp3(VO2); seg = v2[int(2.28 * SR):int(3.26 * SR)].copy()
+        fl = int(0.03 * SR); seg[:fl] *= np.linspace(0, 1, fl)[:, None]; seg[-fl:] *= np.linspace(1, 0, fl)[:, None]
+        s0 = int((starts[7] / FPS + 2.3) * SR); e0 = min(N, s0 + len(seg)); mix[s0:e0] += seg[:e0 - s0] * 1.1
 cache = {}
 for f_, nm, v, pi in abs_ev:
     pth = CAY + f"/Audio/{nm}.wav"

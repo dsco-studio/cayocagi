@@ -5,7 +5,7 @@
 <dependencies>
   <iosPods>
     <iosPod name="FirebaseAnalytics" version="~> 12.0" addToAllTargets="false" />
-    <iosPod name="FBSDKCoreKit" version="~> 18.0" addToAllTargets="false" />
+    <iosPod name="FBSDKCoreKit" version="~> 18.0" addToAllTargets="true" />
   </iosPods>
   <androidPackages>
     <androidPackage spec="com.google.firebase:firebase-analytics:23.0.0" />
