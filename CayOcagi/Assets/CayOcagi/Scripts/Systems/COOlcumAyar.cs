@@ -6,8 +6,8 @@ namespace CayOcagi
     // Firebase: Editor/Olcum/GoogleService-Info.plist (iOS) ve Editor/Olcum/google-services.json (Android) dosyalarindan okunur.
     public static class COOlcumAyar
     {
-        public const string FacebookAppId = "";
-        public const string FacebookClientToken = "";
+        public const string FacebookAppId = "1966385564520684";
+        public const string FacebookClientToken = "c8936956cc61a8404b6e67092e780675";
         public static bool FacebookVar => FacebookAppId.Length > 0 && FacebookClientToken.Length > 0;
     }
 }
