@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "655273072518",
+    "project_id": "cay-ocagi-fceb8",
+    "storage_bucket": "cay-ocagi-fceb8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:655273072518:android:d73689fe5faa31d33ebe07",
+        "android_client_info": {
+          "package_name": "com.dsco.cayocagi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDMap56gRMQBTdv0eICvYeX8EBWLitHsgU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
