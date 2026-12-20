@@ -23,7 +23,7 @@
       <key>metadata</key>
       <dict>
         <key>bundle-identifier</key><string>com.dsco.cayocagi</string>
-        <key>bundle-version</key><string>2.0.0</string>
+        <key>bundle-version</key><string>2.0.1</string>
         <key>kind</key><string>software</string>
         <key>title</key><string>Çay Ocağı</string>
       </dict>

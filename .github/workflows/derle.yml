@@ -184,7 +184,11 @@ jobs:
         if: inputs.hedef == 'webgl'
         run: |
           python3 tools/ci/webgl_tam_ekran.py build/WebGL/index.html
-          cp -r tools/ci/indir build/WebGL/indir   # iPhone ad-hoc kurulum sayfasi
+          # Sayfa duzeni (dsco-studio.github.io/cayocagi/): kok = oyun tanitim sayfasi + gizlilik/destek (App Store baglantilari),
+          # onizleme/ = WebGL oyun, indir/ = iPhone ad-hoc kurulum sayfasi
+          mkdir -p build/site && mv build/WebGL build/site/onizleme && mv build/site build/WebGL
+          cp -r tools/ci/site/. build/WebGL/
+          cp -r tools/ci/indir build/WebGL/indir
           cd build/WebGL
           touch .nojekyll
           git init -q -b webgl
