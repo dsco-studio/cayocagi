@@ -176,7 +176,7 @@ namespace CayOcagi
             app.OnLanguageChanged();
             app.ShowHome();
             COAchievements.Check();                       // ilerlemeye gore rozet bildirimleri kayittan once gelip gecsin
-            yield return new WaitForSeconds(7f);          // acilis kapagi + rozet bildirimleri gecsin
+            yield return new WaitForSeconds(16f);         // acilis kapagi + rozet bildirimleri gecsin (bildirimler artik oyun saatiyle akiyor)
             ClearModals();
             yield return null;
 
