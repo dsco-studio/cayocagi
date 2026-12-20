@@ -96,7 +96,7 @@ namespace CayOcagi
                 // magaza gorselleri icin temiz oyun ekranlari (tanitim kartsiz, baslangic guclendiricisiz)
                 Step("magaza_oyun1", () => { Clean(); app.PlayLevel(480); }),
                 Step("magaza_oyun2", () => { Clean(); app.PlayLevel(126); }),
-                Step("magaza_oyun3", () => { Clean(); app.PlayLevel(61); }),
+                Step("magaza_oyun3", () => { Clean(); app.PlayLevel(61); Debug.Log("VSAHNE|seker"); }),
             };
             int oldTut = COSave.tutorialDone, oldM3 = COSave.bMoves3, oldSG = COSave.bStartGlass;
             count = 0; seen.Clear();
@@ -181,12 +181,12 @@ namespace CayOcagi
             yield return null;
 
             Debug.Log("VIDEO_BASLA");
-            // A: demlenen bardaklar
+            Debug.Log("VSAHNE|demleme"); // A: demlenen bardaklar
             Clean(); app.PlayLevel(126);
             yield return new WaitForSeconds(0.6f);
             yield return app.Board.VideoPlay(4, 0.1f);
             // B: buglu bardaklar
-            ClearModals(); yield return null; Clean(); app.PlayLevel(16);
+            ClearModals(); yield return null; Clean(); app.PlayLevel(16); Debug.Log("VSAHNE|bugu");
             yield return new WaitForSeconds(0.6f);
             yield return app.Board.VideoPlay(3, 0.1f);
             // C: kesme seker
@@ -194,23 +194,25 @@ namespace CayOcagi
             yield return new WaitForSeconds(0.6f);
             yield return app.Board.VideoPlay(3, 0.1f);
             // D: kisa bolum bastan sona + kazandin karti
-            ClearModals(); yield return null; Clean(); app.PlayLevel(4);
+            ClearModals(); yield return null; Clean(); app.PlayLevel(4); Debug.Log("VSAHNE|bolum");
             yield return new WaitForSeconds(0.6f);
             yield return app.Board.VideoPlay(30, 0.1f);
+            Debug.Log("VSAHNE|kazandin");
             yield return new WaitForSeconds(3.2f);
             // E: yolculuk haritasi
             ClearModals(); yield return null;
             app.ShowHome();
             yield return null;
             ClearModals(); yield return null;
-            COJourneyMap.Show();
+            COJourneyMap.Show(); Debug.Log("VSAHNE|yolculuk");
             yield return new WaitForSeconds(2.2f);
             // F: carsi
             ClearModals(); yield return null;
-            COShop.Show();
+            COShop.Show(); Debug.Log("VSAHNE|carsi");
             yield return new WaitForSeconds(2.2f);
             // G: ana sayfa
             ClearModals(); yield return null;
+            Debug.Log("VSAHNE|ana");
             yield return new WaitForSeconds(1.8f);
             Debug.Log("VIDEO_BITTI");
         }

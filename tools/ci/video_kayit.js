@@ -25,6 +25,8 @@ const fs = require('fs'), path = require('path');
     if (t.includes('VIDEO_BITTI')) done = true;
     const m = t.match(/VSES\|(\S+)\|([\d.]+)\|([\d.]+)/);
     if (m && started) ses.write(frame + ' ' + m[1] + ' ' + m[2] + ' ' + m[3] + '\n');
+    const k = t.match(/VSAHNE\|(\S+)/);
+    if (k && started) ses.write(frame + ' #' + k[1] + '\n');
   });
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   // yukleme + acilis: kayit yok, kareleri hizla ilerlet
@@ -35,7 +37,7 @@ const fs = require('fs'), path = require('path');
   }
   console.log('basladi', started, Math.round((Date.now() - t0) / 1000), 'sn');
   // kayit: her adimda bir kare
-  while (!done && frame < 60 * 30) {
+  while (!done && frame < 90 * 30) {
     const data = await page.evaluate(() => {
       window.__step();
       const c = document.querySelector('#unity-canvas');
