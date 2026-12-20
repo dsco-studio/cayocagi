@@ -138,7 +138,7 @@ namespace CayOcagi
                 float topInset = (Screen.height - Screen.safeArea.yMax) / Mathf.Max(1f, ((RectTransform)transform).lossyScale.y);
                 float down = -110 - topInset;
                 yield return COAnim.Run(0.4f, k => rt.anchoredPosition = new Vector2(0, Mathf.LerpUnclamped(140, down, COAnim.OutBack(k, 1.6f))));
-                yield return new WaitForSecondsRealtime(2.4f);
+                yield return COTime.Wait(2.4f);
                 yield return COAnim.Run(0.3f, k => rt.anchoredPosition = new Vector2(0, Mathf.Lerp(down, 160, COAnim.InCubic(k))));
                 Destroy(card.gameObject);
             }

@@ -329,13 +329,13 @@ namespace CayOcagi
             if (group.alpha < 0.05f) return;
             if (root.rect.size != lastRootSize) FitCity();
             // nefes alan isik
-            float k = 0.27f + 0.05f * Mathf.Sin(Time.unscaledTime * 1.3f);
+            float k = 0.27f + 0.05f * Mathf.Sin(COTime.T * 1.3f);
             glow.color = new Color(1f, 0.77f, 0.43f, k);
             // gunun cayi hazirsa butonun arkasinda yumusak altin nabiz
-            float dk = COSave.DailyDoneToday ? 0f : 0.25f + 0.2f * Mathf.Sin(Time.unscaledTime * 2.4f);
+            float dk = COSave.DailyDoneToday ? 0f : 0.25f + 0.2f * Mathf.Sin(COTime.T * 2.4f);
             dailyGlow.color = new Color(1f, 0.8f, 0.4f, dk);
             // buhar (v2.0: cay sahnesi gizliyse yok)
-            steamTimer -= Time.unscaledDeltaTime;
+            steamTimer -= COTime.Dt;
             if (steamTimer <= 0f && steamRoot.gameObject.activeInHierarchy)
             {
                 steamTimer = Random.Range(0.45f, 0.8f);

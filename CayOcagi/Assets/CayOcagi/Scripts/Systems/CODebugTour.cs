@@ -184,19 +184,19 @@ namespace CayOcagi
             Debug.Log("VSAHNE|demleme"); // A: demlenen bardaklar
             Clean(); app.PlayLevel(126);
             yield return new WaitForSeconds(0.6f);
-            yield return app.Board.VideoPlay(4, 0.1f);
+            yield return app.Board.VideoPlay(4, 0.3f);
             // B: buglu bardaklar
             ClearModals(); yield return null; Clean(); app.PlayLevel(16); Debug.Log("VSAHNE|bugu");
             yield return new WaitForSeconds(0.6f);
-            yield return app.Board.VideoPlay(3, 0.1f);
+            yield return app.Board.VideoPlay(3, 0.3f);
             // C: kesme seker
-            ClearModals(); yield return null; Clean(); app.PlayLevel(61);
+            ClearModals(); yield return null; Clean(); app.PlayLevel(61); Debug.Log("VSAHNE|seker");
             yield return new WaitForSeconds(0.6f);
-            yield return app.Board.VideoPlay(3, 0.1f);
+            yield return app.Board.VideoPlay(3, 0.3f);
             // D: kisa bolum bastan sona + kazandin karti
             ClearModals(); yield return null; Clean(); app.PlayLevel(4); Debug.Log("VSAHNE|bolum");
             yield return new WaitForSeconds(0.6f);
-            yield return app.Board.VideoPlay(30, 0.1f);
+            yield return app.Board.VideoPlay(30, 0.3f);
             Debug.Log("VSAHNE|kazandin");
             yield return new WaitForSeconds(3.2f);
             // E: yolculuk haritasi

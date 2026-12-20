@@ -373,7 +373,7 @@ namespace CayOcagi
             if (Target == null) return;
             // yay: hizli inis, sekerek donus
             float k = 520f, d = 22f;
-            float dt = Mathf.Min(Time.unscaledDeltaTime, 0.033f);
+            float dt = Mathf.Min(COTime.Dt, 0.033f);
             vel += ((goal - cur) * k - vel * d) * dt;
             cur += vel * dt;
             Target.localScale = new Vector3(cur, cur, 1f);
@@ -454,7 +454,7 @@ namespace CayOcagi
                 g.alpha = t;
                 card.anchoredPosition = new Vector2(0, Mathf.Lerp(-250, -300, COAnim.OutBack(t)));
             });
-            yield return new WaitForSecondsRealtime(seconds);
+            yield return COTime.Wait(seconds);
             yield return COAnim.Run(0.25f, t => g.alpha = 1f - t);
             co = null;
         }

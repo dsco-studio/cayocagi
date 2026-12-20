@@ -105,7 +105,7 @@ namespace CayOcagi
 
         IEnumerator Begin()
         {
-            yield return new WaitForSecondsRealtime(0.9f);
+            yield return COTime.Wait(0.9f);
             ShowBubbleKey("tut.1");
             NextStep();
         }
@@ -152,7 +152,7 @@ namespace CayOcagi
 
         IEnumerator After(float s, System.Action a)
         {
-            yield return new WaitForSecondsRealtime(s);
+            yield return COTime.Wait(s);
             a();
         }
 
@@ -209,7 +209,7 @@ namespace CayOcagi
         {
             pointerGroup.alpha = 0;
             COUsta.Set(usta, COUsta.Mood.Proud);
-            yield return new WaitForSecondsRealtime(0.5f);
+            yield return COTime.Wait(0.5f);
             yield return COAnim.Fade(bubbleGroup, 0f, 0.3f);
             Destroy(gameObject);
         }
@@ -220,7 +220,7 @@ namespace CayOcagi
     {
         void Update()
         {
-            float t = Mathf.Repeat(Time.unscaledTime * 1.2f, 1f);
+            float t = Mathf.Repeat(COTime.T * 1.2f, 1f);
             transform.localScale = Vector3.one * Mathf.Lerp(0.55f, 1.15f, t);
             var img = GetComponent<Image>();
             if (img) { var c = img.color; c.a = 0.55f * (1f - t); img.color = c; }

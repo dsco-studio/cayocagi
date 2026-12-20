@@ -254,7 +254,7 @@ namespace CayOcagi
                 var b = Vector3.Lerp(top, bottom, COAnim.OutCubic(head));
                 float w = 0.34f * Mathf.Sin(Mathf.Clamp01(t) * Mathf.PI) + 0.04f;
                 SetStream(sr, a, b, w);
-                splash -= Time.unscaledDeltaTime;
+                splash -= COTime.Dt;
                 if (head >= 1f && tail < 0.9f && splash <= 0f)
                 {
                     splash = 0.05f;
@@ -475,9 +475,9 @@ namespace CayOcagi
             COHaptics.Play(COHaptics.Kind.Error);
             StartCoroutine(g.LidWiggle());
             if (g.Busy == 0) StartCoroutine(g.Shake());
-            if (Time.unscaledTime - lastLockToast > 2.5f)
+            if (COTime.T - lastLockToast > 2.5f)
             {
-                lastLockToast = Time.unscaledTime;
+                lastLockToast = COTime.T;
                 if (CORules.IsTimer(lids[i])) COToast.Show(COLoc.F("timer.locked", lids[i] - CORules.Timer), 2.2f);
                 else COToast.Show(COLoc.F("lid.locked", COLoc.Lower(COLoc.T(Liquid.NameKey(lids[i])))), 2.2f);
             }
@@ -495,9 +495,9 @@ namespace CayOcagi
             if (dst.Busy == 0) StartCoroutine(dst.Shake());
             StartCoroutine(RedFlash(dst));
             StartCoroutine(Cross(dst.RimWorld + Vector3.up * 0.55f * dst.Scale, dst.Scale));
-            if (Time.unscaledTime - lastHintTime > 5f)
+            if (COTime.T - lastHintTime > 5f)
             {
-                lastHintTime = Time.unscaledTime;
+                lastHintTime = COTime.T;
                 bool full = state[to].Count >= CORules.Cap;
                 COToast.Show(COLoc.T(full ? "err.full" : "err.color"), 1.4f);
             }
@@ -576,7 +576,7 @@ namespace CayOcagi
             {
                 COAudio.Error();
                 StartCoroutine(g.Shake());
-                if (Time.unscaledTime - lastLockToast > 2.5f) { lastLockToast = Time.unscaledTime; COToast.Show(COLoc.T("sugar.top"), 2f); }
+                if (COTime.T - lastLockToast > 2.5f) { lastLockToast = COTime.T; COToast.Show(COLoc.T("sugar.top"), 2f); }
                 return;
             }
             if (state[i].Count == 0 || g.Done)
@@ -705,7 +705,7 @@ namespace CayOcagi
                 Vector3 surf = dst.Home + new Vector3(right ? -0.18f : 0.18f, (COGlass.LiquidBottom + level * COGlass.UnitH) * dst.Scale, 0);
                 float w = (0.07f + 0.035f * r.amount) * sc * (p < 0.85f ? Mathf.Clamp01(p * 6f) : Mathf.Clamp01((1f - p) / 0.15f));
                 SetStream(stream, lip, surf, w);
-                splashT -= Time.unscaledDeltaTime;
+                splashT -= COTime.Dt;
                 if (p > 0.05f && p < 0.92f && splashT <= 0f)
                 {
                     splashT = 0.07f;
@@ -924,7 +924,7 @@ namespace CayOcagi
             float t = 0f;
             while (t < 10f)
             {
-                t += Time.unscaledDeltaTime;
+                t += COTime.Dt;
                 bool used = kind == COIntroCard.Sugar ? !state[i].Contains(Liquid.Seker) : lids[i] == 0;
                 if (used || Won || glow == null) break;
                 float k = 0.5f + 0.5f * Mathf.Sin(t * 5f);
@@ -1230,7 +1230,7 @@ namespace CayOcagi
             float dotSize = 0.30f * Mathf.Max(0.8f, dst.Scale) / COArt.Circle.bounds.size.x;
             while (tt < 5f)
             {
-                tt += Time.unscaledDeltaTime;
+                tt += COTime.Dt;
                 float fade = Mathf.Clamp01((5f - tt) / 0.5f) * Mathf.Clamp01(tt / 0.25f);
                 float k = 0.5f + 0.5f * Mathf.Sin(tt * 6f);
                 // yay: kaynagin agzindan hedefin agzina, ustten kavis

@@ -101,9 +101,9 @@ namespace CayOcagi
         {
             if (amb == null) return;
             // muzik: kazanma sesinde kisa sureligine kisilir
-            duckTimer -= Time.unscaledDeltaTime;
-            duck = Mathf.MoveTowards(duck, duckTimer > 0 ? 0.25f : 1f, Time.unscaledDeltaTime * 1.5f);
-            float dt = Time.unscaledDeltaTime;
+            duckTimer -= COTime.Dt;
+            duck = Mathf.MoveTowards(duck, duckTimer > 0 ? 0.25f : 1f, COTime.Dt * 1.5f);
+            float dt = COTime.Dt;
             float mt = COSave.music ? 0.30f * duck : 0f;
             musVol = Mathf.MoveTowards(musVol, mt, dt * 0.4f);
             var a = mus[cur];
@@ -139,7 +139,7 @@ namespace CayOcagi
                 if (musVol <= 0.001f && !COSave.music && mus[i].isPlaying) mus[i].Pause();
             }
             float target = COSave.ambience ? (COSave.music ? 0.22f : 0.5f) : 0f;
-            amb.volume = Mathf.MoveTowards(amb.volume, target, Time.unscaledDeltaTime * 0.5f);
+            amb.volume = Mathf.MoveTowards(amb.volume, target, COTime.Dt * 0.5f);
             if (amb.volume <= 0.001f && !COSave.ambience && amb.isPlaying) amb.Pause();
             if (COSave.ambience && !amb.isPlaying && amb.clip != null) amb.Play();
         }

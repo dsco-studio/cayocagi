@@ -107,8 +107,8 @@ namespace CayOcagi
             yield return null;
             float a = canvasRt.rect.width / Mathf.Max(1f, canvasRt.rect.height), ta = (float)tex.texture.width / tex.texture.height;
             img.uvRect = a < ta ? new Rect(0.5f - a / ta * 0.5f, 0, a / ta, 1) : new Rect(0, 0.5f - ta / a * 0.5f, 1, ta / a);
-            yield return new WaitForSecondsRealtime(0.45f);
-            for (float t = 0; t < 0.6f; t += Time.unscaledDeltaTime)
+            yield return COTime.Wait(0.45f);
+            for (float t = 0; t < 0.6f; t += COTime.Dt)
             {
                 grp.alpha = 1f - Mathf.SmoothStep(0f, 1f, t / 0.6f);
                 yield return null;
@@ -192,13 +192,13 @@ namespace CayOcagi
         static bool VideoRec => CODebugTour.VideoMode;
         int curFps = -1, curSleep = -99;
         float playAcc;
-        public static void Wake() => lastActive = Time.unscaledTime;
+        public static void Wake() => lastActive = COTime.T;
 
         void PowerTick()
         {
             var ptr = UnityEngine.InputSystem.Pointer.current;
-            if (ptr != null && ptr.press.isPressed) lastActive = Time.unscaledTime;
-            float idle = Time.unscaledTime - lastActive;
+            if (ptr != null && ptr.press.isPressed) lastActive = COTime.T;
+            float idle = COTime.T - lastActive;
             bool menu = HomeOpen || ModalCount() > 0;
             int fps = idle < (menu ? 4f : 20f) ? 60 : 30;
             // video kaydinda kare hizina dokunma: targetFrameRate>0 olunca WebGL dongusu setTimeout'a gecip rAF disinda da kare uretir
@@ -209,7 +209,7 @@ namespace CayOcagi
             // istatistik: oyunda gecen sure (ana sayfa haric, bosta 60 sn'den fazlasi sayilmaz)
             if (!HomeOpen && idle < 60f)
             {
-                playAcc += Time.unscaledDeltaTime;
+                playAcc += COTime.Dt;
                 if (playAcc >= 1f) { int s = (int)playAcc; COSave.stSeconds += s; playAcc -= s; }
             }
         }
@@ -610,7 +610,7 @@ namespace CayOcagi
         System.Collections.IEnumerator OfferNoAdsCo()
         {
             float t = 0;
-            while (ModalCount() > 0 && t < 2f) { t += Time.unscaledDeltaTime; yield return null; }
+            while (ModalCount() > 0 && t < 2f) { t += COTime.Dt; yield return null; }
             if (COSave.noAds || ModalCount() > 0) yield break;
             string price = COStore.NoAdsPrice;
             string body = COLoc.T("iap.noadsB") + (string.IsNullOrEmpty(price) ? "" : "\n" + price);

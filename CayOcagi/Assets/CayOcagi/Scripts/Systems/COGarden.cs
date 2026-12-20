@@ -72,8 +72,8 @@ namespace CayOcagi
 
         void Update()
         {
-            float t = Time.unscaledTime;
-            float dt = Time.unscaledDeltaTime;
+            float t = COTime.T;
+            float dt = COTime.Dt;
             // ip ruzgarda yavasca sallanir: ortadaki lambalar daha cok, uclar az (ip uclari sabit)
             float wind = Mathf.Sin(t * 0.55f) * 0.6f + Mathf.Sin(t * 0.23f + 1.3f) * 0.4f;
             if (COSave.reduceMotion) wind = 0f;          // hareketi azalt: lambalar sabit, yaprak yok
@@ -121,7 +121,7 @@ namespace CayOcagi
             float t = 0f;
             while (t < dur && sr != null)
             {
-                t += Time.unscaledDeltaTime;
+                t += COTime.Dt;
                 float u = t / dur;
                 float x = x0 + drift * u + Mathf.Sin(t * spin * 1.3f) * sway;
                 float y = Mathf.Lerp(y0, y1, u);

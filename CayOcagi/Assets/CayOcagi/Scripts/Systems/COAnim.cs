@@ -35,7 +35,7 @@ namespace CayOcagi
             {
                 step(e / duration);
                 yield return null;
-                e += unscaled ? Time.unscaledDeltaTime : Time.deltaTime;
+                e += unscaled ? COTime.Dt : Time.deltaTime;
             }
             step(1f);
         }
@@ -68,7 +68,7 @@ namespace CayOcagi
 
         public static IEnumerator Delay(float seconds, Action a)
         {
-            yield return new WaitForSecondsRealtime(seconds);
+            yield return COTime.Wait(seconds);
             a?.Invoke();
         }
     }
@@ -77,6 +77,6 @@ namespace CayOcagi
     public class COSpin : MonoBehaviour
     {
         public float Speed = 12f;
-        void Update() { transform.Rotate(0, 0, -Speed * Time.unscaledDeltaTime); }
+        void Update() { transform.Rotate(0, 0, -Speed * COTime.Dt); }
     }
 }

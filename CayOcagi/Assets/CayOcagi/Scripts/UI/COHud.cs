@@ -424,7 +424,7 @@ namespace CayOcagi
 
         IEnumerator CoinRoutine(int target, float delay)
         {
-            if (delay > 0) yield return new WaitForSecondsRealtime(delay);
+            if (delay > 0) yield return COTime.Wait(delay);
             int from = shownCoins;
             float dur = Mathf.Clamp(Mathf.Abs(target - from) * 0.04f, 0.25f, 0.9f);
             int last = from;
@@ -458,7 +458,7 @@ namespace CayOcagi
             for (int i = 0; i < 4; i++)
             {
                 yield return COAnim.Punch(hintBtn.transform, 0.14f, 0.45f);
-                yield return new WaitForSecondsRealtime(0.25f);
+                yield return COTime.Wait(0.25f);
             }
         }
 
@@ -475,7 +475,7 @@ namespace CayOcagi
         {
             if (show)
             {
-                yield return new WaitForSecondsRealtime(0.7f);   // dokme animasyonu bitsin
+                yield return COTime.Wait(0.7f);   // dokme animasyonu bitsin
                 if (!board.IsStuck) yield break;
                 stuckTitle.text = COLoc.T("stuck.title");
                 stuckBody.text = COLoc.T("stuck.body");
@@ -502,7 +502,7 @@ namespace CayOcagi
             {
                 yield return COAnim.Punch(undoBtn.transform, 0.08f, 0.4f);
                 if (!board.ExtraGlassUsed) yield return COAnim.Punch(glassBtn.transform, 0.08f, 0.4f);
-                yield return new WaitForSecondsRealtime(1.2f);
+                yield return COTime.Wait(1.2f);
             }
         }
 
