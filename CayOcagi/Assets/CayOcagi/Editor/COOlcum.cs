@@ -92,6 +92,23 @@ namespace CayOcagi.EditorTools
 #if UNITY_IOS
     public static class COOlcumIos
     {
+        // EDM Podfile'da FB pod'unu yalnizca UnityFramework hedefine koyuyor; FBSDK dinamik cerceveleri uygulamaya
+        // gomulmezse uygulama acilista coker (Cay 2.0.1 build 10). Ana hedefe de ekle.
+        [PostProcessBuild(999)]
+        public static void PodfileUnityIphone(BuildTarget target, string path)
+        {
+            if (target != BuildTarget.iOS) return;
+            var p = Path.Combine(path, "Podfile");
+            if (!File.Exists(p)) return;
+            var s = File.ReadAllText(p);
+            if (!s.Contains("FBSDKCoreKit") || s.Contains("target 'Unity-iPhone'")) return;
+            string block = "target 'Unity-iPhone' do\n  pod 'FBSDKCoreKit', '~> 18.0'\nend\n";
+            int i = s.IndexOf("use_frameworks!");
+            s = i >= 0 ? s.Insert(i, block) : s + block;
+            File.WriteAllText(p, s);
+            Debug.Log("Cay Ocagi: Podfile'a Unity-iPhone hedefi (FBSDKCoreKit) eklendi");
+        }
+
         [PostProcessBuild(110)]
         public static void OnPostBuild(BuildTarget target, string path)
         {
