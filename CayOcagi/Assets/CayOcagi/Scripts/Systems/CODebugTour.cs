@@ -208,7 +208,7 @@ namespace CayOcagi
             yield return new WaitForSeconds(2.2f);
             // F: carsi
             ClearModals(); yield return null;
-            COShop.Show(); Debug.Log("VSAHNE|carsi");
+            COGift.Show(); Debug.Log("VSAHNE|hediye");   // carsi degil: WebGL'de magaza fiyati yok ($0.01 gorunuyordu)
             yield return new WaitForSeconds(2.2f);
             // G: ana sayfa
             ClearModals(); yield return null;
