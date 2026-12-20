@@ -189,6 +189,7 @@ namespace CayOcagi
         // Oyunda dokunmadan 20 sn (menude 4 sn) gecince 30 fps'e iner, dokununca hemen 60'a doner.
         // 90 sn hic dokunulmazsa ekranin kendiliginden kararmasina izin verilir.
         static float lastActive;
+        static bool VideoRec => CODebugTour.VideoMode;
         int curFps = -1, curSleep = -99;
         float playAcc;
         public static void Wake() => lastActive = Time.unscaledTime;
@@ -200,7 +201,9 @@ namespace CayOcagi
             float idle = Time.unscaledTime - lastActive;
             bool menu = HomeOpen || ModalCount() > 0;
             int fps = idle < (menu ? 4f : 20f) ? 60 : 30;
-            if (fps != curFps) { curFps = fps; Application.targetFrameRate = fps; }
+            // video kaydinda kare hizina dokunma: targetFrameRate>0 olunca WebGL dongusu setTimeout'a gecip rAF disinda da kare uretir
+            // (video 2 kat hizli gorunuyordu)
+            if (fps != curFps && !VideoRec) { curFps = fps; Application.targetFrameRate = fps; }
             int sleep = idle > 90f ? SleepTimeout.SystemSetting : SleepTimeout.NeverSleep;
             if (sleep != curSleep) { curSleep = sleep; Screen.sleepTimeout = sleep; }
             // istatistik: oyunda gecen sure (ana sayfa haric, bosta 60 sn'den fazlasi sayilmaz)
