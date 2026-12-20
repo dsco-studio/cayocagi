@@ -27,7 +27,7 @@ namespace CayOcagi
         public static bool remind, remindAsked;
         public static bool noAds;             // 'Reklamlari kaldir' satin alindi
         public static int interCount;         // gosterilen gecis reklami sayisi
-        public static int rated;              // bit: 1 = 20. bolum, 2 = 60. bolum puan istegi yapildi
+        public static int rated;              // bit: 1/2 = eski 20/60 (v2.0.1), 4/8/16 = 8/25/80. bolum puan istegi (v2.0.2)
         public static int milestones;         // bit: 1 = 50, 2 = 100, 4 = 150 kutlamasi verildi
         public static string ach = "";        // kazanilan basarimlar (virgullu id)
         public static int sugarMelted, lidsOpened, combo3;

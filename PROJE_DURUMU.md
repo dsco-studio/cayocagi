@@ -125,6 +125,8 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 
 ## 7. Değişiklik günlüğü (en yeni üstte)
 
+- **2026-12-21 01:05 (bulut oturumu)** 2.0.2 için: mağaza puan isteği 20/60. bölümden **8/25/80. bölüme** çekildi (`COApp.MaybeAskReview`, yeni bitler 4/8/16; `COSave.rated` yorumu güncellendi). Amaç: daha çok puan/yorum → arama sıralaması. Tip denetimi (ios) temiz. Dosyalar: Scripts/COApp.cs, Scripts/Core/COSave.cs.
+
 - **2026-12-21 00:58 (bulut oturumu)** Apple Search Ads "Cay Ocagi TR - Arama" (2145389379) maliyet kısma: 7 günde $10,15 / 4 yükleme (CPA $2,54, tıklama→yükleme %11,8). Harcamanın %80'i "çay ocağı" kelimesinde; bunun içinde rakip oyun araması "bi çay?: çay ocağı simülatörü" 10 tık/$2,94/0 yükleme. Yapılanlar: bu arama kampanyaya NEGATİF kelime (tam eşleşme) eklendi; 17 kelimenin max CPT teklifi $0,50→$0,30; günlük bütçe $8→$2. "çay ocağı" kelimesi açık bırakıldı (3 yükleme getirdi), birkaç gün izle. En verimli kelime "zeka oyunları" (CPA ~$1). Sıradaki: mağaza sayfası ilk 2 ekran görüntüsü (dönüşüm oranı düşük).
 
 - **2026-12-20 22:58 · Bulut oturumu** — HATA DÜZELTME (kullanıcı buldu): geri alma bitince şekerle alma penceresinin başlığı "+5 geri alma" diyordu, ama v2.0'dan beri 3 veriliyor (240 şeker; gövde metni 3 diyordu). Başlık yeni `undo.buy3` anahtarına bağlandı (COLoc2, 4 dil "+3"); COHud.cs. Eski `undo.buy` (COLoc, üretilmiş) artık kullanılmıyor. 2.0.1 incelemede olduğu için bu düzeltme bir sonraki sürüme (2.0.2) girecek.

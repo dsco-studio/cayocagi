@@ -510,11 +510,12 @@ namespace CayOcagi
         public static int MileBit(int n) => n == 50 ? 1 : n == 100 ? 2 : n == 150 ? 4 : 8;   // 8 = v2.0 son bolum (500)
         public static int MileReward(int n) => n == 50 ? 300 : n == 100 ? 600 : 2000;   // v2.0 ekonomisi (x3)
 
-        // magaza puan istegi: 20. ve 60. bolumden sonra birer kez (Apple kendi sinirlar; veri toplanmaz)
+        // magaza puan istegi: 8., 25. ve 80. bolumden sonra birer kez (2.0.2: eskiden 20/60; cogu oyuncu 20'ye gelmeden birakiyordu).
+        // Apple yilda en fazla 3 kez gosterir; veri toplanmaz.
         void MaybeAskReview(int n, bool replay)
         {
             if (replay) return;
-            int bit = n == 20 ? 1 : n == 60 ? 2 : 0;
+            int bit = n == 8 ? 4 : n == 25 ? 8 : n == 80 ? 16 : 0;
             if (bit == 0 || (COSave.rated & bit) != 0) return;
             COSave.rated |= bit;
             COSave.Save();
