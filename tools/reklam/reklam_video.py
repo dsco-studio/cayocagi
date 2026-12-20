@@ -51,6 +51,14 @@ def text_img(s, sz, fill=(255, 255, 255), stroke=(62, 26, 8), sw=None, maxw=980)
     return im
 
 
+def pill(im, pad=34, col=(40, 18, 6, 175)):
+    w_, h_ = im.width + pad * 2, im.height + pad
+    b = Image.new("RGBA", (w_, h_), (0, 0, 0, 0))
+    ImageDraw.Draw(b).rounded_rectangle([0, 0, w_ - 1, h_ - 1], h_ // 2, fill=col)
+    b.alpha_composite(im, (pad, pad // 2 + 4))
+    return b
+
+
 def to_bgra(im):
     a = np.array(im)
     return cv2.cvtColor(a, cv2.COLOR_RGBA2BGRA)
@@ -242,7 +250,7 @@ for p in ses_a:
         events.append((int(p[0]), p[1], float(p[2]), float(p[3])))
 
 for key, s, e in segs_b:
-    ov = to_bgra(text_img(TX[key], 92, fill=(255, 226, 138)))
+    ov = to_bgra(pill(text_img(TX[key], 88, fill=(255, 226, 138))))
     start = fi
     for j in range(s, min(e, len(gframes))):
         fr = fit_916(gframes[j]).copy()
