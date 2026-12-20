@@ -40,6 +40,7 @@ namespace CayOcagi
             { "strainer.none", new[] { "Bu bölümde buğulu katman yok.", "No foggy layers in this level.", "Keine beschlagenen Schichten in diesem Level.", "Bu bölmədə buğulu qat yoxdur." } },
             { "strainer.buy", new[] { "Süzgeç", "Strainer", "Sieb", "Süzgəc" } },
             { "strainer.body", new[] { "Bütün buğulu katmanlar açılır.", "Reveals every foggy layer.", "Deckt alle beschlagenen Schichten auf.", "Bütün buğulu qatlar açılır." } },
+            { "undo.buy3", new[] { "+3 geri alma", "+3 undos", "+3 Rückgängig", "+3 geri alma" } },
             { "undo.none3", new[] { "Geri alma hakkın bitti. 3 geri alma al?", "No undos left. Get 3 more?", "Keine Rückgängig mehr. 3 weitere holen?", "Geri alma haqqın bitdi. 3 dənə al?" } },
             // carsi
             { "b.startglass.s", new[] { "Başlangıç bardağı", "Starter glass", "Startglas", "Başlanğıc stəkanı" } },

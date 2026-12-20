@@ -333,7 +333,7 @@ namespace CayOcagi
             }
             if (board.UndosLeft <= 0)
             {
-                COConfirm.Show(COLoc.T("undo.buy"), COLoc2.T("undo.none3"), "undo", UndoPackPrice, () =>
+                COConfirm.Show(COLoc2.T("undo.buy3"), COLoc2.T("undo.none3"), "undo", UndoPackPrice, () =>
                 {
                     if (COApp.I.Spend(UndoPackPrice)) { board.AddUndos(3); board.Undo(); }
                 });
