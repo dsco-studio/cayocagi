@@ -7,11 +7,14 @@
 #define CO_FIREBASE 1
 #endif
 
+#if __has_include(<FBSDKCoreKit/FBSDKCoreKit.h>)
+// FBSDKCoreKit-Swift.h bu iki cercevenin protokollerini kullanir; once onlar gelmeli
+#import <AuthenticationServices/AuthenticationServices.h>
+#import <SafariServices/SafariServices.h>
+#import <FBSDKCoreKit/FBSDKCoreKit.h>
 #if __has_include(<FBSDKCoreKit/FBSDKCoreKit-Swift.h>)
 #import <FBSDKCoreKit/FBSDKCoreKit-Swift.h>
-#define CO_FACEBOOK 1
-#elif __has_include(<FBSDKCoreKit/FBSDKCoreKit.h>)
-#import <FBSDKCoreKit/FBSDKCoreKit.h>
+#endif
 #define CO_FACEBOOK 1
 #endif
 
