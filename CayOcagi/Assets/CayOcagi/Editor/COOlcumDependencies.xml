@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2.0.1: reklam olcumu (Google Ads icin Firebase Analytics, Meta reklamlari icin Facebook Core).
+     External Dependency Manager bu dosyayi okur: iOS'ta Podfile'a, Android'de mainTemplate.gradle'a ekler.
+     Ayarlar (kimlikler): Scripts/Systems/COOlcumAyar.cs ve Editor/Olcum/ (GoogleService-Info.plist, google-services.json). -->
+<dependencies>
+  <iosPods>
+    <iosPod name="FirebaseAnalytics" version="~> 12.0" addToAllTargets="false" />
+    <iosPod name="FBSDKCoreKit" version="~> 18.0" addToAllTargets="false" />
+  </iosPods>
+  <androidPackages>
+    <androidPackage spec="com.google.firebase:firebase-analytics:23.0.0" />
+    <androidPackage spec="com.facebook.android:facebook-core:18.+" />
+  </androidPackages>
+</dependencies>

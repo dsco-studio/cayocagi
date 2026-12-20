@@ -86,6 +86,7 @@ namespace CayOcagi.EditorTools
 "        <action android:name=\"android.intent.action.BOOT_COMPLETED\" />\n" +
 "      </intent-filter>\n" +
 "    </receiver>\n" +
+CayOcagi.EditorTools.COOlcum.AndroidManifestMeta() +
 "  </application>\n" +
 "</manifest>\n";
             string path = Dir + "/AndroidManifest.xml";
