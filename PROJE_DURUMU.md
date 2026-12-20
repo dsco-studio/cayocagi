@@ -125,6 +125,8 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 
 ## 7. Değişiklik günlüğü (en yeni üstte)
 
+- **2026-12-21 02:50 (bulut oturumu)** **2.0.2 hazırlığı + reklam başlangıcı.** bundleVersion 2.0.2 (ProjectSettings), cayocagi-ios testflight APP_VERSION 2.0.2. Android derleme `hedef=android surum_kodu=4` başlatıldı (Firebase/Meta ölçümü + geri alma +3 + puan isteği 8/25/80); bitince iOS derlemesi otomatik kuyruğa alındı (sonra ios-xcode parçaları cayocagi-ios'a → TestFlight). **Play durumu:** kapalı testte hâlâ 1.0.0 (10 Ara); 2.0 mağaza girişi TASLAK, 2.0 AAB hiç yüklenmedi (versionCode 3 AAB ölçümsüzdü, kullanılmadı). **Google Ads** "Cay Ocagi iOS TR - Yukleme" başlangıç tarihi 27 Ara → **21 Ara 2026** (₺300/gün, Yükleme hacmi). Not: reklam grubunda hedef EBM ₺6 görünüyor — çok düşük, harcamayı kısabilir; birkaç gün izle.
+
 - **2026-12-21 01:15 (bulut oturumu)** App Store Connect → Distribution → Nominations: öne çıkarma adaylığı TASLAK kaydedildi ("Cay Ocagi 2.0 - Rize'den Istanbul'a cay yolculugu", tür App Enhancements, yayın 28 Ara 2026, iPhone+iPad, açıklama + Helpful Details İngilizce, ek bağlantı dsco-studio.github.io/cayocagi). ID 9c32820a-323d-4945-9788-ad69a8029acc. "Submit Nomination" düğmesine Serkan basacak.
 
 - **2026-12-21 01:05 (bulut oturumu)** 2.0.2 için: mağaza puan isteği 20/60. bölümden **8/25/80. bölüme** çekildi (`COApp.MaybeAskReview`, yeni bitler 4/8/16; `COSave.rated` yorumu güncellendi). Amaç: daha çok puan/yorum → arama sıralaması. Tip denetimi (ios) temiz. Dosyalar: Scripts/COApp.cs, Scripts/Core/COSave.cs.
