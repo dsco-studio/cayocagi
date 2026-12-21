@@ -70,6 +70,7 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 - Dosyalar `DSCo_Site\dsco-studio.github.io\cayocagi\` içinde; GitHub'a gönderildi, **yayında** (7 Ara 18:00 doğrulandı).
 
 ## 5. Yapılacaklar
+- [ ] **HATA (kullanıcı notu, 21 Ara 2026 14:16):** İpucu "buradan çıkış yok, geri al" diyor; geri aldıktan sonra da (çıkış olsa bile) bazen aynı şeyi söylemeye devam ediyor. İpucu çözücüsünün geri alma sonrası durumu yeniden hesaplayıp hesaplamadığı kontrol edilecek. Henüz incelenmedi.
 ### Build öncesi
 - [x] `cayocagi` site sayfaları yayında (doğrulandı).
 - [x] "Hamle kalmadı" kartı test edildi (F9 ile kilitli durum → kart çıktı → +1 Bardak alındı → kart kapandı).
