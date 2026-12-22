@@ -349,6 +349,8 @@ namespace CayOcagi
             COApp.I.RestartLevel();
         }
 
+        public void DebugHint() => OnHint();     // ekran turu
+
         void OnHint()
         {
             if (board.Won || board.TapFilter != null) return;   // ogretici sirasinda kapali

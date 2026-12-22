@@ -450,6 +450,7 @@ namespace CayOcagi
 
         void OnLevelWon()
         {
+            if (COOrder.OnWin(Board.BitenRenkler())) COToast.Show(COLoc2.T("ord.ready"), 2.4f);
             if (Board.IsDaily) { OnDailyWon(); return; }
             int n = Board.LevelNumber;
             bool replay = n < COSave.level && n <= COLevels.Count;

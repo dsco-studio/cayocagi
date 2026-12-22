@@ -659,13 +659,7 @@ namespace CayOcagi
             y -= step;
             Toggle(COLoc.T("set.remind"), "daily", y, () => COSave.remind, v => { COSave.remind = v; COPush.OnSettingChanged(v); });
             y -= step;
-            Row(COLoc.T("set.lang"), "globe", y, COLoc.T("set.langName"), () =>
-            {
-                COSave.lang = COLoc.NextLang(COSave.lang);
-                COSave.Save();
-                COApp.I.OnLanguageChanged();
-                Close(() => Show(fromGame));
-            });
+            Row(COLoc.T("set.lang"), "globe", y, COLoc.T("set.langName"), () => Close(() => CODilPanel.Show(fromGame)));
             y -= step;
             Row(COLoc.T("set.stats"), "stats", y, "›", () => Close(() => COStatsPanel.Show()));
             y -= step;

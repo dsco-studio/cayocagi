@@ -149,7 +149,7 @@ namespace CayOcagi
             co_gc_score(BoardDaily, COSave.dailyBest);
             co_gc_score(BoardLevels, Mathf.Min(COSave.level - 1, COLevels.Count));
             foreach (var a in COAchievements.All)
-                if (COAchievements.Has(a.id)) co_gc_ach(AchPrefix + a.id, 100.0);
+                if (COAchievements.Has(a.id) && a.id != "ord1" && a.id != "week4") co_gc_ach(AchPrefix + a.id, 100.0);   // yeni ikisi Game Center'da tanimli degil
 #endif
         }
 

@@ -1,0 +1,353 @@
+app.title | Çay Ocağı | Çay Ocağı | Çay Ocağı | Çay Ocağı
+app.sub | Ordena los tés | Trie les thés | Ordina i tè | Organize os chás
+home.play | Jugar | Jouer | Gioca | Jogar
+level | Nivel {0} | Niveau {0} | Livello {0} | Nível {0}
+master | Maestro {0} | Maître {0} | Maestro {0} | Mestre {0}
+hud.hard | DIFÍCIL | DIFFICILE | DIFFICILE | DIFÍCIL
+hud.undo | Deshacer | Annuler | Annulla | Desfazer
+hud.restart | Reiniciar | Rejouer | Ricomincia | Reiniciar
+hud.hint | Pista | Indice | Indizio | Dica
+hint.none | Aquí no hay salida, prueba a deshacer | Pas d'issue ici, essaie d'annuler | Da qui non si esce, prova ad annullare | Sem saída aqui, tente desfazer
+set.cb | Modo para daltónicos | Mode daltonien | Modalità daltonici | Modo daltônico
+hud.glass | +1 Vaso | +1 Verre | +1 Bicchiere | +1 Copo
+win.title | ¡Que aproveche! | À la tienne ! | Buon tè! | Bom chá!
+win.hard | ¡Magistral! | Magistral ! | Magistrale! | Magistral!
+win.next | Siguiente nivel | Niveau suivant | Prossimo livello | Próximo nível
+win.reward | Azúcar ganado | Sucre gagné | Zucchero vinto | Açúcar ganho
+win.bonus | Bono sin ayuda  +{0} | Bonus sans aide  +{0} | Bonus senza aiuti  +{0} | Bônus sem ajuda  +{0}
+win.streak | {0} niveles limpios seguidos | {0} niveaux parfaits d'affilée | {0} livelli puliti di fila | {0} níveis limpos seguidos
+daily.title | Té del día | Thé du jour | Tè del giorno | Chá do dia
+daily.btn | Té del día | Thé du jour | Tè del giorno | Chá do dia
+daily.ready | Listo | Prêt | Pronto | Pronto
+daily.done | Hecho | Terminé | Fatto | Feito
+daily.desc | Un puzle nuevo cada día. ¡Prepara tu té a diario y alarga la racha! | Un nouveau puzzle chaque jour. Infuse chaque jour et prolonge ta série ! | Un nuovo rompicapo ogni giorno. Prepara il tè ogni giorno e allunga la serie! | Um quebra-cabeça novo por dia. Prepare seu chá todo dia e aumente a sequência!
+daily.play | Preparar | Infuser | Prepara | Preparar
+daily.next | Nuevo té en {0} | Nouveau thé dans {0} | Nuovo tè tra {0} | Novo chá em {0}
+daily.win | ¡El té de hoy está listo! | Le thé du jour est prêt ! | Il tè di oggi è pronto! | O chá de hoje está pronto!
+daily.streak | Racha de {0} días | Série de {0} jours | Serie di {0} giorni | Sequência de {0} dias
+daily.streak0 | Empieza una racha hoy | Commence une série aujourd'hui | Inizia una serie oggi | Comece uma sequência hoje
+daily.best | Récord: {0} | Record : {0} | Record: {0} | Recorde: {0}
+daily.bonus | Bono de racha  +{0} | Bonus de série  +{0} | Bonus serie  +{0} | Bônus de sequência  +{0}
+daily.reward | Premio | Récompense | Premio | Prêmio
+win.continue | Continuar | Continuer | Continua | Continuar
+col.btn | Colección | Collection | Collezione | Coleção
+col.title | Mi casa de té | Mon salon de thé | La mia sala da tè | Minha casa de chá
+col.sub | Elige tu vaso, platillo y mesa | Choisis ton verre, ta soucoupe et ta table | Scegli bicchiere, piattino e tavolo | Escolha seu copo, pires e mesa
+col.tab0 | Vasos | Verres | Bicchieri | Copos
+col.tab1 | Platillos | Soucoupes | Piattini | Pires
+col.tab2 | Mesas | Tables | Tavoli | Mesas
+col.selected | En uso | Utilisé | In uso | Em uso
+col.select | Usar | Utiliser | Usa | Usar
+col.lock | Nivel {0} | Niveau {0} | Livello {0} | Nível {0}
+col.lockStars | {0} estrellas | {0} étoiles | {0} stelle | {0} estrelas
+col.buyQ | Añadir a tu colección | Ajouter à ta collection | Aggiungi alla collezione | Adicionar à coleção
+col.unlocked | Nuevo en la colección: {0} | Nouveau dans la collection : {0} | Nuovo in collezione: {0} | Novo na coleção: {0}
+col.g_classic | Tulipán clásico | Tulipe classique | Tulipano classico | Tulipa clássica
+col.g_gold | Borde dorado | Bord doré | Bordo dorato | Borda dourada
+col.g_etched | Cristal tallado | Cristal taillé | Cristallo inciso | Cristal lapidado
+col.g_frost | Vidrio esmerilado | Verre dépoli | Vetro satinato | Vidro fosco
+col.s_red | Borde rojo | Bord rouge | Bordo rosso | Borda vermelha
+col.s_navy | Azul y oro | Marine et or | Blu e oro | Azul e ouro
+col.s_iznik | Azulejo de Iznik | Faïence d'Iznik | Maiolica di Iznik | Azulejo de Iznik
+col.s_silver | Plata | Argent | Argento | Prata
+col.t_oak | Roble miel | Chêne miel | Rovere miele | Carvalho mel
+col.t_walnut | Nogal | Noyer | Noce | Nogueira
+col.t_mosaic | Mosaico de piedra | Mosaïque de pierre | Mosaico di pietra | Mosaico de pedra
+col.t_kilim | Mantel kilim | Nappe kilim | Tovaglia kilim | Toalha kilim
+col.t_spring | Mantel de primavera | Nappe de printemps | Tovaglia di primavera | Toalha de primavera
+col.t_winter | Cuadros de invierno | Écossais d'hiver | Scozzese invernale | Xadrez de inverno
+col.tab3 | Adornos | Décor | Decori | Enfeites
+col.d_none | Sin adorno | Sans décor | Nessun decoro | Sem enfeite
+col.d_sugarbowl | Azucarero | Sucrier | Zuccheriera | Açucareiro
+col.d_teapot | Tetera doble | Théière double | Teiera doppia | Bule duplo
+col.d_samovar | Samovar | Samovar | Samovar | Samovar
+combo.1 | ¡Bien! | Bien ! | Bello! | Boa!
+combo.2 | ¡Genial! | Génial ! | Ottimo! | Ótimo!
+combo.3 | ¡Magistral! | Magistral ! | Magistrale! | Magistral!
+set.remind | Recordatorio diario | Rappel quotidien | Promemoria giornaliero | Lembrete diário
+set.howto | Cómo se juega | Comment jouer | Come si gioca | Como jogar
+howto.title | CÓMO SE JUEGA | COMMENT JOUER | COME SI GIOCA | COMO JOGAR
+intro.basic.t | Ordena los tés | Trie les thés | Ordina i tè | Organize os chás
+intro.basic.b | Toca un vaso y luego el vaso donde quieras verter. Solo puedes verter sobre el mismo té o en un vaso vacío. ¡Que cada vaso tenga un solo té! | Touche un verre, puis celui où verser. Tu ne peux verser que sur le même thé ou dans un verre vide. Un seul thé par verre ! | Tocca un bicchiere, poi quello in cui versare. Puoi versare solo sullo stesso tè o in un bicchiere vuoto. Un solo tè per bicchiere! | Toque em um copo e depois no copo de destino. Só dá para despejar sobre o mesmo chá ou em um copo vazio. Um só chá por copo!
+push.title | El té de hoy está listo ☕ | Le thé du jour est prêt ☕ | Il tè di oggi è pronto ☕ | O chá de hoje está pronto ☕
+push.body | Te espera un nuevo puzle del día. | Un nouveau puzzle du jour t'attend. | Ti aspetta un nuovo rompicapo del giorno. | Um novo quebra-cabeça do dia espera por você.
+push.bodyStreak | ¡No pierdas tu racha de {0} días: prepara el té de hoy! | Garde ta série de {0} jours : infuse le thé du jour ! | Non perdere la serie di {0} giorni: prepara il tè di oggi! | Não perca sua sequência de {0} dias: prepare o chá de hoje!
+push.askT | ¿Te lo recuerdo? | Un petit rappel ? | Vuoi un promemoria? | Quer um lembrete?
+push.askB | Te recordaré el té del día a las 20:00 para que no pierdas la racha. | Je te rappellerai le thé du jour à 20 h pour garder ta série. | Ti ricorderò il tè del giorno alle 20:00 per non perdere la serie. | Vou lembrar você do chá do dia às 20h para manter a sequência.
+push.yes | Sí, avísame | Oui, rappelle-moi | Sì, avvisami | Sim, me lembre
+coach.lid | Este vaso está cerrado. Llena un vaso con el té del pomo ({0}). | Ce verre est fermé. Remplis un verre du thé du bouton ({0}). | Questo bicchiere è chiuso. Riempi un bicchiere con il tè del pomello ({0}). | Este copo está fechado. Encha um copo com o chá do puxador ({0}).
+map.title | Niveles | Niveaux | Livelli | Níveis
+map.sub | Repite niveles para completar tus estrellas | Rejoue les niveaux pour compléter tes étoiles | Rigioca i livelli per completare le stelle | Jogue de novo para completar suas estrelas
+map.master | Después del 150, modo Maestro: niveles conocidos con colores nuevos | Après le 150, mode Maître : niveaux connus, nouvelles couleurs | Dopo il 150, modalità Maestro: livelli noti con nuovi colori | Depois do 150, modo Mestre: níveis conhecidos com cores novas
+map.replay | Estrellas nuevas  +{0} | Nouvelles étoiles  +{0} | Nuove stelle  +{0} | Novas estrelas  +{0}
+mile.t50 | ¡50 niveles! | 50 niveaux ! | 50 livelli! | 50 níveis!
+mile.t100 | ¡100 niveles! | 100 niveaux ! | 100 livelli! | 100 níveis!
+mile.t150 | ¡Eres maestro del té! | Tu es maître du thé ! | Sei un maestro del tè! | Você é mestre do chá!
+mile.b50 | Ya tienes oficio con la tetera. Aquí va tu regalo: | Tu maîtrises déjà la théière. Voici ton cadeau : | Ormai ci sai fare con la teiera. Ecco il tuo regalo: | Você já domina o bule. Aqui está seu presente:
+mile.b100 | Cien vasos de té, cien charlas dulces. Tu regalo: | Cent verres de thé, cent belles discussions. Ton cadeau : | Cento bicchieri di tè, cento dolci chiacchiere. Il tuo regalo: | Cem copos de chá, cem boas conversas. Seu presente:
+mile.b150 | Has terminado todos los niveles. Se abre el modo Maestro: puzles conocidos con colores nuevos. | Tu as fini tous les niveaux. Le mode Maître s'ouvre : puzzles connus, nouvelles couleurs. | Hai finito tutti i livelli. Si apre la modalità Maestro: rompicapi noti con nuovi colori. | Você terminou todos os níveis. O modo Mestre abriu: quebra-cabeças conhecidos com cores novas.
+mile.take | ¡Gracias! | Merci ! | Grazie! | Obrigado!
+ach.title | Insignias | Badges | Distintivi | Medalhas
+ach.sub | {0} de {1} insignias | {0} badges sur {1} | {0} distintivi su {1} | {0} de {1} medalhas
+ach.new | Nueva insignia: {0} | Nouveau badge : {0} | Nuovo distintivo: {0} | Nova medalha: {0}
+ach.first.t | Primera infusión | Première infusion | Primo infuso | Primeira infusão
+ach.first.d | Termina el primer nivel | Finis le premier niveau | Finisci il primo livello | Termine o primeiro nível
+ach.l25.t | Aprendiz | Apprenti | Apprendista | Aprendiz
+ach.l25.d | Termina 25 niveles | Finis 25 niveaux | Finisci 25 livelli | Termine 25 níveis
+ach.l50.t | Oficial del té | Compagnon | Garzone esperto | Oficial do chá
+ach.l50.d | Termina 50 niveles | Finis 50 niveaux | Finisci 50 livelli | Termine 50 níveis
+ach.l100.t | Dueño de la casa | Patron du salon | Padrone della sala | Dono da casa
+ach.l100.d | Termina 100 niveles | Finis 100 niveaux | Finisci 100 livelli | Termine 100 níveis
+ach.l150.t | Maestro del té | Maître du thé | Maestro del tè | Mestre do chá
+ach.l150.d | Termina 150 niveles | Finis 150 niveaux | Finisci 150 livelli | Termine 150 níveis
+ach.s100.t | Vaso estrellado | Verre étoilé | Bicchiere stellato | Copo estrelado
+ach.s100.d | Reúne 100 estrellas | Récolte 100 étoiles | Raccogli 100 stelle | Junte 100 estrelas
+ach.s300.t | Lluvia de estrellas | Pluie d'étoiles | Pioggia di stelle | Chuva de estrelas
+ach.s300.d | Reúne 300 estrellas | Récolte 300 étoiles | Raccogli 300 stelle | Junte 300 estrelas
+ach.p25.t | Infusión perfecta | Infusion parfaite | Infuso perfetto | Infusão perfeita
+ach.p25.d | Logra 3 estrellas en 25 niveles | Obtiens 3 étoiles dans 25 niveaux | Ottieni 3 stelle in 25 livelli | Ganhe 3 estrelas em 25 níveis
+ach.combo.t | ¡Magistral! | Magistral ! | Magistrale! | Magistral!
+ach.combo.d | Completa 4 vasos seguidos | Complète 4 verres d'affilée | Completa 4 bicchieri di fila | Complete 4 copos seguidos
+ach.d7.t | Cliente fiel | Habitué | Cliente fisso | Cliente fiel
+ach.d7.d | Prepara el té del día 7 días seguidos | Infuse le thé du jour 7 jours de suite | Prepara il tè del giorno per 7 giorni di fila | Prepare o chá do dia por 7 dias seguidos
+ach.clean20.t | Sin ayuda | Sans aide | Nessun aiuto | Sem ajuda
+ach.clean20.d | Termina 20 niveles seguidos sin ayuda | Finis 20 niveaux de suite sans aide | Finisci 20 livelli di fila senza aiuti | Termine 20 níveis seguidos sem ajuda
+ach.col6.t | Coleccionista | Collectionneur | Collezionista | Colecionador
+ach.col6.d | Consigue 6 objetos de la colección | Possède 6 objets de la collection | Possiedi 6 oggetti della collezione | Tenha 6 itens da coleção
+ach.sugar.t | Dulcero | Bec sucré | Goloso | Docinho
+ach.lid.t | Cazatapas | Chasseur de couvercles | Cacciatore di coperchi | Caçador de tampas
+ach.lid.d | Abre 10 tapas | Ouvre 10 couvercles | Apri 10 coperchi | Abra 10 tampas
+stuck.title | No quedan movimientos | Plus aucun coup | Nessuna mossa | Sem movimentos
+stuck.body | Deshaz, reinicia o añade un vaso vacío. | Annule, recommence ou ajoute un verre vide. | Annulla, ricomincia o aggiungi un bicchiere vuoto. | Desfaça, reinicie ou adicione um copo vazio.
+undo.none | No te quedan deshacer en este nivel | Plus d'annulation pour ce niveau | Annullamenti finiti in questo livello | Sem desfazer neste nível
+undo.buy | +5 deshacer | +5 annulations | +5 annulla | +5 desfazer
+glass.used | Ya añadiste un vaso en este nivel | Un verre a déjà été ajouté | Bicchiere già aggiunto | Você já adicionou um copo
+glass.buy | Añadir un vaso vacío | Ajouter un verre vide | Aggiungi un bicchiere vuoto | Adicionar um copo vazio
+buy.price | {0} de azúcar | {0} sucres | {0} di zucchero | {0} de açúcar
+ad.watch | Ver un anuncio | Regarder une pub | Guarda uno spot | Ver um anúncio
+ad.free | Gratis con un anuncio | Gratuit avec une pub | Gratis con uno spot | Grátis com anúncio
+ad.notReady | No hay anuncios ahora, prueba en un momento | Pas de pub disponible, réessaie bientôt | Nessuno spot ora, riprova tra poco | Sem anúncio agora, tente daqui a pouco
+ad.hintB | Mira un anuncio corto y llévate esta pista gratis. | Regarde une courte pub pour obtenir cet indice gratuitement. | Guarda un breve spot e ricevi questo indizio gratis. | Veja um anúncio curto e ganhe esta dica de graça.
+iap.noads | Quitar anuncios | Supprimer les pubs | Rimuovi pubblicità | Remover anúncios
+iap.noadsB | No habrá más anuncios entre niveles. Los anuncios con premio son opcionales. | Plus de pubs entre les niveaux. Les pubs avec récompense restent facultatives. | Niente più pubblicità tra i livelli. Gli spot con premio restano facoltativi. | Sem mais anúncios entre os níveis. Os anúncios com prêmio continuam opcionais.
+iap.buy | Comprar | Acheter | Acquista | Comprar
+iap.restore | Restaurar compras | Restaurer les achats | Ripristina acquisti | Restaurar compras
+iap.done | ¡Gracias! Compra completada. | Merci ! Achat effectué. | Grazie! Acquisto completato. | Obrigado! Compra concluída.
+iap.restored | Compras restauradas | Achats restaurés | Acquisti ripristinati | Compras restauradas
+iap.none | No hay compras que restaurar | Aucun achat à restaurer | Nessun acquisto da ripristinare | Nenhuma compra para restaurar
+iap.fail | No se pudo completar la compra | L'achat n'a pas abouti | Acquisto non riuscito | Não foi possível concluir a compra
+iap.owned | Sin anuncios | Sans pub | Senza pubblicità | Sem anúncios
+iap.unavailable | La tienda no está disponible ahora | La boutique est indisponible | Negozio non disponibile ora | A loja está indisponível agora
+set.adPrivacy | Privacidad de anuncios | Confidentialité des pubs | Privacy annunci | Privacidade dos anúncios
+buy.short | No tienes suficiente azúcar | Pas assez de sucre | Zucchero insufficiente | Açúcar insuficiente
+buy.cancel | Cancelar | Annuler | Annulla | Cancelar
+buy.confirm | Comprar | Acheter | Acquista | Comprar
+undo.nothing | No hay nada que deshacer | Rien à annuler | Niente da annullare | Nada para desfazer
+intro.hidden.t | Vasos empañados | Verres embués | Bicchieri appannati | Copos embaçados
+intro.hidden.b | Las capas empañadas no se ven. Vierte el té de encima y el vaho se irá. | Les couches embuées sont cachées. Verse le thé du dessus et la buée disparaît. | Gli strati appannati sono nascosti. Versa il tè sopra e il vapore svanisce. | As camadas embaçadas ficam escondidas. Despeje o chá de cima e o vapor some.
+intro.mix.t | La infusión | L'infusion | L'infusione | A infusão
+intro.mix.b | Vierte agua caliente sobre el té cargado (o al revés) y se mezclan: ¡sale un té ámbar perfecto! | Verse de l'eau chaude sur le thé fort (ou l'inverse) : ils donnent un thé ambré parfait ! | Versa acqua calda sul tè forte (o viceversa): diventano un perfetto tè ambrato! | Despeje água quente no chá forte (ou o contrário) e eles viram um chá âmbar perfeito!
+intro.lid.t | Vaso con tapa | Verre à couvercle | Bicchiere col coperchio | Copo com tampa
+intro.lid.b | Un vaso tapado está cerrado. Completa un vaso del color del pomo y la tapa saltará. | Un verre couvert est bloqué. Complète un verre de la couleur du bouton et il s'ouvre. | Un bicchiere coperto è bloccato. Completane uno del colore del pomello e si apre. | Um copo tampado está trancado. Complete um copo da cor do puxador e a tampa abre.
+intro.ok | Entendido | Compris | Capito | Entendi
+tut.1 | Toca un vaso y luego el vaso donde quieres verterlo. | Touche un verre, puis celui où tu veux verser. | Tocca un bicchiere, poi quello in cui vuoi versare. | Toque em um copo e depois no copo em que quer despejar.
+tut.2 | Solo puedes verter sobre el mismo té o en un vaso vacío. ¡Un té por vaso! | Tu ne peux verser que sur le même thé ou dans un verre vide. Un thé par verre ! | Puoi versare solo sullo stesso tè o in un bicchiere vuoto. Un tè per bicchiere! | Só dá para despejar sobre o mesmo chá ou em um copo vazio. Um chá por copo!
+set.title | Ajustes | Réglages | Impostazioni | Ajustes
+set.sfx | Efectos de sonido | Effets sonores | Effetti sonori | Efeitos sonoros
+set.music | Música | Musique | Musica | Música
+set.amb | Ambiente de jardín | Ambiance de jardin | Suoni del giardino | Ambiente de jardim
+set.haptics | Vibración | Vibrations | Vibrazione | Vibração
+set.lang | Idioma | Langue | Lingua | Idioma
+set.langName | Español | Français | Italiano | Português
+set.privacy | Política de privacidad | Confidentialité | Informativa privacy | Política de privacidade
+set.home | Inicio | Accueil | Home | Início
+set.reset | Borrar progreso | Effacer la progression | Azzera i progressi | Apagar progresso
+set.resetQ | Se borrarán todo el progreso y el azúcar. ¿Seguro? | Toute la progression et le sucre seront effacés. Continuer ? | Tutti i progressi e lo zucchero saranno cancellati. Sicuro? | Todo o progresso e o açúcar serão apagados. Tem certeza?
+set.resetYes | Sí, borrar | Oui, effacer | Sì, cancella | Sim, apagar
+set.on | Sí | Oui | Sì | Sim
+set.off | No | Non | No | Não
+set.close | Cerrar | Fermer | Chiudi | Fechar
+set.version | Versión {0}  ·  D&S Co. | Version {0}  ·  D&S Co. | Versione {0}  ·  D&S Co. | Versão {0}  ·  D&S Co.
+err.full | Ese vaso está lleno | Ce verre est plein | Quel bicchiere è pieno | Esse copo está cheio
+err.color | Vierte solo sobre el mismo té | Verse seulement sur le même thé | Versa solo sullo stesso tè | Despeje só sobre o mesmo chá
+toast.brewed | ¡Infusión perfecta! | Infusion parfaite ! | Infuso perfetto! | Infusão perfeita!
+liq.1 | Té claro | Thé léger | Tè leggero | Chá claro
+liq.2 | Té ámbar | Thé ambré | Tè ambrato | Chá âmbar
+liq.3 | Té cargado | Thé fort | Tè forte | Chá forte
+liq.4 | Té de manzana | Thé à la pomme | Tè alla mela | Chá de maçã
+liq.5 | Té de tila | Thé au tilleul | Tè al tiglio | Chá de tília
+liq.6 | Té de salvia | Thé à la sauge | Tè alla salvia | Chá de sálvia
+liq.7 | Té de escaramujo | Thé à l'églantine | Tè alla rosa canina | Chá de rosa mosqueta
+liq.8 | Salep | Salep | Salep | Salep
+liq.9 | Té de flor azul | Thé aux fleurs bleues | Tè ai fiori blu | Chá de flor azul
+liq.10 | Té de mora | Thé à la mûre | Tè alle more | Chá de amora
+liq.11 | Té de naranja | Thé à l'orange | Tè all'arancia | Chá de laranja
+liq.12 | Agua caliente | Eau chaude | Acqua calda | Água quente
+lid.locked | Llena un vaso de {0} para abrir la tapa | Remplis un verre de {0} pour ouvrir le couvercle | Riempi un bicchiere di {0} per aprire il coperchio | Encha um copo de {0} para abrir a tampa
+loop.nudge | ¿Das vueltas en círculo? Prueba una pista. | Tu tournes en rond ? Essaie un indice. | Giri in tondo? Prova un indizio. | Andando em círculos? Tente uma dica.
+share.btn | Compartir | Partager | Condividi | Compartilhar
+share.copied | Resultado copiado | Résultat copié | Risultato copiato | Resultado copiado
+share.moves | {0} movimientos | {0} coups | {0} mosse | {0} movimentos
+share.days | {0} días | {0} jours | {0} giorni | {0} dias
+gc.signin | Entrando en Game Center… | Connexion à Game Center… | Accesso a Game Center… | Entrando no Game Center…
+gc.editor | Game Center solo está en iPhone y iPad | Game Center : iPhone et iPad seulement | Game Center solo su iPhone e iPad | Game Center só no iPhone e iPad
+set.motion | Reducir movimiento | Réduire les animations | Riduci movimento | Reduzir movimento
+set.stats | Estadísticas | Statistiques | Statistiche | Estatísticas
+set.gc | Game Center | Game Center | Game Center | Game Center
+st.title | Estadísticas | Statistiques | Statistiche | Estatísticas
+st.levels | Niveles terminados | Niveaux terminés | Livelli finiti | Níveis terminados
+st.stars | Estrellas totales | Total d'étoiles | Stelle totali | Total de estrelas
+st.perfect | Niveles con 3 estrellas | Niveaux à 3 étoiles | Livelli da 3 stelle | Níveis com 3 estrelas
+st.daily | Tés del día preparados | Thés du jour infusés | Tè del giorno preparati | Chás do dia preparados
+st.dbest | Mejor racha diaria | Plus longue série | Serie giornaliera record | Maior sequência diária
+st.clean | Mejor racha sin ayuda | Record sans aide | Serie senza aiuti | Maior sequência sem ajuda
+st.pours | Tés vertidos | Thés versés | Versate | Chás despejados
+st.glasses | Vasos completados | Verres complétés | Bicchieri completati | Copos completados
+st.brews | Infusiones | Infusions | Infusioni | Infusões
+st.sugar | Terrones derretidos | Sucres fondus | Zollette sciolte | Cubos derretidos
+st.hints | Pistas usadas | Indices utilisés | Indizi usati | Dicas usadas
+st.undos | Deshacer | Annulations | Annullamenti | Desfazer
+st.badges | Insignias | Badges | Distintivi | Medalhas
+st.time | Tiempo de juego | Temps de jeu | Tempo di gioco | Tempo de jogo
+st.hm | {0} h {1} min | {0} h {1} min | {0} h {1} min | {0} h {1} min
+st.m | {0} min | {0} min | {0} min | {0} min
+book.title | Cuaderno de té | Carnet de thé | Quaderno del tè | Caderno de chá
+book.sub | {0} de {1} páginas abiertas | {0} pages sur {1} ouvertes | {0} pagine su {1} aperte | {0} de {1} páginas abertas
+book.new | ¡Nueva página en tu cuaderno! | Nouvelle page dans ton carnet ! | Nuova pagina nel quaderno! | Nova página no seu caderno!
+book.page | Página {0} de {1} | Page {0} sur {1} | Pagina {0} di {1} | Página {0} de {1}
+book.locked | Se abre en el nivel {0} | S'ouvre au niveau {0} | Si apre al livello {0} | Abre no nível {0}
+book.lockedT | Página cerrada | Page verrouillée | Pagina bloccata | Página bloqueada
+book.unread | Nueva · sin leer | Nouveau · non lu | Nuova · da leggere | Nova · não lida
+usta.name | Maestro del té | Maître du thé | Maestro del tè | Mestre do chá
+usta.win1 | ¡Buen trabajo, en su punto! | Beau travail, juste à point ! | Bel lavoro, al punto giusto! | Belo trabalho, no ponto certo!
+usta.win2 | ¡Pocos preparan el té como tú! | Peu de gens infusent comme toi ! | Pochi preparano il tè come te! | Poucos preparam chá como você!
+usta.win3 | ¿Otro té? El siguiente está listo. | Encore un thé ? Le suivant est prêt. | Un altro tè? Il prossimo è pronto. | Mais um chá? O próximo está pronto.
+usta.win4 | ¡Disfruta, infusión perfecta! | Régale-toi, infusion parfaite ! | Goditelo, infuso perfetto! | Aproveite, infusão perfeita!
+usta.hard | Era difícil, ¡pero eres un maestro! | C'était dur, mais tu es un maître ! | Era difficile, ma sei un maestro! | Era difícil, mas você é mestre!
+usta.daily | ¡Ya preparé el té de hoy, te espera! | J'ai infusé le thé du jour, il t'attend ! | Ho preparato il tè di oggi, ti aspetta! | Já preparei o chá de hoje, ele espera você!
+usta.dailyDone | El de hoy ya lo tomaste, mañana habrá otro. | Tu as bu celui du jour, un autre demain. | Quello di oggi l'hai bevuto, domani un altro. | O de hoje você já tomou, amanhã tem outro.
+usta.hello | ¡Bienvenido! Soy el maestro del té. Vamos a ordenar los tés. | Bienvenue ! Je suis le maître du thé. Trions les thés ensemble. | Benvenuto! Sono il maestro del tè. Mettiamo in ordine i tè. | Boas-vindas! Sou o mestre do chá. Vamos organizar os chás.
+book.1.t | La palabra «té» | Le mot « thé » | La parola «tè» | A palavra “chá”
+book.1.b | La palabra viene del chino. Las lenguas que conocieron el té por tierra, por la Ruta de la Seda, dicen algo parecido a «chai»; las que lo conocieron por mar dicen algo como «té» o «tea». | Le mot vient du chinois. Les langues qui ont connu le thé par la route de la soie disent quelque chose comme « tchaï » ; celles qui l'ont connu par la mer disent « thé » ou « tea ». | La parola viene dal cinese. Le lingue che conobbero il tè via terra, lungo la Via della Seta, dicono qualcosa come «ciai»; quelle che lo conobbero via mare dicono «tè» o «tea». | A palavra vem do chinês. As línguas que conheceram o chá por terra, pela Rota da Seda, dizem algo como “chai”; muitas das que o conheceram pelo mar dizem “tea” ou “té”.
+book.2.t | Rize y el mar Negro | Rize et la mer Noire | Rize e il Mar Nero | Rize e o Mar Negro
+book.2.b | Casi todo el té de Turquía crece en la costa oriental del mar Negro. A la planta le encantan la lluvia abundante y el clima suave, y Rize es la capital del té de la región. | Presque tout le thé de Turquie pousse sur la côte est de la mer Noire. Le théier aime ses pluies abondantes et son climat doux, et Rize est la capitale du thé de la région. | Quasi tutto il tè della Turchia cresce sulla costa orientale del Mar Nero. La pianta ama le piogge abbondanti e il clima mite, e Rize è la capitale del tè della regione. | Quase todo o chá da Turquia cresce na costa leste do Mar Negro. A planta adora a chuva abundante e o clima ameno, e Rize é a capital do chá da região.
+book.3.t | Primer paso: 1924 | Premier pas : 1924 | Primo passo: 1924 | Primeiro passo: 1924
+book.3.b | La ley que abrió el camino al cultivo de té en Rize se aprobó en 1924. A Zihni Derin, pionero de aquel esfuerzo, se le recuerda como el fundador del cultivo de té en Turquía. | La loi qui a ouvert la voie à la culture du thé à Rize date de 1924. Zihni Derin, pionnier de cet effort, est considéré comme le fondateur de la culture du thé en Turquie. | La legge che aprì la strada alla coltivazione del tè a Rize è del 1924. Zihni Derin, pioniere di quell'impresa, è ricordato come il fondatore della coltivazione del tè in Turchia. | A lei que abriu caminho para o cultivo de chá em Rize é de 1924. Zihni Derin, pioneiro desse esforço, é lembrado como o fundador do cultivo de chá na Turquia.
+book.4.t | La primera fábrica | La première fabrique | La prima fabbrica | A primeira fábrica
+book.4.b | La primera fábrica de té de Turquía abrió en Rize en 1947. Desde entonces, las hojas frescas recorren un largo camino del jardín a la fábrica y de allí a tu vaso. | La première fabrique de thé de Turquie a ouvert à Rize en 1947. Depuis, les feuilles fraîches font un long voyage, du jardin à la fabrique, puis jusqu'à ton verre. | La prima fabbrica di tè della Turchia aprì a Rize nel 1947. Da allora le foglie fresche fanno un lungo viaggio dal giardino alla fabbrica e poi al tuo bicchiere. | A primeira fábrica de chá da Turquia abriu em Rize em 1947. Desde então, as folhas frescas fazem um longo caminho do jardim à fábrica e dali até o seu copo.
+book.5.t | La tetera doble | La théière double | La teiera doppia | O bule duplo
+book.5.b | El té turco se prepara en una tetera de dos pisos: abajo hierve el agua y arriba reposa el té. En el vaso, el té cargado se rebaja con agua caliente al gusto. | Le thé turc se prépare dans une théière à deux étages : l'eau bout en bas et le thé infuse en haut. Dans le verre, on allonge le thé fort avec de l'eau chaude, selon son goût. | Il tè turco si prepara in una teiera a due piani: sotto bolle l'acqua, sopra riposa il tè. Nel bicchiere il tè forte si allunga con acqua calda a piacere. | O chá turco é feito em um bule de dois andares: embaixo ferve a água e em cima o chá descansa. No copo, o chá forte recebe água quente a gosto.
+book.6.t | El vaso tulipán | Le verre tulipe | Il bicchiere a tulipano | O copo tulipa
+book.6.b | En el vaso transparente en forma de tulipán se ve el color del té. Es pequeño, así el té se bebe caliente, y al sujetarlo por el borde no quema los dedos. | Dans le verre tulipe transparent, on voit la couleur du thé. Il est petit, le thé se boit donc chaud, et en le tenant par le bord on ne se brûle pas les doigts. | Nel bicchiere trasparente a tulipano si vede il colore del tè. È piccolo, così il tè si beve caldo, e tenendolo per il bordo non ci si scotta le dita. | No copo transparente em forma de tulipa dá para ver a cor do chá. Ele é pequeno, então o chá é bebido quente, e segurando pela borda não queima os dedos.
+book.7.t | «Sangre de conejo» | « Sang de lapin » | «Sangue di coniglio» | “Sangue de coelho”
+book.7.b | En Turquía, al té bien hecho, claro y de rojo intenso se le llama «tavşan kanı», sangre de conejo. Brilla a la luz y no sabe ni aguado ni amargo. | En Turquie, un thé bien infusé, limpide et rouge profond s'appelle « tavşan kanı », sang de lapin. Il brille à la lumière et n'est ni fade ni amer. | In Turchia un tè ben fatto, limpido e di un rosso intenso si chiama «tavşan kanı», sangue di coniglio. Brilla alla luce e non è né acquoso né amaro. | Na Turquia, o chá bem feito, límpido e vermelho profundo é chamado de “tavşan kanı”, sangue de coelho. Ele brilha na luz e não é aguado nem amargo.
+book.8.t | ¿Claro o cargado? | Léger ou fort ? | Leggero o forte? | Claro ou forte?
+book.8.b | Es la primera pregunta en cualquier puesto de té. El cargado es oscuro e intenso; el claro lleva más agua y es más suave. Cada cual conoce su punto, y un buen tetero conoce el de sus clientes. | C'est la première question dans tout salon de thé. Le thé fort est sombre et corsé ; le léger a plus d'eau et il est plus doux. Chacun connaît son goût, et un bon serveur connaît celui de ses clients. | È la prima domanda in ogni chiosco del tè. Quello forte è scuro e deciso; quello leggero ha più acqua ed è più delicato. Ognuno conosce il proprio gusto, e un bravo oste conosce quello dei clienti. | É a primeira pergunta em qualquer casa de chá. O forte é escuro e intenso; o claro leva mais água e é mais suave. Cada um sabe o seu ponto, e um bom mestre sabe o dos clientes.
+book.9.t | Kıtlama | Kıtlama | Kıtlama | Kıtlama
+book.9.b | En el este de Anatolia, sobre todo en Erzurum, el azúcar no suele ir dentro del vaso. Se sujeta un terrón en la boca y se bebe el té a través de él: eso es el «kıtlama». | En Anatolie orientale, surtout à Erzurum, on ne met souvent pas le sucre dans le verre. On garde un morceau en bouche et on boit le thé à travers : c'est le « kıtlama ». | Nell'Anatolia orientale, soprattutto a Erzurum, lo zucchero spesso non va nel bicchiere. Si tiene una zolletta in bocca e si sorseggia il tè attraverso di essa: è il «kıtlama». | No leste da Anatólia, sobretudo em Erzurum, o açúcar muitas vezes não vai no copo. Segura-se um cubo na boca e o chá é bebido através dele: isso é o “kıtlama”.
+book.10.t | El puesto de té | Le kiosque à thé | Il chiosco del tè | A banca de chá
+book.10.b | En oficinas, bazares y talleres de Turquía hay pequeños puestos de té llamados «çay ocağı». El tetero lleva té caliente de tienda en tienda en una bandeja colgante. | Les immeubles de bureaux, bazars et ateliers de Turquie ont de petits kiosques à thé, les « çay ocağı ». Le serveur porte le thé chaud de boutique en boutique sur un plateau suspendu. | Uffici, bazar e botteghe in Turchia hanno piccoli chioschi del tè chiamati «çay ocağı». L'oste porta il tè caldo di negozio in negozio su un vassoio sospeso. | Prédios comerciais, bazares e oficinas da Turquia têm pequenas bancas de chá chamadas “çay ocağı”. O mestre leva chá quente de loja em loja em uma bandeja suspensa.
+book.11.t | Cosecha por brotes | Récolte par pousses | Raccolto a germogli | Colheita por brotos
+book.11.b | Las hojas se recogen en varias rondas, de primavera a otoño. A cada ronda se la llama «brote», y el primero de la primavera es el más buscado. | Les feuilles se cueillent en plusieurs fois, du printemps à l'automne. La première récolte, celle du printemps, est la plus recherchée. | Le foglie si raccolgono in più riprese, dalla primavera all'autunno. Il primo raccolto, quello di primavera, è il più ricercato. | As folhas são colhidas em várias rodadas, da primavera ao outono. A primeira colheita, a da primavera, é a mais procurada.
+book.12.t | Cómo nace el té negro | Comment naît le thé noir | Come nasce il tè nero | Como nasce o chá preto
+book.12.b | Las hojas verdes frescas se marchitan, se enrollan, se oxidan al aire y se secan. Esa oxidación da al té negro su color oscuro y su sabor. | Les feuilles vertes fraîches sont flétries, roulées, oxydées à l'air puis séchées. Cette oxydation donne au thé noir sa couleur sombre et sa saveur. | Le foglie verdi fresche vengono appassite, arrotolate, ossidate all'aria e poi essiccate. È l'ossidazione a dare al tè nero il colore scuro e il sapore. | As folhas verdes frescas são murchadas, enroladas, oxidadas ao ar e depois secas. Essa oxidação dá ao chá preto a cor escura e o sabor.
+book.13.t | Infusiones de hierbas | Tisanes | Tisane | Infusões de ervas
+book.13.b | La tila, la salvia y el escaramujo no salen de la planta del té: son infusiones de hierbas. En Anatolia la tila gusta mucho en invierno y la salvia acompaña las charlas. | Le tilleul, la sauge et l'églantier ne viennent pas du théier : ce sont des tisanes. En Anatolie, on adore le tilleul en hiver et la sauge pour bavarder. | Tiglio, salvia e rosa canina non vengono dalla pianta del tè: sono tisane. In Anatolia il tiglio è il preferito d'inverno e la salvia accompagna le chiacchiere. | Tília, sálvia e rosa mosqueta não vêm da planta do chá: são infusões de ervas. Na Anatólia, a tília é a favorita no inverno e a sálvia acompanha as conversas.
+book.14.t | El vaso armudu | Le verre armudu | Il bicchiere armudu | O copo armudu
+book.14.b | En Azerbaiyán el té se bebe en vasos «armudu», con forma de pera, casi siempre con mermelada, terrones de azúcar o limón al lado. | En Azerbaïdjan, on boit le thé dans des verres « armudu » en forme de poire, souvent avec de la confiture, du sucre ou du citron à côté. | In Azerbaigian il tè si beve in bicchieri «armudu» a forma di pera, spesso con marmellata, zollette o limone accanto. | No Azerbaijão, o chá é bebido em copos “armudu”, em forma de pera, quase sempre com geleia, cubos de açúcar ou limão ao lado.
+book.15.t | Té para las visitas | Le thé des invités | Tè per gli ospiti | Chá para as visitas
+book.15.b | En Anatolia, el té suele ser lo primero que se ofrece a una visita, y el vaso se rellena en cuanto se vacía. Para decir «basta», se deja la cucharilla sobre el vaso. | En Anatolie, le thé est souvent la première chose offerte à un invité, et le verre est rempli dès qu'il est vide. Pour dire « assez », on pose la cuillère en travers du verre. | In Anatolia il tè è spesso la prima cosa offerta a un ospite, e il bicchiere si riempie appena è vuoto. Per dire «basta» si appoggia il cucchiaino sul bicchiere. | Na Anatólia, o chá costuma ser a primeira coisa oferecida a uma visita, e o copo é enchido assim que esvazia. Para dizer “chega”, deita-se a colher sobre o copo.
+intro.timer.t | Vaso en reposo | Verre en infusion | Bicchiere in infusione | Copo em infusão
+intro.timer.b | ¡Este vaso está reposando! El número de la tapa baja uno con cada movimiento; al llegar a cero se abre. Hasta entonces no puedes usarlo. | Ce verre infuse ! Le nombre sur son couvercle baisse à chaque coup ; à zéro il s'ouvre. D'ici là, impossible de l'utiliser. | Questo bicchiere è in infusione! Il numero sul coperchio scende a ogni mossa; a zero si apre. Fino ad allora non puoi usarlo. | Este copo está em infusão! O número na tampa cai a cada movimento; no zero ela abre. Até lá, não dá para usá-lo.
+timer.locked | Reposando: se abre en {0} movimientos | Infusion : s'ouvre dans {0} coups | In infusione: si apre tra {0} mosse | Em infusão: abre em {0} movimentos
+coach.timer | Este vaso está reposando. Juega con los demás; se abre en {0} movimientos. | Ce verre infuse. Joue avec les autres ; il s'ouvre dans {0} coups. | Questo bicchiere è in infusione. Gioca con gli altri; si apre tra {0} mosse. | Este copo está em infusão. Jogue com os outros; ele abre em {0} movimentos.
+liq.13 | Terrón de azúcar | Morceau de sucre | Zolletta di zucchero | Cubo de açúcar
+intro.sugar.t | Terrones de azúcar | Morceaux de sucre | Zollette di zucchero | Cubos de açúcar
+intro.sugar.b | El azúcar no se puede verter. Vierte cualquier té encima: se derrite y deja sitio. | Le sucre ne se verse pas. Verse n'importe quel thé dessus : il fond et libère de la place. | Lo zucchero non si versa. Versaci sopra un tè qualsiasi: si scioglie e fa spazio. | O açúcar não pode ser despejado. Despeje qualquer chá em cima: ele derrete e abre espaço.
+coach.sugar | Aquí hay azúcar. Quita el té de encima y luego vierte cualquier té sobre él. | Le sucre est ici. Enlève le thé du dessus, puis verse un thé sur le sucre. | Lo zucchero è qui. Sposta il tè sopra, poi versa un tè qualsiasi sullo zucchero. | O açúcar está aqui. Tire o chá de cima e depois despeje qualquer chá sobre ele.
+sugar.top | El azúcar no se vierte, echa té encima | Le sucre ne se verse pas, verse du thé dessus | Lo zucchero non si versa, versaci il tè | Açúcar não se despeja, ponha chá em cima
+ach.sugar.d | Derrite 20 terrones de azúcar | Fais fondre 20 morceaux de sucre | Sciogli 20 zollette di zucchero | Derreta 20 cubos de açúcar
+hint.rewind | Era un callejón sin salida: retrocedimos {0} movimientos. ¡Ahora vierte este! | C'était une impasse : retour de {0} coups. Verse celui-ci maintenant ! | Era un vicolo cieco: siamo tornati indietro di {0} mosse. Ora versa questo! | Era um beco sem saída: voltamos {0} movimentos. Agora despeje este!
+hint.kept | Tu pista queda guardada, úsala cuando quieras. | Ton indice est gardé, utilise-le quand tu veux. | Il tuo indizio è salvato, usalo quando vuoi. | Sua dica ficou guardada, use quando quiser.
+mile.t500 | ¡Eres maestro del té! | Tu es maître du thé ! | Sei un maestro del tè! | Você é mestre do chá!
+mile.b500 | Has hecho todo el viaje de Rize a Estambul. Se abre el modo Maestro: puzles conocidos con colores nuevos. | Tu as fait tout le voyage de Rize à Istanbul. Le mode Maître s'ouvre : puzzles connus, nouvelles couleurs. | Hai completato il viaggio da Rize a Istanbul. Si apre la modalità Maestro: rompicapi noti con nuovi colori. | Você fez toda a viagem de Rize a Istambul. O modo Mestre abriu: quebra-cabeças conhecidos com cores novas.
+hud.moves | jugadas | coups | mosse | jogadas
+oom.title | ¡Sin movimientos! | Plus de coups ! | Mosse finite! | Sem movimentos!
+oom.body | El té está casi listo. Consigue +5 movimientos y sigue. | Le thé est presque prêt. Prends +5 coups et continue. | Il tè è quasi pronto. Prendi +5 mosse e continua. | O chá está quase pronto. Pegue +5 movimentos e continue.
+oom.ad | Ver: +5 movimientos | Voir : +5 coups | Guarda: +5 mosse | Ver: +5 movimentos
+oom.buy | +5 movimientos | +5 coups | +5 mosse | +5 movimentos
+oom.shop | Consigue azúcar en el Bazar | Du sucre au Bazar | Prendi zucchero al Bazar | Pegue açúcar no Bazar
+oom.short | Te faltan {0} de azúcar | Il te manque {0} sucres | Ti mancano {0} di zucchero | Faltam {0} de açúcar
+oom.adLimit | No quedan anuncios para este intento. | Plus de pubs pour cet essai. | Niente più spot per questo tentativo. | Sem mais anúncios nesta tentativa.
+oom.retry | Reintentar | Réessayer | Riprova | Tentar de novo
+oom.home | Inicio | Accueil | Home | Início
+win.moves | Bono por movimientos  +{0} | Bonus coups restants  +{0} | Bonus mosse rimaste  +{0} | Bônus de movimentos  +{0}
+ad.fail | No hay anuncios ahora, prueba en un momento. | Pas de pub disponible, réessaie bientôt. | Nessuno spot ora, riprova tra poco. | Sem anúncio agora, tente daqui a pouco.
+map.journey | Viaje del té | Voyage du thé | Viaggio del tè | Viagem do chá
+map.journeySub | De Rize a Estambul · {0}/{1} niveles | De Rize à Istanbul · {0}/{1} niveaux | Da Rize a Istanbul · {0}/{1} livelli | De Rize a Istambul · {0}/{1} níveis
+map.range | Niveles {0}–{1} | Niveaux {0}–{1} | Livelli {0}–{1} | Níveis {0}–{1}
+map.here | Estás aquí | Tu es ici | Sei qui | Você está aqui
+map.locked | Se abre en el nivel {0} | S'ouvre au niveau {0} | Si apre al livello {0} | Abre no nível {0}
+stop.title | ¡Llegaste a {0}! | Te voilà à {0} ! | Sei arrivato a {0}! | Você chegou a {0}!
+btn.great | ¡Genial! | Génial ! | Ottimo! | Ótimo!
+purse | Bolsa de azúcar +{0} | Bourse de sucre +{0} | Sacchetto di zucchero +{0} | Saquinho de açúcar +{0}
+hud.strainer | Colador | Passoire | Colino | Coador
+strainer.none | No hay capas empañadas en este nivel. | Aucune couche embuée dans ce niveau. | Nessuno strato appannato in questo livello. | Não há camadas embaçadas neste nível.
+strainer.buy | Colador | Passoire | Colino | Coador
+strainer.body | Revela todas las capas empañadas. | Révèle toutes les couches embuées. | Rivela tutti gli strati appannati. | Revela todas as camadas embaçadas.
+undo.buy3 | +3 deshacer | +3 annulations | +3 annulla | +3 desfazer
+undo.none3 | No te quedan deshacer. ¿Quieres 3 más? | Plus d'annulation. En prendre 3 ? | Annulla finiti. Ne vuoi altri 3? | Sem desfazer. Quer mais 3?
+b.startglass.s | Vaso inicial | Verre de départ | Bicchiere iniziale | Copo inicial
+tip.moves.t | ¡Tus movimientos son limitados! | Tes coups sont comptés ! | Le mosse sono contate! | Seus movimentos são limitados!
+tip.moves.b | Cada nivel tiene un número de movimientos. ¡Termina con movimientos de sobra y gana +{0} de azúcar por cada uno! | Chaque niveau a un nombre de coups. Finis avec des coups en réserve et gagne +{0} sucres pour chacun ! | Ogni livello ha un numero di mosse. Finisci con mosse avanzate e guadagni +{0} di zucchero per ognuna! | Cada nível tem um número de movimentos. Termine com sobras e ganhe +{0} de açúcar por cada um!
+tip.ok | Entendido | Compris | Capito | Entendi
+shop.title | Bazar | Bazar | Bazar | Bazar
+shop.master | Paquete Maestro | Pack Maître | Pacchetto Maestro | Pacote Mestre
+shop.masterB | Sin anuncios + {0} de azúcar + {1} de cada ayuda | Sans pub + {0} sucres + {1} de chaque bonus | Senza pubblicità + {0} di zucchero + {1} di ogni aiuto | Sem anúncios + {0} de açúcar + {1} de cada ajuda
+shop.sugar | {0} de azúcar | {0} sucres | {0} di zucchero | {0} de açúcar
+shop.boosters | Ayudas (paquete de 3) | Bonus (lot de 3) | Aiuti (pacco da 3) | Ajudas (pacote de 3)
+shop.got | ¡Añadido! | Ajouté ! | Aggiunto! | Adicionado!
+b.undo | Deshacer | Annuler | Annulla | Desfazer
+b.strainer | Colador | Passoire | Colino | Coador
+b.glass | +1 Vaso | +1 Verre | +1 Bicchiere | +1 Copo
+b.hint | Pista | Indice | Indizio | Dica
+b.moves3 | +3 Jugadas | +3 Coups | +3 Mosse | +3 Jogadas
+b.undo.d | Deshace tu último vertido. | Annule ton dernier versement. | Annulla l'ultima versata. | Desfaz o último despejo.
+b.strainer.d | Revela todas las capas empañadas. | Révèle toutes les couches embuées. | Rivela tutti gli strati appannati. | Revela todas as camadas embaçadas.
+b.glass.d | Añade un vaso vacío en pleno nivel, cuando te atascas. | Ajoute un verre vide en plein niveau, quand tu es bloqué. | Aggiunge un bicchiere vuoto a metà livello, quando sei bloccato. | Adiciona um copo vazio no meio do nível, quando você trava.
+b.hint.d | Muestra el movimiento correcto. | Montre le bon coup. | Mostra la mossa giusta. | Mostra o movimento certo.
+b.moves3.d | Empieza el nivel con +3 movimientos. | Commence le niveau avec +3 coups. | Inizia il livello con +3 mosse. | Comece o nível com +3 movimentos.
+b.startglass.s.d | Empieza el nivel con un vaso vacío más (antes del primer movimiento). | Commence le niveau avec un verre vide en plus (avant le premier coup). | Inizia il livello con un bicchiere vuoto in più (prima della prima mossa). | Comece o nível com um copo vazio a mais (antes do primeiro movimento).
+b.startglass | Empieza el nivel con +1 vaso vacío | Commence avec +1 verre vide | Inizia con +1 bicchiere vuoto | Comece com +1 copo vazio
+gift.title | Regalo diario | Cadeau du jour | Regalo del giorno | Presente diário
+gift.body | Pásate cada día: ¡el día 30 hay un gran regalo! | Passe chaque jour : un grand cadeau t'attend au 30e ! | Passa ogni giorno: al 30° c'è un grande regalo! | Passe todo dia: no dia 30 tem um presentão!
+gift.claim | Recoger: {0} de azúcar | Prendre : {0} sucres | Prendi: {0} di zucchero | Pegar: {0} de açúcar
+gift.double | Ver: {0} de azúcar | Voir : {0} sucres | Guarda: {0} di zucchero | Ver: {0} de açúcar
+gift.got | ¡+{0} de azúcar! | +{0} sucres ! | +{0} di zucchero! | +{0} de açúcar!
+gift.sugar | {0} de azúcar | {0} sucres | {0} di zucchero | {0} de açúcar
+gift.take | Recoger: {0} | Prendre : {0} | Prendi: {0} | Pegar: {0}
+gift.double2 | Ver: {0} | Voir : {0} | Guarda: {0} | Ver: {0}
+gift.chest | + 1 de cada ayuda | + 1 de chaque bonus | + 1 di ogni aiuto | + 1 de cada ajuda
+gift.tomorrow | Mañana te espera otro regalo. | Un nouveau cadeau t'attend demain. | Domani ti aspetta un nuovo regalo. | Amanhã tem outro presente.
+home.shop | Bazar | Bazar | Bazar | Bazar
+home.stop | PARADA {0} DE {1} | ÉTAPE {0} SUR {1} | TAPPA {0} DI {1} | PARADA {0} DE {1}
+home.gift | Regalo | Cadeau | Regalo | Presente
+hud.vhard | MUY DIFÍCIL | TRÈS DIFFICILE | DIFFICILISSIMO | MUITO DIFÍCIL
+win.vhard | ¡Nivel muy difícil superado! | Niveau très difficile réussi ! | Livello difficilissimo superato! | Nível muito difícil concluído!
+ord.title | Pedido de la semana | Commande de la semaine | Ordine della settimana | Pedido da semana
+ord.body | Cada vaso que llenas en un nivel ganado cuenta. | Chaque verre rempli dans un niveau gagné compte. | Ogni bicchiere riempito in un livello vinto conta. | Cada copo cheio em um nível vencido conta.
+ord.left | Nuevo pedido en {0} días | Nouvelle commande dans {0} jours | Nuovo ordine tra {0} giorni | Novo pedido em {0} dias
+ord.last | ¡Último día! Mañana llega otro pedido | Dernier jour ! Nouvelle commande demain | Ultimo giorno! Domani un nuovo ordine | Último dia! Amanhã chega um novo pedido
+ord.bonus | Completa los tres: gran premio | Les trois terminées : grande récompense | Completali tutti e tre: grande premio | Complete os três: grande prêmio
+ord.bonusTake | ¡Recoge el gran premio! | Prends la grande récompense ! | Prendi il grande premio! | Pegue o grande prêmio!
+ord.bonusDone | Premio de la semana recogido | Récompense de la semaine prise | Premio della settimana preso | Prêmio da semana recebido
+ord.ready | ¡Pedido listo! Recoge tu premio en el inicio. | Commande prête ! Prends ta récompense à l'accueil. | Ordine pronto! Prendi il premio nella home. | Pedido pronto! Pegue seu prêmio no início.
+ach.ord1.t | Primer pedido | Première commande | Primo ordine | Primeiro pedido
+ach.ord1.d | Completa un pedido semanal | Termine une commande de la semaine | Completa un ordine settimanale | Complete um pedido semanal
+ach.week4.t | Favorito de la casa | Chouchou du salon | Beniamino della sala | Favorito da casa
+ach.week4.d | Recoge el gran premio 4 semanas | Prends la grande récompense 4 semaines | Prendi il grande premio per 4 settimane | Pegue o grande prêmio em 4 semanas
+push.t2 | El maestro del té te espera ☕ | Le maître du thé t'attend ☕ | Il maestro del tè ti aspetta ☕ | O mestre do chá espera você ☕
+push.t3 | Que no se enfríe tu té ☕ | Ne laisse pas refroidir ton thé ☕ | Non far raffreddare il tè ☕ | Não deixe seu chá esfriar ☕
+push.b3 | El nivel {0} sigue donde lo dejaste. | Le niveau {0} t'attend là où tu l'as laissé. | Il livello {0} è dove l'hai lasciato. | O nível {0} está onde você parou.
+push.order | Faltan {0} vasos de {1} para el pedido de la semana. | Encore {0} verres de {1} pour la commande de la semaine. | Mancano {0} bicchieri di {1} per l'ordine della settimana. | Faltam {0} copos de {1} para o pedido da semana.
+push.stop | Quedan {1} niveles para llegar a {0}. | Encore {1} niveaux avant {0}. | Mancano {1} livelli a {0}. | Faltam {1} níveis para chegar a {0}.

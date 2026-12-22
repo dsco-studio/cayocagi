@@ -3,11 +3,13 @@ using UnityEngine;
 
 namespace CayOcagi
 {
-    // Metinler: Turkce, Ingilizce, Almanca, Azerice (v1.2).
+    // Metinler: Turkce, Ingilizce, Almanca, Azerice (v1.2). Ispanyolca, Fransizca, Italyanca, Portekizce: COLocEk (v2.1).
     // URETILMIS DOSYA: tools/loc/gen_coloc.py ile yazildi. Yeni metni loc_de_az.py'ye 4 dilli ekleyip betigi calistir.
     public static class COLoc
     {
-        public static readonly string[] Langs = { "tr", "en", "de", "az" };
+        public static readonly string[] Langs = { "tr", "en", "de", "az", "es", "fr", "it", "pt" };
+        // dil seciminde gorunen adlar (dilin kendi yaziminda)
+        public static readonly string[] LangNames = { "Türkçe", "English", "Deutsch", "Azərbaycanca", "Español", "Français", "Italiano", "Português" };
 
         static string cachedLang;
         static int cachedIdx;
@@ -42,6 +44,10 @@ namespace CayOcagi
             {
                 case SystemLanguage.Turkish: return "tr";
                 case SystemLanguage.German: return "de";
+                case SystemLanguage.Spanish: return "es";
+                case SystemLanguage.French: return "fr";
+                case SystemLanguage.Italian: return "it";
+                case SystemLanguage.Portuguese: return "pt";
             }
             try
             {
@@ -331,6 +337,10 @@ namespace CayOcagi
             new[] { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" },
             new[] { "Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember" },
             new[] { "yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avqust", "sentyabr", "oktyabr", "noyabr", "dekabr" },
+            new[] { "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre" },
+            new[] { "janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre" },
+            new[] { "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre" },
+            new[] { "janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro" },
         };
         static readonly string[][] days =
         {
@@ -338,6 +348,10 @@ namespace CayOcagi
             new[] { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" },
             new[] { "Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag" },
             new[] { "bazar", "bazar ertəsi", "çərşənbə axşamı", "çərşənbə", "cümə axşamı", "cümə", "şənbə" },
+            new[] { "domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado" },
+            new[] { "dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi" },
+            new[] { "domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato" },
+            new[] { "domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado" },
         };
 
         // kulturden bagimsiz tarih (iOS'ta kultur verisi kirpilabilir)
@@ -349,6 +363,10 @@ namespace CayOcagi
                 case 1: return days[1][dw] + ", " + months[1][m] + " " + d.Day;
                 case 2: return days[2][dw] + ", " + d.Day + ". " + months[2][m];
                 case 3: return d.Day + " " + months[3][m] + ", " + days[3][dw];
+                case 4: return days[4][dw] + ", " + d.Day + " de " + months[4][m];
+                case 5: return days[5][dw] + " " + d.Day + " " + months[5][m];
+                case 6: return days[6][dw] + " " + d.Day + " " + months[6][m];
+                case 7: return days[7][dw] + ", " + d.Day + " de " + months[7][m];
                 default: return d.Day + " " + months[0][m] + " " + days[0][dw];
             }
         }
@@ -362,6 +380,10 @@ namespace CayOcagi
                 case 1: return months[1][m] + " " + d.Day;
                 case 2: return d.Day + ". " + months[2][m];
                 case 3: return d.Day + " " + months[3][m];
+                case 4: return d.Day + " de " + months[4][m];
+                case 5: return d.Day + " " + months[5][m];
+                case 6: return d.Day + " " + months[6][m];
+                case 7: return d.Day + " de " + months[7][m];
                 default: return d.Day + " " + months[0][m];
             }
         }
@@ -370,6 +392,7 @@ namespace CayOcagi
         {
             if (!t.TryGetValue(key, out var v)) return key;
             int i = Idx;
+            if (i >= 4 && COLocEk.T.TryGetValue(key, out var e)) return e[i - 4];
             return i < v.Length && !string.IsNullOrEmpty(v[i]) ? v[i] : v[1];
         }
 

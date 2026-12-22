@@ -1017,6 +1017,14 @@ namespace CayOcagi
 
         // ---------------- geri al / bastan / bardak ekle ----------------
 
+        // tamamlanan bardaklarin renkleri (Haftanin Siparisi kazaninca sayar)
+        public List<int> BitenRenkler()
+        {
+            var r = new List<int>();
+            foreach (var g in state) if (g.Count > 0 && CORules.IsGlassDone(g)) r.Add(CORules.Col(g[0]));
+            return r;
+        }
+
         public bool CanUndo => history.Count > 0 && !Won;
 
         public bool Undo()
@@ -1348,6 +1356,32 @@ namespace CayOcagi
         }
 
         // v2.0 tanitim videosu (?video=1): cozucuyle hamle yap, once bardak secilir sonra dokulur
+        // ekran turu: rastgele gecerli hamlelerle cikmaza girer, sonra ipucu ister; sonucu konsola yazar (IPUCU_TEST)
+        public IEnumerator DebugCikmazIpucu(Action istek)
+        {
+            var rng = new System.Random(LevelNumber * 31 + 5);
+            for (int k = 0; k < 90 && !Won; k++)
+            {
+                while (AnyBusy()) yield return null;
+                if (Won || OutOfMoves || COSolver.Coz(state, lids, out _, out _, out _) == COSolver.Sonuc.Yok) break;
+                var ham = new List<int>();
+                for (int i = 0; i < state.Count; i++)
+                    for (int j = 0; j < state.Count; j++)
+                        if (i != j && lids[i] == 0 && lids[j] == 0 && state[i].Count > 0 && !CORules.IsGlassDone(state[i]) && CORules.CanPour(state[i], state[j])) ham.Add(i * 64 + j);
+                if (ham.Count == 0) break;
+                int h = ham[rng.Next(ham.Count)];
+                Deselect();
+                DoPour(h / 64, h % 64);
+                yield return new WaitForSeconds(0.15f);
+            }
+            while (AnyBusy()) yield return null;
+            var once = COSolver.Coz(state, lids, out _, out _, out _);
+            Debug.Log("IPUCU_TEST|bolum=" + LevelNumber + "|once=" + once + "|gecmis=" + history.Count + "|hamle=" + Moves);
+            istek();
+            yield return new WaitForSeconds(1.6f);
+            Debug.Log("IPUCU_TEST|bolum=" + LevelNumber + "|geri=" + HintRewound + "|gecmis=" + history.Count + "|hamle=" + Moves + "|sonra=" + COSolver.Coz(state, lids, out _, out _, out _) + "|secili=" + selected);
+        }
+
         public IEnumerator VideoPlay(int maxMoves, float gap)
         {
             for (int m = 0; m < maxMoves && !Won; m++)

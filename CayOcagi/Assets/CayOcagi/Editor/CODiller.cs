@@ -21,6 +21,10 @@ namespace CayOcagi.EditorTools
             ("en", "Çay Ocağı"),
             ("de", "Çay Ocağı"),
             ("az", "Çay Ocağı"),
+            ("es", "Çay Ocağı"),
+            ("fr", "Çay Ocağı"),
+            ("it", "Çay Ocağı"),
+            ("pt-BR", "Çay Ocağı"),
         };
 
         public static readonly Dictionary<string, string> Izleme = new Dictionary<string, string>

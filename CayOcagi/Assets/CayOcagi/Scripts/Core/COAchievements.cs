@@ -52,6 +52,8 @@ namespace CayOcagi
             new Ach { id = "col6",    icon = "collection", reward = 60,  done = () => OwnedCount() >= 6, progress = () => R(OwnedCount(), 6) },
             new Ach { id = "sugar",   icon = "sugar",      reward = 40,  done = () => COSave.sugarMelted >= 20, progress = () => R(COSave.sugarMelted, 20) },
             new Ach { id = "lid",     icon = "lid",        reward = 50,  done = () => COSave.lidsOpened >= 10, progress = () => R(COSave.lidsOpened, 10) },
+            new Ach { id = "ord1",    icon = "samovar",    reward = 40,  done = () => COSave.stOrders >= 1, progress = () => R(COSave.stOrders, 1) },
+            new Ach { id = "week4",   icon = "samovar",    reward = 120, done = () => COSave.stWeeks >= 4, progress = () => R(COSave.stWeeks, 4) },
         };
 
         public static bool Has(string id)

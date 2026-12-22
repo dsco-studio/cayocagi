@@ -66,6 +66,9 @@ namespace CayOcagi
                 Step("carsi", () => COShop.Show()),
                 Step("hediye", () => COGift.Show()),
                 Step("ayarlar", () => COSettings.Show(false)),
+                Step("diller", () => CODilPanel.Show(false)),
+                Step("siparis", () => { COOrder.DebugFill(0, 99); COOrder.DebugFill(1, 5); COOrderPanel.Show(); }),
+                Step("ana_siparis", () => app.RefreshHome()),
                 Step("istatistik", () => COStatsPanel.Show()),
                 Step("rozetler", () => app.OpenAchievements()),
                 Step("koleksiyon", () => app.OpenCollection()),
@@ -100,6 +103,17 @@ namespace CayOcagi
             };
             int oldTut = COSave.tutorialDone, oldM3 = COSave.bMoves3, oldSG = COSave.bStartGlass;
             count = 0; seen.Clear();
+            COSave.level = Mathf.Max(COSave.level, 37);            // yolculuk + siparis levhasi gorunsun
+            // ipucu sinamasi: cikmaza girip ipucu istemek (son cozulebilir ana donmeli)
+            foreach (int bn in new[] { 24, 61, 126 })
+            {
+                Clean(); COSave.bHint = 5;
+                foreach (Transform c in app.ModalRoot) UnityEngine.Object.Destroy(c.gameObject);
+                app.PlayLevel(bn);
+                yield return new WaitForSecondsRealtime(1.5f);
+                yield return app.Board.DebugCikmazIpucu(() => app.Hud.DebugHint());
+                if (WebShots) { Debug.Log("EKRAN_CEK|ipucu_" + bn); yield return new WaitForSecondsRealtime(2.5f); }
+            }
             foreach (var lang in COLoc.Langs)
             {
                 COSave.lang = lang;

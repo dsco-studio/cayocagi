@@ -3,7 +3,7 @@ using System.Collections.Generic;
 namespace CayOcagi
 {
     // v2.0 metinleri (elle yazilir; COLoc.cs uretilmis dosya oldugu icin ona dokunulmaz).
-    // Dil sirasi COLoc.Langs ile ayni: tr, en, de, az. Eksik dil -> Ingilizce.
+    // Dil sirasi COLoc.Langs ile ayni: tr, en, de, az; es/fr/it/pt COLocEk'te. Eksik dil -> Ingilizce.
     public static class COLoc2
     {
         static readonly Dictionary<string, string[]> t = new Dictionary<string, string[]>
@@ -11,6 +11,25 @@ namespace CayOcagi
             // ipucu (v2.1): cikmazda son cozulebilir ana geri sarar
             { "hint.rewind", new[] { "Buradan çıkış yoktu: {0} hamle geri sardık. Şimdi bunu dök!", "That was a dead end, so we went back {0} moves. Now pour this one!", "Das war eine Sackgasse: {0} Züge zurückgespult. Jetzt das hier gießen!", "Buradan çıxış yox idi: {0} gediş geri qaytardıq. İndi bunu tök!" } },
             { "hint.kept", new[] { "İpucu hakkın saklandı, dilediğin an kullan.", "Your hint is saved, use it any time.", "Dein Tipp ist gespeichert, nutze ihn jederzeit.", "İpucu haqqın saxlanıldı, istədiyin an istifadə et." } },
+            // Haftanin Siparisi (v2.1)
+            { "ord.title", new[] { "Haftanın Siparişi", "Order of the Week", "Bestellung der Woche", "Həftənin Sifarişi" } },
+            { "ord.body", new[] { "Kazandığın bölümlerde dolan her bardak siparişe sayılır.", "Every glass you fill in a level you win counts.", "Jedes volle Glas in gewonnenen Leveln zählt.", "Qazandığın bölmələrdə dolan hər stəkan sifarişə sayılır." } },
+            { "ord.left", new[] { "Yeni siparişe {0} gün", "New order in {0} days", "Neue Bestellung in {0} Tagen", "Yeni sifarişə {0} gün" } },
+            { "ord.last", new[] { "Son gün! Yarın yeni sipariş gelir", "Last day! A new order comes tomorrow", "Letzter Tag! Morgen kommt eine neue", "Son gün! Sabah yeni sifariş gəlir" } },
+            { "ord.bonus", new[] { "Üçü de bitince büyük ödül", "Finish all three for the big reward", "Alle drei schaffen: große Belohnung", "Üçü də bitəndə böyük mükafat" } },
+            { "ord.bonusTake", new[] { "Büyük ödülü al!", "Take the big reward!", "Große Belohnung holen!", "Böyük mükafatı al!" } },
+            { "ord.bonusDone", new[] { "Haftanın ödülünü aldın", "Reward of the week taken", "Wochenbelohnung abgeholt", "Həftənin mükafatını aldın" } },
+            { "ord.ready", new[] { "Bir sipariş tamam! Ana sayfadan ödülünü al.", "An order is done! Take your reward on the home screen.", "Eine Bestellung ist fertig! Hol die Belohnung auf der Startseite.", "Bir sifariş hazırdır! Mükafatını ana səhifədən al." } },
+            { "ach.ord1.t", new[] { "İlk Sipariş", "First Order", "Erste Bestellung", "İlk Sifariş" } },
+            { "ach.ord1.d", new[] { "Bir haftalık sipariş tamamla", "Complete a weekly order", "Schließe eine Wochenbestellung ab", "Bir həftəlik sifariş tamamla" } },
+            { "ach.week4.t", new[] { "Gedikli Çaycı", "House Favorite", "Stammkunde", "Sevimli Çayçı" } },
+            { "ach.week4.d", new[] { "4 haftanın büyük ödülünü al", "Take the big reward in 4 weeks", "Hol 4-mal die große Wochenbelohnung", "4 həftənin böyük mükafatını al" } },
+            // bildirimler (v2.1)
+            { "push.t2", new[] { "Çaycı Usta seni bekliyor ☕", "The Master Brewer is waiting ☕", "Der Teemeister wartet ☕", "Çayçı Usta səni gözləyir ☕" } },
+            { "push.t3", new[] { "Çayın soğumasın ☕", "Don't let your tea go cold ☕", "Lass den Tee nicht kalt werden ☕", "Çayın soyumasın ☕" } },
+            { "push.b3", new[] { "Bölüm {0} bıraktığın yerde duruyor.", "Level {0} is right where you left it.", "Level {0} wartet, wo du aufgehört hast.", "Bölmə {0} qoyduğun yerdə durur." } },
+            { "push.order", new[] { "Haftanın siparişine {0} bardak {1} kaldı.", "{0} more glasses of {1} for the order of the week.", "Noch {0} Gläser {1} für die Bestellung der Woche.", "Həftənin sifarişinə {0} stəkan {1} qaldı." } },
+            { "push.stop", new[] { "{0} durağına {1} bölüm kaldı.", "{1} levels to go until {0}.", "Noch {1} Level bis {0}.", "{0} dayanacağına {1} bölmə qaldı." } },
             // hamle siniri
             // 1.x metinlerinin 2.0 karsiliklari (500 bolum)
             { "map.master", new[] { "500'den sonra Usta modu: bilinen bölümler yeni renklerle", "After 500, Master mode: known levels in new colors", "Nach Level 500: Meistermodus mit bekannten Leveln in neuen Farben", "500-dən sonra Usta rejimi: tanış bölmələr yeni rənglərlə" } },
@@ -90,6 +109,7 @@ namespace CayOcagi
         {
             if (!t.TryGetValue(key, out var v)) return COLoc.T(key);
             int i = COLoc.Idx;
+            if (i >= 4 && COLocEk.T.TryGetValue(key, out var e)) return e[i - 4];
             return i < v.Length && !string.IsNullOrEmpty(v[i]) ? v[i] : v[1];
         }
 
