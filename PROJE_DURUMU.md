@@ -126,6 +126,8 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 
 ## 7. Değişiklik günlüğü (en yeni üstte)
 
+- **2026-12-22 13:40 · Bulut oturumu** — YouTube D&S Co. kanalına (liste dışı) TR reklam videoları yüklendi: dikey t0PtypUS9BE, kare MotqbsDLmYU; Google Ads kampanyası 24649263087'ye eklendi (reklam gücü Yetersiz → Ortalama, video 2/20). Yatay video ve EN sürümler `tanitim-video` dalında; YouTube günlük sınırı yüzünden 23 Aralık'ta yüklenecek.
+
 - **2026-12-21 19:25 (bulut oturumu)** **Apple Ads ayarı (kullanıcı isteği).** "Cay Ocagi TR - Arama" günlük bütçe $2 → **$5**. "anahtar kelimeler" grubunda 17 kelimenin tavan teklifi $0,30 → **$0,55** (sıralama/water sort kelimeleri 7 günde 0–5 gösterim alıyordu: teklif düşük); marka kelimesi **[çay ocağı] $0,20** (7 günde harcamanın %76'sı, yükleme başı $2,01). 7 günlük durum: $10,55, 247 gösterim, 35 tıklama, 6 yükleme; en iyi kelime [zeka oyunları] ($1,03/yükleme). "keşif" grubu (Search Match, $0,40) hiç gösterim almadı, dokunulmadı. Apple Ads'te Pırıl Halı kampanyası YOK. Google Ads bütçeleri 2 kampanyada ₺300 → ₺100 (17:05).
 - **2026-12-21 10:20 (bulut oturumu)** **2.0.2 / Play 2.0 hazırlığı.** iOS derlemesi (hedef=ios) → ios-xcode "iOS Xcode 63" → cayocagi-ios'a itildi → TestFlight yükleme başarılı (run 50745866560). App Store'da **2.0.2** sürümü açıldı, "Yenilikler" TR/EN/DE yazıldı (geri alma miktarı düzeltmesi); derleme işlenince bağlanacak, **Add for Review / Submit Serkan'da**. **Play:** AAB 2.0.1 (kod 4, ölçümlü) Serkan yükledi → kapalı test (Alpha) sürümü kaydedildi, notlar TR/EN; indirme boyutu 47→82 MB uyarısı. 2.0 mağaza girişi "İleri" ile YZ beyanı adımına getirildi — **beyan + Kaydet + Yayın özeti → incelemeye gönder Serkan'da.**
 
