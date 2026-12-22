@@ -130,6 +130,7 @@ namespace CayOcagi
             ad.OnAdFullScreenContentClosed += () => M(finish);
             ad.OnAdFullScreenContentFailed += (AdError e) => M(finish);
             AudioListener.pause = true;
+            COOlay.Gonder("inter_ad", "level", completedLevel);
             ad.Show();
         }
 
@@ -149,10 +150,12 @@ namespace CayOcagi
         }
 
         // done(true) = oyuncu odulu hak etti
-        public static void ShowRewarded(Action<bool> done)
+        // yer: hangi teklif izletti (olay kaydi icin)
+        public static void ShowRewarded(Action<bool> done, string yer = "other")
         {
             if (!RewardedReady)
             {
+                COOlay.Gonder("reward_ad_none", "place", yer);
                 COToast.Show(COLoc.T("ad.notReady"), 2f);
                 LoadRewarded();
                 done?.Invoke(false);
@@ -170,6 +173,7 @@ namespace CayOcagi
                 AudioListener.pause = false;
                 ad.Destroy();
                 LoadRewarded();
+                COOlay.Gonder("reward_ad", "place", yer, "earned", earned ? 1 : 0);
                 done?.Invoke(earned);
             };
             ad.OnAdFullScreenContentClosed += () => M(finish);
@@ -216,7 +220,7 @@ namespace CayOcagi
                 await UnityServices.InitializeAsync();
                 sc = UnityIAPServices.StoreController();
                 sc.OnPurchasePending += OnPending;
-                sc.OnPurchaseFailed += f => Failed(f.FailureReason.ToString() + " " + f.Details);
+                sc.OnPurchaseFailed += f => { COOlay.Gonder("iap_fail", "reason", f.FailureReason.ToString()); Failed(f.FailureReason.ToString() + " " + f.Details); };
                 sc.OnPurchaseConfirmed += o => Debug.Log("Cay Ocagi IAP: satin alma onaylandi");
                 sc.OnPurchaseDeferred += d => Debug.Log("Cay Ocagi IAP: odeme bekliyor (ertelendi)");
                 sc.OnProductsFetched += list => sc.FetchPurchases();
@@ -270,6 +274,7 @@ namespace CayOcagi
             var p = sc != null ? sc.GetProductById(id) : null;
             if (!connected || p == null || !p.availableToPurchase) { COToast.Show(COLoc.T("iap.unavailable"), 2f); done?.Invoke(false); return; }
             pending = done;
+            COOlay.Gonder("iap_start", "product", p.definition.id);
             sc.PurchaseProduct(p);
         }
 
@@ -279,6 +284,7 @@ namespace CayOcagi
             var p = NoAdsProduct;
             if (!connected || p == null || !p.availableToPurchase) { COToast.Show(COLoc.T("iap.unavailable"), 2f); done?.Invoke(false); return; }
             pending = done;
+            COOlay.Gonder("iap_start", "product", p.definition.id);
             sc.PurchaseProduct(p);
         }
 
@@ -333,6 +339,7 @@ namespace CayOcagi
                 else if (fresh) COToast.Show(COLoc.T("iap.done"), 2.4f);
                 if (COApp.I != null) COApp.I.RefreshHome();
             }
+            COOlay.Gonder("iap_ok");
             sc.ConfirmPurchase(order);
         }
 

@@ -1024,16 +1024,23 @@ namespace CayOcagi
             if (!CanUndo || AnyBusy() || UndosLeft <= 0) return false;
             var prev = history.Pop();
             var prevLids = lidHistory.Count > 0 ? lidHistory.Pop() : new int[0];
-            // eklenen bos bardak geri alinmaz
-            while (prev.Count < glasses.Count) prev.Add(new List<int>());
-            state = prev;
-            lids = new int[glasses.Count];
-            for (int k = 0; k < prevLids.Length && k < lids.Length; k++) lids[k] = prevLids[k];
             UndosLeft--;
             UsedUndo = true;
             COSave.stUndos++;
             // v2.0: hamle sinirli bolumde geri alma hamleyi iade etmez (hata duzeltir, hamle kazandirmaz)
             if (MoveLimit <= 0) Moves = Mathf.Max(0, Moves - 1);
+            DurumuKoy(prev, prevLids);
+            return true;
+        }
+
+        // onceki bir durumu tahtaya koyar (geri alma ve ipucunun geri sarmasi)
+        void DurumuKoy(List<List<int>> prev, int[] prevLids)
+        {
+            // eklenen bos bardak geri alinmaz
+            while (prev.Count < glasses.Count) prev.Add(new List<int>());
+            state = prev;
+            lids = new int[glasses.Count];
+            for (int k = 0; k < prevLids.Length && k < lids.Length; k++) lids[k] = prevLids[k];
             if (!OutOfMoves) outFired = false;
             Deselect();
             for (int i = 0; i < glasses.Count; i++)
@@ -1048,7 +1055,6 @@ namespace CayOcagi
             CheckEnd();
             StuckChanged?.Invoke();
             Changed?.Invoke();
-            return true;
         }
 
         // v2.0 Suzgec: tum bugulu (gizli) katmanlari acar
@@ -1149,37 +1155,83 @@ namespace CayOcagi
 
         // ipucu: cozucu arka iş parçacığında calisir (zor bolumlerde ana donguyu dondurmasin)
         public bool HintPending { get; private set; }
+        // son ipucu cikmazdan kac hamle geri sardi (0 = sarmaya gerek yoktu)
+        public int HintRewound { get; private set; }
+
+        struct IpucuYolu { public bool var; public int from, to, geri; }
+
         public void RequestHint(Action<bool> done)
         {
             if (Won || AnyBusy() || HintPending) { done?.Invoke(false); return; }
             HintPending = true;
             var snap = Clone(state);
             var lsnap = (int[])lids.Clone();
+            var gecmis = new List<List<List<int>>>();
+            foreach (var h in history) gecmis.Add(Clone(h));                 // en yeniden en eskiye
+            var gecmisKapak = new List<int[]>();
+            foreach (var l in lidHistory) gecmisKapak.Add((int[])l.Clone());
             int movesAt = Moves;
-            int from = -1, to = -1;
 #if UNITY_WEBGL && !UNITY_EDITOR
             // WebGL'de is parcacigi yok: Task.Run hic bitmiyordu (ipucu calismiyordu) -> ayni karede coz
-            var task = System.Threading.Tasks.Task.FromResult(COSolver.FirstMove(snap, lsnap, out from, out to));
+            var task = System.Threading.Tasks.Task.FromResult(IpucuBul(snap, lsnap, gecmis, gecmisKapak));
 #else
-            var task = System.Threading.Tasks.Task.Run(() => COSolver.FirstMove(snap, lsnap, out from, out to));
+            var task = System.Threading.Tasks.Task.Run(() => IpucuBul(snap, lsnap, gecmis, gecmisKapak));
 #endif
-            StartCoroutine(WaitHint(task, movesAt, () => from, () => to, done));
+            StartCoroutine(WaitHint(task, movesAt, done));
         }
 
-        IEnumerator WaitHint(System.Threading.Tasks.Task<bool> task, int movesAt, Func<int> f, Func<int> t, Action<bool> done)
+        // Bulunulan durumdan cozum varsa ilk hamlesi. Yoksa (cikmaz) gecmiste cozumu olan EN YAKIN ana donulur ve oradan
+        // ilk hamle verilir: "buradan cikis yok" deyip oyuncuyu yalniz birakmak yerine ipucu gercekten kurtarir.
+        static IpucuYolu IpucuBul(List<List<int>> st, int[] ld, List<List<List<int>>> gecmis, List<int[]> gecmisKapak)
+        {
+            var y = new IpucuYolu();
+            if (COSolver.Coz(st, ld, out y.from, out y.to, out _) == COSolver.Sonuc.Var) { y.var = true; return y; }
+            int n = st.Count;
+            for (int k = 0; k < gecmis.Count; k++)
+            {
+                var g = gecmis[k];
+                while (g.Count < n) g.Add(new List<int>());                 // sonradan eklenen bos bardak durur
+                var l = new int[n];
+                if (k < gecmisKapak.Count) for (int i = 0; i < n && i < gecmisKapak[k].Length; i++) l[i] = gecmisKapak[k][i];
+                if (COSolver.Coz(g, l, out y.from, out y.to, out _, 80000) != COSolver.Sonuc.Var) continue;
+                y.var = true; y.geri = k + 1;
+                return y;
+            }
+            return y;
+        }
+
+        IEnumerator WaitHint(System.Threading.Tasks.Task<IpucuYolu> task, int movesAt, Action<bool> done)
         {
             while (!task.IsCompleted) yield return null;
             HintPending = false;
-            bool ok = !task.IsFaulted && task.Result && Moves == movesAt && !Won && !AnyBusy();
+            bool ok = !task.IsFaulted && task.Result.var && Moves == movesAt && !Won && !AnyBusy();
+            HintRewound = 0;
             if (ok)
             {
+                var y = task.Result;
                 ClearHint();
                 Deselect();
                 UsedHint = true;
                 COSave.stHints++;
-                hintCo = StartCoroutine(HintFx(f(), t()));
+                if (y.geri > 0) GeriSar(y.geri);
+                hintCo = StartCoroutine(HintFx(y.from, y.to, y.geri > 0 ? 0.35f : 0f));
             }
             done?.Invoke(ok);
+        }
+
+        // cikmazdan son cozulebilir ana don; cikmaza giren hamleler iade edilir (ipucu ucretli bir yardim)
+        void GeriSar(int adim)
+        {
+            List<List<int>> prev = null; var pl = new int[0]; int n = 0;
+            for (; n < adim && history.Count > 0; n++)
+            {
+                prev = history.Pop();
+                pl = lidHistory.Count > 0 ? lidHistory.Pop() : new int[0];
+            }
+            if (prev == null) return;
+            HintRewound = n;
+            Moves = Mathf.Max(0, Moves - n);
+            DurumuKoy(prev, pl);
         }
 
         // cozume giden yolun ilk hamlesini bul; varsa goster ve true don
@@ -1205,8 +1257,9 @@ namespace CayOcagi
 
         // ipucu: kaynak bardak kendiliginden secilip kalkar, kaynaktan hedefe akan altin noktalardan
         // bir yay cizilir, hedefin ustunde asagi bakan ok ziplar. Oyuncu sadece hedefe dokunur.
-        IEnumerator HintFx(int from, int to)
+        IEnumerator HintFx(int from, int to, float bekle = 0f)
         {
+            if (bekle > 0f) yield return COTime.Wait(bekle);
             var src = glasses[from];
             var dst = glasses[to];
             selected = from;

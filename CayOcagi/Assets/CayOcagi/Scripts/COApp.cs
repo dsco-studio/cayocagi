@@ -373,6 +373,7 @@ namespace CayOcagi
 
         public void ShowHome()
         {
+            COOlay.BolumBitti(false, Board.Moves, 0, Board.Assisted, Board.OutOfMoves ? "moves" : Board.IsStuck ? "stuck" : "quit");
             if (tutorial != null) Destroy(tutorial.gameObject);
             Board.Deselect();
             Board.InputLocked = true;
@@ -386,6 +387,7 @@ namespace CayOcagi
 
         public void RestartLevel()
         {
+            COOlay.BolumBitti(false, Board.Moves, 0, Board.Assisted, Board.OutOfMoves ? "moves" : Board.IsStuck ? "stuck" : "restart");
             if (tutorial != null) Destroy(tutorial.gameObject);
             Board.Restart();
             Board.InputLocked = false;
@@ -398,6 +400,7 @@ namespace CayOcagi
             if (tutorial != null && (Board.LevelNumber != 1 || Board.IsDaily)) { Board.TapFilter = null; Destroy(tutorial.gameObject); tutorial = null; }
             brewedToastShown = false;
             var d = Board.Def;
+            COOlay.BolumBasla(Board.LevelNumber, Board.IsDaily ? "daily" : Board.LevelNumber > COLevels.Count ? "master" : Board.LevelNumber < COSave.level ? "replay" : "normal");
             if (Board.LevelNumber == 1 && (COSave.tutorialDone & 1) == 0)
             {
                 tutorial = COTutorial.Run(safe, Board, cam);
@@ -452,6 +455,7 @@ namespace CayOcagi
             bool replay = n < COSave.level && n <= COLevels.Count;
             bool hard = COLevels.IsHard(Board.Def);
             int stars = COLevels.StarsFor(Board.Def.par, Board.Moves, Board.Assisted);
+            COOlay.BolumBitti(true, Board.Moves, stars, Board.Assisted);
             int reward, bonus;
             if (replay)
             {
@@ -519,14 +523,7 @@ namespace CayOcagi
             if (bit == 0 || (COSave.rated & bit) != 0) return;
             COSave.rated |= bit;
             COSave.Save();
-            StartCoroutine(COAnim.Delay(1.2f, () =>
-            {
-#if UNITY_IOS && !UNITY_EDITOR
-                UnityEngine.iOS.Device.RequestStoreReview();
-#else
-                Debug.Log("Cay Ocagi: magaza puan istegi (editorde gosterilmez)");
-#endif
-            }));
+            StartCoroutine(COAnim.Delay(1.2f, () => COOlay.PuanIste(n)));   // iOS: StoreKit, Android: Google Play penceresi
         }
 
         // bolum haritasindan secilen bolum (bitmis bolum = tekrar oynama)
@@ -560,6 +557,7 @@ namespace CayOcagi
 
         void OnDailyWon()
         {
+            COOlay.BolumBitti(true, Board.Moves, 0, Board.Assisted);
             int reward = 0, bonus = 0;
             int today = COSave.Today;
             if (COSave.dailyLast != today)          // gunde bir kez odul
@@ -580,7 +578,8 @@ namespace CayOcagi
             CODailyWin.Show(reward, bonus, COSave.dailyStreak, () => { ShowHome(); COAchievements.Check(); COPush.AskOnce(); });
         }
 
-        public bool Spend(int price)
+        // ne: neye harcandi (olay kaydi icin)
+        public bool Spend(int price, string ne = "")
         {
             if (COSave.coins < price)
             {
@@ -591,6 +590,7 @@ namespace CayOcagi
             }
             COSave.coins -= price;
             COSave.Save();
+            COOlay.Harcadi(price, ne);
             Hud.AnimateCoinsTo(COSave.coins);
             home.Refresh();
             return true;

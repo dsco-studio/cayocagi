@@ -335,7 +335,7 @@ namespace CayOcagi
             {
                 COConfirm.Show(COLoc2.T("undo.buy3"), COLoc2.T("undo.none3"), "undo", UndoPackPrice, () =>
                 {
-                    if (COApp.I.Spend(UndoPackPrice)) { board.AddUndos(3); board.Undo(); }
+                    if (COApp.I.Spend(UndoPackPrice, "undo3")) { board.AddUndos(3); board.Undo(); }
                 });
                 return;
             }
@@ -353,32 +353,40 @@ namespace CayOcagi
         {
             if (board.Won || board.TapFilter != null) return;   // ogretici sirasinda kapali
             if (board.HintPending) return;
-            if (COSave.bHint > 0)
-            {
-                board.RequestHint(ok =>
-                {
-                    if (ok) { COSave.bHint--; COSave.Save(); Refresh(); }
-                    else if (!board.Won) COToast.Show(COLoc.T("hint.none"), 2f);
-                });
-                return;
-            }
+            if (COSave.bHint > 0) { IpucuGoster(() => { COSave.bHint--; COSave.Save(); Refresh(); }, false); return; }
             if (COSave.coins < HintPrice)
             {
                 // v1.3: seker yetmiyorsa kisa bir odullu reklamla ucretsiz ipucu
                 if (!COAds.RewardedReady) { COApp.I.Spend(HintPrice); return; }   // yetmez: uyari + Carsi
                 COAsk.Show(COLoc.T("buy.short"), COLoc.T("ad.hintB"), COLoc.T("ad.watch"), () =>
-                    COAds.ShowRewarded(ok =>
-                    {
-                        if (!ok || board.Won) return;
-                        board.RequestHint(found => { if (!found && !board.Won) COToast.Show(COLoc.T("hint.none"), 2f); });
-                    }));
+                    COAds.ShowRewarded(ok => { if (ok) IpucuGoster(null, true); }, "hint"));
                 return;
             }
+            IpucuGoster(() => COApp.I.Spend(HintPrice, "hint"), false);
+        }
+
+        // ipucu verilince "odendi" cagrilir (hak ya da seker duser). Cikmazdaysa tahta son cozulebilir ana geri sarilir.
+        // Reklamla alinan ipucu gosterilemezse hak olarak saklanir: izlenen reklam bosa gitmez.
+        void IpucuGoster(System.Action odendi, bool reklamla)
+        {
+            if (board.Won) { if (reklamla) IpucuSakla(); return; }
             board.RequestHint(ok =>
             {
-                if (ok) COApp.I.Spend(HintPrice);
+                if (ok)
+                {
+                    odendi?.Invoke();
+                    if (board.HintRewound > 0) COToast.Show(COLoc2.F("hint.rewind", board.HintRewound), 3f);
+                    return;
+                }
+                if (reklamla) IpucuSakla();
                 else if (!board.Won) COToast.Show(COLoc.T("hint.none"), 2f);
             });
+        }
+
+        void IpucuSakla()
+        {
+            COSave.bHint++; COSave.Save(); Refresh();
+            COToast.Show(COLoc2.T("hint.kept"), 2.4f);
         }
 
         void OnGlass()
@@ -392,10 +400,10 @@ namespace CayOcagi
             }
             COConfirm.Show(COLoc.T("glass.buy"), "", "addglass", GlassPrice, () =>
             {
-                if (COApp.I.Spend(GlassPrice)) board.AddEmptyGlass();
+                if (COApp.I.Spend(GlassPrice, "glass")) board.AddEmptyGlass();
             },
             // v1.3: ya da odullu reklam izleyerek ucretsiz
-            COAds.RewardedReady ? (System.Action)(() => COAds.ShowRewarded(ok => { if (ok && !board.Won) board.AddEmptyGlass(); })) : null);
+            COAds.RewardedReady ? (System.Action)(() => COAds.ShowRewarded(ok => { if (ok && !board.Won) board.AddEmptyGlass(); }, "glass")) : null);
         }
 
         void OnStrainer()
@@ -409,9 +417,9 @@ namespace CayOcagi
             }
             COConfirm.Show(COLoc2.T("strainer.buy"), COLoc2.T("strainer.body"), "strainer", StrainerPrice, () =>
             {
-                if (COApp.I.Spend(StrainerPrice)) board.RevealHidden();
+                if (COApp.I.Spend(StrainerPrice, "strainer")) board.RevealHidden();
             },
-            COAds.RewardedReady ? (System.Action)(() => COAds.ShowRewarded(ok => { if (ok && !board.Won) board.RevealHidden(); })) : null);
+            COAds.RewardedReady ? (System.Action)(() => COAds.ShowRewarded(ok => { if (ok && !board.Won) board.RevealHidden(); }, "strainer")) : null);
         }
 
         // ---- seker sayaci ----

@@ -183,7 +183,7 @@ namespace CayOcagi
         {
             COConfirm.Show(COLoc.T(it.NameKey), COLoc.T("col.buyQ"), "collection", it.price, () =>
             {
-                if (!COApp.I.Spend(it.price)) return;
+                if (!COApp.I.Spend(it.price, "col_" + it.id)) return;
                 COCollection.Own(it);
                 COCollection.Select(it);
                 COAudio.Play("sfx_buy", 0.85f, 0f);

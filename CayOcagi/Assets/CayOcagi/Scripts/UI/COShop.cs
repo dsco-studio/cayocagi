@@ -26,6 +26,7 @@ namespace CayOcagi
         {
             var m = Spawn<COShop>("Carsi");
             m.Build();
+            COOlay.Gonder("shop_open", "level", COSave.level, "coins", COSave.coins);
         }
 
         void Build()
@@ -122,7 +123,7 @@ namespace CayOcagi
                 COUI.Place((RectTransform)qb.transform, new Vector2(1, 1), new Vector2(-34, -34), new Vector2(56, 56));
                 var b = COUI.Btn(c.transform, "Al", new Vector2(220, 92), COColors.Green, () =>
                 {
-                    if (!COApp.I.Spend(pk.price)) return;
+                    if (!COApp.I.Spend(pk.price, "pack_" + pk.icon)) return;
                     pk.give(); COSave.Save();
                     COAudio.Play("sfx_buy", 0.8f);
                     COToast.Show(COLoc2.T("shop.got"), 1.6f);
@@ -246,7 +247,7 @@ namespace CayOcagi
                 if (COAds.RewardedReady)
                 {
                     var ad = MainButton("", COColors.Gold, COColors.Ink, 90, 640, () =>
-                        COAds.ShowRewarded(ok => { if (ok) Claim(2); }));
+                        COAds.ShowRewarded(ok => { if (ok) Claim(2); }, "gift_double"));
                     COConfirm.AdLabel(ad.transform.Find("Yuz"), COLoc2.F("gift.double2", ClaimShort(t, 2)));
                 }
             }
@@ -276,6 +277,7 @@ namespace CayOcagi
             COSave.giftDay = (COSave.giftDay + 1) % Days.Length;
             COSave.giftLast = COSave.Today;
             COSave.Save();
+            COOlay.Gonder("gift_claim", "day", d + 1, "mult", mult);
             COAudio.Play("sfx_coin", 0.9f);
             COToast.Show(ClaimShort(t, mult) + (Big(d) ? "  ·  " + COLoc2.T("gift.chest") : ""), 2.2f);
             COApp.I.RefreshHome();

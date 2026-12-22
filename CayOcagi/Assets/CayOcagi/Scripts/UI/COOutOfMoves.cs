@@ -44,7 +44,7 @@ namespace CayOcagi
                 {
                     if (!ok) { COToast.Show(COLoc.T("ad.fail")); return; }
                     Close(() => { board.AddMoves(ExtraMoves, true); COAudio.Play("sfx_buy", 0.8f); });
-                });
+                }, "moves5");
             });
             // gorsel: [reklam klaketi]  ⌛ +5
             COUI.IconRow(ad.transform.Find("Yuz"), 78, COColors.Ink, "@adfilm", " ", "@moves", "+" + ExtraMoves);
@@ -55,7 +55,7 @@ namespace CayOcagi
             var buy = MainButton("", COColors.Green, COColors.Cream, y, 640, () =>
             {
                 if (COSave.coins < price) { COShop.Show(); return; }
-                if (!COApp.I.Spend(price)) return;
+                if (!COApp.I.Spend(price, "moves5")) return;
                 Close(() => { board.AddMoves(ExtraMoves, false); COAudio.Play("sfx_buy", 0.8f); });
             });
             var face = buy.transform.Find("Yuz");

@@ -8,6 +8,9 @@ namespace CayOcagi
     {
         static readonly Dictionary<string, string[]> t = new Dictionary<string, string[]>
         {
+            // ipucu (v2.1): cikmazda son cozulebilir ana geri sarar
+            { "hint.rewind", new[] { "Buradan çıkış yoktu: {0} hamle geri sardık. Şimdi bunu dök!", "That was a dead end, so we went back {0} moves. Now pour this one!", "Das war eine Sackgasse: {0} Züge zurückgespult. Jetzt das hier gießen!", "Buradan çıxış yox idi: {0} gediş geri qaytardıq. İndi bunu tök!" } },
+            { "hint.kept", new[] { "İpucu hakkın saklandı, dilediğin an kullan.", "Your hint is saved, use it any time.", "Dein Tipp ist gespeichert, nutze ihn jederzeit.", "İpucu haqqın saxlanıldı, istədiyin an istifadə et." } },
             // hamle siniri
             // 1.x metinlerinin 2.0 karsiliklari (500 bolum)
             { "map.master", new[] { "500'den sonra Usta modu: bilinen bölümler yeni renklerle", "After 500, Master mode: known levels in new colors", "Nach Level 500: Meistermodus mit bekannten Leveln in neuen Farben", "500-dən sonra Usta rejimi: tanış bölmələr yeni rənglərlə" } },
