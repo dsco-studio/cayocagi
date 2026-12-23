@@ -142,7 +142,7 @@ namespace CayOcagi
                 {
                     var before = Children(app.ModalRoot);
                     try { st.Value(); } catch (Exception e) { Debug.Log("TASMA_HATA|" + lang + "|" + st.Key + "|" + e.Message); }
-                    yield return new WaitForSecondsRealtime(1.3f);
+                    yield return new WaitForSecondsRealtime(Bekleme(st.Key));
                     Audit(lang, st.Key);
                     if (ShotDir != null) Debug.Log("EKRAN_TURU: " + lang + " " + st.Key);
                     if (WebShots) { Debug.Log("EKRAN_CEK|" + lang + "_" + st.Key); yield return new WaitForSecondsRealtime(2.5f); }
@@ -259,6 +259,9 @@ namespace CayOcagi
         static void Clean() { COSave.tutorialDone = 0x7FFFFFFF; COSave.bMoves3 = 0; COSave.bStartGlass = 0; }
 
         static KeyValuePair<string, Action> Step(string n, Action a) => new KeyValuePair<string, Action>(n, a);
+
+        // cekim artik tam bu surenin sonunda donar: yildiz dolmasi gibi uzun canlandirmalar bitmis olsun
+        static float Bekleme(string ad) => ad.Contains("kazan") || ad.Contains("kutla") ? 4.4f : 1.7f;
 
         static HashSet<Transform> Children(Transform t)
         {
