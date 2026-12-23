@@ -100,12 +100,22 @@ namespace CayOcagi
                 Step("magaza_oyun1", () => { Clean(); app.PlayLevel(480); }),
                 Step("magaza_oyun2", () => { Clean(); app.PlayLevel(126); }),
                 Step("magaza_oyun3", () => { Clean(); app.PlayLevel(61); Debug.Log("VSAHNE|seker"); }),
+                Step("magaza_ana", () => { Vitrin(); app.ShowHome(); }),
+                Step("magaza_yolculuk", () => { Vitrin(); COJourneyMap.Show(); }),
+                Step("magaza_harita", () => { Vitrin(); COLevelMap.Show(161, 220, COJourney.Name(3)); }),
+                Step("magaza_siparis", () => { Vitrin(); COOrder.DebugFill(0, 99); COOrder.DebugFill(1, 7); COOrder.DebugFill(2, 3); COOrderPanel.Show(); }),
+                Step("magaza_koleksiyon", () => { Vitrin(); app.OpenCollection(); }),
+                Step("magaza_hediye", () => { Vitrin(); COGift.Show(); }),
+                Step("magaza_kazan", () => { Clean(); app.PlayLevel(24); COWin.Show(214, true, 40, 14, 7, 3, null); }),
             };
             int oldTut = COSave.tutorialDone, oldM3 = COSave.bMoves3, oldSG = COSave.bStartGlass;
             count = 0; seen.Clear();
+            // &adim=<desen> yalniz o ekranlar (magaza gorselleri), &diller=es,fr yalniz o diller
+            string desen = UrlParam("adim"), dl = UrlParam("diller"); if (desen != null) steps.RemoveAll(s => !System.Text.RegularExpressions.Regex.IsMatch(s.Key, desen));
+            var diller = dl != null ? dl.Split(',') : COLoc.Langs;
             COSave.level = Mathf.Max(COSave.level, 37);            // yolculuk + siparis levhasi gorunsun
             // ipucu sinamasi: cikmaza girip ipucu istemek (son cozulebilir ana donmeli)
-            foreach (int bn in new[] { 24, 61, 126 })
+            foreach (int bn in desen == null ? new[] { 24, 61, 126 } : new int[0])
             {
                 Clean(); COSave.bHint = 5;
                 foreach (Transform c in app.ModalRoot) UnityEngine.Object.Destroy(c.gameObject);
@@ -114,7 +124,7 @@ namespace CayOcagi
                 yield return app.Board.DebugCikmazIpucu(() => app.Hud.DebugHint());
                 if (WebShots) { Debug.Log("EKRAN_CEK|ipucu_" + bn); yield return new WaitForSecondsRealtime(2.5f); }
             }
-            foreach (var lang in COLoc.Langs)
+            foreach (var lang in diller)
             {
                 COSave.lang = lang;
                 app.OnLanguageChanged();
@@ -229,6 +239,13 @@ namespace CayOcagi
             Debug.Log("VSAHNE|ana");
             yield return new WaitForSeconds(1.8f);
             Debug.Log("VIDEO_BITTI");
+        }
+
+        // magaza gorselleri: ilerlemis oyuncu (yildizlar, sekerler, suslenmis ocak)
+        static void Vitrin()
+        {
+            Clean(); COSave.level = 214; COSave.coins = 2350; COSave.giftDay = 12; COSave.journey = 0x7FFFFFFF; var sb = new System.Text.StringBuilder(); for (int i = 1; i < 214; i++) sb.Append(i % 6 == 4 ? '2' : '3'); COSave.stars = sb.ToString(); COSave.InvalidateStars();
+            foreach (var it in COCollection.All) if (it.level <= 100 && it.stars <= 0) COCollection.Own(it);
         }
 
         static void Clean() { COSave.tutorialDone = 0x7FFFFFFF; COSave.bMoves3 = 0; COSave.bStartGlass = 0; }

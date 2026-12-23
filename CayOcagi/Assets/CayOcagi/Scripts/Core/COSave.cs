@@ -158,6 +158,7 @@ namespace CayOcagi
         }
 
         static int totalStarsCache = -1;
+        public static void InvalidateStars() => totalStarsCache = -1;
         public static int TotalStars()
         {
             if (totalStarsCache >= 0) return totalStarsCache;
