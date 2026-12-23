@@ -149,7 +149,7 @@ def compose(lang, idx, W, H):
     can.alpha_composite(t2, ((W - t2.width) // 2, y0 + t1.height - round(W * 0.03)))
     top = y0 + t1.height + t2.height - round(W * 0.03)
     # telefon
-    pw = round(W * 0.70)
+    pw = round(W * (0.70 if shot.width / shot.height < 0.6 else 0.74 if H / W < 1.5 else 0.86))   # tablet ekrani daha genis durur
     ph = phone(shot, pw).rotate(tilt, resample=Image.BICUBIC, expand=True)
     phs, pad = shadowed(ph, round(W * 0.02), (round(W * 0.012), round(W * 0.02)))
     px = (W - phs.width) // 2 + (round(W * 0.05) if side == "L" else -round(W * 0.05))
