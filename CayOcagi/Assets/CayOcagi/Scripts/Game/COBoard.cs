@@ -126,22 +126,33 @@ namespace CayOcagi
         }
 
         SpriteRenderer decorSr;
-        int layoutRows = 1;
+        float susBos, susSol, susY, susOlcek;     // son satirin solunda kalan bosluk (Layout hesaplar)
+        bool susSigar;
 
         void ApplyDecor()
         {
             string s = COCollection.DecorSprite;
             decorSr.sprite = string.IsNullOrEmpty(s) ? null : COArt.Get(s, 0, new Vector2(0.5f, 0.03f), 200f);
-            float sc = s == "decor_sugarbowl" ? 1.25f : 1.05f;
-            decorSr.transform.localScale = Vector3.one * sc;
-            decorSr.transform.localPosition = new Vector3(-3.6f, 1.75f, 0);
             UpdateDecorVisible();
         }
 
-        // 3 sira bardak varken arka kose dolu: sus yalnizca ana sayfada ve en fazla 2 sirada gorunur
+        // sus, en alt satirin solunda masanin ustunde durur; orada yer yoksa o bolumde gorunmez (ana sayfada levhanin ustunde: COHome)
         void UpdateDecorVisible()
         {
-            if (decorSr != null) decorSr.enabled = decorSr.sprite != null && (glassesHidden || layoutRows <= 1);
+            if (decorSr == null) return;
+            susSigar = false;
+            if (decorSr.sprite != null && susBos > 0.9f)
+            {
+                Vector2 b = decorSr.sprite.bounds.size;
+                float d = Mathf.Min(susBos * 0.94f / b.x, 3.6f * susOlcek / b.y, 1.2f);
+                if (d * b.x > 0.85f)
+                {
+                    susSigar = true;
+                    decorSr.transform.localScale = Vector3.one * (d / bg.transform.lossyScale.x);
+                    decorSr.transform.position = new Vector3(susSol + susBos * 0.5f, susY - 0.05f, 0);
+                }
+            }
+            decorSr.enabled = susSigar && !glassesHidden;
         }
 
         // koleksiyondan secilen masa / bardak / tabak
@@ -380,8 +391,6 @@ namespace CayOcagi
                 float sc = ScaleFor(n, r);
                 if (sc > scale * 1.04f) { scale = sc; rows = r; }
             }
-            layoutRows = rows;
-            UpdateDecorVisible();
             int perRow = Mathf.CeilToInt(n / (float)rows);
             float usableW = ViewW - 0.7f;
             float spacing = Mathf.Min(2.9f, usableW / Mathf.Max(1, perRow));
@@ -395,6 +404,11 @@ namespace CayOcagi
                 int count = Mathf.CeilToInt(left / (float)(rows - r));
                 count = Mathf.Clamp(Mathf.Min(count, perRow), 1, left);
                 float baseY = top - baseFrac[r] * ViewH;
+                if (r == rows - 1)
+                {
+                    susSol = -ViewW * 0.5f + 0.2f; susOlcek = scale; susY = baseY;
+                    susBos = -(count - 1) * 0.5f * spacing - 1.25f * scale - susSol;
+                }
                 for (int k = 0; k < count; k++, idx++)
                 {
                     float x = (k - (count - 1) * 0.5f) * spacing;
@@ -404,6 +418,7 @@ namespace CayOcagi
                     else g.Place(home, scale);
                 }
             }
+            UpdateDecorVisible();
         }
 
         IEnumerator MoveHome(COGlass g, Vector3 home, float scale)

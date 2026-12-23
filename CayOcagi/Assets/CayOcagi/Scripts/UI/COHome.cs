@@ -206,8 +206,22 @@ namespace CayOcagi
             var gi = COUI.Icon(go.transform, "map", new Vector2(62, 62), Color.white);
             gi.rectTransform.anchoredPosition = new Vector2(0, 2);
             BuildOrder();
+            susImg = COUI.Img(inner, "Sus", COArt.Px, Color.white);
 
             Refresh();
+        }
+
+        // secili masa susu (koleksiyon) ustteki levhanin kenarinda durur
+        Image susImg;
+        void RefreshSus()
+        {
+            string s = COCollection.DecorSprite;
+            var sp = string.IsNullOrEmpty(s) ? null : COArt.Get(s, 0, new Vector2(0.5f, 0.03f), 200f);
+            susImg.gameObject.SetActive(sp != null);
+            if (sp == null) return;
+            susImg.sprite = sp;
+            float k = Mathf.Min(200f / sp.rect.width, 172f / sp.rect.height), ust = ordRt.gameObject.activeSelf ? 1004 + 82 : 790 + 118;
+            COUI.Place(susImg.rectTransform, new Vector2(0.5f, 0), new Vector2(330, ust - 12), new Vector2(sp.rect.width * k, sp.rect.height * k), new Vector2(0.5f, 0));
         }
 
         // v2.1: yolculuk kartinin ustunde ince levha: semaver + "Haftanin Siparisi" + ilerleme
@@ -330,7 +344,7 @@ namespace CayOcagi
         {
             COUI.RefreshTeaCup(heroRt);
             RefreshCity();
-            RefreshOrder();
+            RefreshOrder(); RefreshSus();
             giftLabel.text = COLoc2.T("home.gift");
             shopLabel.text = COLoc2.T("home.shop");
             giftDot.gameObject.SetActive(COGift.Ready);
