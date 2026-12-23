@@ -125,6 +125,8 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 - (Hesap B) Günlük Çay + seri, Koleksiyon "Çay Ocağım" (4 bardak, 4 tabak, 4 masa), 1–3 yıldız, kombo yazıları, ~1 sn bölüm geçişi, şekerli çay (61+) ve kapaklı bardak (101+) mekanikleri (C#+Python çözücü, 250 bulmaca doğrulandı), canlı bahçe (sallanan lambalar, yapraklar), ikinci müzik (Rast) ve sıralı çalma.
 
 ## 7. Değişiklik günlüğü (en yeni üstte)
+- **2026-12-23 09:05 · bulut (gece)** — **2.1.1 hazırlığı:** Ayarlar'a "Büyük yazı" (`COBuyuk`, `UI/COUI.cs`; anında uygulanır), üçüncü müzik `mus_ussak` (kısa döngü kendini tekrarlar), hap çubuklar artık elips görünmüyor (`COHap`), ayar satırları kutuya sığıyor, Android katmanlı simge (`Editor/COSimgeAndroid.cs`, `Icon/simge_*.png`), Google yedeği yalnız oyun kaydını alıyor (`Editor/COAdsSetup.cs` → `Yedek()`; reklam kimlikleri yeni telefona taşınmaz). Apple: **2.1.0 (23) incelemede**; 2.1.1 yalnız Play kapalı testi + TestFlight için. Derlemeler: iOS 24, Android 6.
+
 
 ### 2026-12-23 07:50 — 2.1.0 (bulut, gece çalışması) — APPLE İNCELEMESİNDE + PLAY KAPALI TESTTE
 - **Yeni:** Haftanın Siparişi (`COHafta`), 8 dil + ayarlarda dil seçici, kaldığın yere göre 3 hatırlatma, ipucu artık çıkmazdan geri sarar (çıkış yoksa "geri al" demez; çözücüyle sınandı), oyun olayları (Firebase/Meta), Crashlytics, App Store/Play dil tanıtımı.
