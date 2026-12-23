@@ -37,7 +37,7 @@ jobs:
     permissions:
       contents: write   # webgl dalina itmek icin
     runs-on: ubuntu-24.04   # 26.04 (latest) imajinda Unity Hub /usr/bin altina kuruluyor, unity-setup bulamiyor
-    timeout-minutes: ${{ inputs.hedef == 'video' && 330 || 120 }}
+    timeout-minutes: ${{ inputs.hedef == 'video' && 330 || inputs.hedef == 'ekran' && 300 || 120 }}
     steps:
       - name: Disk yeri aç
         run: |
@@ -121,7 +121,12 @@ jobs:
           python3 tools/ci/webgl_tam_ekran.py build/WebGL/index.html --tur
           (cd build/WebGL && python3 -m http.server 8000 >/dev/null 2>&1 &)
           cd tools/ci && npm init -y >/dev/null && npm i playwright@1 >/dev/null && npx playwright install --with-deps chromium >/dev/null
-          timeout 2400 node ekran_turu.js "http://localhost:8000/?tasma=1&ekran=1${{ inputs.ek }}" "$GITHUB_WORKSPACE/ekran" || true
+          # &boyut=540x1170,1032x1376,1024x768 : ayni derlemeyle birden cok ekran boyutu (her biri kendi klasorune)
+          EK='${{ inputs.ek }}'; BOY=$(echo "$EK" | grep -oE 'boyut=[0-9x,]+' | cut -d= -f2 || true); EK2=$(echo "$EK" | sed -E 's/&?boyut=[0-9x,]+//')
+          for b in $(echo "${BOY:-540x1170}" | tr , ' '); do
+            D="$GITHUB_WORKSPACE/ekran"; case "$BOY" in *,*) D="$D/$b";; esac
+            timeout 2400 node ekran_turu.js "http://localhost:8000/?tasma=1&ekran=1$EK2&boyut=$b" "$D" || true
+          done
           cd "$GITHUB_WORKSPACE/ekran"
           ls | wc -l
           git init -q -b ekran

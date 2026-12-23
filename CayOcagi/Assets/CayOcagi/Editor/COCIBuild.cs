@@ -167,7 +167,7 @@ namespace CayOcagi.EditorTools
             PlayerSettings.iOS.appleEnableAutomaticSigning = true;
             PlayerSettings.iOS.appleDeveloperTeamID = COProjectSetup.TeamId;
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
-            PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneOnly;
+            PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneAndiPad; PlayerSettings.iOS.requiresFullScreen = false;   // 23 Ara: iPad acik, pencere duzeni UI/COSutun.cs
             string bn = Env("IOS_BUILD_NUMBER");
             if (!string.IsNullOrEmpty(bn)) PlayerSettings.iOS.buildNumber = bn;
             string dir = Path.Combine(OutRoot, "iOS");

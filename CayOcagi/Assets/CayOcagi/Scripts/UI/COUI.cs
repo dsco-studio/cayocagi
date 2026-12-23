@@ -401,8 +401,9 @@ namespace CayOcagi
             last = sa;
             lastScreen = new Vector2Int(Screen.width, Screen.height);
             if (Screen.width <= 0 || Screen.height <= 0) return;
-            rt.anchorMin = new Vector2(sa.xMin / Screen.width, sa.yMin / Screen.height);
-            rt.anchorMax = new Vector2(sa.xMax / Screen.width, sa.yMax / Screen.height);
+            float x0 = COSutun.X0, w = Mathf.Max(1f, COSutun.W);                        // yatayda sutuna gore
+            rt.anchorMin = new Vector2(Mathf.Clamp01((sa.xMin - x0) / w), sa.yMin / Screen.height);
+            rt.anchorMax = new Vector2(Mathf.Clamp01((sa.xMax - x0) / w), sa.yMax / Screen.height);
             rt.offsetMin = rt.offsetMax = Vector2.zero;
         }
     }

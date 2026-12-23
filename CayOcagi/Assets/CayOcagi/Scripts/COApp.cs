@@ -141,6 +141,7 @@ namespace CayOcagi
 
         void BuildCanvas()
         {
+            COSutun.Yonler();                                         // iPad: dort yon
             var go = new GameObject("Arayuz", typeof(RectTransform));
             go.transform.SetParent(transform, false);
             canvas = go.AddComponent<Canvas>();
@@ -152,7 +153,7 @@ namespace CayOcagi
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
             UpdateScalerMatch();
             go.AddComponent<GraphicRaycaster>();
-            canvasRt = (RectTransform)go.transform;
+            canvasRt = COSutun.Kur((RectTransform)go.transform);      // genis pencerede butun arayuz ortadaki sutunda kalir
 
             // tahtaya dokunma alani (en altta: butonlar onu ezer)
             var tapRt = COUI.Rect(canvasRt, "DokunmaAlani");

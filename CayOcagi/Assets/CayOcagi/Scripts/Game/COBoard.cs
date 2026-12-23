@@ -105,7 +105,7 @@ namespace CayOcagi
         // ---------------- kamera ve arka plan ----------------
 
         public float ViewH => cam.orthographicSize * 2f;
-        public float ViewW => ViewH * cam.aspect;
+        public float ViewW => ViewH * COSutun.Oran;
         public float ViewTop => cam.transform.position.y + cam.orthographicSize;
 
         void BuildBackground()
@@ -175,7 +175,7 @@ namespace CayOcagi
         public void FitCamera()
         {
             cam.orthographic = true;
-            cam.orthographicSize = 10.8f / Mathf.Max(0.3f, cam.aspect) * 0.5f;
+            cam.orthographicSize = 10.8f / Mathf.Max(0.3f, COSutun.Oran) * 0.5f;
             cam.transform.position = new Vector3(0, 0, -10);
             // masa kenari her ekran oraninda ekranin ust %36'sinda kalsin (iPad dahil)
             float s = Mathf.Max(ViewW / 10.8f, ViewH * 0.0521f);
