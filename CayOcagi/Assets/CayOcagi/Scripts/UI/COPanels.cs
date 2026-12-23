@@ -149,10 +149,10 @@ namespace CayOcagi
 
             var title = Title(COLoc.T(hard ? "win.hard" : "win.title"), -178, 64);
             COUI.Ribbon(cardBg.transform, title, !hard);
-            var sub = Body(COLevels.Title(null, level), -268, 50, 36);
+            var sub = Body(COLevels.Title(null, level), -256, 50, 36);
             sub.alignment = TextAnchor.MiddleCenter;
 
-            StarRow(-385, stars);
+            StarRow(-398, stars);
             RewardRow(-510, -620);
 
             // v1.2: Caycı Usta'nin bir sozu
@@ -391,8 +391,8 @@ namespace CayOcagi
             Badge(COColors.TeaDark, COArt.Icon("trophy"), 130, COColors.Gold);
             var title = Title(COLoc2.T("mile.t" + n), -178, 60);
             COUI.Ribbon(cardBg.transform, title);
-            Body(COLoc2.T("mile.b" + n), -270, n >= 150 ? 180 : 110, 32).alignment = TextAnchor.UpperCenter;
-            float y0 = n >= 150 ? -460 : -390;
+            Body(COLoc2.T("mile.b" + n), -290, n >= 150 ? 180 : 110, 32).alignment = TextAnchor.UpperCenter;
+            float y0 = n >= 150 ? -484 : -414;
             var row = COUI.Img(cardBg.transform, "OdulSatiri", COArt.Pill, COColors.CreamDark);
             COUI.Place(row.rectTransform, new Vector2(0.5f, 1), new Vector2(0, y0 - 60), new Vector2(360, 120));
             var sg = COUI.Icon(row.transform, "sugar", new Vector2(96, 96), Color.white);

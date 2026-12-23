@@ -469,7 +469,7 @@ namespace CayOcagi
     {
         const float Kat = 1.16f;
         static readonly System.Collections.Generic.HashSet<COBuyuk> hepsi = new System.Collections.Generic.HashSet<COBuyuk>();
-        public int taban; bool buyudu, sigdirdi;
+        public int taban; bool buyudu, sigdirdi; int asil;
         public static void Yenile() { foreach (var b in hepsi) if (b != null) b.enabled = true; }
         void Awake() { hepsi.Add(this); buyudu = COSave.big; }
         void OnDestroy() => hepsi.Remove(this);
@@ -480,12 +480,20 @@ namespace CayOcagi
             if (buyudu != COSave.big)
             {
                 buyudu = COSave.big; float k = buyudu ? Kat : 1f / Kat;
+                if (asil > 0) { t.fontSize = asil; asil = 0; }
                 if (sigdirdi) { t.resizeTextForBestFit = false; t.verticalOverflow = VerticalWrapMode.Overflow; sigdirdi = false; }
                 if (t.resizeTextForBestFit) t.resizeTextMaxSize = Mathf.RoundToInt(t.resizeTextMaxSize * k); else t.fontSize = Mathf.RoundToInt(t.fontSize * k);
             }
             if (!buyudu || t.resizeTextForBestFit) return;
             var r = t.rectTransform.rect; if (r.width < 24 || r.height < 14) return; if (t.preferredWidth <= r.width && t.preferredHeight <= r.height + 6) return;
-            t.resizeTextForBestFit = true; t.resizeTextMaxSize = t.fontSize; t.resizeTextMinSize = Mathf.Max(12, taban - 6);
+            int en = Mathf.Max(12, taban - 6); float satir = t.font == null ? 1.2f : t.font.lineHeight / (float)Mathf.Max(1, t.font.fontSize);
+            if (en * satir * t.lineSpacing > r.height)
+            {
+                // kutu tek satirdan alcak (yazi bilerek dikeyde tasiyor): "sigdir" yazinin tamamini gizlerdi; yalniz enine sigdir
+                if (t.preferredWidth > r.width) { asil = t.fontSize; t.fontSize = Mathf.Max(en, Mathf.FloorToInt(t.fontSize * r.width / t.preferredWidth)); }
+                return;
+            }
+            t.resizeTextForBestFit = true; t.resizeTextMaxSize = t.fontSize; t.resizeTextMinSize = en;
             if (t.verticalOverflow == VerticalWrapMode.Overflow) { t.verticalOverflow = VerticalWrapMode.Truncate; sigdirdi = true; }
         }
     }
