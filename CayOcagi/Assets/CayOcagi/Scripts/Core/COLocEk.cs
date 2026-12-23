@@ -201,6 +201,7 @@ namespace CayOcagi
             { "gc.signin", new[] { "Entrando en Game Center…", "Connexion à Game Center…", "Accesso a Game Center…", "Entrando no Game Center…" } },
             { "gc.editor", new[] { "Game Center solo está en iPhone y iPad", "Game Center : iPhone et iPad seulement", "Game Center solo su iPhone e iPad", "Game Center só no iPhone e iPad" } },
             { "set.motion", new[] { "Reducir movimiento", "Réduire les animations", "Riduci movimento", "Reduzir movimento" } },
+            { "set.big", new[] { "Texto grande", "Grands caractères", "Testo grande", "Texto maior" } },
             { "set.stats", new[] { "Estadísticas", "Statistiques", "Statistiche", "Estatísticas" } },
             { "set.gc", new[] { "Game Center", "Game Center", "Game Center", "Game Center" } },
             { "st.title", new[] { "Estadísticas", "Statistiques", "Statistiche", "Estatísticas" } },

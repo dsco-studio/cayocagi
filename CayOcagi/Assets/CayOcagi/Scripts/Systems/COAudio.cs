@@ -13,10 +13,11 @@ namespace CayOcagi
         // muzik: parcalar sirayla (her biri Loops kez), aralarinda capraz gecis
         readonly AudioSource[] mus = new AudioSource[2];
         readonly float[] musW = { 1f, 0f };
-        static readonly string[] Tracks = { "mus_cayocagi", "mus_rast" };
+        static readonly string[] Tracks = { "mus_cayocagi", "mus_rast", "mus_ussak" };   // sirayla calar
         const int Loops = 2;
         const float XFade = 3f;
-        int cur;
+        int cur;                           // calan kaynak (0-1)
+        readonly int[] parca = { 0, 1 };   // kaynaklara yuklu parcalar
         float curTime, musVol;
         bool xfading;
         float duck = 1f;          // kazanma muzigi calarken muzik kisilir
@@ -86,16 +87,18 @@ namespace CayOcagi
         public static void DebugNextTrack()
         {
             if (I == null || I.mus[I.cur].clip == null) return;
-            I.curTime = I.mus[I.cur].clip.length * Loops;
+            I.curTime = I.mus[I.cur].clip.length * Tekrar(I.mus[I.cur].clip);
         }
 
-        public static string NowPlaying => I == null ? "" : Tracks[I.cur] + (I.xfading ? " -> " + Tracks[1 - I.cur] : "");
+        public static string NowPlaying => I == null ? "" : Tracks[I.parca[I.cur]] + (I.xfading ? " -> " + Tracks[I.parca[1 - I.cur]] : "");
 
         public static void Duck(float seconds)
         {
             if (I != null) I.duckTimer = seconds;
         }
         float duckTimer;
+        // kisa parca daha cok kez doner: her parca en az ~2,5 dakika calar
+        static int Tekrar(AudioClip c) => Mathf.Max(Loops, Mathf.RoundToInt(150f / Mathf.Max(1f, c.length)));
 
         void Update()
         {
@@ -114,7 +117,7 @@ namespace CayOcagi
                 if (xfading && !mus[nx].isPlaying) mus[nx].Play();
                 curTime += dt;
                 // parca Loops kez calinca digerine yumusak gecis
-                if (!xfading && mus[nx].clip != null && curTime >= a.clip.length * Loops - XFade)
+                if (!xfading && mus[nx].clip != null && curTime >= a.clip.length * Tekrar(a.clip) - XFade)
                 {
                     xfading = true;
                     mus[nx].time = 0f;
@@ -130,6 +133,10 @@ namespace CayOcagi
                         cur = nx;
                         curTime = XFade;
                         xfading = false;
+                        // bosalan kaynaga siradaki parca yuklenir
+                        int sira = (parca[cur] + 1) % Tracks.Length, bos = 1 - cur;
+                        var k = Resources.Load<AudioClip>("Audio/" + Tracks[sira]);
+                        if (k != null) { parca[bos] = sira; mus[bos].clip = k; }
                     }
                 }
             }

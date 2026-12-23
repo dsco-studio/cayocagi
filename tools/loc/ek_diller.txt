@@ -192,6 +192,7 @@ share.days | {0} días | {0} jours | {0} giorni | {0} dias
 gc.signin | Entrando en Game Center… | Connexion à Game Center… | Accesso a Game Center… | Entrando no Game Center…
 gc.editor | Game Center solo está en iPhone y iPad | Game Center : iPhone et iPad seulement | Game Center solo su iPhone e iPad | Game Center só no iPhone e iPad
 set.motion | Reducir movimiento | Réduire les animations | Riduci movimento | Reduzir movimento
+set.big | Texto grande | Grands caractères | Testo grande | Texto maior
 set.stats | Estadísticas | Statistiques | Statistiche | Estatísticas
 set.gc | Game Center | Game Center | Game Center | Game Center
 st.title | Estadísticas | Statistiques | Statistiche | Estatísticas

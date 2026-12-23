@@ -204,6 +204,7 @@ NEW = {
     "gc.editor": ("Game Center yalnızca iPhone ve iPad'de", "Game Center works on iPhone and iPad", "Game Center gibt es nur auf iPhone und iPad", "Game Center yalnız iPhone və iPad-də işləyir"),
     # ayarlar
     "set.motion": ("Hareketi azalt", "Reduce motion", "Bewegung reduzieren", "Hərəkəti azalt"),
+    "set.big": ("Büyük yazı", "Larger text", "Größere Schrift", "Böyük yazı"),
     "set.stats": ("İstatistikler", "Statistics", "Statistiken", "Statistika"),
     "set.gc": ("Game Center", "Game Center", "Game Center", "Game Center"),
     # istatistikler

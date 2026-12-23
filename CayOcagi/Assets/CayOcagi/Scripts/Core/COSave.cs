@@ -35,6 +35,7 @@ namespace CayOcagi
         public static long savedAt;           // son kayit zamani (UTC tick), iCloud birlestirmesi icin
         // v1.2: hareketi azalt (erisilebilirlik), istatistikler, Cay Defteri
         public static bool reduceMotion;
+        public static bool big;                // buyuk yazi
         public static int stPours, stGlasses, stBrews, stHints, stUndos, stDaily, stSeconds;
         public static int bookSeen;           // bit maskesi: okunmus Cay Defteri kartlari
         // v2.0: tasima bayragi (1 = eski kayit yeni ekonomiye tasindi), cay yolculugu (odulu verilen duraklar, bit),
@@ -186,6 +187,7 @@ namespace CayOcagi
             haptics = PlayerPrefs.GetInt(P + "hap", 1) == 1;
             // hareketi azalt: oyuncu secmediyse cihazin erisilebilirlik ayarindan gelir
             reduceMotion = PlayerPrefs.GetInt(P + "rm", COPlatform.SystemReduceMotion() ? 1 : 0) == 1;
+            big = PlayerPrefs.GetInt(P + "big", 0) == 1;
             lang = PlayerPrefs.GetString(P + "lang", COLoc.SystemLang());
             tutorialDone = PlayerPrefs.GetInt(P + "tut", 0);
             levelsPlayed = PlayerPrefs.GetInt(P + "played", 0);
@@ -276,6 +278,7 @@ namespace CayOcagi
             PlayerPrefs.SetString(P + "selD", selDecor);
             PlayerPrefs.SetString(P + "savedAt", savedAt.ToString());
             PlayerPrefs.SetInt(P + "rm", reduceMotion ? 1 : 0);
+            PlayerPrefs.SetInt(P + "big", big ? 1 : 0);
             PlayerPrefs.SetInt(P + "sPour", stPours);
             PlayerPrefs.SetInt(P + "sGlass", stGlasses);
             PlayerPrefs.SetInt(P + "sBrew", stBrews);
@@ -298,11 +301,11 @@ namespace CayOcagi
         public static void ResetProgress()
         {
             string keepLang = lang;
-            bool s = sfx, a = ambience, h = haptics, m = music, cb = colorblind, rm = reduceMotion;
+            bool s = sfx, a = ambience, h = haptics, m = music, cb = colorblind, rm = reduceMotion, bg = big;
             PlayerPrefs.DeleteAll();
             Load(false);
             totalStarsCache = -1;
-            lang = keepLang; sfx = s; ambience = a; haptics = h; music = m; colorblind = cb; reduceMotion = rm;
+            lang = keepLang; sfx = s; ambience = a; haptics = h; music = m; colorblind = cb; reduceMotion = rm; big = bg;
             Save();
             PushCloud();          // sifirlama iCloud'a da yazilsin (bir sonraki acilista eski kayit geri gelmesin)
         }

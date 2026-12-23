@@ -657,6 +657,8 @@ namespace CayOcagi
             y -= step;
             Toggle(COLoc.T("set.motion"), "motion", y, () => COSave.reduceMotion, v => { COSave.reduceMotion = v; });
             y -= step;
+            Toggle(COLoc.T("set.big"), "book", y, () => COSave.big, v => { COSave.big = v; COSave.Save(); COBuyuk.Yenile(); COApp.I.OnLanguageChanged(); Close(() => Show(fromGame)); });
+            y -= step;
             Toggle(COLoc.T("set.remind"), "daily", y, () => COSave.remind, v => { COSave.remind = v; COPush.OnSettingChanged(v); });
             y -= step;
             Row(COLoc.T("set.lang"), "globe", y, COLoc.T("set.langName"), () => Close(() => CODilPanel.Show(fromGame)));
