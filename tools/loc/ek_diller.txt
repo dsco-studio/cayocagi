@@ -61,6 +61,16 @@ col.d_none | Sin adorno | Sans décor | Nessun decoro | Sem enfeite
 col.d_sugarbowl | Azucarero | Sucrier | Zuccheriera | Açucareiro
 col.d_teapot | Tetera doble | Théière double | Teiera doppia | Bule duplo
 col.d_samovar | Samovar | Samovar | Samovar | Samovar
+col.d_simit | Bandeja de simit | Plateau de simits | Vassoio di simit | Bandeja de simit
+col.d_vase | Jarrón de tulipanes | Vase de tulipes | Vaso di tulipani | Vaso de tulipas
+col.d_lamp | Lámpara de aceite | Lampe à huile | Lampada a olio | Lamparina a óleo
+col.d_radio | Radio antigua | Vieille radio | Vecchia radio | Rádio antigo
+col.t_yayla | Mañana de montaña | Matin d'altitude | Mattino in montagna | Manhã na serra
+col.t_bogaz | Atardecer del Bósforo | Soir sur le Bosphore | Sera sul Bosforo | Entardecer no Bósforo
+col.set | Juego: {0} de {1} piezas | Série : {0} sur {1} | Serie: {0} pezzi su {1} | Conjunto: {0} de {1} peças
+col.setDone | ¡Juego completo! | Série complète ! | Serie completa! | Conjunto completo!
+ach.sets.t | Maestro coleccionista | Maître collectionneur | Maestro collezionista | Mestre colecionador
+ach.sets.d | Recoge el premio de los cuatro juegos | Prends la récompense des quatre séries | Prendi il premio di tutte e quattro le serie | Pegue o prêmio dos quatro conjuntos
 combo.1 | ¡Bien! | Bien ! | Bello! | Boa!
 combo.2 | ¡Genial! | Génial ! | Ottimo! | Ótimo!
 combo.3 | ¡Magistral! | Magistral ! | Magistrale! | Magistral!

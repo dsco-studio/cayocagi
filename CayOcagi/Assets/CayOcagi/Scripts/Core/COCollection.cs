@@ -46,9 +46,32 @@ namespace CayOcagi
             new Item { id = "d_sugarbowl", kind = Kind.Decor, sprite = "decor_sugarbowl", price = 1000, level = 25 },
             new Item { id = "d_teapot",    kind = Kind.Decor, sprite = "decor_teapot",    price = 1400, level = 45 },
             new Item { id = "d_samovar",   kind = Kind.Decor, sprite = "decor_samovar",   price = 2000, level = 75, stars = 150 },
+            // v2.1.1: uzun yolun parcalari (151'den sonra)
+            new Item { id = "d_simit",     kind = Kind.Decor, sprite = "decor_simit",     price = 2200, level = 160 },
+            new Item { id = "d_vase",      kind = Kind.Decor, sprite = "decor_vase",      price = 2600, level = 200 },
+            new Item { id = "t_yayla",     kind = Kind.Table, sprite = "bg_yayla",        price = 3200, level = 240 },
+            new Item { id = "d_lamp",      kind = Kind.Decor, sprite = "decor_lamp",      price = 3000, level = 290 },
+            new Item { id = "d_radio",     kind = Kind.Decor, sprite = "decor_radio",     price = 3400, level = 350 },
+            new Item { id = "t_bogaz",     kind = Kind.Table, sprite = "bg_bogaz",        price = 4000, level = 420 },
         };
 
         static readonly string[] defaults = { "g_classic", "s_red", "t_oak", "d_none" };
+
+        // takim odulu: bir sekmenin butun parcalari alininca bir kez verilir (COSave.setClaim)
+        static readonly int[] setCoins = { 500, 500, 1200, 1200 };
+        public static int SetReward(Kind k) => setCoins[(int)k];
+        public static int SetSize(Kind k) { int n = 0; foreach (var it in Of(k)) if (it.price > 0) n++; return n; }
+        public static int SetOwned(Kind k) { int n = 0; foreach (var it in Of(k)) if (it.price > 0 && Owned(it)) n++; return n; }
+        public static bool SetClaimed(Kind k) => (COSave.setClaim & (1 << (int)k)) != 0;
+        public static bool SetReady(Kind k) => !SetClaimed(k) && SetOwned(k) >= SetSize(k);
+        public static int SetsClaimed() { int n = 0; for (int i = 0; i < 4; i++) if (SetClaimed((Kind)i)) n++; return n; }
+        public static bool ClaimSet(Kind k)
+        {
+            if (!SetReady(k)) return false;
+            COSave.setClaim |= 1 << (int)k; COSave.coins += SetReward(k); COSave.Save();
+            COOlay.Gonder("set_claim", "set", (int)k, "reward", SetReward(k));
+            return true;
+        }
 
         public static IEnumerable<Item> Of(Kind k)
         {
@@ -112,6 +135,7 @@ namespace CayOcagi
         {
             int n = 0;
             foreach (var it in All) if (Unlocked(it) && !Owned(it) && COSave.coins >= it.price) n++;
+            for (int i = 0; i < 4; i++) if (SetReady((Kind)i)) n++;
             return n;
         }
 

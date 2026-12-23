@@ -46,6 +46,7 @@ namespace CayOcagi
         public static int giftDay, giftLast;   // siradaki gun (0..29), son alinan tarih (yyyyMMdd)
         // v2.1: Haftanin Siparisi (COOrder): hafta numarasi, siparisler, buyuk odulu alinan hafta, toplam siparis / hafta
         public static int wkKey, wkBonus, stOrders, stWeeks; public static string wkData = "";
+        public static int setClaim;            // v2.1.1: odulu alinan koleksiyon takimlari (bit = COCollection.Kind)
         // kayit yuklenmeden (or. editorde Play sirasinda kod yeniden derlenince statikler sifirlanir) ASLA yazma:
         // yoksa varsayilan degerler oyuncunun kaydinin ustune yazilir (7 Ara 21:50'de editorde yasandi).
         public static bool Loaded;
@@ -60,7 +61,7 @@ namespace CayOcagi
             public bool remindAsked, noAds;
             public long savedAt;
             public int v2, journey, bUndo, bStrainer, bGlass, bHint, bMoves3, bFog, bStartGlass, giftDay, giftLast;
-            public int wkKey, wkBonus, stOrders, stWeeks; public string wkData;
+            public int wkKey, wkBonus, stOrders, stWeeks, setClaim; public string wkData;
         }
 
         static Snap ToSnap() => new Snap
@@ -73,7 +74,7 @@ namespace CayOcagi
             stSeconds = stSeconds, bookSeen = bookSeen,
             v2 = v2, journey = journey, bUndo = bUndo, bStrainer = bStrainer, bGlass = bGlass, bHint = bHint, bMoves3 = bMoves3,
             bFog = bFog, bStartGlass = bStartGlass, giftDay = giftDay, giftLast = giftLast,
-            wkKey = wkKey, wkBonus = wkBonus, stOrders = stOrders, stWeeks = stWeeks, wkData = wkData,
+            wkKey = wkKey, wkBonus = wkBonus, stOrders = stOrders, stWeeks = stWeeks, wkData = wkData, setClaim = setClaim,
         };
 
         static void FromSnap(Snap n)
@@ -88,7 +89,7 @@ namespace CayOcagi
             stDaily = n.stDaily; stSeconds = n.stSeconds; bookSeen = n.bookSeen;
             v2 = n.v2; journey = n.journey; bUndo = n.bUndo; bStrainer = n.bStrainer; bGlass = n.bGlass; bHint = n.bHint;
             bMoves3 = n.bMoves3; bFog = n.bFog; bStartGlass = n.bStartGlass; giftDay = n.giftDay; giftLast = n.giftLast;
-            wkKey = n.wkKey; wkBonus = n.wkBonus; stOrders = n.stOrders; stWeeks = n.stWeeks; wkData = n.wkData ?? "";
+            wkKey = n.wkKey; wkBonus = n.wkBonus; stOrders = n.stOrders; stWeeks = n.stWeeks; wkData = n.wkData ?? ""; setClaim = n.setClaim;
             totalStarsCache = -1;
             Migrate(false);                    // iCloud'dan gelen eski (1.x) kayit da yeni ekonomiye tasinir
         }
@@ -228,7 +229,7 @@ namespace CayOcagi
             bStartGlass = PlayerPrefs.GetInt(P + "bSGl", 0);
             giftDay = PlayerPrefs.GetInt(P + "gDay", 0); giftLast = PlayerPrefs.GetInt(P + "gLast", 0);
             wkKey = PlayerPrefs.GetInt(P + "wkKey", 0); wkBonus = PlayerPrefs.GetInt(P + "wkBonus", 0); wkData = PlayerPrefs.GetString(P + "wkData", "");
-            stOrders = PlayerPrefs.GetInt(P + "sOrd", 0); stWeeks = PlayerPrefs.GetInt(P + "sWeek", 0);
+            stOrders = PlayerPrefs.GetInt(P + "sOrd", 0); stWeeks = PlayerPrefs.GetInt(P + "sWeek", 0); setClaim = PlayerPrefs.GetInt(P + "colSet", 0);
             bool fresh = !PlayerPrefs.HasKey(P + "level");
             Migrate(fresh);
             totalStarsCache = -1;
@@ -294,7 +295,7 @@ namespace CayOcagi
             PlayerPrefs.SetInt(P + "bSGl", bStartGlass);
             PlayerPrefs.SetInt(P + "gDay", giftDay); PlayerPrefs.SetInt(P + "gLast", giftLast);
             PlayerPrefs.SetInt(P + "wkKey", wkKey); PlayerPrefs.SetInt(P + "wkBonus", wkBonus); PlayerPrefs.SetString(P + "wkData", wkData);
-            PlayerPrefs.SetInt(P + "sOrd", stOrders); PlayerPrefs.SetInt(P + "sWeek", stWeeks);
+            PlayerPrefs.SetInt(P + "sOrd", stOrders); PlayerPrefs.SetInt(P + "sWeek", stWeeks); PlayerPrefs.SetInt(P + "colSet", setClaim);
             PlayerPrefs.Save();
         }
 

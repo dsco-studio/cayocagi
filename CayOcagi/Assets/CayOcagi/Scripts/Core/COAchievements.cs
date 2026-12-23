@@ -54,6 +54,7 @@ namespace CayOcagi
             new Ach { id = "lid",     icon = "lid",        reward = 50,  done = () => COSave.lidsOpened >= 10, progress = () => R(COSave.lidsOpened, 10) },
             new Ach { id = "ord1",    icon = "samovar",    reward = 40,  done = () => COSave.stOrders >= 1, progress = () => R(COSave.stOrders, 1) },
             new Ach { id = "week4",   icon = "samovar",    reward = 120, done = () => COSave.stWeeks >= 4, progress = () => R(COSave.stWeeks, 4) },
+            new Ach { id = "sets",    icon = "collection", reward = 300, done = () => COCollection.SetsClaimed() >= 4, progress = () => R(COCollection.SetsClaimed(), 4) },
         };
 
         public static bool Has(string id)

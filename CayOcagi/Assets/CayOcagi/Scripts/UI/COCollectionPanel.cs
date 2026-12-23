@@ -16,10 +16,11 @@ namespace CayOcagi
         ScrollRect scroll;
         Text coinText;
 
-        public static void Show()
+        public static void Show(COCollection.Kind k = COCollection.Kind.Glass)
         {
             var m = Spawn<COCollectionPanel>("Koleksiyon");
             m.Build();
+            if (k != COCollection.Kind.Glass) m.SetTab(k);
         }
 
         void Build()
@@ -93,18 +94,53 @@ namespace CayOcagi
         {
             coinText.text = COSave.coins.ToString();
             foreach (Transform c in content) Destroy(c.gameObject);
+            float ust = Takim();
             int i = 0;
             foreach (var it in COCollection.Of(tab))
             {
                 int col = i % 2, row = i / 2;
                 var card = ItemCard(it);
-                COUI.Place(card, new Vector2(0.5f, 1), new Vector2((col - 0.5f) * (CardW + 24), -16 - row * (CardH + 24)), new Vector2(CardW, CardH), new Vector2(0.5f, 1));
+                COUI.Place(card, new Vector2(0.5f, 1), new Vector2((col - 0.5f) * (CardW + 24), -16 - ust - row * (CardH + 24)), new Vector2(CardW, CardH), new Vector2(0.5f, 1));
                 if (it.id == celebrate) StartCoroutine(Celebrate(card));
                 i++;
             }
             int rows = (i + 1) / 2;
-            content.sizeDelta = new Vector2(0, 32 + rows * (CardH + 24));
+            content.sizeDelta = new Vector2(0, 32 + ust + rows * (CardH + 24));
             if (celebrate == null) content.anchoredPosition = Vector2.zero;
+        }
+
+        // takim satiri: kac parca alindi, hepsi alininca seker odulu
+        float Takim()
+        {
+            int var = COCollection.SetOwned(tab), hepsi = COCollection.SetSize(tab); bool hazir = COCollection.SetReady(tab), alindi = COCollection.SetClaimed(tab);
+            const float W = 860 - 44, H = 124;
+            var b = COUI.Btn(content, "Takim", new Vector2(W, H), hazir ? COColors.Green : COColors.CreamDark, TakimAl, null, hazir);
+            COUI.Place((RectTransform)b.transform, new Vector2(0.5f, 1), new Vector2(0, -16 - H * 0.5f), new Vector2(W, H));
+            b.interactable = hazir;
+            var yuz = b.transform.Find("Yuz"); var renk = hazir ? COColors.Cream : COColors.Ink;
+            var t = COUI.Fit(COUI.Txt(yuz, var >= hepsi ? COLoc2.T("col.setDone") : COLoc2.F("col.set", var, hepsi), 36, renk, true, TextAnchor.MiddleLeft), 22);
+            COUI.Place(t.rectTransform, new Vector2(0, 0.5f), new Vector2(40, 0), new Vector2(470, 60), new Vector2(0, 0.5f));
+            var kutu = COUI.Rect(yuz, "Odul"); COUI.Place(kutu, new Vector2(1, 0.5f), new Vector2(-150, 0), new Vector2(240, 80));
+            if (alindi) { var ck = COUI.Icon(kutu, "check", new Vector2(64, 64), COColors.Green); ck.rectTransform.anchoredPosition = Vector2.zero; }
+            else COUI.IconRow(kutu, 56, renk, "@sugar", "+" + COCollection.SetReward(tab));
+            if (hazir) StartCoroutine(Nabiz(b.transform));
+            return H + 24;
+        }
+
+        IEnumerator Nabiz(Transform t)
+        {
+            while (t != null) { yield return COAnim.Punch(t, 0.04f, 0.5f); yield return COTime.Wait(0.9f); }
+        }
+
+        void TakimAl()
+        {
+            if (!COCollection.ClaimSet(tab)) return;
+            COAudio.Win();
+            COHaptics.Play(COHaptics.Kind.Success);
+            COToast.Show(COLoc2.T("col.setDone") + "  +" + COCollection.SetReward(tab), 1.8f);
+            COApp.I.RefreshHome();
+            COAchievements.Check();
+            Rebuild(null);
         }
 
         RectTransform ItemCard(COCollection.Item it)

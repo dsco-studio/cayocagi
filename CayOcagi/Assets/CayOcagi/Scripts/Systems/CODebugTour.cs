@@ -108,6 +108,10 @@ namespace CayOcagi
                 Step("magaza_harita", () => { Vitrin(); COLevelMap.Show(161, 220, COJourney.Name(3)); }),
                 Step("magaza_siparis", () => { Vitrin(); COOrder.DebugFill(0, 99); COOrder.DebugFill(1, 7); COOrder.DebugFill(2, 3); COOrderPanel.Show(); }),
                 Step("magaza_koleksiyon", () => { Vitrin(); app.OpenCollection(); }),
+                Step("kol_masa", () => { Vitrin(); Clean(); COSave.level = 460; COSave.setClaim = 1; COSave.owned = "g_gold,g_etched,g_frost,s_navy,d_sugarbowl,d_teapot,d_samovar,d_simit,d_vase,d_lamp,d_radio,t_walnut,t_yayla,t_bogaz"; COCollectionPanel.Show(COCollection.Kind.Table); }),
+                Step("kol_sus", () => COCollectionPanel.Show(COCollection.Kind.Decor)), Step("kol_bardak", () => COCollectionPanel.Show()),
+                Step("kol_oyun1", () => { COCollection.Select(COCollection.Find("t_bogaz")); COCollection.Select(COCollection.Find("d_radio")); app.PlayLevel(5); }), Step("kol_ana1", () => app.ShowHome()),
+                Step("kol_oyun2", () => { COCollection.Select(COCollection.Find("t_yayla")); COCollection.Select(COCollection.Find("d_vase")); app.PlayLevel(26); }), Step("kol_ana2", () => { COCollection.Select(COCollection.Find("d_lamp")); app.ShowHome(); }), Step("kol_ana3", () => { COCollection.Select(COCollection.Find("d_simit")); app.ShowHome(); }),
                 Step("magaza_hediye", () => { Vitrin(); COGift.Show(); }),
                 Step("magaza_kazan", () => { Clean(); app.PlayLevel(24); COWin.Show(214, true, 40, 14, 7, 3, null); }),
             };

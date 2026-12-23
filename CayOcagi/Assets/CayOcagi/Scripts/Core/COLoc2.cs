@@ -12,6 +12,10 @@ namespace CayOcagi
             { "hint.rewind", new[] { "Buradan çıkış yoktu, biraz geri sardık. Şimdi bunu dök!", "That was a dead end, so we rewound a bit. Pour this one!", "Sackgasse! Wir haben zurückgespult. Gieß jetzt das hier!", "Buradan çıxış yox idi, bir az geri qaytardıq. İndi bunu tök!" } },
             { "hint.kept", new[] { "İpucu hakkın saklandı, dilediğin an kullan.", "Your hint is saved, use it any time.", "Dein Tipp ist gespeichert, nutze ihn jederzeit.", "İpucu haqqın saxlanıldı, istədiyin an istifadə et." } },
             // Haftanin Siparisi (v2.1)
+            { "col.set", new[] { "Takım: {0} / {1} parça", "Set: {0} of {1} pieces", "Set: {0} von {1} Teilen", "Dəst: {0} / {1} parça" } },
+            { "col.setDone", new[] { "Takım tamam!", "Set complete!", "Set komplett!", "Dəst tamamdır!" } },
+            { "ach.sets.t", new[] { "Usta Koleksiyoncu", "Master Collector", "Meistersammler", "Usta Kolleksiyaçı" } },
+            { "ach.sets.d", new[] { "Dört takımın da ödülünü al", "Take the reward of all four sets", "Hol dir die Belohnung aller vier Sets", "Dörd dəstin hamısının mükafatını al" } },
             { "ord.title", new[] { "Haftanın Siparişi", "Order of the Week", "Bestellung der Woche", "Həftənin Sifarişi" } },
             { "ord.body", new[] { "Kazandığın bölümlerde dolan her bardak siparişe sayılır.", "Every glass you fill in a level you win counts.", "Jedes volle Glas in gewonnenen Leveln zählt.", "Qazandığın bölmələrdə dolan hər stəkan sifarişə sayılır." } },
             { "ord.left", new[] { "Yeni siparişe {0} gün", "New order in {0} days", "Neue Bestellung in {0} Tagen", "Yeni sifarişə {0} gün" } },
