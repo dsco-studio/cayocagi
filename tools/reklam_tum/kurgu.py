@@ -7,24 +7,24 @@ H = '/home/claude/'; FPS = 30; SR = 48000; HAM = H + 'gece/ham/'
 C = dict(
  cay=dict(kok=H+'cayocagi/CayOcagi/Assets/CayOcagi/Resources/', font='Baloo2-ExtraBold.ttf', ham=lambda l: (HAM+f'cay/sessiz_{l}.mp4', HAM+f'cay/sesler_{l}.txt'), muzik='mus_cayocagi', zemin=H+'cayocagi/magaza/v2/pano_a.png', zx=.12, logo=lambda l,k: k+'Art/home_title.png', maskot=lambda k: k+'Art/usta_cheer.png',
    r1=(255,246,226), r2=(255,206,104), kont=(60,24,8), dug=((74,150,92),(46,108,62)), kart=(196,150,78), orta=.50, ust=.10,
-   seg=[(.5,3.3,'k'),(5.9,8.3,'a'),(11.3,13.9,'b'),(18.4,23.9,'c'),(25.7,27.9,'d')], alt='d',
+   seg=[(.5,3.3,'k'),(5.9,8.3,'a'),(11.3,13.9,'b'),(18.4,23.9,'c'),(25.7,27.9,'d')], alt='d', onpunto=74, onyer=dict(k=300,a=310,b=300,c=300,d=1748),
    tr=dict(k='Hangi bardağa\ndökersin?',a='Dokun, dök, sırala!',b='Buğu, kapak,\nkesme şeker',c='Her bardakta\ntek çay kalsın',d="Rize'den İstanbul'a\nçay yolculuğu",s='Yüzlerce bölüm, ücretsiz',cta='HEMEN OYNA'),
    en=dict(k='Which glass\nwould you pick?',a='Tap, pour, sort!',b='Steam, lids,\nsugar cubes',c='One kind of tea\nin every glass',d='A tea journey\nfrom Rize to Istanbul',s='Hundreds of levels, free',cta='PLAY NOW')),
  hali=dict(kok=H+'dedemindeposu/PirilHali/Assets/PirilHali/Resources/', font='Nunito-Black.ttf', ham=lambda l: (HAM+f'hali/sessiz_{l}.mp4', HAM+f'hali/sesler_{l}.txt'), muzik='mus_game', zemin=H+'dedemindeposu/magaza/v2/pano_a.jpg', zx=.10, logo=lambda l,k: k+f'Art/logo_{l}.png', maskot=lambda k: k+'Art/pamuk_cheer.png',
    r1=(255,255,255), r2=(255,226,120), kont=(8,58,66), dug=((44,190,166),(20,132,118)), kart=(34,174,151), orta=.50, ust=.118,
-   seg=[(.4,3.2,'k'),(3.2,9.4,'a'),(9.4,13.4,'b'),(17.0,19.3,'c'),(20.1,21.9,'d')],
-   tr=dict(k='Bu halı\nkurtulur mu?',a='Fırçala, desen\nortaya çıksın',b='Pırıl pırıl!',c='Kirin altında\nkayıp hazineler',d='Dükkânını süsle',s='Yüzlerce halı, ücretsiz',cta='HEMEN OYNA'),
-   en=dict(k='Can this rug\nbe saved?',a='Scrub it and\nreveal the pattern',b='Spotless!',c='Lost treasures\nunder the dirt',d='Decorate your shop',s='Hundreds of rugs, free',cta='PLAY NOW')),
+   seg=[(.4,3.2,'k'),(3.6,7.8,'a'),(10.0,11.8,'b'),(12.1,13.9,'w'),(17.75,20.6,'c'),(21.8,24.8,'e'),(28.6,30.3,'d')], onpunto=68, onyer=dict(k=366,a=366,b=366,c=366,e=372,d=1742),   # saniyeler ham/hali/konsol_*.txt VSAHNE isaretlerinden
+   tr=dict(k='Bu halı\nkurtulur mu?',a='Fırçala, desen\nortaya çıksın',b='Pırıl pırıl!',w='',c='Kirin altında\nkayıp hazineler',e='Her halının\nbir hikâyesi var',d='Dükkânını süsle',s='Yüzlerce halı, ücretsiz',cta='HEMEN OYNA'),
+   en=dict(k='Can this rug\nbe saved?',a='Scrub it and\nreveal the pattern',b='Spotless!',w='',c='Lost treasures\nunder the dirt',e='Every rug\nhas its own story',d='Decorate your shop',s='Hundreds of rugs, free',cta='PLAY NOW')),
  uu=dict(kok=H+'ucteuc/UcteUc/Assets/UcteUc/Resources/', font='Rowdies-Bold.ttf', ham=lambda l: (H+f'gece/ham_uu/sessiz_{l}.mp4', H+f'gece/ham_uu/sesler_{l}.txt'), muzik='mus_game', zemin=H+'ucteuc/UcteUc/Assets/UcteUc/Resources/Art/bg_home.png', zx=.5, logo=lambda l,k: k+f'Art/logo_{l}.png', maskot=lambda k: k+'Art/pamuk_cheer.png',
    r1=(255,250,236), r2=(255,212,96), kont=(18,34,74), dug=((52,168,108),(28,120,76)), kart=(214,164,74), orta=.47, ust=.06,
-   seg=[(14.9,17.4,'k'),(3.4,7.4,'a'),(23.4,26.5,'b'),(29.4,32.3,'c'),(33.2,35.0,'d')], alt='d',
+   seg=[(14.9,17.4,'k'),(3.4,7.4,'a'),(23.4,26.5,'b'),(29.4,32.3,'c'),(33.2,35.0,'d')], alt='d', onpunto=60, onyer=dict(k=1680,a=1680,b=1680,c=1680,d=1700),
    tr=dict(segon=[(14.4,17.4,'k'),(2.4,7.4,'a'),(22.7,26.5,'b'),(28.9,32.3,'c'),(33.2,35.0,'d')],k='Üçüncüsünü\ngörebiliyor musun?',a='Üç aynısını bul,\nrafa gönder!',b='Zincir, çuval, ip:\nengelleri aç!',c='Yüzlerce zorlu\nbölüm',d='16 dükkânlık\nçarşıyı gez',s='Çarşıda bulmaca, ücretsiz',cta='HEMEN OYNA'),
    en=dict(segon=[(14.4,17.4,'k'),(2.4,7.4,'a'),(22.7,26.5,'b'),(28.9,32.3,'c'),(33.2,35.0,'d')],k='Can you spot\nthe third one?',a='Find three alike,\nshelf them!',b='Chains, sacks, ropes:\nuntangle them all!',c='Hundreds of\ntricky levels',d='Explore a bazaar\nof 16 shops',s='A bazaar puzzle, free',cta='PLAY NOW')),
  vz=dict(kok=H+'vizir/Vizir/Assets/Vizir/Resources/', font='Baloo2-ExtraBold.ttf', ham=lambda l: (H+f'gece/ham_vz/sessiz_{l}.mp4', H+f'gece/ham_vz/sesler_{l}.txt'), muzik='mus_game', zemin=H+'vizir/Vizir/Assets/Vizir/Resources/Art/bg_ev.jpg', zx=.5, logo=lambda l,k: k+f'Art/logo_{l}.png', maskot=lambda k: k+'Art/ari_sevinc.png',
    r1=(255,255,255), r2=(255,214,74), kont=(74,38,8), dug=((108,186,62),(66,134,30)), kart=(240,168,40), orta=.52, ust=.0,
-   seg=[(2.2,4.8,'k'),(4.8,7.9,'a'),(33.7,37.0,'b'),(17.3,20.6,'c'),(47.3,49.2,'d')], alt='', kisa=dict(b=440),
-   tr=dict(segon=[(2.2,4.8,'k'),(4.8,8.9,'a'),(33.7,37.2,'b'),(17.3,21.0,'c'),(47.2,49.2,'d')],k='Saklı kelimeyi\nbulabilir misin?',a='Harften harfe uç!',b='Günün mektubundaki\ngizli kelimeyi çöz',c='Yüzlerce bölüm,\n25 çiçekli çayır',d='Kendi arı\nköyünü kur',s='Arılı kelime oyunu, ücretsiz',cta='HEMEN OYNA'),
-   en=dict(seg=[(2.2,4.8,'k'),(4.8,7.6,'a'),(30.5,33.9,'b'),(17.3,20.6,'c'),(46.6,48.4,'d')],segon=[(2.2,4.8,'k'),(4.8,8.6,'a'),(30.4,34.3,'b'),(17.3,21.0,'c'),(46.55,48.45,'d')],k='Can you spot\nthe hidden word?',a='Fly from letter\nto letter!',b='Crack the secret\nword of the day',c='Hundreds of levels,\n25 meadows',d='Build your own\nbee village',s='A word game with a bee, free',cta='PLAY NOW')),
+   seg=[(2.2,4.8,'k'),(4.8,7.9,'a'),(33.5,36.8,'b'),(17.3,20.6,'c'),(47.1,49.0,'d')], alt='', kisa=dict(b=440), onpunto=64, onyer=dict(k=440,a=440,c=436,b=514,d=1772),
+   tr=dict(segon=[(2.2,4.8,'k'),(4.8,8.9,'a'),(33.5,37.0,'b'),(17.3,21.0,'c'),(47.0,49.0,'d')],k='Saklı kelimeyi\nbulabilir misin?',a='Harften harfe uç!',b='Günün mektubundaki\ngizli kelimeyi çöz',c='Yüzlerce bölüm,\n25 çiçekli çayır',d='Kendi arı\nköyünü kur',s='Arılı kelime oyunu, ücretsiz',cta='HEMEN OYNA'),
+   en=dict(seg=[(2.2,4.8,'k'),(4.8,7.6,'a'),(30.3,33.7,'b'),(17.3,20.6,'c'),(46.4,48.2,'d')],segon=[(2.2,4.8,'k'),(4.8,8.6,'a'),(30.2,34.1,'b'),(17.3,21.0,'c'),(46.35,48.25,'d')],k='Can you spot\nthe hidden word?',a='Fly from letter\nto letter!',b='Crack the secret\nword of the day',c='Hundreds of levels,\n25 meadows',d='Build your own\nbee village',s='A word game with a bee, free',cta='PLAY NOW')),
  lokum=dict(kok=H+'lokumustasi/LokumUstasi/Assets/LokumUstasi/Resources/', font='SansitaSwashed-ExtraBold.ttf', ham=lambda l: (H+f'gece/ham_lk/sessiz_{l}.avi', None), efekt=lambda l: H+f'gece/ham_lk/efekt_{l}.npy', muzik='muzik_oyun', zemin=H+'lokumustasi/LokumUstasi/Assets/LokumUstasi/Resources/Art/Backgrounds/arka_ev.png', zx=.5, logo=lambda l,k: H+f'gece/ham_lk/logo_{l}.png', maskot=lambda k: k+'Art/Cirak/yildiz.png',
    r1=(255,248,236), r2=(255,206,92), kont=(22,24,72), dug=((22,160,160),(10,104,116)), kart=(214,160,74), orta=.508, ust=.235, sonbul=1.2,
    seg=[(6.05,9.6,'k'),(.15,3.2,'a'),(3.25,5.9,'b'),(10.15,14.35,'c'),(22.95,25.05,'d')],
@@ -126,9 +126,9 @@ def yap(oyun, l, bicim, cikis):
     if bicim=='16x9': yz=lambda s,h: cv(yazi(c,s,104 if h else 88,920)); yer=(735,575)
     elif bicim=='1x1': yz=lambda s,h: cv(yazi(c,s,84 if h else 74,980)); yer=(W//2,(oy-10)//2+4)
     elif bicim=='4x5': yz=lambda s,h: cv(yazi(c,s,108 if h else 92,1000)); yer=(W//2,(oy-10)//2+8)
-    elif onz: yz=lambda s,h: cv(yazi(c,s,78,800)); yer=(W//2,330)
+    elif onz: yz=lambda s,h: cv(yazi(c,s,c.get('onpunto',78),800)); yer=(W//2,330)
     else: yz=lambda s,h: cv(yazi(c,s,128 if h else 104,980)); yer=(W//2,290)
-    Y={a:yz(T[a],a=='k') for _,_,a in seg}
+    Y={a:yz(T[a],a=='k') if T[a] else np.zeros((2,2,4),np.uint8) for _,_,a in seg}
     # son kart
     if son:
         S=kapla(c['zemin'],W,Hh,c['zx'],.4,c.get('sonbul',0),.92); yat=W>Hh; lw={'9x16':900,'1x1':620,'4x5':760,'16x9':860}[bicim]; lh={'9x16':620,'1x1':400,'4x5':520,'16x9':470}[bicim]; SL=cv(ol(lg,lw,lh)); mh={'9x16':720,'1x1':430,'4x5':560,'16x9':780}[bicim]; SM=cv(ol(mas,mh*1.25,mh)); SY=cv(yazi(c,T['s'],{'9x16':70,'1x1':50,'4x5':58,'16x9':66}[bicim],W*.86 if not yat else 1000,renk2=False)); SD=cv(dugme(c,T['cta'],{'9x16':640,'1x1':440,'4x5':520,'16x9':560}[bicim],{'9x16':168,'1x1':112,'4x5':134,'16x9':148}[bicim]))
@@ -147,7 +147,7 @@ def yap(oyun, l, bicim, cikis):
         gec=gecis(580)
     son_k=None
     for si,(a,b,ad) in enumerate(seg):
-        rd=okuyucu(yol,a,b,ow,oh,kir[0],kir[1],kir[2],kir[3]); n=round((b-a)*FPS); yy=Y[ad]; gh=c.get('kisa',{}).get(ad,580); yk_=yer[1]-(round((580-gh)*.42) if bicim=='9x16' else 0)
+        rd=okuyucu(yol,a,b,ow,oh,kir[0],kir[1],kir[2],kir[3]); n=round((b-a)*FPS); yy=Y[ad]; gh=c.get('kisa',{}).get(ad,580); yk_=c['onyer'].get(ad,yer[1]) if onz and 'onyer' in c else yer[1]-(round((580-gh)*.42) if bicim=='9x16' else 0)
         if gec is not None: gec=gecis(gh)   # 'kisa': oyunun ust bilgisi gorunsun diye alcak gecis
         for i in range(n):
             q=rd.stdout.read(ow*oh*3)
@@ -155,7 +155,7 @@ def yap(oyun, l, bicim, cikis):
             else: ham=np.frombuffer(q,np.uint8).reshape(oh,ow,3); son_h=ham
             if kart: kare=zem.copy(); r=kare[oy:oy+oh,ox:ox+ow]; r[:]=((ham.astype(np.uint16)*mk+r.astype(np.uint16)*(255-mk))//255).astype(np.uint8)
             else: kare=ham.copy()
-            altta=ad in c.get('alt','') and bicim=='9x16'
+            altta=(ad in c.get('alt','') or not T[ad]) and bicim=='9x16'
             if gec is not None and not altta: u_=kare[:gec[0]].astype(np.uint16); kare[:gec[0]]=((u_*(255-gec[1])+gec[2]*gec[1])//255).astype(np.uint8)
             t=i/FPS; kal=(n-i)/FPS; al=min(1,t/.12,1 if si==len(seg)-1 and onz else kal/.12)
             p=pop(t); im=yy if p>=.999 else olcek(yy,p)
