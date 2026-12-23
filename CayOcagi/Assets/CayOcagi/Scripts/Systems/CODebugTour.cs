@@ -131,6 +131,7 @@ namespace CayOcagi
                 yield return app.Board.DebugCikmazIpucu(() => app.Hud.DebugHint());
                 if (WebShots) { Debug.Log("EKRAN_CEK|ipucu_" + bn); yield return new WaitForSecondsRealtime(2.5f); }
             }
+            foreach (Transform c in app.ModalRoot) UnityEngine.Object.Destroy(c.gameObject);   // sinamadan kalan pencere ekranlara karismasin
             foreach (var lang in diller)
             {
                 COSave.lang = lang;

@@ -1382,7 +1382,25 @@ namespace CayOcagi
         // ekran turu: rastgele gecerli hamlelerle cikmaza girer, sonra ipucu ister; sonucu konsola yazar (IPUCU_TEST)
         public IEnumerator DebugCikmazIpucu(Action istek)
         {
-            var rng = new System.Random(LevelNumber * 31 + 5);
+            // rastgele oynayis bazen bolumu KAZANIYOR (cikmaz olmaz): cikmaza girene kadar baska tohumla yeniden
+            int tohum = LevelNumber * 31 + 5;
+            for (int dene = 0; dene < 8; dene++, tohum += 977)
+            {
+                if (dene > 0) { Restart(); yield return new WaitForSeconds(1.2f); }
+                yield return RastgeleOyna(tohum);
+                if (!Won) break;
+            }
+            while (AnyBusy()) yield return null;
+            var once = COSolver.Coz(state, lids, out _, out _, out _);
+            Debug.Log("IPUCU_TEST|bolum=" + LevelNumber + "|once=" + once + "|gecmis=" + history.Count + "|hamle=" + Moves + "|kazandi=" + Won);
+            istek();
+            yield return new WaitForSeconds(1.6f);
+            Debug.Log("IPUCU_TEST|bolum=" + LevelNumber + "|geri=" + HintRewound + "|gecmis=" + history.Count + "|hamle=" + Moves + "|sonra=" + COSolver.Coz(state, lids, out _, out _, out _) + "|secili=" + selected);
+        }
+
+        IEnumerator RastgeleOyna(int tohum)
+        {
+            var rng = new System.Random(tohum);
             for (int k = 0; k < 90 && !Won; k++)
             {
                 while (AnyBusy()) yield return null;
@@ -1398,11 +1416,6 @@ namespace CayOcagi
                 yield return new WaitForSeconds(0.15f);
             }
             while (AnyBusy()) yield return null;
-            var once = COSolver.Coz(state, lids, out _, out _, out _);
-            Debug.Log("IPUCU_TEST|bolum=" + LevelNumber + "|once=" + once + "|gecmis=" + history.Count + "|hamle=" + Moves);
-            istek();
-            yield return new WaitForSeconds(1.6f);
-            Debug.Log("IPUCU_TEST|bolum=" + LevelNumber + "|geri=" + HintRewound + "|gecmis=" + history.Count + "|hamle=" + Moves + "|sonra=" + COSolver.Coz(state, lids, out _, out _, out _) + "|secili=" + selected);
         }
 
         public IEnumerator VideoPlay(int maxMoves, float gap)
