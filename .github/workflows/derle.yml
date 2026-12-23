@@ -93,12 +93,16 @@ jobs:
           IOS_BUILD_NUMBER: ${{ inputs.hedef == 'ios' && inputs.surum_kodu || '' }}
         run: |
           set -o pipefail
+          derle_() {
           "$UNITY_EDITOR_PATH" -batchmode -nographics -quit \
             -projectPath "$GITHUB_WORKSPACE/CayOcagi" \
             -buildTarget ${{ steps.h.outputs.platform }} \
             -executeMethod CayOcagi.EditorTools.COCIBuild.Run \
             -ciHedef ${{ inputs.hedef }} \
             -logFile - 2>&1 | tee unity.log
+          }
+          # Google'in Gradle deposu ara sira yanit vermiyor: yalniz ag hatasinda bir kez daha dene
+          derle_ || { grep -qE "could not resolve plugin artifact|Could not GET|Could not HEAD|Connection reset|Read timed out|Connect timed out" unity.log || exit 1; echo "AG HATASI: 60 sn sonra yeniden"; sleep 60; derle_; }
           grep -E "COCIBuild: SONUC" unity.log
 
       - name: Derleme günlüğü
