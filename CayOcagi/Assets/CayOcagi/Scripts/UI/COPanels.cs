@@ -708,12 +708,12 @@ namespace CayOcagi
             COUI.Place(row.rectTransform, new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(760, 110));
             var ic = COUI.Icon(row.transform, icon, new Vector2(58, 58), COColors.InkSoft);
             COUI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(60, 0), new Vector2(58, 58));
-            var t = COUI.Fit(COUI.Txt(row.transform, label, 36, COColors.Ink, true, TextAnchor.MiddleLeft), 24);
+            var t = COUI.Txt(row.transform, label, 36, COColors.Ink, true, TextAnchor.MiddleLeft);
             COUI.Place(t.rectTransform, new Vector2(0, 0.5f), new Vector2(110, 2), new Vector2(labelW, 70), new Vector2(0, 0.5f));
             // uzun etiket (DE/AZ): tek satirda kalsin, gerekirse yazi kuculsun
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
             float pw = t.preferredWidth;
-            if (pw > labelW) t.fontSize = Mathf.Max(22, Mathf.FloorToInt(36 * labelW / pw));
+            if (pw > labelW) t.fontSize = Mathf.Max(20, Mathf.FloorToInt(t.fontSize * labelW / pw));   // buyuk yazi acikken de ayni kutu
             return row.rectTransform;
         }
 

@@ -43,6 +43,7 @@ namespace CayOcagi
             img.color = c;
             img.raycastTarget = raycast;
             if (s != null && s.border.sqrMagnitude > 0) img.type = UnityEngine.UI.Image.Type.Sliced;
+            if (s != null && (s.name == "ui_pill" || s.name == "ui_pill_border")) rt.gameObject.AddComponent<COHap>();
             return img;
         }
 
@@ -486,6 +487,20 @@ namespace CayOcagi
             var r = t.rectTransform.rect; if (r.width < 24 || r.height < 14) return; if (t.preferredWidth <= r.width && t.preferredHeight <= r.height + 6) return;
             t.resizeTextForBestFit = true; t.resizeTextMaxSize = t.fontSize; t.resizeTextMinSize = Mathf.Max(12, taban - 6);
             if (t.verticalOverflow == VerticalWrapMode.Overflow) { t.verticalOverflow = VerticalWrapMode.Truncate; sigdirdi = true; }
+        }
+    }
+
+    // Hap bicimli cubuk ve rozet: kose yaricapi her boyda yuksekligin yarisi olur.
+    // (Dilimli gorselin kenari 63 px; daha alcak cubuklarda kose yalniz dikeyde ezilip elips gibi gorunuyordu.)
+    public class COHap : MonoBehaviour
+    {
+        void Start() => Ayarla();
+        void OnRectTransformDimensionsChange() => Ayarla();
+        void Ayarla()
+        {
+            var i = GetComponent<Image>(); if (i == null || i.sprite == null) return;
+            float h = ((RectTransform)transform).rect.height, b = i.sprite.border.y + i.sprite.border.w; if (h < 4f || b <= 0f) return;
+            float m = b / (h * Mathf.Max(0.01f, i.pixelsPerUnit)); if (m > 1.001f && Mathf.Abs(m - i.pixelsPerUnitMultiplier) > 0.01f) i.pixelsPerUnitMultiplier = m;
         }
     }
 }
