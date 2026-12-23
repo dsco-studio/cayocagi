@@ -286,6 +286,17 @@ namespace CayOcagi
 
         bool introFast;
         public void LoadDaily(LevelDef d) => LoadDef(0, d);
+
+        // magaza gorseli (ekran turu): bolumun cozulmus hali; her bardakta tek cay, kazandin penceresinin arkasinda durur
+        public void DebugCozulmus(int n, int kalanHamle)
+        {
+            var d = COLevels.Get(n); var say = new SortedDictionary<int, int>();
+            foreach (var b in d.g) foreach (var x in b.Split(',')) if (int.TryParse(x, out int c)) { say.TryGetValue(c, out int k); say[c] = k + 1; }
+            var g = new List<string>();
+            foreach (var r in say) if (r.Key != Liquid.Seker) for (int k = 0; k + 4 <= r.Value; k += 4) g.Add(r.Key + "," + r.Key + "," + r.Key + "," + r.Key);
+            while (g.Count < d.g.Length) g.Add("");
+            LoadDef(n, new LevelDef { n = n, g = g.ToArray(), h = new int[0], tag = "", par = d.par, m = kalanHamle });
+        }
         public bool IsDaily => COLevels.IsDaily(Def);
 
         void LoadDef(int number, LevelDef def)

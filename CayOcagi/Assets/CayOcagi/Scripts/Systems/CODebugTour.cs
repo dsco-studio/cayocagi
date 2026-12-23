@@ -114,7 +114,7 @@ namespace CayOcagi
                 Step("kol_oyun1", () => { COCollection.Select(COCollection.Find("t_bogaz")); COCollection.Select(COCollection.Find("d_radio")); app.PlayLevel(5); }), Step("kol_ana1", () => app.ShowHome()),
                 Step("kol_oyun2", () => { COCollection.Select(COCollection.Find("t_yayla")); COCollection.Select(COCollection.Find("d_vase")); app.PlayLevel(26); }), Step("kol_ana2", () => { COCollection.Select(COCollection.Find("d_lamp")); app.ShowHome(); }), Step("kol_ana3", () => { COCollection.Select(COCollection.Find("d_simit")); app.ShowHome(); }),
                 Step("magaza_hediye", () => { Vitrin(); COGift.Show(); }),
-                Step("magaza_kazan", () => { Clean(); app.PlayLevel(24); COWin.Show(214, true, 40, 14, 7, 3, null); }),
+                Step("magaza_kazan", () => { Vitrin(); Clean(); app.PlayLevel(214); app.Board.DebugCozulmus(214, 14); COWin.Show(214, true, 40, 14, 7, 3, null); }),
             };
             int oldTut = COSave.tutorialDone, oldM3 = COSave.bMoves3, oldSG = COSave.bStartGlass;
             count = 0; seen.Clear();
