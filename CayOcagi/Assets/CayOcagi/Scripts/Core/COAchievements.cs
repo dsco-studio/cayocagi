@@ -107,7 +107,7 @@ namespace CayOcagi
 
         public static void Enqueue(COAchievements.Ach a)
         {
-            if (inst == null) return;
+            if (inst == null || CODebugTour.VideoMode) return;      // tanitim videosunda bildirim cikmasin
             inst.queue.Enqueue(a);
             if (!inst.running) inst.StartCoroutine(inst.Run());
         }
@@ -128,9 +128,11 @@ namespace CayOcagi
                 var ic = COUI.Icon(circ.transform, a.icon, new Vector2(66, 66), COColors.Night);
                 ic.rectTransform.anchoredPosition = Vector2.zero;
                 var t = COUI.Txt(rt, COLoc.F("ach.new", a.Title), 38, COColors.Cream, true, TextAnchor.MiddleLeft);
-                COUI.Place(t.rectTransform, new Vector2(0, 0.5f), new Vector2(160, 20), new Vector2(560, 56), new Vector2(0, 0.5f));
+                COUI.Place(t.rectTransform, new Vector2(0, 0.5f), new Vector2(160, 20), new Vector2(540, 56), new Vector2(0, 0.5f));
+                t.resizeTextForBestFit = true; t.resizeTextMinSize = 20; t.resizeTextMaxSize = 38; t.verticalOverflow = VerticalWrapMode.Truncate;   // uzun rozet adi ikinci satira tasip aciklamaya binmesin
                 var d = COUI.Txt(rt, a.Desc, 28, COColors.A(COColors.Cream, 0.8f), false, TextAnchor.MiddleLeft);
                 COUI.Place(d.rectTransform, new Vector2(0, 0.5f), new Vector2(160, -26), new Vector2(520, 44), new Vector2(0, 0.5f));
+                d.resizeTextForBestFit = true; d.resizeTextMinSize = 17; d.resizeTextMaxSize = 28; d.verticalOverflow = VerticalWrapMode.Truncate;
                 var sg = COUI.Icon(rt, "sugar", new Vector2(52, 52), Color.white);
                 COUI.Place(sg.rectTransform, new Vector2(1, 0.5f), new Vector2(-122, 0), new Vector2(52, 52));
                 var rw = COUI.Txt(rt, "+" + a.reward, 36, COColors.Gold, true, TextAnchor.MiddleLeft);

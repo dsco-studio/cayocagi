@@ -71,6 +71,7 @@ namespace CayOcagi
                 Step("ana_siparis", () => app.RefreshHome()),
                 Step("istatistik", () => COStatsPanel.Show()),
                 Step("rozetler", () => app.OpenAchievements()),
+                Step("rozet_bandi", () => { var u = COAchievements.All[0]; foreach (var x in COAchievements.All) if (x.Title.Length > u.Title.Length) u = x; COAchBanner.Enqueue(u); }),   // en uzun adli rozet: yazi tasmasin
                 Step("koleksiyon", () => app.OpenCollection()),
                 Step("cay_kitabi", () => COBookPanel.Show()),
                 Step("cay_karti", () => COBookCard.Show(0)),
