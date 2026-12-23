@@ -118,25 +118,29 @@ namespace CayOcagi
             while (queue.Count > 0)
             {
                 var a = queue.Dequeue();
-                var card = COUI.Img(transform, "Bant", COArt.Pill, COColors.A(COColors.Night, 0.96f));
+                var card = COUI.Img(transform, "Bant", COArt.Pill, new Color(0, 0, 0, 0));
                 var rt = card.rectTransform;
                 COUI.Place(rt, new Vector2(0.5f, 1f), new Vector2(0, 140), new Vector2(860, 150));
+                var zemin = COUI.Img(rt, "Zemin", COArt.Pill, COColors.A(COColors.Night, 0.96f));
+                COUI.Stretch(zemin.rectTransform, 11, 11, 11, 11);               // koseler cercevenin altinda kalsin (disari tasiyordu)
                 var br = COUI.Img(rt, "Cerceve", COArt.PillBorder, COColors.Gold);
                 COUI.Stretch(br.rectTransform);
                 var circ = COUI.Img(rt, "Ikon", COArt.Circle, COColors.Gold);
-                COUI.Place(circ.rectTransform, new Vector2(0, 0.5f), new Vector2(82, 0), new Vector2(112, 112));
-                var ic = COUI.Icon(circ.transform, a.icon, new Vector2(66, 66), COColors.Night);
+                COUI.Place(circ.rectTransform, new Vector2(0, 0.5f), new Vector2(82, 0), new Vector2(104, 104));
+                var ic = COUI.Icon(circ.transform, a.icon, new Vector2(64, 64), COColors.Night);
                 ic.rectTransform.anchoredPosition = Vector2.zero;
+                // sagda odul: yazi saga dayali, para simgesi yazinin hemen solunda; ad ve aciklama kalan yere sigar
+                var rw = COUI.Txt(rt, "+" + a.reward, 36, COColors.Gold, true, TextAnchor.MiddleRight);
+                COUI.Place(rw.rectTransform, new Vector2(1, 0.5f), new Vector2(-46, 0), new Vector2(150, 50), new Vector2(1, 0.5f));
+                float odul = Mathf.Min(150, rw.preferredWidth), yer = 860 - 156 - (46 + odul + 74);
+                var sg = COUI.Icon(rt, "sugar", new Vector2(52, 52), Color.white);
+                COUI.Place(sg.rectTransform, new Vector2(1, 0.5f), new Vector2(-46 - odul - 34, 0), new Vector2(52, 52));
                 var t = COUI.Txt(rt, COLoc.F("ach.new", a.Title), 38, COColors.Cream, true, TextAnchor.MiddleLeft);
-                COUI.Place(t.rectTransform, new Vector2(0, 0.5f), new Vector2(160, 20), new Vector2(540, 56), new Vector2(0, 0.5f));
+                COUI.Place(t.rectTransform, new Vector2(0, 0.5f), new Vector2(156, 20), new Vector2(yer, 56), new Vector2(0, 0.5f));
                 t.resizeTextForBestFit = true; t.resizeTextMinSize = 20; t.resizeTextMaxSize = 38; t.verticalOverflow = VerticalWrapMode.Truncate;   // uzun rozet adi ikinci satira tasip aciklamaya binmesin
                 var d = COUI.Txt(rt, a.Desc, 28, COColors.A(COColors.Cream, 0.8f), false, TextAnchor.MiddleLeft);
-                COUI.Place(d.rectTransform, new Vector2(0, 0.5f), new Vector2(160, -26), new Vector2(520, 44), new Vector2(0, 0.5f));
+                COUI.Place(d.rectTransform, new Vector2(0, 0.5f), new Vector2(156, -26), new Vector2(yer, 44), new Vector2(0, 0.5f));
                 d.resizeTextForBestFit = true; d.resizeTextMinSize = 17; d.resizeTextMaxSize = 28; d.verticalOverflow = VerticalWrapMode.Truncate;
-                var sg = COUI.Icon(rt, "sugar", new Vector2(52, 52), Color.white);
-                COUI.Place(sg.rectTransform, new Vector2(1, 0.5f), new Vector2(-122, 0), new Vector2(52, 52));
-                var rw = COUI.Txt(rt, "+" + a.reward, 36, COColors.Gold, true, TextAnchor.MiddleLeft);
-                COUI.Place(rw.rectTransform, new Vector2(1, 0.5f), new Vector2(-48, 0), new Vector2(90, 50));
                 COAudio.Play("sfx_star", 0.75f, 0f, 1.25f);
                 COHaptics.Play(COHaptics.Kind.Success);
                 // guvenli alan: centik altina insin
