@@ -377,7 +377,7 @@ namespace CayOcagi
                 if (ok)
                 {
                     odendi?.Invoke();
-                    if (board.HintRewound > 0) COToast.Show(COLoc2.F("hint.rewind", board.HintRewound), 3f);
+                    if (board.HintRewound > 0) COToast.Show(COLoc2.T("hint.rewind"), 3.2f);
                     return;
                 }
                 if (reklamla) IpucuSakla();

@@ -425,7 +425,7 @@ namespace CayOcagi
         public static void Create(Transform parent)
         {
             var rt = COUI.Rect(parent, "Bildirim");
-            COUI.Place(rt, new Vector2(0.5f, 1f), new Vector2(0, -300), new Vector2(760, 110));
+            COUI.Place(rt, new Vector2(0.5f, 1f), new Vector2(0, -262), new Vector2(760, 110), new Vector2(0.5f, 1f));
             inst = rt.gameObject.AddComponent<COToast>();
             inst.card = rt;
             var bg = COUI.Img(rt, "Zemin", COArt.Pill, COColors.A(COColors.Ink, 0.92f));
@@ -449,10 +449,11 @@ namespace CayOcagi
             text.text = msg;
             float w = Mathf.Clamp(text.preferredWidth + 110, 360, 980);
             card.sizeDelta = new Vector2(w, 110);
+            card.sizeDelta = new Vector2(w, Mathf.Max(110, text.preferredHeight + 44));      // iki satir da kutunun icinde kalsin
             yield return COAnim.Run(0.25f, t =>
             {
                 g.alpha = t;
-                card.anchoredPosition = new Vector2(0, Mathf.Lerp(-250, -300, COAnim.OutBack(t)));
+                card.anchoredPosition = new Vector2(0, Mathf.Lerp(-212, -262, COAnim.OutBack(t)));
             });
             yield return COTime.Wait(seconds);
             yield return COAnim.Run(0.25f, t => g.alpha = 1f - t);

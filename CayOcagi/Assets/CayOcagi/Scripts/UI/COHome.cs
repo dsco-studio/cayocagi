@@ -214,7 +214,7 @@ namespace CayOcagi
         void BuildOrder()
         {
             ordRt = COUI.Rect(inner, "SiparisKarti");
-            COUI.Place(ordRt, new Vector2(0.5f, 0), new Vector2(0, 992), new Vector2(900, 140));
+            COUI.Place(ordRt, new Vector2(0.5f, 0), new Vector2(0, 1004), new Vector2(900, 164));
             var sh = COUI.Img(ordRt, "Golge", COArt.Shadow, new Color(0, 0, 0, 0.40f));
             COUI.Stretch(sh.rectTransform, -26, -36, -26, -14);
             var lv = COUI.Img(ordRt, "Levha", COArt.Get("ui_plaque", 56f), Color.white, true);
@@ -225,9 +225,9 @@ namespace CayOcagi
             var ic = COUI.Icon(lv.transform, "samovar", new Vector2(100, 100), Color.white);
             COUI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(128, 4), new Vector2(100, 100));
             ordTitle = COUI.Fit(COUI.Txt(lv.transform, "", 34, COColors.Cream, true, TextAnchor.MiddleLeft), 22);
-            COUI.Place(ordTitle.rectTransform, new Vector2(0, 1), new Vector2(248, -44), new Vector2(470, 46), new Vector2(0, 0.5f));
+            COUI.Place(ordTitle.rectTransform, new Vector2(0, 1), new Vector2(248, -57), new Vector2(470, 46), new Vector2(0, 0.5f));
             var bar = COUI.Img(lv.transform, "Cubuk", COArt.Pill, new Color(0.10f, 0.05f, 0.03f, 0.75f));
-            COUI.Place(bar.rectTransform, new Vector2(0, 0), new Vector2(248, 28), new Vector2(470, 40), new Vector2(0, 0));
+            COUI.Place(bar.rectTransform, new Vector2(0, 0), new Vector2(248, 41), new Vector2(470, 38), new Vector2(0, 0));
             var fill = COUI.Img(bar.transform, "Dolu", COArt.Pill, COColors.Green);
             ordFill = fill.rectTransform;
             ordFill.anchorMin = Vector2.zero; ordFill.anchorMax = new Vector2(0.1f, 1);

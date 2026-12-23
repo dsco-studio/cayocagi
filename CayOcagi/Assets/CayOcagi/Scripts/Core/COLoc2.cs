@@ -9,7 +9,7 @@ namespace CayOcagi
         static readonly Dictionary<string, string[]> t = new Dictionary<string, string[]>
         {
             // ipucu (v2.1): cikmazda son cozulebilir ana geri sarar
-            { "hint.rewind", new[] { "Buradan çıkış yoktu: {0} hamle geri sardık. Şimdi bunu dök!", "That was a dead end, so we went back {0} moves. Now pour this one!", "Das war eine Sackgasse: {0} Züge zurückgespult. Jetzt das hier gießen!", "Buradan çıxış yox idi: {0} gediş geri qaytardıq. İndi bunu tök!" } },
+            { "hint.rewind", new[] { "Buradan çıkış yoktu, biraz geri sardık. Şimdi bunu dök!", "That was a dead end, so we rewound a bit. Pour this one!", "Sackgasse! Wir haben zurückgespult. Gieß jetzt das hier!", "Buradan çıxış yox idi, bir az geri qaytardıq. İndi bunu tök!" } },
             { "hint.kept", new[] { "İpucu hakkın saklandı, dilediğin an kullan.", "Your hint is saved, use it any time.", "Dein Tipp ist gespeichert, nutze ihn jederzeit.", "İpucu haqqın saxlanıldı, istədiyin an istifadə et." } },
             // Haftanin Siparisi (v2.1)
             { "ord.title", new[] { "Haftanın Siparişi", "Order of the Week", "Bestellung der Woche", "Həftənin Sifarişi" } },
