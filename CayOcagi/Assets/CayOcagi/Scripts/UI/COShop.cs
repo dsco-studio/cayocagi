@@ -278,7 +278,7 @@ namespace CayOcagi
             COSave.giftLast = COSave.Today;
             COSave.Save();
             COOlay.Gonder("gift_claim", "day", d + 1, "mult", mult);
-            COAudio.Play("sfx_coin", 0.9f);
+            COAudio.Play("sfx_pouch", 0.9f, 0.03f);
             COToast.Show(ClaimShort(t, mult) + (Big(d) ? "  ·  " + COLoc2.T("gift.chest") : ""), 2.2f);
             COApp.I.RefreshHome();
             Close();

@@ -100,7 +100,7 @@ namespace CayOcagi
         {
             int od = COOrder.Claim(i);
             if (od <= 0) return;
-            COAudio.Play("sfx_coin", 0.9f);
+            COAudio.Play("sfx_pouch", 0.9f, 0.03f);
             COHaptics.Play(COHaptics.Kind.Success);
             COToast.Show("+" + od + " " + COLoc.T("win.reward").ToLowerInvariant(), 1.6f);
             COApp.I.RefreshHome();

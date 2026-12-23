@@ -714,7 +714,7 @@ namespace CayOcagi
                 if (r.melted > 0 && !mixFx && p > 0.08f)
                 {
                     mixFx = true;
-                    COAudio.Play("sfx_mix", 0.6f, 0.04f, 1.35f);
+                    COAudio.Play("sfx_sugar", 0.85f, 0.05f);
                     COFx.I.Bubbles(surf, dst.WidthWorld * 0.5f, new Color(1f, 0.98f, 0.92f), 14);
                 }
                 if (r.mixPairs > 0 && !mixFx && p > 0.25f)

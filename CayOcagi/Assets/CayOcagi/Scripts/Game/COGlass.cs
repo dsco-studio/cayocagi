@@ -57,6 +57,7 @@ namespace CayOcagi
         SpriteRenderer lidSr, knobSr, knobSym, knobRing;
         TextMesh knobNum;                              // v1.2 demlenen bardak: kalan hamle
         public int LidKey { get; private set; }     // 0 = kapak yok / acik
+        bool demlendi;                              // acilan kapak demlenme kapagi mi (sesi ayri)
         readonly List<SpriteRenderer> layers = new List<SpriteRenderer>();
         readonly List<SpriteRenderer> edges = new List<SpriteRenderer>();
         SpriteRenderer surfaceSr;
@@ -195,6 +196,7 @@ namespace CayOcagi
                 knobSym.color = new Color(1, 1, 1, 0.9f);
                 return;
             }
+            demlendi = CORules.IsTimer(was);
             if (was != 0 && animateOpen && gameObject.activeInHierarchy) StartCoroutine(nameof(OpenLidRoutine));
             else lidRoot.gameObject.SetActive(false);
         }
@@ -211,7 +213,7 @@ namespace CayOcagi
 
         IEnumerator OpenLidRoutine()
         {
-            COAudio.Play("sfx_lid", 0.85f, 0.03f);
+            COAudio.Play(demlendi ? "sfx_kettle" : "sfx_lid", 0.85f, 0.03f);
             COHaptics.Play(COHaptics.Kind.Medium);
             if (COFx.I != null)
             {
