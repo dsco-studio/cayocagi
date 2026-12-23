@@ -64,8 +64,9 @@ def fit_text(s, maxw, size, *a):
 
 def phone(shot, w):
     h = round(w * shot.height / shot.width)
-    b = round(w * 0.045)                     # cerceve
-    R = round(w * 0.11)
+    tab = shot.width / shot.height > 0.6      # iPad ekrani: ince cerceve, az yuvarlak kose
+    b = round(w * (0.030 if tab else 0.045))   # cerceve
+    R = round(w * (0.058 if tab else 0.11))
     W, H = w + 2 * b, h + 2 * b
     ph = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, W - 1, H - 1], R, fill=255)
