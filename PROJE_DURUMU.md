@@ -126,6 +126,13 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 
 ## 7. Değişiklik günlüğü (en yeni üstte)
 
+### 2026-12-23 07:50 — 2.1.0 (bulut, gece çalışması) — APPLE İNCELEMESİNDE + PLAY KAPALI TESTTE
+- **Yeni:** Haftanın Siparişi (`COHafta`), 8 dil + ayarlarda dil seçici, kaldığın yere göre 3 hatırlatma, ipucu artık çıkmazdan geri sarar (çıkış yoksa "geri al" demez; çözücüyle sınandı), oyun olayları (Firebase/Meta), Crashlytics, App Store/Play dil tanıtımı.
+- **Mağaza:** App Store 2.1.0 derleme 23, 8 dilde metin + yeni ekran görüntüleri + önizleme videosu, kademeli yayın açık; 06:50'de incelemeye GÖNDERİLDİ (Serkan onayladı 01:05). Play kapalı test 2.1.0 (5) + 9 dilde sayfa yüklendi.
+- **Araçlar:** `magaza/v2/magaza_v21.py` (mağaza görselleri), ekran turunda `&adim=` / `&diller=` süzgeci, `tools/levels/cozucu` (ipucu sınaması).
+- Ortak (gece, altı oyun): Firebase + Meta kayıtları açıldı, oyun olayları + çökme kaydı kodda; Google Ads duraklatıldı, Apple Ads günlük 2 $ (teklif 0,12 $); "Reklamları kaldır" TR fiyatı ₺99,99; Apple gizlilik beyanı "kimliğe bağlı" olarak düzeltildi; Play robotu (`dedemindeposu-ios` `yayin` dalı, `play/play.py`) kapalı teste AAB + mağaza sayfası + simge yükler. iOS yükleme: Codemagic elle, ya da GitHub Mac (kapasite azsa iş kuyrukta düşer, yeniden sıraya alınır).
+- Kalan: Play üretim başvurusu (~25 Ara, AEA + BK hariç), YouTube videoları (kota açılınca), reklam görselleri.
+
 - **2026-12-22 13:40 · Bulut oturumu** — YouTube D&S Co. kanalına (liste dışı) TR reklam videoları yüklendi: dikey t0PtypUS9BE, kare MotqbsDLmYU; Google Ads kampanyası 24649263087'ye eklendi (reklam gücü Yetersiz → Ortalama, video 2/20). Yatay video ve EN sürümler `tanitim-video` dalında; YouTube günlük sınırı yüzünden 23 Aralık'ta yüklenecek.
 
 - **2026-12-21 19:25 (bulut oturumu)** **Apple Ads ayarı (kullanıcı isteği).** "Cay Ocagi TR - Arama" günlük bütçe $2 → **$5**. "anahtar kelimeler" grubunda 17 kelimenin tavan teklifi $0,30 → **$0,55** (sıralama/water sort kelimeleri 7 günde 0–5 gösterim alıyordu: teklif düşük); marka kelimesi **[çay ocağı] $0,20** (7 günde harcamanın %76'sı, yükleme başı $2,01). 7 günlük durum: $10,55, 247 gösterim, 35 tıklama, 6 yükleme; en iyi kelime [zeka oyunları] ($1,03/yükleme). "keşif" grubu (Search Match, $0,40) hiç gösterim almadı, dokunulmadı. Apple Ads'te Pırıl Halı kampanyası YOK. Google Ads bütçeleri 2 kampanyada ₺300 → ₺100 (17:05).
