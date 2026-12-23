@@ -4,13 +4,13 @@ C['pati'].update(zbuyut=1.22,zy=.0)
 def hali_once(l):
     a=video('hali',l,.3); a.paste(video('hali',l,6.4).crop((0,0,1080,215)),(0,0)); return a
 O=dict(
- cay=dict(maskot=KA+'Art/usta_cheer.png',maskot2=KA+'Art/usta_wink.png',maskot3=KA+'Art/usta_think.png',dikey=.50,
+ cay=dict(k191=(400,566),z191=(410,566),ky191=.545,zy191=.545,kperde=.26,maskot=KA+'Art/usta_cheer.png',maskot2=KA+'Art/usta_wink.png',maskot3=KA+'Art/usta_think.png',dikey=.50,
   kanca=lambda l:(ekran('cv',l,'magaza_oyun2'),.5,.545,1.0), zor=lambda l:(ekran('cv',l,'magaza_oyun1'),.5,.545,1.0),
   ikili=lambda l:((video('cay',l,14.2),.5,.545,1.0),(video('cay',l,23.7),.5,.545,1.0)),
   coklu=lambda l:(ekran('cv',l,'magaza_yolculuk'),ekran('cv',l,'magaza_ana'),ekran('cv',l,'magaza_koleksiyon')),
   yazi=dict(tr=dict(kanca='Hangi bardağa\ndökersin?',karakter='Çayını al,\nsıralamaya başla',ikili='Karışık çayları\nsırala!',etiket=('ÖNCE','SONRA'),serit='ÇOK ZOR',zor='Bunu çözebilir\nmisin?',coklu="Rize'den İstanbul'a\nçay yolculuğu"),
             en=dict(kanca='Which glass\nwould you pick?',karakter='Grab a cup\nand start sorting',ikili='Sort the\nmixed-up teas!',etiket=('BEFORE','AFTER'),serit='SUPER HARD',zor='Can you solve\nthis one?',coklu='A tea journey\nacross Türkiye'))),
- hali=dict(maskot=KH+'Art/pamuk_cheer.png',maskot2=KH+'Art/pamuk_wink.png',maskot3=KH+'Art/pamuk_surprise.png',dikey=.46,
+ hali=dict(k191=(430,566),z191=(430,566),kperde=.30,ik4x5=(552,826,980),maskot=KH+'Art/pamuk_cheer.png',maskot2=KH+'Art/pamuk_wink.png',maskot3=KH+'Art/pamuk_surprise.png',dikey=.46,
   kanca=lambda l:(ekran('hv',l,'magaza_oyun3'),.5,.49,1.0), zor=lambda l:(ekran('he',l,'oyun_camur'),.5,.49,1.0),
   ikili=lambda l:((hali_once(l),.5,.49,.98),(video('hali',l,10.7),.5,.49,.98)),
   coklu=lambda l:(ekran('hv',l,'magaza_dukkan'),ekran('hv',l,'magaza_oyun2'),ekran('hv',l,'magaza_album')),

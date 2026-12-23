@@ -72,13 +72,13 @@ def kanca(o,l,b):
     if b=='9x16':
         z=kirp(im,W,Hh,.5,g.get('dikey',.52)).convert('RGBA'); perde(z,c,620,430); koy(z,yazi(c,T['kanca'],122,960),W/2,250); koy(z,dugme(c,c[l]['cta'],620,150),W/2,1700); lg=golgeli(sig(logoAc(c,l),330,150),8,120); return z
     if b=='191':
-        z=zemin(c,W,Hh,2.4,.72); kw,kh=470,548; koy(z,kart(kirp(im,kw,kh,mx,my,ol),c['kart'],38,9),W-kw/2-44,Hh/2); sol=(W-kw-88)/2+6; koy(z,golgeli(sig(logoAc(c,l),430,190),10,120),sol,128); koy(z,yazi(c,T['kanca'],78,590),sol,398); return z
+        z=zemin(c,W,Hh,2.4,.72); kw,kh=g.get('k191',(470,548)); koy(z,kart(kirp(im,kw,kh,mx,g.get('ky191',my),ol),c['kart'],38,9),W-kw/2-(44 if kw>440 else 74),Hh/2); sol=(W-kw-88)/2+6; koy(z,golgeli(sig(logoAc(c,l),430,190),10,120),sol,128); koy(z,yazi(c,T['kanca'],78,590),sol,398); return z
     z=zemin(c,W,Hh,2.4,.74); kh=852 if b=='1x1' else 1100; kw=round(kh*g.get('oran',.74)); ky=Hh-kh/2-46; kx=kw/2+58 if b=='1x1' else kw/2+66; y=yazi(c,T['kanca'],108 if b=='1x1' else 124,1100); koy(z,y,W/2,(ky-kh/2)/2+4); koy(z,kart(kirp(im,kw,kh,mx,my,ol),c['kart']),kx,ky)
     bw=W-(kx+kw/2); m=golgeli(sig(ac(g['maskot2']),bw+(120 if b=='1x1' else g.get('mfaz',170)),560 if b=='1x1' else 600),12,130); koy(z,m,W-m.width/2+52,Hh-m.height/2+44); return z
 def karakter(o,l,b):
     c=C[o]; g=O[o]; W,Hh=BOY[b]; T=g['yazi'][l]; z=zemin(c,W,Hh,g.get('kbul',0),.96,g.get('ky',.5),g.get('kzemin'),g.get('kx')); lg=logoAc(c,l); ms=ac(g['maskot'])
     if b=='191':
-        gx=np.clip((np.arange(W)-430)/300,0,1); gx=gx*gx*(3-2*gx)*.55; q=Image.new('RGBA',z.size,tuple(c['kont'])+(255,)); q.putalpha(Image.fromarray(np.repeat((gx*255).astype(np.uint8)[None,:],Hh,0))); z.alpha_composite(q); m=golgeli(sig(ms,560,560),14,130); koy(z,m,300,Hh-m.height/2+34); koy(z,golgeli(sig(lg,560,270),14,140),W-330,182); koy(z,yazi(c,T['karakter'],72,600),W-330,452); return z
+        gx=np.clip((np.arange(W)-300)/620,0,1); gx=gx*gx*(3-2*gx)*g.get('kperde',.55); q=Image.new('RGBA',z.size,tuple(c['kont'])+(255,)); q.putalpha(Image.fromarray(np.repeat((gx*255).astype(np.uint8)[None,:],Hh,0))); z.alpha_composite(q); m=golgeli(sig(ms,560,560),14,130); koy(z,m,300,Hh-m.height/2+34); koy(z,golgeli(sig(lg,560,270),14,140),W-330,182); koy(z,yazi(c,T['karakter'],72,600),W-330,452); return z
     lh={'9x16':520,'1x1':350,'4x5':430}[b]; lw={'9x16':900,'1x1':760,'4x5':880}[b]; mh=g.get('mh',{'9x16':860,'1x1':620,'4x5':800})[b]; pt={'9x16':108,'1x1':88,'4x5':104}[b]
     perde(z,c,0,{'9x16':760,'1x1':470,'4x5':560}[b],.86); L=golgeli(sig(lg,lw,lh),16,140); koy(z,L,W/2,{'9x16':330,'1x1':205,'4x5':260}[b]); m=golgeli(sig(ms,mh*1.2,mh),16,130); alt={'9x16':1330,'1x1':985,'4x5':1240}[b]; koy(z,m,W/2,alt-m.height/2+40); koy(z,yazi(c,T['karakter'],pt,W-90),W/2,{'9x16':1450,'1x1':1070,'4x5':1345}[b])
     if b=='9x16': koy(z,dugme(c,c[l]['cta'],620,150),W/2,1710)
@@ -89,6 +89,7 @@ def ikili(o,l,b):
     elif b=='1x1': kw,kh,ky,kx=520,800,Hh-800/2-44,287; pt,yy,eh=100,172,84
     elif b=='4x5': kw,kh,ky,kx=524,1060,Hh-1060/2-44,288; pt,yy,eh=118,192,90
     else: kw,kh,ky,kx=478,1130,945,260; pt,yy,eh=118,190,84
+    if b=='4x5' and 'ik4x5' in g: kw,kh,ky=g['ik4x5']; kx=kw/2+26; pt,yy,eh=132,258,96
     t=T['ikili'].replace('\n',' ') if b=='191' else T['ikili']; koy(z,yazi(c,t,pt,W-70),W/2,yy)
     koy(z,kart(kirp(a1,kw,kh,x1,y1,o1),(150,150,156),36,9),W/2-kx,ky); koy(z,kart(kirp(a2,kw,kh,x2,y2,o2),c['kart'],36,9),W/2+kx,ky)
     for s,x,r in ((e1,W/2-kx,((120,124,136),(84,88,100))),(e2,W/2+kx,c['dug'])): koy(z,etiket(c,s,eh,r),x,ky-kh/2+4)
@@ -98,7 +99,7 @@ def ikili(o,l,b):
 def zor(o,l,b):
     c=C[o]; g=O[o]; W,Hh=BOY[b]; T=g['yazi'][l]; im,mx,my,ol=g['zor'](l); ms=ac(g['maskot3'])
     if b=='191':
-        z=zemin(c,W,Hh,2.4,.6); k=kart(kirp(im,500,600,mx,my,ol),c['kart'],38,9).rotate(-4,Image.BICUBIC,expand=True); koy(z,k,W-300,Hh/2+4); m=golgeli(sig(ms,250,250),10,130); koy(z,m,m.width/2-14,Hh-m.height/2+30); koy(z,serit(c,T['serit'],70).rotate(4,Image.BICUBIC,expand=True),310,92); koy(z,yazi(c,T['zor'],74,600),322,290); return z
+        z=zemin(c,W,Hh,2.4,.6); zw,zh=g.get('z191',(500,600)); k=kart(kirp(im,zw,zh,mx,g.get('zy191',my),ol),c['kart'],38,9).rotate(-4,Image.BICUBIC,expand=True); koy(z,k,W-300,Hh/2+4); m=golgeli(sig(ms,250,250),10,130); koy(z,m,m.width/2-14,Hh-m.height/2+30); koy(z,serit(c,T['serit'],70).rotate(4,Image.BICUBIC,expand=True),310,92); koy(z,yazi(c,T['zor'],74,600),322,290); return z
     if b!='9x16':
         z=zemin(c,W,Hh,3,.52,yol=g.get('zorzemin')); perde(z,c,520,260,.8); kh=776 if b=='1x1' else 1026; kw=round(kh*g.get('oran',.74)); k=kart(kirp(im,kw,kh,mx,my,ol),c['kart']).rotate(-3.5,Image.BICUBIC,expand=True); koy(z,k,W-kw/2-78,Hh-kh/2-50); eh=78 if b=='1x1' else 88
         koy(z,serit(c,T['serit'],eh).rotate(2.5,Image.BICUBIC,expand=True),W/2,eh*.5+26); koy(z,yazi(c,T['zor'],100 if b=='1x1' else 120,W-90),W/2,226 if b=='1x1' else 268); bw=W-kw-78; m=golgeli(sig(ms,bw+(130 if b=='1x1' else 230),560 if b=='1x1' else 620),12,130); koy(z,m,m.width/2-50,Hh-m.height/2+44); return z

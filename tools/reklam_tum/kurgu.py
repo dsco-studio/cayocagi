@@ -7,9 +7,10 @@ H = '/home/claude/'; FPS = 30; SR = 48000; HAM = H + 'gece/ham/'
 C = dict(
  cay=dict(kok=H+'cayocagi/CayOcagi/Assets/CayOcagi/Resources/', font='Baloo2-ExtraBold.ttf', ham=lambda l: (HAM+f'cay/sessiz_{l}.mp4', HAM+f'cay/sesler_{l}.txt'), muzik='mus_cayocagi', zemin=H+'cayocagi/magaza/v2/pano_a.png', zx=.12, logo=lambda l,k: k+'Art/home_title.png', maskot=lambda k: k+'Art/usta_cheer.png',
    r1=(255,246,226), r2=(255,206,104), kont=(60,24,8), dug=((74,150,92),(46,108,62)), kart=(196,150,78), orta=.50, ust=.10,
-   seg=[(.5,3.3,'k'),(5.9,8.3,'a'),(11.3,13.9,'b'),(18.4,23.9,'c'),(25.7,27.9,'d')], alt='d', onpunto=74, onyer=dict(k=300,a=310,b=300,c=300,d=1748),
-   tr=dict(k='Hangi bardağa\ndökersin?',a='Dokun, dök, sırala!',b='Buğu, kapak,\nkesme şeker',c='Her bardakta\ntek çay kalsın',d="Rize'den İstanbul'a\nçay yolculuğu",s='Yüzlerce bölüm, ücretsiz',cta='HEMEN OYNA'),
-   en=dict(k='Which glass\nwould you pick?',a='Tap, pour, sort!',b='Steam, lids,\nsugar cubes',c='One kind of tea\nin every glass',d='A tea journey\nfrom Rize to Istanbul',s='Hundreds of levels, free',cta='PLAY NOW')),
+   tam=(412,1652), kay=dict(w=-122,d=-26),   # tam: tahtanin tamaminin gorundugu kaynak araligi (bardak kesilmez); kay: sahneye gore kaydirma
+   seg=[(.5,3.3,'k'),(5.9,8.3,'a'),(10.95,13.5,'b'),(19.0,23.9,'c'),(24.7,26.0,'w'),(26.65,28.85,'d')], onpunto=74, onyer=dict(k=300,a=310,b=300,c=300,d=1748),
+   tr=dict(k='Hangi bardağa\ndökersin?',a='Dokun, dök, sırala!',b='Buğu, kapak,\nkesme şeker',c='Her bardakta\ntek çay kalsın',w='Üç yıldızı kap!',d="Rize'den İstanbul'a\nçay yolculuğu",s='Yüzlerce bölüm, ücretsiz',cta='HEMEN OYNA'),
+   en=dict(k='Which glass\nwould you pick?',a='Tap, pour, sort!',b='Steam, lids,\nsugar cubes',c='One kind of tea\nin every glass',w='Grab three stars!',d='A tea journey\nfrom Rize to Istanbul',s='Hundreds of levels, free',cta='PLAY NOW')),
  hali=dict(kok=H+'dedemindeposu/PirilHali/Assets/PirilHali/Resources/', font='Nunito-Black.ttf', ham=lambda l: (HAM+f'hali/sessiz_{l}.mp4', HAM+f'hali/sesler_{l}.txt'), muzik='mus_game', zemin=H+'dedemindeposu/magaza/v2/pano_a.jpg', zx=.10, logo=lambda l,k: k+f'Art/logo_{l}.png', maskot=lambda k: k+'Art/pamuk_cheer.png',
    r1=(255,255,255), r2=(255,226,120), kont=(8,58,66), dug=((44,190,166),(20,132,118)), kart=(34,174,151), orta=.50, ust=.118,
    seg=[(.4,3.2,'k'),(3.6,7.8,'a'),(10.0,11.8,'b'),(12.1,13.9,'w'),(17.75,20.6,'c'),(21.8,24.8,'e'),(28.6,30.3,'d')], onpunto=68, onyer=dict(k=366,a=366,b=366,c=366,e=372,d=1742),   # saniyeler ham/hali/konsol_*.txt VSAHNE isaretlerinden
@@ -17,7 +18,7 @@ C = dict(
    en=dict(k='Can this rug\nbe saved?',a='Scrub it and\nreveal the pattern',b='Spotless!',w='',c='Lost treasures\nunder the dirt',e='Every rug\nhas its own story',d='Decorate your shop',s='Hundreds of rugs, free',cta='PLAY NOW')),
  uu=dict(kok=H+'ucteuc/UcteUc/Assets/UcteUc/Resources/', font='Rowdies-Bold.ttf', ham=lambda l: (H+f'gece/ham_uu/sessiz_{l}.mp4', H+f'gece/ham_uu/sesler_{l}.txt'), muzik='mus_game', zemin=H+'ucteuc/UcteUc/Assets/UcteUc/Resources/Art/bg_home.png', zx=.5, logo=lambda l,k: k+f'Art/logo_{l}.png', maskot=lambda k: k+'Art/pamuk_cheer.png',
    r1=(255,250,236), r2=(255,212,96), kont=(18,34,74), dug=((52,168,108),(28,120,76)), kart=(214,164,74), orta=.47, ust=.06,
-   seg=[(14.9,17.4,'k'),(3.4,7.4,'a'),(23.4,26.5,'b'),(29.4,32.3,'c'),(33.2,35.0,'d')], alt='d', onpunto=60, onyer=dict(k=1680,a=1680,b=1680,c=1680,d=1700),
+   seg=[(14.9,17.4,'k'),(3.4,7.4,'a'),(23.4,26.5,'b'),(29.4,32.3,'c'),(33.2,35.0,'d')], alt='', onpunto=60, onyer=dict(k=1680,a=1680,b=1680,c=1680,d=1700),
    tr=dict(segon=[(14.4,17.4,'k'),(2.4,7.4,'a'),(22.7,26.5,'b'),(28.9,32.3,'c'),(33.2,35.0,'d')],k='Üçüncüsünü\ngörebiliyor musun?',a='Üç aynısını bul,\nrafa gönder!',b='Zincir, çuval, ip:\nengelleri aç!',c='Yüzlerce zorlu\nbölüm',d='16 dükkânlık\nçarşıyı gez',s='Çarşıda bulmaca, ücretsiz',cta='HEMEN OYNA'),
    en=dict(segon=[(14.4,17.4,'k'),(2.4,7.4,'a'),(22.7,26.5,'b'),(28.9,32.3,'c'),(33.2,35.0,'d')],k='Can you spot\nthe third one?',a='Find three alike,\nshelf them!',b='Chains, sacks, ropes:\nuntangle them all!',c='Hundreds of\ntricky levels',d='Explore a bazaar\nof 16 shops',s='A bazaar puzzle, free',cta='PLAY NOW')),
  vz=dict(kok=H+'vizir/Vizir/Assets/Vizir/Resources/', font='Baloo2-ExtraBold.ttf', ham=lambda l: (H+f'gece/ham_vz/sessiz_{l}.mp4', H+f'gece/ham_vz/sesler_{l}.txt'), muzik='mus_game', zemin=H+'vizir/Vizir/Assets/Vizir/Resources/Art/bg_ev.jpg', zx=.5, logo=lambda l,k: k+f'Art/logo_{l}.png', maskot=lambda k: k+'Art/ari_sevinc.png',
@@ -36,6 +37,10 @@ C = dict(
    tr=dict(k='Önce hangi\nvapuru gönderirsin?',a='Vapur kendi rengindeki\nkedileri alır',b='Dolan vapur\nyola çıkar!',c='Yüzlerce bölüm',d="Kedi Sahili'ni kur",s='Kedi bulmacası, ücretsiz',cta='HEMEN OYNA'),
    en=dict(k='Which ferry\ngoes first?',a='Each ferry picks up\nits own color',b='Full ferries\nsail away!',c='Hundreds of levels',d='Build Cat Cove',s='A cat puzzle, free',cta='PLAY NOW')),
 )
+# ikinci fikir: "bunu cozebilir misin" (16 sn). Ayni ham kayit, baska sahneler ve yazilar.
+C['cay2']=dict(C['cay'],zemin=H+'cayocagi/magaza/v2/pano_b.png',zx=.50,seg=[(10.75,13.55,'k'),(3.3,5.3,'a'),(14.35,17.05,'b'),(21.2,23.9,'c'),(24.7,26.0,'w'),(31.3,32.75,'d')],kay=dict(w=-122,d=14),
+   tr=dict(k='Bunu çözebilir\nmisin?',a='Bir yanlış dökme\nher şeyi bozar!',b='Önce düşün,\nsonra dök!',c='Her bardakta\ntek çay!',w='Üç yıldızı kap!',d="Rize'den İstanbul'a\nyola çık",s='Zorlu bölümler, ücretsiz',cta='HEMEN OYNA'),
+   en=dict(k='Can you solve\nthis one?',a='One wrong pour\nruins it all!',b='Think first,\nthen pour!',c='One tea\nper glass!',w='Grab three stars!',d='Travel from Rize\nto Istanbul',s='Tricky levels, free',cta='PLAY NOW'))
 # ---------------- ses ----------------
 def wav(yol):
     """ogg/wav -> 48k stereo float"""
@@ -114,16 +119,30 @@ def yap(oyun, l, bicim, cikis):
     elif bicim=='16x9': u=int(1920*c['ust']); oh=984; ow=round(oh*886/(1920-u)/2)*2; ox,oy=1540-ow//2,48; kir=(0,u,886,1920-u)
     else:
         ow=800 if bicim=='4x5' else 640; oh=980 if bicim=='4x5' else 800; ox=(W-ow)//2; oy=Hh-oh-(44 if bicim=='4x5' else 36); ch=round(886*oh/ow); cy=int(np.clip(1920*c['orta']-ch/2,0,1920-ch)); kir=(0,cy,886,ch)
-    kart=bicim in ('1x1','4x5','16x9'); zem=None
+    tam=None if onz else c.get('tam')
+    if tam:   # oyun tahtasinin tamami kartin icinde: hicbir bardak kesilmez
+        ch=tam[1]-tam[0]
+        if bicim=='9x16': ow=900; oh=round(ch*ow/886/2)*2; ox,oy=(W-ow)//2,428
+        elif bicim=='1x1': oh=852; ow=round(886*oh/ch/2)*2; ox,oy=(W-ow)//2,Hh-852-24
+        elif bicim=='4x5': oh=1064; ow=round(886*oh/ch/2)*2; ox,oy=(W-ow)//2,Hh-1064-34
+        else: oh=992; ow=round(886*oh/ch/2)*2; ox,oy=W-ow-64,44
+        kir=(0,tam[0],886,ch)
+    kart=bicim in ('1x1','4x5','16x9') or bool(tam); zem=None
     if kart:
         zem=kapla(c['zemin'],W,Hh,c['zx'],.5,2.2 if bicim!='16x9' else 1.2,.74); m=np.zeros((Hh,W),np.uint8); r=44; b=10
         def yuv(im,x,y,w,h,rr,v): cv2.rectangle(im,(x+rr,y),(x+w-rr,y+h),v,-1); cv2.rectangle(im,(x,y+rr),(x+w,y+h-rr),v,-1); [cv2.circle(im,(q,z),rr,v,-1,cv2.LINE_AA) for q in (x+rr,x+w-rr) for z in (y+rr,y+h-rr)]
         yuv(m,ox-b,oy-b+14,ow+2*b,oh+2*b,r+b,255); m=cv2.GaussianBlur(m,(0,0),22); zem=(zem*(1-(m[...,None]/255.)*.5)).astype(np.uint8); yuv(zem,ox-b,oy-b,ow+2*b,oh+2*b,r+b,tuple(int(q) for q in c['kart'][::-1])); mk=np.zeros((oh,ow),np.uint8); yuv(mk,0,0,ow-1,oh-1,r,255); mk=(mk[...,None].astype(np.uint16))
     lg=Image.open(c['logo'](l,k)).convert('RGBA'); lg=lg.crop(lg.getbbox()); mas=Image.open(c['maskot'](k)).convert('RGBA'); mas=mas.crop(mas.getbbox())
     def ol(im,w=None,h=None): r=min((w or 9e9)/im.width,(h or 9e9)/im.height); return im.resize((round(im.width*r),round(im.height*r)),Image.LANCZOS)
-    if bicim=='16x9': L=cv(ol(lg,620,360)); bindir(zem,L,645,250); M=cv(ol(mas,400,390)); bindir(zem,M,250,Hh-M.shape[0]//2+6)
+    if bicim=='16x9' and tam: sol=(ox-10)//2; L=cv(ol(lg,600,330)); bindir(zem,L,sol,215); M=cv(ol(mas,430,410)); bindir(zem,M,236,Hh-M.shape[0]//2+6)
+    elif bicim=='16x9': L=cv(ol(lg,620,360)); bindir(zem,L,645,250); M=cv(ol(mas,400,390)); bindir(zem,M,250,Hh-M.shape[0]//2+6)
+    elif bicim=='9x16' and tam: L=cv(ol(lg,420,168)); bindir(zem,L,W//2,(oy+oh+Hh)//2+4)
     # yazilar
-    if bicim=='16x9': yz=lambda s,h: cv(yazi(c,s,104 if h else 88,920)); yer=(735,575)
+    if bicim=='16x9' and tam: yz=lambda s,h: cv(yazi(c,s,112 if h else 100,980)); yer=((ox-10)//2,545)
+    elif bicim=='9x16' and tam: yz=lambda s,h: cv(yazi(c,s,124 if h else 112,1000)); yer=(W//2,(oy-10)//2+10)
+    elif bicim=='1x1' and tam: yz=lambda s,h: cv(yazi(c,s,72 if h else 68,980)); yer=(W//2,(oy-10)//2+5)
+    elif bicim=='4x5' and tam: yz=lambda s,h: cv(yazi(c,s,90 if h else 84,980)); yer=(W//2,(oy-10)//2+6)
+    elif bicim=='16x9': yz=lambda s,h: cv(yazi(c,s,104 if h else 88,920)); yer=(735,575)
     elif bicim=='1x1': yz=lambda s,h: cv(yazi(c,s,84 if h else 74,980)); yer=(W//2,(oy-10)//2+4)
     elif bicim=='4x5': yz=lambda s,h: cv(yazi(c,s,108 if h else 92,1000)); yer=(W//2,(oy-10)//2+8)
     elif onz: yz=lambda s,h: cv(yazi(c,s,c.get('onpunto',78),800)); yer=(W//2,330)
@@ -131,9 +150,9 @@ def yap(oyun, l, bicim, cikis):
     Y={a:yz(T[a],a=='k') if T[a] else np.zeros((2,2,4),np.uint8) for _,_,a in seg}
     # son kart
     if son:
-        S=kapla(c['zemin'],W,Hh,c['zx'],.4,c.get('sonbul',0),.92); yat=W>Hh; lw={'9x16':900,'1x1':620,'4x5':760,'16x9':860}[bicim]; lh={'9x16':620,'1x1':400,'4x5':520,'16x9':470}[bicim]; SL=cv(ol(lg,lw,lh)); mh={'9x16':720,'1x1':430,'4x5':560,'16x9':780}[bicim]; SM=cv(ol(mas,mh*1.25,mh)); SY=cv(yazi(c,T['s'],{'9x16':70,'1x1':50,'4x5':58,'16x9':66}[bicim],W*.86 if not yat else 1000,renk2=False)); SD=cv(dugme(c,T['cta'],{'9x16':640,'1x1':440,'4x5':520,'16x9':560}[bicim],{'9x16':168,'1x1':112,'4x5':134,'16x9':148}[bicim]))
+        S=kapla(c['zemin'],W,Hh,c['zx'],.4,c.get('sonbul',0),.92); yat=W>Hh; lw={'9x16':900,'1x1':620,'4x5':760,'16x9':800}[bicim]; lh={'9x16':620,'1x1':400,'4x5':520,'16x9':470}[bicim]; SL=cv(ol(lg,lw,lh)); mh={'9x16':720,'1x1':430,'4x5':560,'16x9':780}[bicim]; SM=cv(ol(mas,mh*1.25,mh)); SY=cv(yazi(c,T['s'],{'9x16':70,'1x1':50,'4x5':58,'16x9':66}[bicim],W*.86 if not yat else 1000,renk2=False)); SD=cv(dugme(c,T['cta'],{'9x16':640,'1x1':440,'4x5':520,'16x9':560}[bicim],{'9x16':168,'1x1':112,'4x5':134,'16x9':148}[bicim]))
         yk=np.linspace(0,1,Hh)[:,None,None]; S=(S*(1-.42*np.abs(yk-.45)*1.4)).astype(np.uint8)
-        if yat: P=dict(l=(640,300),y=(640,610),d=(640,790),m=(1470,Hh-SM.shape[0]//2+10))
+        if yat: P=dict(l=(590,300),y=(590,610),d=(590,790),m=(1470,Hh-SM.shape[0]//2+10))
         elif bicim=='9x16': P=dict(l=(W//2,430),y=(W//2,860),d=(W//2,1040),m=(W//2,Hh-SM.shape[0]//2+30))
         elif bicim=='4x5': P=dict(l=(W//2,290),y=(W//2,600),d=(W//2,725),m=(W//2,Hh-SM.shape[0]//2+30))
         else: P=dict(l=(W//2,220),y=(W//2,470),d=(W//2,570),m=(W//2,Hh-SM.shape[0]//2+24))
@@ -142,12 +161,12 @@ def yap(oyun, l, bicim, cikis):
     with wave.open(au,'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(s,-1,1)*32767).astype(np.int16).tobytes())
     en=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{Hh}','-r',str(FPS),'-i','-','-i',au,'-af','loudnorm=I=-15:TP=-1.5:LRA=9','-ar','48000','-c:v','libx264','-preset','veryfast','-crf','19','-profile:v','high','-level','4.2','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ac','2','-movflags','+faststart','-shortest',cikis],stdin=subprocess.PIPE)
     gec=None
-    if bicim=='9x16':   # ustte marka renginde gecis: oyun ust cubugu geri planda kalir, yazi okunur
+    if bicim=='9x16' and not tam:   # ustte marka renginde gecis: oyun ust cubugu geri planda kalir, yazi okunur
         def gecis(gy): y_=np.arange(gy)/gy; k_=np.clip((1-y_)/.40,0,1); al_=(k_*k_*(3-2*k_)*.93*255).astype(np.uint16)[:,None,None]; gr_=np.array(c['kont'][::-1],np.uint16)[None,None,:]; return (gy,al_,gr_)
         gec=gecis(580)
     son_k=None
     for si,(a,b,ad) in enumerate(seg):
-        rd=okuyucu(yol,a,b,ow,oh,kir[0],kir[1],kir[2],kir[3]); n=round((b-a)*FPS); yy=Y[ad]; gh=c.get('kisa',{}).get(ad,580); yk_=c['onyer'].get(ad,yer[1]) if onz and 'onyer' in c else yer[1]-(round((580-gh)*.42) if bicim=='9x16' else 0)
+        rd=okuyucu(yol,a,b,ow,oh,kir[0],kir[1]+(c.get('kay',{}).get(ad,0) if tam else 0),kir[2],kir[3]); n=round((b-a)*FPS); yy=Y[ad]; gh=c.get('kisa',{}).get(ad,580); yk_=c['onyer'].get(ad,yer[1]) if onz and 'onyer' in c else yer[1]-(round((580-gh)*.42) if bicim=='9x16' and not tam else 0)
         if gec is not None: gec=gecis(gh)   # 'kisa': oyunun ust bilgisi gorunsun diye alcak gecis
         for i in range(n):
             q=rd.stdout.read(ow*oh*3)
@@ -155,7 +174,7 @@ def yap(oyun, l, bicim, cikis):
             else: ham=np.frombuffer(q,np.uint8).reshape(oh,ow,3); son_h=ham
             if kart: kare=zem.copy(); r=kare[oy:oy+oh,ox:ox+ow]; r[:]=((ham.astype(np.uint16)*mk+r.astype(np.uint16)*(255-mk))//255).astype(np.uint8)
             else: kare=ham.copy()
-            altta=(ad in c.get('alt','') or not T[ad]) and bicim=='9x16'
+            altta=(ad in c.get('alt','') or not T[ad]) and bicim=='9x16' and not tam
             if gec is not None and not altta: u_=kare[:gec[0]].astype(np.uint16); kare[:gec[0]]=((u_*(255-gec[1])+gec[2]*gec[1])//255).astype(np.uint8)
             t=i/FPS; kal=(n-i)/FPS; al=min(1,t/.12,1 if si==len(seg)-1 and onz else kal/.12)
             p=pop(t); im=yy if p>=.999 else olcek(yy,p)
