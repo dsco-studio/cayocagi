@@ -438,7 +438,11 @@ namespace CayOcagi
             if (COLevels.HasTimers(d) && (COSave.tutorialDone & 32) == 0)
             {
                 COIntroCard.Show(COIntroCard.Timer, () => { COSave.tutorialDone |= 32; COSave.Save(); Board.Coach(COIntroCard.Timer); });
+                return;
             }
+            // 2.1.1: ilk karisik siparis (Bolum 154)
+            if (COLevels.IsMixed(d) && (COSave.tutorialDone & 128) == 0)
+                COIntroCard.Show(COIntroCard.Karma, () => { COSave.tutorialDone |= 128; COSave.Save(); });
         }
 
         void OnBrewed()
@@ -468,7 +472,7 @@ namespace CayOcagi
             else
             {
                 // v2.0: zorluk odulu + kalan hamle bonusu; "temiz seri" yine yardimsiz bitirmeyle
-                reward = TierReward[COLevels.TierOf(Board.Def)];
+                reward = TierReward[COLevels.IsMixed(Board.Def) ? 1 : COLevels.TierOf(Board.Def)];   // karisik siparis zor bolum kadar kazandirir
                 bonus = Board.MoveLimit > 0 ? PerMoveLeft * Mathf.Min(Board.MovesLeft, MovesBonusCap) : 0;
                 if (!Board.Assisted) { COSave.streak++; COSave.bestStreak = Mathf.Max(COSave.bestStreak, COSave.streak); }
                 else COSave.streak = 0;

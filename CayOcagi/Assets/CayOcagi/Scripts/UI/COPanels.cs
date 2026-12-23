@@ -783,8 +783,8 @@ namespace CayOcagi
     // Yeni mekanik tanitimi: 0 bugu, 1 demleme, 2 seker kupu, 3 kapakli bardak, 4 temel dokme
     public class COIntroCard : COModal
     {
-        public const int Hidden = 0, Mix = 1, Sugar = 2, Lid = 3, Basic = 4, Timer = 5;
-        public static readonly string[] Keys = { "intro.hidden", "intro.mix", "intro.sugar", "intro.lid", "intro.basic", "intro.timer" };
+        public const int Hidden = 0, Mix = 1, Sugar = 2, Lid = 3, Basic = 4, Timer = 5, Karma = 6;
+        public static readonly string[] Keys = { "intro.hidden", "intro.mix", "intro.sugar", "intro.lid", "intro.basic", "intro.timer", "intro.karma" };
 
         public static void Show(bool mix, Action done) => Show(mix ? Mix : Hidden, done);
 
@@ -827,20 +827,20 @@ namespace CayOcagi
             else if (kind == Lid || kind == Timer)
             {
                 int liq = kind == Lid ? Liquid.Elma : Liquid.Adacayi;
-                var g = Chip(stage, -170, liq, false, 0.5f);
-                var lid = COUI.Img(g, "Kapak", COArt.Get("lid"), Color.white);
-                lid.preserveAspect = true;
-                COUI.Place(lid.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 176), new Vector2(120, 72), new Vector2(0.5f, 0));
-                var knob = COUI.Img(lid.transform, "Boncuk", COArt.Get("lid_knob"), kind == Lid ? Liquid.ColorOf(Liquid.Elma) : new Color(1f, 0.86f, 0.45f));
-                COUI.Place(knob.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 54), new Vector2(kind == Lid ? 40 : 58, kind == Lid ? 40 : 58));
-                if (kind == Timer)
-                {
-                    var num = COUI.Txt(knob.transform, "3", 36, new Color(0.25f, 0.12f, 0.04f), true);
-                    COUI.Stretch(num.rectTransform, 0, 2, 0, 0);
-                }
-                g.gameObject.AddComponent<COBob>();
+                Kapakli(stage, -170, liq, kind == Timer);
                 Arrow(stage);
                 Done(Chip(stage, 170, liq, false));
+            }
+            else if (kind == Karma)
+            {
+                // kapakli bardak + kesme seker + demlenen bardak
+                Kapakli(stage, -230, Liquid.Elma, false);
+                Sign(stage, -115, "+");
+                var cube = COUI.Icon(stage, "sugar", new Vector2(140, 140), Color.white);
+                cube.rectTransform.anchoredPosition = Vector2.zero;
+                cube.gameObject.AddComponent<COBob>();
+                Sign(stage, 115, "+");
+                Kapakli(stage, 230, Liquid.Adacayi, true);
             }
             else if (kind == Basic)
             {
@@ -854,6 +854,23 @@ namespace CayOcagi
                 Arrow(stage);
                 Chip(stage, 170, Liquid.Elma, false);
             }
+        }
+
+        // kapakli (renkli boncuk) ya da demlenen (sayili boncuk) bardak
+        static void Kapakli(RectTransform stage, float x, int liq, bool sayac)
+        {
+            var g = Chip(stage, x, liq, false, 0.5f);
+            var lid = COUI.Img(g, "Kapak", COArt.Get("lid"), Color.white);
+            lid.preserveAspect = true;
+            COUI.Place(lid.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 176), new Vector2(120, 72), new Vector2(0.5f, 0));
+            var knob = COUI.Img(lid.transform, "Boncuk", COArt.Get("lid_knob"), sayac ? new Color(1f, 0.86f, 0.45f) : Liquid.ColorOf(liq));
+            COUI.Place(knob.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 54), new Vector2(sayac ? 58 : 40, sayac ? 58 : 40));
+            if (sayac)
+            {
+                var num = COUI.Txt(knob.transform, "3", 36, new Color(0.25f, 0.12f, 0.04f), true);
+                COUI.Stretch(num.rectTransform, 0, 2, 0, 0);
+            }
+            g.gameObject.AddComponent<COBob>();
         }
 
         static void Arrow(RectTransform stage)
@@ -908,7 +925,7 @@ namespace CayOcagi
     // Ayarlar -> "Nasil oynanir": tum mekanikler sayfa sayfa (onceki / sonraki, sayfa noktalari)
     public class COHowTo : COModal
     {
-        static readonly int[] Pages = { COIntroCard.Basic, COIntroCard.Hidden, COIntroCard.Mix, COIntroCard.Sugar, COIntroCard.Lid, COIntroCard.Timer };
+        static readonly int[] Pages = { COIntroCard.Basic, COIntroCard.Hidden, COIntroCard.Mix, COIntroCard.Sugar, COIntroCard.Lid, COIntroCard.Timer, COIntroCard.Karma };
         int page;
         Text title, body;
         RectTransform stage;

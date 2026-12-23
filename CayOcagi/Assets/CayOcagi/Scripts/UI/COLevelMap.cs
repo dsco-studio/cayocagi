@@ -157,7 +157,7 @@ namespace CayOcagi
                 COUI.Stretch(ht.rectTransform);
             }
             // yeni mekanik isareti: dairenin sag ust kenari
-            string mech = d.tag == "intro_hidden" ? "question" : d.tag == "intro_mix" ? "tea" : d.tag == "intro_sugar" ? "sugar" : d.tag == "intro_lid" ? "lid" : null;
+            string mech = d.tag == "intro_hidden" ? "question" : d.tag == "intro_mix" ? "tea" : d.tag == "intro_sugar" ? "sugar" : d.tag == "intro_lid" ? "lid" : COLevels.IsMixed(d) ? "samovar" : null;
             if (mech != null)
             {
                 var mb = COUI.Img(faceT, "Mekanik", COArt.Circle, COColors.Night);

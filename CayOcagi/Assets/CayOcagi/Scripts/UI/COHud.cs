@@ -270,9 +270,10 @@ namespace CayOcagi
         {
             if (board.Def == null) return;
             levelText.text = COLevels.Title(board.Def, board.LevelNumber);
-            hardBadge.gameObject.SetActive(COLevels.IsHard(board.Def));
-            hardText.text = COLevels.IsVeryHard(board.Def) ? COLoc2.T("hud.vhard") : COLoc.T("hud.hard");
-            hardBadge.color = COLevels.IsVeryHard(board.Def) ? COColors.TeaDark : COColors.Tea;
+            bool karma = COLevels.IsMixed(board.Def);
+            hardBadge.gameObject.SetActive(karma || COLevels.IsHard(board.Def));
+            hardText.text = karma ? COLoc.T("hud.mixed") : COLevels.IsVeryHard(board.Def) ? COLoc2.T("hud.vhard") : COLoc.T("hud.hard");
+            hardBadge.color = karma ? COColors.Green : COLevels.IsVeryHard(board.Def) ? COColors.TeaDark : COColors.Tea;
             hardBadge.rectTransform.sizeDelta = new Vector2(Mathf.Max(150, hardText.preferredWidth + 44), 54);
             lastMoves = -1; RefreshMoves();
             // v2.0: ucretsiz hak + stok sayisi (yesil), yoksa fiyat (altin)

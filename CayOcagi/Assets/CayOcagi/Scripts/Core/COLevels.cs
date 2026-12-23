@@ -10,7 +10,7 @@ namespace CayOcagi
         public int n;
         public string[] g;     // her bardak: "1,4,2" (alttan uste), bos bardak ""
         public int[] h;        // gizli birimler: bardak,sira,bardak,sira...
-        public string tag;     // "", "hard", "intro_hidden", "intro_mix", "intro_sugar", "intro_lid", "daily"
+        public string tag;     // "", "hard", "intro_hidden", "intro_mix", "intro_sugar", "intro_lid", "mix", "daily"
         public int par;        // cozucunun buldugu hamle sayisi
         public int[] l;        // kapakli bardaklar: bardak,anahtarRenk,bardak,anahtarRenk...
         public int m;          // v2.0: hamle siniri (0 = par'dan hesaplanir)
@@ -152,6 +152,8 @@ namespace CayOcagi
 
         public static bool IsHard(LevelDef d) => d != null && (d.tag == "hard" || d.tag == "vhard");
         public static bool IsVeryHard(LevelDef d) => d != null && d.tag == "vhard";
+        // 2.1.1: "Karisik Siparis" = daha once yan yana gelmemis iki-uc kural ayni bolumde (tools/levels/gen_mix.py)
+        public static bool IsMixed(LevelDef d) => d != null && d.tag == "mix";
 
         // v2.0: 0 normal, 1 zor, 2 cok zor (bolum verisindeki tag'den)
         public static int TierOf(LevelDef d) => d == null || IsDaily(d) ? 0 : d.tag == "vhard" ? 2 : d.tag == "hard" ? 1 : 0;

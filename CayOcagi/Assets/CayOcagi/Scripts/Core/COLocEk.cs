@@ -361,6 +361,9 @@ namespace CayOcagi
             { "push.b3", new[] { "El nivel {0} sigue donde lo dejaste.", "Le niveau {0} t'attend là où tu l'as laissé.", "Il livello {0} è dove l'hai lasciato.", "O nível {0} está onde você parou." } },
             { "push.order", new[] { "Faltan {0} vasos de {1} para el pedido de la semana.", "Encore {0} verres de {1} pour la commande de la semaine.", "Mancano {0} bicchieri di {1} per l'ordine della settimana.", "Faltam {0} copos de {1} para o pedido da semana." } },
             { "push.stop", new[] { "Quedan {1} niveles para llegar a {0}.", "Encore {1} niveaux avant {0}.", "Mancano {1} livelli a {0}.", "Faltam {1} níveis para chegar a {0}." } },
+            { "hud.mixed", new[] { "PEDIDO MIXTO", "COMMANDE MIXTE", "ORDINE MISTO", "PEDIDO MISTO" } },
+            { "intro.karma.t", new[] { "Pedido mixto", "Commande mixte", "Ordine misto", "Pedido misto" } },
+            { "intro.karma.b", new[] { "En este nivel se juntan dos o tres reglas: tapas, terrones de azúcar y reposo. Elige bien el orden. Un pedido mixto da tanto azúcar como un nivel difícil.", "Deux ou trois règles se croisent dans ce niveau : couvercles, morceaux de sucre, infusion. Choisis bien l'ordre. Une commande mixte rapporte autant de sucre qu'un niveau difficile.", "In questo livello si incontrano due o tre regole: coperchi, zollette, infusione. Scegli bene l'ordine. Un ordine misto vale tanto zucchero quanto un livello difficile.", "Duas ou três regras se juntam neste nível: tampas, cubos de açúcar e infusão. Escolha bem a ordem. Um pedido misto rende tanto açúcar quanto um nível difícil." } },
         };
     }
 }

@@ -348,3 +348,19 @@ NEW.update({
     "ach.sugar.d": ("20 kesme şeker erit", "Melt 20 sugar cubes", "Lass 20 Zuckerwürfel schmelzen", "20 qənd parçası ərit"),
     "st.sugar": ("Eriyen kesme şeker", "Sugar cubes melted", "Geschmolzene Würfel", "Əriyən qənd"),
 })
+
+# 2.1.1: Karisik Siparis bolumleri
+NEW.update({
+    "hud.mixed": ("KARIŞIK SİPARİŞ",
+        "MIXED ORDER",
+        "GEMISCHT",
+        "QARIŞIQ SİFARİŞ"),
+    "intro.karma.t": ("Karışık Sipariş",
+        "Mixed Order",
+        "Gemischte Bestellung",
+        "Qarışıq sifariş"),
+    "intro.karma.b": ("Bu bölümde iki ya da üç kural bir arada: kapak, kesme şeker, demlenme. Sırayı iyi seç. Karışık sipariş, zor bölüm kadar şeker kazandırır.",
+        "Two or three rules meet in this level: lids, sugar cubes, steeping. Choose your order well. A mixed order pays as much sugar as a hard level.",
+        "In diesem Level treffen zwei oder drei Regeln aufeinander: Deckel, Zuckerwürfel, Ziehzeit. Wähle die Reihenfolge gut. Dafür gibt es so viel Zucker wie für ein schweres Level.",
+        "Bu bölmədə iki və ya üç qayda bir yerdədir: qapaq, qənd, dəmlənmə. Sıranı yaxşı seç. Qarışıq sifariş çətin bölmə qədər şəkər qazandırır."),
+})
