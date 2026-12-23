@@ -56,6 +56,27 @@ namespace CayOcagi
         // sivi hacim golgesi: kenarlar koyu, sol ortada hafif parlaklik (koddan uretilir)
         static Sprite shade;
         public const int ShadeW = 64;
+        // yumusak yuvarlak leke: masaya konan esyanin temas golgesi (basilarak elips yapilir)
+        static Sprite leke;
+        public static Sprite Leke
+        {
+            get
+            {
+                if (leke != null) return leke;
+                const int N = 64;
+                var t = new Texture2D(N, N, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                for (int y = 0; y < N; y++)
+                    for (int x = 0; x < N; x++)
+                    {
+                        float dx = (x + 0.5f) / N * 2f - 1f, dy = (y + 0.5f) / N * 2f - 1f, r = Mathf.Clamp01(1f - Mathf.Sqrt(dx * dx + dy * dy));
+                        t.SetPixel(x, y, new Color(1, 1, 1, r * r * (3f - 2f * r)));
+                    }
+                t.Apply();
+                leke = Sprite.Create(t, new Rect(0, 0, N, N), new Vector2(0.5f, 0.5f), N, 0, SpriteMeshType.FullRect);
+                return leke;
+            }
+        }
+
         public static Sprite LiquidShade
         {
             get

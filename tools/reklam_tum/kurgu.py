@@ -25,6 +25,11 @@ C = dict(
    seg=[(2.2,4.8,'k'),(4.8,7.9,'a'),(33.7,37.0,'b'),(17.3,20.6,'c'),(47.3,49.2,'d')], alt='', kisa=dict(b=440),
    tr=dict(segon=[(2.2,4.8,'k'),(4.8,8.9,'a'),(33.7,37.2,'b'),(17.3,21.0,'c'),(47.2,49.2,'d')],k='Saklı kelimeyi\nbulabilir misin?',a='Harften harfe uç!',b='Günün mektubundaki\ngizli kelimeyi çöz',c='Yüzlerce bölüm,\n25 çiçekli çayır',d='Kendi arı\nköyünü kur',s='Arılı kelime oyunu, ücretsiz',cta='HEMEN OYNA'),
    en=dict(seg=[(2.2,4.8,'k'),(4.8,7.6,'a'),(30.5,33.9,'b'),(17.3,20.6,'c'),(46.6,48.4,'d')],segon=[(2.2,4.8,'k'),(4.8,8.6,'a'),(30.4,34.3,'b'),(17.3,21.0,'c'),(46.55,48.45,'d')],k='Can you spot\nthe hidden word?',a='Fly from letter\nto letter!',b='Crack the secret\nword of the day',c='Hundreds of levels,\n25 meadows',d='Build your own\nbee village',s='A word game with a bee, free',cta='PLAY NOW')),
+ lokum=dict(kok=H+'lokumustasi/LokumUstasi/Assets/LokumUstasi/Resources/', font='SansitaSwashed-ExtraBold.ttf', ham=lambda l: (H+f'gece/ham_lk/sessiz_{l}.avi', None), efekt=lambda l: H+f'gece/ham_lk/efekt_{l}.npy', muzik='muzik_oyun', zemin=H+'lokumustasi/LokumUstasi/Assets/LokumUstasi/Resources/Art/Backgrounds/arka_ev.png', zx=.5, logo=lambda l,k: H+f'gece/ham_lk/logo_{l}.png', maskot=lambda k: k+'Art/Cirak/yildiz.png',
+   r1=(255,248,236), r2=(255,206,92), kont=(22,24,72), dug=((22,160,160),(10,104,116)), kart=(214,160,74), orta=.508, ust=.235, sonbul=1.2,
+   seg=[(6.05,9.6,'k'),(.15,3.2,'a'),(3.25,5.9,'b'),(10.15,14.35,'c'),(22.95,25.05,'d')],
+   tr=dict(k='Tepsiyi çevirsen\nne olur?',a='Tatlıları eşleştir,\npatlat!',b='Güçlü tatlıları\nbirleştir!',c='Yüzlerce bölüm,\nhepsinde sürpriz',d='Son hamlede\ntatlı şöleni!',s='Lokum tadında bulmaca, ücretsiz',cta='Hemen Oyna'),
+   en=dict(k='What if you turn\nthe tray?',a='Match the sweets,\npop them all!',b='Combine power\nsweets!',c='Hundreds of levels,\nfull of surprises',d='Finish with a\nsweet feast!',s='A sweet match-3 puzzle, free',cta='Play Now')),
  pati=dict(kok=H+'pati/PatiVapuru/Assets/Pati/Resources/', font='PaytoneOne-Regular.ttf', ham=lambda l: (HAM+f'pati/sessiz_{l}.mp4', HAM+f'pati/sesler_{l}.txt'), muzik='mus_game', zemin=H+'pati/PatiVapuru/Assets/Pati/Resources/Art/acilis_tam.png', zx=.5, logo=lambda l,k: H+f'pati/tools/art/cikti/logo_{l}.png', maskot=lambda k: k+'Art/kap_mutlu.png',
    r1=(255,255,255), r2=(255,220,104), kont=(16,44,96), dug=((240,86,76),(196,48,44)), kart=(30,74,150), orta=.47, ust=.0, sonbul=1.6,
    seg=[(2.2,5.2,'k'),(5.2,10.6,'a'),(20.4,27.2,'b'),(46.0,50.0,'c'),(63.4,66.2,'d')],
@@ -40,8 +45,11 @@ def bul(k, ad):
     for u in ('.wav','.ogg','.mp3'):
         if os.path.exists(k+'Audio/'+ad+u): return k+'Audio/'+ad+u
 def ses(c, l, sure, seg, son):
-    k=c['kok']; N=int(sure*SR); top=np.zeros((N,2),np.float32); olay=[x.split() for x in open(c['ham'](l)[1]) if x.strip()]; cep={}; t=0
+    k=c['kok']; N=int(sure*SR); top=np.zeros((N,2),np.float32); olay=[x.split() for x in open(c['ham'](l)[1]) if x.strip()] if c['ham'](l)[1] else []; cep={}; t=0
+    iz=np.load(c['efekt'](l)) if 'efekt' in c else None      # hazir videodan ayrilmis efekt izi (muzigi cikarilmis)
     for a,b,_ in seg:
+        if iz is not None:
+            p=iz[int(a*SR):int(b*SR)].copy(); f=int(.03*SR); p[:f]*=np.linspace(0,1,f)[:,None]; f=int(.10*SR); p[-f:]*=np.linspace(1,0,f)[:,None]; i=int(t*SR); top[i:i+len(p)]+=p[:N-i]*1.05
         for o in olay:
             s=int(o[0])/FPS
             if not (a<=s<b): continue

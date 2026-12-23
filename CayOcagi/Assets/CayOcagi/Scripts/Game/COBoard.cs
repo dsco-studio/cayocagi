@@ -120,6 +120,10 @@ namespace CayOcagi
             decorSr.transform.SetParent(bg.transform, false);
             decorSr.sharedMaterial = COArt.SpriteMat;
             decorSr.sortingOrder = -55;
+            susGolge = new GameObject("SusGolge").AddComponent<SpriteRenderer>();
+            susGolge.transform.SetParent(bg.transform, false);
+            susGolge.sharedMaterial = COArt.SpriteMat; susGolge.sprite = COArt.Leke;
+            susGolge.color = new Color(0.10f, 0.04f, 0.01f, 0.62f); susGolge.sortingOrder = -56;
             ApplyDecor();
             FitCamera();
             lastW = Screen.width; lastH = Screen.height;
@@ -128,6 +132,7 @@ namespace CayOcagi
         SpriteRenderer decorSr;
         float susBos, susSol, susY, susOlcek;     // son satirin solunda kalan bosluk (Layout hesaplar)
         bool susSigar;
+        SpriteRenderer susGolge;
 
         void ApplyDecor()
         {
@@ -150,9 +155,12 @@ namespace CayOcagi
                     susSigar = true;
                     decorSr.transform.localScale = Vector3.one * (d / bg.transform.lossyScale.x);
                     decorSr.transform.position = new Vector3(susSol + susBos * 0.5f, susY - 0.05f, 0);
+                    float gen = Mathf.Min(b.x, b.y * 0.9f) * d * 1.18f / bg.transform.lossyScale.x;
+                    susGolge.transform.localScale = new Vector3(gen, gen * 0.20f, 1);
+                    susGolge.transform.position = decorSr.transform.position + new Vector3(0, 0.035f, 0);
                 }
             }
-            decorSr.enabled = susSigar && !glassesHidden;
+            decorSr.enabled = susSigar && !glassesHidden; susGolge.enabled = decorSr.enabled;
         }
 
         // koleksiyondan secilen masa / bardak / tabak

@@ -206,22 +206,25 @@ namespace CayOcagi
             var gi = COUI.Icon(go.transform, "map", new Vector2(62, 62), Color.white);
             gi.rectTransform.anchoredPosition = new Vector2(0, 2);
             BuildOrder();
+            susLeke = COUI.Img(inner, "SusGolge", COArt.Leke, new Color(0.06f, 0.02f, 0.01f, 0.55f));
             susImg = COUI.Img(inner, "Sus", COArt.Px, Color.white);
 
             Refresh();
         }
 
         // secili masa susu (koleksiyon) ustteki levhanin kenarinda durur
-        Image susImg;
+        Image susImg, susLeke;
         void RefreshSus()
         {
             string s = COCollection.DecorSprite;
             var sp = string.IsNullOrEmpty(s) ? null : COArt.Get(s, 0, new Vector2(0.5f, 0.03f), 200f);
-            susImg.gameObject.SetActive(sp != null);
+            susImg.gameObject.SetActive(sp != null); susLeke.gameObject.SetActive(sp != null);
             if (sp == null) return;
             susImg.sprite = sp;
             float k = Mathf.Min(200f / sp.rect.width, 172f / sp.rect.height), ust = ordRt.gameObject.activeSelf ? 1004 + 82 : 790 + 118;
             COUI.Place(susImg.rectTransform, new Vector2(0.5f, 0), new Vector2(330, ust - 12), new Vector2(sp.rect.width * k, sp.rect.height * k), new Vector2(0.5f, 0));
+            float gen = Mathf.Min(sp.rect.width, sp.rect.height * 0.9f) * k * 1.15f;
+            COUI.Place(susLeke.rectTransform, new Vector2(0.5f, 0), new Vector2(330, ust - 6), new Vector2(gen, gen * 0.17f));
         }
 
         // v2.1: yolculuk kartinin ustunde ince levha: semaver + "Haftanin Siparisi" + ilerleme
