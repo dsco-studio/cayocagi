@@ -194,7 +194,7 @@ namespace CayOcagi
             { "liq.12", new[] { "Agua caliente", "Eau chaude", "Acqua calda", "Água quente" } },
             { "lid.locked", new[] { "Llena un vaso de {0} para abrir la tapa", "Remplis un verre de {0} pour ouvrir le couvercle", "Riempi un bicchiere di {0} per aprire il coperchio", "Encha um copo de {0} para abrir a tampa" } },
             { "loop.nudge", new[] { "¿Das vueltas en círculo? Prueba una pista.", "Tu tournes en rond ? Essaie un indice.", "Giri in tondo? Prova un indizio.", "Andando em círculos? Tente uma dica." } },
-            { "share.btn", new[] { "Compartir", "Partager", "Condividi", "Compartilhar" } },
+            { "share.btn", new[] { "Compartir", "Partager", "Condividi", "Enviar" } },
             { "share.copied", new[] { "Resultado copiado", "Résultat copié", "Risultato copiato", "Resultado copiado" } },
             { "share.moves", new[] { "{0} movimientos", "{0} coups", "{0} mosse", "{0} movimentos" } },
             { "share.days", new[] { "{0} días", "{0} jours", "{0} giorni", "{0} dias" } },
