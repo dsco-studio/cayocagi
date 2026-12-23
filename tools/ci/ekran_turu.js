@@ -4,9 +4,10 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 (async () => {
   const [url, dir] = process.argv.slice(2);
+  const by = url.match(/[?&]boyut=(\d+)x(\d+)/), bw = by ? +by[1] : 540, bh = by ? +by[2] : 1170;   // &boyut=768x1024 : tablet turu
   fs.mkdirSync(dir, { recursive: true });
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl'] });
-  const page = await browser.newPage({ viewport: { width: 540, height: 1170 }, deviceScaleFactor: 2 });
+  const page = await browser.newPage({ viewport: { width: bw, height: bh }, deviceScaleFactor: 2 });
   const log = fs.createWriteStream(path.join(dir, 'konsol.txt'));
   let done = false, n = 0, busy = Promise.resolve();
   page.on('dialog', d => d.dismiss().catch(() => {}));
