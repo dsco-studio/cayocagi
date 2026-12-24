@@ -128,6 +128,7 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 
 ### 24 Ara 2026, 14:20 — bulut oturumu — iPad/kısa ekranda ana sayfa (dal `v3`)
 - Haftanın Siparişi kartı ilk kez göründüğünde kamera hâlâ hareketteyse tezgâh eski yüksekliğinde kalıyor, kart müşterilerin yüzünü kapatıyordu (yalnız iPad ve adres çubuklu kısa ekran). `CODunya.EvTez` artık süren hareketi yeni hedefe çeviriyor.
+- Aynı ekranlarda "Sıra Bende!" düğmesi semaverin üstüne biniyordu; yukarı alındı (`COHome.Hizala`).
 - iPad boyunda (768×1024) iki oyun Türkçe ve Almanca tarandı: üst üste binme ve taşma yok.
 - iPhone paketi (33) hâlâ Mac sırasında (11 denemede makine çıkmadı).
 

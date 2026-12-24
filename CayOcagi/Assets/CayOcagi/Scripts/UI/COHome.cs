@@ -407,7 +407,7 @@ namespace CayOcagi
         void Hizala(bool zorla)
         {
             bool o = ordRt.gameObject.activeSelf; if (!zorla && hizW == Screen.width && hizH == Screen.height && hizOrd == o && hizU == COKenar.Ust) return; hizU = COKenar.Ust; hizW = Screen.width; hizH = Screen.height; hizOrd = o;
-            Canvas.ForceUpdateCanvases(); bool kisa = inner.rect.height < 2060f; titleRt.localScale = Vector3.one * (kisa ? .72f : 1f); titleRt.anchoredPosition = new Vector2(0, kisa ? -286 : -330); divider.gameObject.SetActive(!kisa); sub.gameObject.SetActive(!kisa); var z = inner.Find("AltBaslikZemin"); if (z) z.gameObject.SetActive(!kisa); siraRt.anchoredPosition = kisa ? new Vector2(-112, -500) : new Vector2(-122, -742);
+            Canvas.ForceUpdateCanvases(); bool kisa = inner.rect.height < 2060f; titleRt.localScale = Vector3.one * (kisa ? .72f : 1f); titleRt.anchoredPosition = new Vector2(0, kisa ? -286 : -330); divider.gameObject.SetActive(!kisa); sub.gameObject.SetActive(!kisa); var z = inner.Find("AltBaslikZemin"); if (z) z.gameObject.SetActive(!kisa); siraRt.anchoredPosition = kisa ? new Vector2(-112, -372) : new Vector2(-122, -742);
             var k = new Vector3[4]; (o ? ordRt : (RectTransform)inner.Find("YolculukKarti")).GetWorldCorners(k); CODunya.I.EvTez = Mathf.Max(.442f, (k[1].y - 53f * inner.lossyScale.y) / Mathf.Max(1, Screen.height));
         }
 
