@@ -372,7 +372,10 @@ namespace CayOcagi
             OnLevelStarted();
         }
 
-        public void ShowHome()
+        // ozel bolumden cikinca: ana sayfa + ozel bolumlerin listesi
+        public void SiraListe() { ShowHome(); StartCoroutine(COAnim.Delay(.75f, () => { if (HomeOpen && ModalCount() == 0) COSiraPanel.Show(); })); }
+        public void ShowHome() { if (CODunya.I.Sira && !HomeOpen) COSiraGecis.Ac(null, null, EveDon); else EveDon(); }
+        void EveDon()
         {
             COOlay.BolumBitti(false, Board.Moves, 0, Board.Assisted, Board.OutOfMoves ? "moves" : Board.IsStuck ? "stuck" : "quit");
             if (tutorial != null) Destroy(tutorial.gameObject);
@@ -550,13 +553,14 @@ namespace CayOcagi
         // v3.0 "Sira Bende" ozel bolumu (ana ilerleme degismez)
         public void PlaySira(int k)
         {
-            var d = COLevels.GetSira(k); if (d == null) return; home.Hide(); Hud.SetVisible(true); Board.LoadSira(d); Board.SetGlassesVisible(true); Board.InputLocked = false; OnLevelStarted();
+            var d = COLevels.GetSira(k); if (d == null) return; System.Action git = () => { if (HomeOpen) home.Hide(); Hud.SetVisible(true); Board.LoadSira(d); Board.SetGlassesVisible(true); Board.InputLocked = false; OnLevelStarted(); };
+            if (CODunya.I.Sira && !HomeOpen) git(); else { Board.InputLocked = true; COSiraGecis.Ac(COLoc2.T("sira.t"), COSiraUI.No(k), git); }     // baska bir yere gidildigi belli olsun: bordo perde kapanir, dekor degisir, perde acilir
         }
         void OnSiraWon()
         {
             int k = Board.Def.n, y = Board.Sabir, eski = COSave.SiraYildiz(k); COOlay.BolumBitti(true, Board.Moves, y, Board.Assisted);
             int odul = eski == 0 ? 40 + 20 * y : Mathf.Max(0, y - eski) * 20; bool ipucu = y == 3 && eski < 3; COSave.SiraKoy(k, y); COSave.coins += odul; if (ipucu) COSave.bHint++; COSave.levelsPlayed++; COSave.Save(); COGameCenter.Sync(); Wake();
-            COWin.Show(0, false, odul, 0, 0, y, () => { if (ipucu) COToast.Show(COLoc2.T("sira.prize"), 2.0f); Board.NextLevel(COSave.level, () => { Board.InputLocked = false; Hud.Refresh(); OnLevelStarted(); COAchievements.Check(); }); }, COLoc2.T("sira.t") + " " + k);
+            COSiraWin.Show(k, odul, y, ipucu, PlaySira, SiraListe, ShowHome);      // ana yola donmez: siradaki ozel bolum, ozel bolumlerin listesi ya da ana sayfa
         }
 
         public void OpenMap()

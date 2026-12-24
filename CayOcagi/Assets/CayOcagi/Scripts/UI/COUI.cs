@@ -264,6 +264,9 @@ namespace CayOcagi
             return b;
         }
 
+        // kucuk dugmelerin dokunma alani gorselden genis olsun (en az 44 pt)
+        public static void Genislet(Button b, float px) { if (b.targetGraphic != null) b.targetGraphic.raycastPadding = Vector4.one * -px; }
+
         // sag ustte kucuk sayi rozeti
         public static Text Badge(Transform parent, Color bg, Color fg, out Image badge)
         {

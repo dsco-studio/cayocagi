@@ -10,11 +10,19 @@ namespace CayOcagi
         {
             // v3.0 "Sira Bende" ozel bolumleri
             { "sira.t", new[] { "Sıra Bende!", "My Turn!", "Ich bin dran!", "Növbə məndə!" } },
-            { "sira.b", new[] { "Müşteriler çaylarını sırayla istiyor! Yukarıdaki sıraya göre hazırla. Sırası gelmeden hazırlanan çay rafta bekler ve bir yıldız götürür.", "The customers want their tea in turn! Follow the order at the top. A tea made too early waits on the shelf and costs you a star.", "Die Gäste wollen ihren Tee der Reihe nach! Halte dich an die Reihenfolge oben. Zu früh fertiger Tee wartet im Regal und kostet einen Stern.", "Müştərilər çaylarını növbə ilə istəyir! Yuxarıdakı sıraya görə hazırla. Növbəsi çatmadan hazırlanan çay rəfdə gözləyir və bir ulduz aparır." } },
+            { "sira.b", new[] { "Müşteriler sırayla ister. Önce 1 numaranın rengini tamamla.", "Customers are served in order. Finish number 1's color first.", "Die Gäste sind der Reihe nach dran. Mach zuerst die Farbe von Nummer 1 fertig.", "Müştərilər növbə ilə istəyir. Əvvəl 1 nömrənin rəngini tamamla." } },
             { "sira.go", new[] { "Başla", "Start", "Los geht's", "Başla" } },
             { "sira.later", new[] { "Daha sonra", "Later", "Später", "Sonra" } },
             { "sira.wrong", new[] { "Sırası değil! Önce {0}.", "Not yet! First {0}.", "Noch nicht! Zuerst {0}.", "Növbəsi deyil! Əvvəl {0}." } },
             { "sira.prize", new[] { "3 yıldıza +1 ipucu", "3 stars: +1 hint", "3 Sterne: +1 Tipp", "3 ulduza +1 ipucu" } },
+            { "sira.b2", new[] { "Sırası gelmeden biten çay rafta bekler ve 1 yıldız götürür.", "A tea made too early waits on the shelf and costs 1 star.", "Zu früh fertiger Tee wartet im Regal und kostet 1 Stern.", "Növbəsi çatmadan hazırlanan çay rəfdə gözləyir və 1 ulduz aparır." } },
+            { "sira.sub", new[] { "Özel bölümler", "Special levels", "Sonderlevel", "Xüsusi bölmələr" } },
+            { "sira.no", new[] { "Özel {0} / {1}", "Special {0} / {1}", "Spezial {0} / {1}", "Xüsusi {0} / {1}" } },
+            { "sira.new", new[] { "{0} yeni", "{0} new", "{0} neu", "{0} yeni" } },
+            { "sira.now", new[] { "Şimdi", "Now", "Jetzt", "İndi" } },
+            { "sira.next", new[] { "Sıradaki özel bölüm", "Next special level", "Nächstes Sonderlevel", "Növbəti xüsusi bölmə" } },
+            { "sira.done", new[] { "Sıra tamam!", "All served!", "Alle bedient!", "Növbə tamam!" } },
+            { "sira.at", new[] { "Yenisi: Bölüm {0}", "Next: Level {0}", "Nächstes: Level {0}", "Yenisi: bölmə {0}" } },
             // ipucu (v2.1): cikmazda son cozulebilir ana geri sarar
             { "hint.rewind", new[] { "Buradan çıkış yoktu, biraz geri sardık. Şimdi bunu dök!", "That was a dead end, so we rewound a bit. Pour this one!", "Sackgasse! Wir haben zurückgespult. Gieß jetzt das hier!", "Buradan çıxış yox idi, bir az geri qaytardıq. İndi bunu tök!" } },
             { "hint.kept", new[] { "İpucu hakkın saklandı, dilediğin an kullan.", "Your hint is saved, use it any time.", "Dein Tipp ist gespeichert, nutze ihn jederzeit.", "İpucu haqqın saxlanıldı, istədiyin an istifadə et." } },
@@ -30,6 +38,7 @@ namespace CayOcagi
             { "ord.bonus", new[] { "Üçü de bitince büyük ödül", "Finish all three for the big reward", "Alle drei schaffen: große Belohnung", "Üçü də bitəndə böyük mükafat" } },
             { "ord.bonusTake", new[] { "Büyük ödülü al!", "Take the big reward!", "Große Belohnung holen!", "Böyük mükafatı al!" } },
             { "ord.bonusDone", new[] { "Haftanın ödülünü aldın", "Reward of the week taken", "Wochenbelohnung abgeholt", "Həftənin mükafatını aldın" } },
+            { "ord.take", new[] { "Ödül hazır!", "Reward ready!", "Belohnung da!", "Mükafat hazır!" } },
             { "ord.ready", new[] { "Bir sipariş tamam! Ana sayfadan ödülünü al.", "An order is done! Take your reward on the home screen.", "Eine Bestellung ist fertig! Hol die Belohnung auf der Startseite.", "Bir sifariş hazırdır! Mükafatını ana səhifədən al." } },
             { "ach.ord1.t", new[] { "İlk Sipariş", "First Order", "Erste Bestellung", "İlk Sifariş" } },
             { "ach.ord1.d", new[] { "Bir haftalık sipariş tamamla", "Complete a weekly order", "Schließe eine Wochenbestellung ab", "Bir həftəlik sifariş tamamla" } },
@@ -112,6 +121,7 @@ namespace CayOcagi
             { "home.shop", new[] { "Çarşı", "Bazaar", "Basar", "Bazar" } },
             { "home.stop", new[] { "{0}. DURAK / {1}", "STOP {0} OF {1}", "STATION {0} VON {1}", "{0}. DAYANACAQ / {1}" } },
             { "home.gift", new[] { "Hediye", "Gift", "Geschenk", "Hədiyyə" } },
+            { "home.book", new[] { "Defter", "Notebook", "Teeheft", "Dəftər" } },
             { "hud.vhard", new[] { "ÇOK ZOR", "SUPER HARD", "SEHR SCHWER", "ÇOX ÇƏTİN" } },
             { "win.vhard", new[] { "Çok zor bölüm bitti!", "Super hard level done!", "Sehr schweres Level geschafft!", "Çox çətin bölmə bitdi!" } },
         };

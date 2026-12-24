@@ -26,16 +26,17 @@ namespace CayOcagi
         public bool Sira { get; private set; } public float KisiK { get; private set; } = 1; public float SeritO => Mathf.Lerp(.86f, 1f, Uzunluk) * (COKenar.Centik ? .94f : 1f);
         void TezHesap()
         {
-            float u = COKenar.Ust, b = COSutun.Oran <= .6f ? .01f : H / 1920f, boy = 2.85f * KK, serit = (213 + 86 * SeritO) * b, f = u + (211 * b + boy) / H; if (Sira) f = Mathf.Max(f, u + (serit + boy * .85f) / H);
+            float u = COKenar.Ust, b = COSutun.Oran <= .6f ? .01f : H / 1920f, boy = 2.85f * KK, serit = (184 + 128 * SeritO) * b, f = u + (211 * b + boy) / H; if (Sira) f = Mathf.Max(f, u + (serit + boy * .85f) / H);
             tezF = Mathf.Clamp(f, .25f, .32f); KisiK = Sira ? Mathf.Clamp(((tezF - u) * H - serit) / boy, .70f, 1f) : 1f; sonUst = u;
         }
-        public void SiraKipi(bool v) { if (Sira == v) return; Sira = v; float y = TezY; Yerles(); if (Simdi == Bakis.Ev || hareket != null) pen.x += TezY - y; Uygula(); }
+        // "Sira Bende!" kipine girince butun dekor degisir (siraG); semaver ve masa susu kalkar, musteriler tezgaha yayilir
+        public void SiraKipi(bool v) { if (Sira == v) return; Sira = v; float y = TezY; semT.gameObject.SetActive(!v); susT.gameObject.SetActive(!v); Gorunum(); Yerles(); if (Simdi == Bakis.Ev || hareket != null) pen.x += TezY - y; Uygula(); }
         public void Yenile() { sonW = 0; }
         Vector2 pen; Coroutine hareket; int sonW, sonH; Vector3 sarsinti;         // pen: gorunen pencere (orta y, boy) z = 0 duzleminde
         static readonly int gY = Shader.PropertyToID("uGunY"), gG = Shader.PropertyToID("uGun"), gK = Shader.PropertyToID("uGok"), gYe = Shader.PropertyToID("uYer"), gZ = Shader.PropertyToID("uZaman");
 
         // ---------------- gorunumler (koleksiyondaki masalar) ----------------
-        public class Gorunus { public string bez, bg, ahsap, p1, p2, p3; public float motif = .42f, tahta, kay, parlak = 1; public Vector3 gun, gok, yer; }
+        public class Gorunus { public string bez, bg, desen = "cini", ahsap, p1, p2, p3; public float motif = .42f, tahta, kay, parlak = 1; public Vector3 gun, gok, yer; }
         static readonly Dictionary<string, Gorunus> hepsi = new Dictionary<string, Gorunus>
         {
             ["bg_garden"] = new Gorunus { bez = "garden", ahsap = "94623C", p1 = "4F7F7A", p2 = "D8C08A", p3 = "C9713A", gun = new Vector3(1.52f, 1.27f, .98f), gok = new Vector3(.42f, .39f, .40f), yer = new Vector3(.27f, .19f, .14f) },
@@ -47,6 +48,8 @@ namespace CayOcagi
             ["bg_yayla"] = new Gorunus { bez = "yayla", ahsap = "6E4A33", p1 = "7E9A78", p2 = "4F7358", p3 = "C9B27A", tahta = 1, gun = new Vector3(1.42f, 1.32f, 1.14f), gok = new Vector3(.45f, .49f, .54f), yer = new Vector3(.29f, .24f, .19f) },
             ["bg_bogaz"] = new Gorunus { bez = "bogaz", ahsap = "B78D5A", p1 = "6F93B8", p2 = "EDE3CC", p3 = "E2A24A", gun = new Vector3(1.54f, 1.18f, .88f), gok = new Vector3(.46f, .41f, .46f), yer = new Vector3(.30f, .21f, .17f) },
         };
+        // "Sira Bende!" dekoru: ayni ocagin aksami (tools/art3/sira_dok.py): bordo-altin yildizli cini, kareli kirmizi ortu, koyu ceviz, lamba isigi
+        static readonly Gorunus siraG = new Gorunus { bez = "sira", bg = "bg_sira", desen = "cini_sira", ahsap = "4E2C1E", p1 = "7A1826", p2 = "D9A447", p3 = "F1DDB0", motif = .30f, gun = new Vector3(1.50f, 1.08f, .72f), gok = new Vector3(.36f, .35f, .50f), yer = new Vector3(.27f, .17f, .13f) };
         public Gorunus G { get; private set; }
         static Vector4 Renk(string h, float w = 1) { var c = COColors.Hex(h).linear; return new Vector4(c.r, c.g, c.b, w); }
 
@@ -78,12 +81,12 @@ namespace CayOcagi
         // koleksiyondan secilen masa / sus
         public void Gorunum()
         {
-            if (!hepsi.TryGetValue(COCollection.TableSprite, out var g)) g = hepsi["bg_garden"]; G = g;
+            if (!hepsi.TryGetValue(COCollection.TableSprite, out var g)) g = hepsi["bg_garden"]; if (Sira) g = siraG; G = g;
             Shader.SetGlobalVector(gG, g.gun); Shader.SetGlobalVector(gK, g.gok); Shader.SetGlobalVector(gYe, g.yer); ahsapM.SetColor(COModel.iTon, COColors.Hex(g.ahsap)); bezM.SetTexture("tBez", COModel.Doku("bez_" + g.bez)); bezM.SetVector("uBez", new Vector4(3.4f, 18, 0, 0));
-            var s = COArt.Get(COCollection.TableSprite); if (s != null) arkaM.SetTexture("tArka", s.texture); arkaM.SetVector("uTon", Vector4.one * g.parlak); foreach (var m in panelM) PanelRenk(m); PanelRenk(evM); EvPano(); Sus();
+            var s = COArt.Get(g.bg ?? COCollection.TableSprite); if (s != null) arkaM.SetTexture("tArka", s.texture); arkaM.SetVector("uTon", Vector4.one * g.parlak); foreach (var m in panelM) PanelRenk(m); PanelRenk(evM); EvPano(); Sus();
         }
         void EvPano() { float hp = .60f * H; evT.position = new Vector3(0, TezY - .5f * K - hp, 1.76f); evT.localScale = new Vector3(12.6f, hp, 1); evM.SetVector("uPan", new Vector4(.42f, hp, G != null ? G.tahta : 0, 0)); }
-        void PanelRenk(Material m) { m.SetVector("uP1", Renk(G.p1, G.motif)); m.SetVector("uP2", Renk(G.p2)); m.SetVector("uP3", Renk(G.p3)); }
+        void PanelRenk(Material m) { m.SetTexture("tDesen", COModel.Doku(G.desen)); m.SetVector("uP1", Renk(G.p1, G.motif)); m.SetVector("uP2", Renk(G.p2)); m.SetVector("uP3", Renk(G.p3)); }
 
         // tezgah susu (koleksiyon): tezgahin sol ucunda durur, musteriler ona gore yer acar
         public bool SusVar { get; private set; }
@@ -133,6 +136,12 @@ namespace CayOcagi
         const float EvBoy = .94f;      // ana sayfada biraz yaklasilir; soldaki musteri de sagdaki semaver de kadrajda kalir
         Vector2 Hesapla(Bakis b) { if (b == Bakis.Bolum) return new Vector2(0, H); float boy = H * EvBoy; return new Vector2(TezY + (.5f - evTez) * boy, boy); }
         float evTez = .442f; public float EvTez { set { if (Mathf.Abs(value - evTez) < .001f) return; evTez = value; if (Simdi != Bakis.Ev) return; if (hareket != null) { StopCoroutine(hareket); hareket = StartCoroutine(Yuru(Hesapla(Bakis.Ev), .35f)); } else { pen = Hesapla(Bakis.Ev); Uygula(); } } }     // ana sayfada tezgah ustunun ekrandaki yuksekligi (alttan oran)
+        // ana sayfa olculeri, ekranin altindan oran. OnOran: tezgah ustunden y birim asagidaki, z derinligindeki noktanin ekrandaki yeri
+        float OnOran(float tez, float y, float z) { float boy = H * EvBoy, f = D / (D + z), a = (.970f - tez) * boy; return tez - (a * (f - 1) + y * f) / boy; }
+        // asili tabelanin ust kenari verilir; tezgah, ortusunun sacagi tam orada bitecek yukseklige gelir
+        public void EvTabela(float ust) { float t = ust + .07f; for (int i = 0; i < 4; i++) t += ust - OnOran(t, 1.12f * K, -2.16f * K); EvTez = Mathf.Clamp(t, .30f, .70f); }
+        public float EvOn(float y) => OnOran(evTez, y * K, -2.1f * K);          // tezgahin on kenarinda bir nokta (kancalar)
+        public float EvBasUst => OnOran(evTez, -3.2f * KK, 5.35f);              // en uzun sapkanin tepesi (logo bunun ustunde kalir)
         void Uygula()
         {
             float boy = pen.y, ust = pen.x + boy * .5f, yc = ust - .7f * boy / 23.4f, en = boy * Screen.width / Mathf.Max(1f, Screen.height), n = Kam.nearClipPlane, k = n / D;
@@ -160,7 +169,7 @@ namespace CayOcagi
             // semaver kaynar: demligin kapagi tikirdar, emzikten ve kapaktan buhar cikar
             kapakT -= dt; if (kapakT <= 0) { kapakT = Random.Range(1.6f, 4.2f); kapakG = COSave.reduceMotion ? 0 : 1; }
             kapakG = Mathf.MoveTowards(kapakG, 0, dt * 1.5f); float q = kapakG > 0 ? Mathf.Abs(Mathf.Sin(COTime.T * 38)) * kapakG : 0; demKapak.localPosition = new Vector3(0, 2.90f + .755f * .92f + q * .075f, 0); demKapak.localRotation = Quaternion.Euler(q * 5, 0, Mathf.Sin(COTime.T * 31) * 4 * kapakG);
-            buharT -= dt; if (buharT <= 0) { buharT = COSave.reduceMotion ? .5f : .20f; float s = semT.lossyScale.x; COEfekt.Tel(semT.TransformPoint(new Vector3(.94f, 3.62f, 0)), .52f * s * 1.3f, 1.2f); if (kapakG > 0) COEfekt.Buhar(semT.TransformPoint(new Vector3(0, 3.95f, 0)), 1, .2f, .5f * s, .5f); }
+            buharT -= dt; if (buharT <= 0 && !Sira) { buharT = COSave.reduceMotion ? .5f : .20f; float s = semT.lossyScale.x; COEfekt.Tel(semT.TransformPoint(new Vector3(.94f, 3.62f, 0)), .52f * s * 1.3f, 1.2f); if (kapakG > 0) COEfekt.Buhar(semT.TransformPoint(new Vector3(0, 3.95f, 0)), 1, .2f, .5f * s, .5f); }
         }
 
         // ---------------- donusumler ----------------

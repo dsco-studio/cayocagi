@@ -61,6 +61,12 @@ namespace CayOcagi
             return b;
         }
 
+        // ana dugmenin altindaki sade ikinci secenek ("Daha sonra", "Ana sayfa")
+        protected Button IkinciDugme(string label, float y, Action a)
+        {
+            var b = COUI.Btn(cardBg.transform, "Sonra", new Vector2(460, 88), new Color(0, 0, 0, 0), a, null, false); COUI.Place((RectTransform)b.transform, new Vector2(.5f, 0), new Vector2(0, y), new Vector2(460, 88)); COUI.Fit(COUI.Label(b, label, 36, COColors.InkSoft, false), 20); return b;
+        }
+
         public virtual void Close(Action after = null)
         {
             if (closing) return;
@@ -249,7 +255,7 @@ namespace CayOcagi
         }
 
         // uc yildiz: ortadaki buyuk ve yukarida; kazanilanlar sirayla parlayarak dolar
-        void StarRow(float y, int stars)
+        protected void StarRow(float y, int stars)
         {
             var row = COUI.Rect(cardBg.transform, "Yildizlar");
             COUI.Place(row, new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(520, 160));

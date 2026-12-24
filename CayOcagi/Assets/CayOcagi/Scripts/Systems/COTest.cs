@@ -25,6 +25,11 @@ namespace CayOcagi
                     case "bolum": Kapat(); a.PlayLevel(n); break;
                     case "sira": Kapat(); a.PlaySira(n); break;
                     case "sirakart": COSiraKart.Show(Mathf.Max(1, n), () => a.PlaySira(Mathf.Max(1, n)), null); break;
+                    case "sirapanel": COSiraPanel.Show(); break;
+                    case "sirakazan": COSiraWin.Show(Mathf.Max(1, n), 100, 3, true, a.PlaySira, a.SiraListe, a.ShowHome); break;
+                    case "siray": COSave.siraY = s; a.RefreshHome(); break;
+                    case "siragor": COSave.siraGor = n == 1; break;
+                    case "yolsayi": foreach (var t in FindObjectsByType<UnityEngine.UI.Text>(FindObjectsSortMode.None)) if (t.transform.parent.name == "Yolculuk" && t.text.Contains("/")) t.text = s; break;
                     case "oyna": StartCoroutine(a.Board.VideoPlay(n, .25f)); break;
                     case "dok": a.Board.DebugDok(n, int.Parse(p[2])); break;
                     case "geri": a.Board.Undo(); break;

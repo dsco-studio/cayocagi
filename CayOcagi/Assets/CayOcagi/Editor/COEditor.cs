@@ -18,7 +18,7 @@ namespace CayOcagi.EditorTools
         {
             string d = Path.GetFileNameWithoutExtension(assetPath); bool tabak = d.StartsWith("tabak"), bez = d.StartsWith("bez_"), renk = tabak || bez || d == "ortam" || d == "parca";
             ti.textureType = TextureImporterType.Default; ti.sRGBTexture = renk; ti.mipmapEnabled = true; ti.alphaIsTransparency = d == "parca" || bez; ti.alphaSource = TextureImporterAlphaSource.FromInput; ti.npotScale = TextureImporterNPOTScale.None;
-            ti.wrapModeU = tabak || d == "parca" ? TextureWrapMode.Clamp : TextureWrapMode.Repeat; ti.wrapModeV = d == "gurultu" || d == "cini" ? TextureWrapMode.Repeat : TextureWrapMode.Clamp; ti.filterMode = d == "ortam" ? FilterMode.Trilinear : FilterMode.Bilinear; ti.anisoLevel = tabak || bez ? 4 : 1; ti.maxTextureSize = 1024;
+            ti.wrapModeU = tabak || d == "parca" ? TextureWrapMode.Clamp : TextureWrapMode.Repeat; ti.wrapModeV = d == "gurultu" || d.StartsWith("cini") ? TextureWrapMode.Repeat : TextureWrapMode.Clamp; ti.filterMode = d == "ortam" ? FilterMode.Trilinear : FilterMode.Bilinear; ti.anisoLevel = tabak || bez ? 4 : 1; ti.maxTextureSize = 1024;
             ti.textureCompression = d == "ortam" || d == "parca" ? TextureImporterCompression.Uncompressed : TextureImporterCompression.CompressedHQ;
         }
 

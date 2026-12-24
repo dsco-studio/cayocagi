@@ -33,6 +33,7 @@ namespace CayOcagi
 
         public RectTransform CoinTarget => coinPill;
 
+        GameObject plaka, levha; Text levhaAd, levhaNo;
         RectTransform moveRow;
         readonly Image[] moveStars = new Image[3];
         Text moveText;
@@ -46,9 +47,10 @@ namespace CayOcagi
             int par = d.par, m = board.Moves, lim = board.MoveLimit;
             bool asst = board.Assisted; int sab = board.Sira != null ? board.Sabir : 0;
             if (m == lastMoves && par == lastPar && asst == lastAssisted && lim == lastLimit && sab == lastSabir) return;
-            if (sab > 0 && lastSabir > sab) StartCoroutine(COAnim.Punch(moveStars[sab].transform, .6f, .45f)); lastSabir = sab;
+            bool sabirV = sab > 0 && lastSabir > sab; lastSabir = sab;
             lastMoves = m; lastPar = par; lastAssisted = asst; lastLimit = lim;
-            moveRow.gameObject.SetActive(par > 0 || lim > 0);
+            bool sr = board.Sira != null; moveRow.gameObject.SetActive(!sr && (par > 0 || lim > 0));
+            if (sr) { int kalan = lim > 0 ? board.MovesLeft : m; serit.Hamle(kalan.ToString(), lim > 0 && kalan <= 5 ? new Color(1f, .62f, .50f) : COColors.Cream, sab, sabirV); if (lim > 0 && kalan <= 5 && kalan != lastLeftPunch) { lastLeftPunch = kalan; serit.Vur(); } return; }
             if (par <= 0 && lim <= 0) return;
             int stars = sab > 0 ? sab : par > 0 ? COLevels.StarsFor(par, m, asst) : 0;
             for (int i = 0; i < 3; i++)
@@ -103,7 +105,9 @@ namespace CayOcagi
                 .transform.SetAsLastSibling();
             COUI.Place((RectTransform)root.Find("Ayarlar"), new Vector2(0, 1), new Vector2(96, -92), new Vector2(116, 116));
 
-            var plate = COUI.Img(root, "BolumPlakasi", COArt.Pill, COColors.A(COColors.Cream, 0.96f));
+            var plate = COUI.Img(root, "BolumPlakasi", COArt.Pill, COColors.A(COColors.Cream, 0.96f)); plaka = plate.gameObject;
+            // "Sira Bende!": kendi bordo emaye levhasi
+            var lv = COSiraUI.Levha(root, 500, 122, out levhaAd, out levhaNo); COUI.Place(lv, new Vector2(.5f, 1), new Vector2(3, -92), lv.sizeDelta); levha = lv.gameObject; levha.SetActive(false);
             COUI.Place(plate.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -92), new Vector2(380, 104));
             var plateSh = COUI.Img(plate.transform, "Golge", COArt.Pill, new Color(0, 0, 0, 0.18f));
             COUI.Stretch(plateSh.rectTransform, 0, -8, 0, 8);
@@ -154,7 +158,7 @@ namespace CayOcagi
 
             // v2.0: Bastan ust cubukta (ayarlarin yaninda); alt cubukta Suzgec
             restartBtn = COUI.RoundButton(root, "Bastan", "restart", 100, COColors.Cream, COColors.TeaDark, OnRestart);
-            COUI.Place((RectTransform)restartBtn.transform, new Vector2(0, 1), new Vector2(222, -92), new Vector2(100, 100));
+            COUI.Place((RectTransform)restartBtn.transform, new Vector2(0, 1), new Vector2(222, -92), new Vector2(100, 100)); COUI.Genislet(restartBtn, 14);
             strainBtn = COUI.RoundButton(root, "Suzgec", "strainer", d, COColors.Cream, COColors.TeaDark, OnStrainer);
             COUI.Place((RectTransform)strainBtn.transform, new Vector2(0.5f, 0), new Vector2(-gap * 0.5f, y), new Vector2(d, d));
             strainPriceText = COUI.Badge(strainBtn.transform.Find("Yuz"), COColors.Gold, COColors.Ink, out strainBadge);
@@ -281,8 +285,8 @@ namespace CayOcagi
         {
             if (board.Def == null) return;
             levelText.text = COLevels.Title(board.Def, board.LevelNumber);
-            bool karma = COLevels.IsMixed(board.Def);
-            hardBadge.gameObject.SetActive(karma || COLevels.IsHard(board.Def));
+            bool karma = COLevels.IsMixed(board.Def), sr = board.Sira != null; plaka.SetActive(!sr); levha.SetActive(sr); if (sr) { levhaAd.text = COLoc2.T("sira.t"); levhaNo.text = COSiraUI.No(board.Def.n); }
+            hardBadge.gameObject.SetActive(!sr && (karma || COLevels.IsHard(board.Def)));
             hardText.text = karma ? COLoc.T("hud.mixed") : COLevels.IsVeryHard(board.Def) ? COLoc2.T("hud.vhard") : COLoc.T("hud.hard");
             hardBadge.color = karma ? COColors.Green : COLevels.IsVeryHard(board.Def) ? COColors.TeaDark : COColors.Tea;
             hardBadge.rectTransform.sizeDelta = new Vector2(Mathf.Max(150, hardText.preferredWidth + 44), 54); RozetYer();

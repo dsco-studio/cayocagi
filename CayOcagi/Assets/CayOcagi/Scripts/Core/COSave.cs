@@ -47,6 +47,7 @@ namespace CayOcagi
         // v2.1: Haftanin Siparisi (COOrder): hafta numarasi, siparisler, buyuk odulu alinan hafta, toplam siparis / hafta
         public static int wkKey, wkBonus, stOrders, stWeeks; public static string wkData = "";
         public static int setClaim;            // v2.1.1: odulu alinan koleksiyon takimlari (bit = COCollection.Kind)
+        public static bool siraGor;            // "Sira Bende" anlatimi goruldu
         public static string siraY = "";       // v3.0 "Sira Bende" yildizlari: her ozel bolum bir rakam (0 = bitmedi)
         public static int SiraYildiz(int k) => k >= 1 && k <= siraY.Length ? siraY[k - 1] - '0' : 0;
         public static bool SiraKoy(int k, int n) { while (siraY.Length < k) siraY += "0"; if (n <= siraY[k - 1] - '0') return false; siraY = siraY.Substring(0, k - 1) + (char)('0' + Mathf.Clamp(n, 0, 9)) + siraY.Substring(k); return true; }
@@ -204,7 +205,7 @@ namespace CayOcagi
             selGlass = PlayerPrefs.GetString(P + "selG", "g_classic");
             selSaucer = PlayerPrefs.GetString(P + "selS", "s_red");
             selTable = PlayerPrefs.GetString(P + "selT", "t_oak");
-            stars = PlayerPrefs.GetString(P + "stars", ""); siraY = PlayerPrefs.GetString(P + "siraY", "");
+            stars = PlayerPrefs.GetString(P + "stars", ""); siraY = PlayerPrefs.GetString(P + "siraY", ""); siraGor = PlayerPrefs.GetInt(P + "siraGor", 0) == 1;
             remind = PlayerPrefs.GetInt(P + "remind", 0) == 1;
             remindAsked = PlayerPrefs.GetInt(P + "remindAsked", 0) == 1;
             rated = PlayerPrefs.GetInt(P + "rated", 0);
@@ -268,7 +269,7 @@ namespace CayOcagi
             PlayerPrefs.SetString(P + "selG", selGlass);
             PlayerPrefs.SetString(P + "selS", selSaucer);
             PlayerPrefs.SetString(P + "selT", selTable);
-            PlayerPrefs.SetString(P + "stars", stars); PlayerPrefs.SetString(P + "siraY", siraY);
+            PlayerPrefs.SetString(P + "stars", stars); PlayerPrefs.SetString(P + "siraY", siraY); PlayerPrefs.SetInt(P + "siraGor", siraGor ? 1 : 0);
             PlayerPrefs.SetInt(P + "remind", remind ? 1 : 0);
             PlayerPrefs.SetInt(P + "remindAsked", remindAsked ? 1 : 0);
             PlayerPrefs.SetInt(P + "rated", rated);

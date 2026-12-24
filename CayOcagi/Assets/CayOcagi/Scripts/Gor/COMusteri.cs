@@ -34,7 +34,8 @@ namespace CayOcagi
 
         public static void Kur(Transform tezgah) { var g = new GameObject("Musteriler"); g.transform.SetParent(tezgah, false); I = g.AddComponent<COMusteri>(); I.tezgah = tezgah; }
 
-        float KoltukX(int i) { float kk = CODunya.I.KK; bool sus = CODunya.I.SusVar; float sag = 5.4f - 2.72f * kk, sol = -5.4f + (sus ? 1.85f * kk : .05f), en = (sag - sol) / 3f; return sol + en * (i + .5f); }
+        // "Sira Bende!": semaver yok, uc musteri tezgaha yayilir ve her birinin saginda buyuk numarali sira fisi durur
+        float KoltukX(int i) { if (CODunya.I.Sira) return (i - 1) * 3.74f - .52f * KS; float kk = CODunya.I.KK; bool sus = CODunya.I.SusVar; float sag = 5.4f - 2.72f * kk, sol = -5.4f + (sus ? 1.85f * kk : .05f), en = (sag - sol) / 3f; return sol + en * (i + .5f); }
         public void Yerles() { for (int i = 0; i < 3; i++) if (koltuk[i] != null) { koltuk[i].ortaX = KoltukX(i); if (!koltuk[i].mesgul) koltuk[i].x = koltuk[i].ortaX; koltuk[i].kok.localScale = Vector3.one * KS; } for (int i = 0; i < 3; i++) if (!evEl[i]) EvKoy(i); }
 
         // ---------------- kurulum ----------------
@@ -84,14 +85,20 @@ namespace CayOcagi
         }
         // soldan saga oturanlar (sirali kipte 1, 2, 3 soldan dagitilir)
         Kisi[] Soldan() { var l = new List<Kisi>(); for (int i = 0; i < 3; i++) if (koltuk[i] != null) l.Add(koltuk[i]); return l.ToArray(); }
+        // sira fisi: ustu bordo ve buyuk numara, alti krem ve istenen cay; sirasi gelenin arkasinda altin isik yanar
+        GameObject FisYap(int renk, int no, Kisi k)
+        {
+            var g = new GameObject("Fis"); g.transform.SetParent(tezgah, false); SpriteRenderer S(string ad, Sprite s, Color c, Vector3 p, float en, int sr) { var o = new GameObject(ad); o.transform.SetParent(g.transform, false); var r = o.AddComponent<SpriteRenderer>(); r.sharedMaterial = COArt.SpriteMat; r.sprite = s; r.color = c; r.sortingOrder = sr; o.transform.localPosition = p; o.transform.localScale = Vector3.one * (en / s.bounds.size.x); return r; }
+            k.halka = S("Isik", COArt.Get("fx_glow"), new Color(1, .80f, .36f, 1), new Vector3(0, 0, .03f), 4.3f, 479).transform; S("Zemin", COArt.Get("sira_fis"), Color.white, Vector3.zero, 1.62f, 482); S("Cay", COArt.Get("glass_mask"), Liquid.ColorOf(renk), new Vector3(0, -.54f, -.01f), .52f, 483); S("Cam", COArt.Get("glass"), Color.white, new Vector3(0, -.51f, -.02f), .52f, 484); if (COSave.colorblind) S("Simge", COArt.Icon("sym" + renk), Color.white, new Vector3(0, -.54f, -.03f), .30f, 485);
+            for (int i = 0; i < 2; i++) { var o = new GameObject("No"); o.transform.SetParent(g.transform, false); o.transform.localPosition = new Vector3(0, i == 0 ? .575f : .62f, -.04f - .01f * i); var tm = o.AddComponent<TextMesh>(); tm.font = COArt.BoldFont; var mr = o.GetComponent<MeshRenderer>(); mr.sharedMaterial = COArt.BoldFont.material; mr.sortingOrder = 486 + i; tm.fontSize = 120; tm.characterSize = .078f; tm.anchor = TextAnchor.MiddleCenter; tm.alignment = TextAlignment.Center; tm.color = i == 0 ? COColors.Hex("46080F") : COColors.Hex("FFF1D6"); tm.text = no.ToString(); }
+            g.transform.localScale = Vector3.zero; return g;
+        }
         GameObject BalonYap(int renk, int no, Kisi k)
         {
+            if (no > 0) return FisYap(renk, no, k);
             var g = new GameObject("Istek"); g.transform.SetParent(tezgah, false); SpriteRenderer S(string ad, Sprite s, Color c, Vector3 p, float en, int sr) { var o = new GameObject(ad); o.transform.SetParent(g.transform, false); var r = o.AddComponent<SpriteRenderer>(); r.sharedMaterial = COArt.SpriteMat; r.sprite = s; r.color = c; r.sortingOrder = sr; o.transform.localPosition = p; o.transform.localScale = Vector3.one * (en / s.bounds.size.x); return r; }
             var krem = COColors.Hex("FFF8EA"); S("Golge", COArt.Get("fx_soft"), new Color(.1f, .04f, .01f, .42f), new Vector3(.03f, -.07f, .02f), 1.62f, 480); S("Kuyruk2", COArt.Circle, krem, new Vector3(-.60f, -.52f, 0), .15f, 482); S("Kuyruk1", COArt.Circle, krem, new Vector3(-.44f, -.38f, 0), .26f, 482); S("Zemin", COArt.Circle, krem, Vector3.zero, 1.10f, 482);
-            var c = Liquid.ColorOf(renk); S("Cay", COArt.Get("glass_mask"), c, new Vector3(0, -.03f, -.01f), .42f, 483); var cam = S("Cam", COArt.Get("glass"), Color.white, new Vector3(0, 0, -.02f), .42f, 484); if (COSave.colorblind) S("Simge", COArt.Icon("sym" + renk), Color.white, new Vector3(0, -.02f, -.03f), .24f, 485); if (no > 0)
-            {
-                k.halka = S("Halka", COArt.Get("ui_ring"), COColors.Gold, new Vector3(0, 0, .01f), 1.34f, 481).transform; S("NoZemin", COArt.Circle, COColors.Hex("8E1F2B"), new Vector3(.42f, -.42f, -.03f), .48f, 486); var o = new GameObject("No"); o.transform.SetParent(g.transform, false); o.transform.localPosition = new Vector3(.42f, -.41f, -.05f); var tm = o.AddComponent<TextMesh>(); tm.font = COArt.BoldFont; var mr = o.GetComponent<MeshRenderer>(); mr.sharedMaterial = COArt.BoldFont.material; mr.sortingOrder = 487; tm.fontSize = 96; tm.characterSize = .034f; tm.anchor = TextAnchor.MiddleCenter; tm.alignment = TextAlignment.Center; tm.color = COColors.Cream; tm.text = no.ToString();
-            }
+            var c = Liquid.ColorOf(renk); S("Cay", COArt.Get("glass_mask"), c, new Vector3(0, -.03f, -.01f), .42f, 483); var cam = S("Cam", COArt.Get("glass"), Color.white, new Vector3(0, 0, -.02f), .42f, 484); if (COSave.colorblind) S("Simge", COArt.Icon("sym" + renk), Color.white, new Vector3(0, -.02f, -.03f), .24f, 485);
             g.transform.localScale = Vector3.zero; return g;
         }
 
@@ -215,7 +222,7 @@ namespace CayOcagi
                 if (k.kirpS < 50) { k.kirp -= dt; if (k.kirp <= 0) { k.kirp = Random.Range(1.8f, 4.6f); k.kirpS = .12f; } if (k.kirpS > 0) { k.kirpS -= dt; k.gozA.transform.localScale = new Vector3(1, 1, 1); bool kap = k.kirpS > 0; if (k.sevinc < .5f) { k.gozA.SetActive(!kap); k.gozK.SetActive(kap); } } if (k.sevinc < .5f && !k.mesgul) { k.agizG.SetActive(!k.agzAcik); k.agizA.SetActive(k.agzAcik); k.agizO.SetActive(false); } }
                 k.kas.localPosition = new Vector3(0, Mathf.Lerp(k.kas.localPosition.y, k.sevinc > .5f ? .055f : 0, yk), 0);
                 for (int i = 0; i < 2; i++) { k.el[i] = k.mesgul && i == 1 ? k.elH[i] : Vector3.Lerp(k.el[i], k.elH[i], 1 - Mathf.Exp(-dt * 13)); Kol(k, i); }
-                if (k.balon != null) { float o = KS * .98f; if (k.sira >= 0) { bool simdi = k.sira == COBoard.I.SiraN; o *= simdi ? 1.10f + (sakin ? 0 : .05f * Mathf.Sin(T * 4.2f)) : .84f; if (k.halka != null && k.halka.gameObject.activeSelf != simdi) k.halka.gameObject.SetActive(simdi); } k.balon.transform.localPosition = k.kok.localPosition + new Vector3(1.03f * ks, ((k.sira >= 0 ? 2.44f : 2.62f) - (CODunya.I.H < 20f ? .34f : 0)) * ks + (sakin ? 0 : Mathf.Sin(T * 1.7f + k.faz) * .05f), -.9f); k.balon.transform.localScale = Vector3.one * Mathf.MoveTowards(k.balon.transform.localScale.x, o, dt * 5); }
+                if (k.balon != null) { float o = KS * .98f; if (k.sira >= 0) { bool simdi = k.sira == COBoard.I.SiraN; o *= simdi ? 1.10f + (sakin ? 0 : .03f * Mathf.Sin(T * 4.2f)) : .94f; if (k.halka != null && k.halka.gameObject.activeSelf != simdi) k.halka.gameObject.SetActive(simdi); } k.balon.transform.localPosition = k.kok.localPosition + (k.sira >= 0 ? new Vector3(1.38f * ks, 2.02f * ks + (sakin ? 0 : Mathf.Sin(T * 1.7f + k.faz) * .03f), -.9f) : new Vector3(1.03f * ks, (2.62f - (CODunya.I.H < 20f ? .34f : 0)) * ks + (sakin ? 0 : Mathf.Sin(T * 1.7f + k.faz) * .05f), -.9f)); k.balon.transform.localScale = Vector3.one * Mathf.MoveTowards(k.balon.transform.localScale.x, o, dt * 5); }
             }
             if (kutla && !sakin) { kutT -= dt; if (kutT <= 0) { kutT = Random.Range(1.0f, 2.0f); if (hepsi.Count > 0) { var k = hepsi[Random.Range(0, hepsi.Count)]; if (!k.mesgul && !k.gidiyor && k.sevinc < .5f) StartCoroutine(Sevin(k, 0)); } } }
             EvGuncelle(dt, sakin);
