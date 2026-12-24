@@ -132,6 +132,7 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 - **Golgelendirici:** butun `pow` cagrilari `gpow`/`kare` (tabani hep arti): Apple ekran kartinda NaN = siyah nokta riski kalkti (`tools/art3/cevir_cay.py`).
 - **Bellek:** bardaga ozel 4 malzeme `COGlass.OnDestroy` ile siliniyor (bolum basina ~90 GPU tamponu birikiyordu; olcum `/home/claude/hw/sizinti.js`).
 - `amb_ocak` ugultusunda her 18 sn'de bir gelen yuksek tikirti 9 dB yumusatildi.
+- **Cam ve cay (08:35):** yansima haritasi (`Resources/Doku/ortam.png`, `tools/art3/doku.py`) onizlemede ters okunuyordu; oyunda pencere yansimasi bardagin ust yarisinda kesiliyordu. Pencereler tavandan yere uzatildi, onizleme Unity ile ayni yone cevrildi (`sahne.py`). `cay.glsl`: koyu govde + sagda toplanan isik; `cam.glsl`: ic parlak kenar cizgisi, dis kontur. 8 masa x 4 bardak turunde bakildi.
 - **Deneme sayfasi:** https://dsco-studio.github.io/deneme3/ (yalniz Serkan; aramaya kapali). Tarayici surumleri + "iPhone'a yukle" (ad-hoc, `dedemindeposu-ios` dali `kur-cay`, surum `adhoc-cay`). Yerlestirici: `/home/claude/gece/deneme3_koy.py`, `deneme3_sayfa.py`.
 - 3.0 surum notlari (9 dil) hazir ama GONDERILMEDI: `/home/claude/yayin/metin/sonraki/cayocagi_3.0.0.json` (yayin dalina itilmedi; dali itmek is akisini calistirir).
 
