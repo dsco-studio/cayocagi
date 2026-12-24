@@ -126,6 +126,13 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 
 ## 7. Değişiklik günlüğü (en yeni üstte)
 
+### 24 Ara 2026, 16:25 — bulut oturumu — iPhone'da açılışta donma düzeltildi (dal `v3`)
+- **Belirti:** Serkan'ın iPhone 11'inde (iOS 27.2.1) 3.0.0 (37) ana sayfanın ilk karelerinde dondu, ekranın bir bölümü siyah kaldı. Telefondaki kayıt (`gpuEvent-CayOcagi…ips`): `BIF0 page fault`, okuma hatası.
+- **Neden:** çayı çizen gölgelendirici (`COCay`) renkleri diziden okuyordu; tek katlı bardakta `uKat[i-1]` için -1. eleman hesaplanıyordu. Hatalı adres tam olarak dizi başı + 2^32×16; Apple ekran kartı bunu affetmiyor, tarayıcı sessizce düzeltiyor.
+- **Düzeltme:** `tools/art3/gl/cay.glsl` (ön yüz) ve yeni `cayust.glsl` (çayın üst yüzeyi) dizi, döngü ve parça atma (discard) olmadan yazıldı; görünüş aynı. Gölge, üst seviyenin üzerindeki noktalar yüzeye indirilerek düşüyor. `COGlass.cs` uyarlandı.
+- **Kural:** `cevir_cay.py` artık üretilen gölgelendiricilerde dizi, döngü ya da (bez dışında) discard görürse durur. iPhone derlemesindeki Metal kodu ayrıca denetlendi: döngü 0, dinamik dizin 0.
+- iPhone paketi 3.0.0 (38) deneme sayfasında (Codemagic, dal `kur-cay`). Serkan'ın denemesi bekleniyor.
+
 ### 24 Ara 2026, 14:20 — bulut oturumu — iPad/kısa ekranda ana sayfa (dal `v3`)
 - Haftanın Siparişi kartı ilk kez göründüğünde kamera hâlâ hareketteyse tezgâh eski yüksekliğinde kalıyor, kart müşterilerin yüzünü kapatıyordu (yalnız iPad ve adres çubuklu kısa ekran). `CODunya.EvTez` artık süren hareketi yeni hedefe çeviriyor.
 - Aynı ekranlarda "Sıra Bende!" düğmesi semaverin üstüne biniyordu; yukarı alındı (`COHome.Hizala`).
