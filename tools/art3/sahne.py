@@ -24,8 +24,8 @@ def bardak(L,x,y,s,kat,z=0,tip='klasik',tabak='tabak',sec=False,rz=0,met=0,dal=0
     L.append(n('bardak_dis',x,cy,cz,g='cam',say=1,on=1,yuz='arka',s=s,u=cam,doku=bz,**p))
     if kat:
         K=[[*hx(RENK[k&63]),(1 if k&64 else 2 if k==13 else 0)] for k in kat]; S=[LB+i*UH for i in range(len(kat)+1)]; S[0]-=.1
-        u=dict(uKat=[*K,*[[0,0,0,0]]*(6-len(K))],uSin=[(S+[9]*8)[:4],(S+[9]*8)[4:8]],uYuk=[0,1,0,1/s],uMrk=[x,cy,cz,0],uDal=[dal,ic_r(S[-1]),1,0])
-        L.append(n('bardak_ic',x,cy,cz,g='cay',say=1,on=1,yuz='arka',s=s,u=dict(u,uCayT=[0,len(kat),0,0]),**p)); L.append(n('bardak_ic',x,cy,cz,g='cay',say=1,on=1,s=s,u=dict(u,uCayT=[1,len(kat),0,0]),**p))
+        u=dict(uYuk=[0,1,0,1/s],uMrk=[x,cy,cz,0],uDal=[dal,ic_r(S[-1]),1,0],uCayT=[0,len(kat),S[-1],0],uSin0=(S+[9]*8)[:4],uSin1=(S+[9]*8)[4:8]); K6=[*K,*[[0,0,0,0]]*(6-len(K))]
+        L.append(n('bardak_ic',x,cy,cz,g='cayust',say=1,on=1,yuz='arka',s=s,u=dict(u,uKat0=K[-1]),**p)); L.append(n('bardak_ic',x,cy,cz,g='cay',say=1,on=1,s=s,u=dict(u,**{f'uKat{i}':a for i,a in enumerate(K6)}),**p))
     L.append(n('bardak_taban',x,cy,cz,g='cam',say=1,on=1,s=s,u=dict(cam,uCam=[1,0,0,0]),**p))
     L.append(n('bardak_dis',x,cy,cz,g='cam',say=1,on=1,s=s,u=dict(cam,uCam=[1,*cam['uCam'][1:]]),doku=bz,**p)); L.append(n('bardak_agiz',x,cy,cz,s=s,golgesiz=1,**p))
     if kapak: L.append(n('kapak',x,cy+(RY+.0)*s,cz,s=s)); L.append(n('boncuk',x,cy+(RY+.98)*s,cz,s=s,ton=RENK[kapak]))

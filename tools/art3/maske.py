@@ -2,8 +2,8 @@
 import cv2,numpy as np,json,subprocess
 from sahne import n,ic_r,LB,UH,YOL
 A='/home/claude/cayocagi/CayOcagi/Assets/CayOcagi/Resources/Art/'
-s=1.0; K=[[.86,.86,.86,0]]*1; S=[LB-.1,LB+4*UH]; u=dict(uKat=[*K,*[[0,0,0,0]]*5],uSin=[(S+[9]*8)[:4],(S+[9]*8)[4:8]],uYuk=[0,1,0,1],uMrk=[0,0,0,0],uDal=[0,ic_r(S[-1]),0,0])
-L=[n('bardak_ic',0,0,0,g='cay',say=1,on=1,yuz='arka',s=s,u=dict(u,uCayT=[0,1,0,0])),n('bardak_ic',0,0,0,g='cay',say=1,on=1,s=s,u=dict(u,uCayT=[1,1,0,0]))]
+s=1.0; K=[[.86,.86,.86,0]]*1; S=[LB-.1,LB+4*UH]; u=dict(uKat0=K[0],uSin0=(S+[9]*8)[:4],uSin1=(S+[9]*8)[4:8],uYuk=[0,1,0,1],uMrk=[0,0,0,0],uDal=[0,ic_r(S[-1]),0,0],uCayT=[0,1,S[-1],0])
+L=[n('bardak_ic',0,0,0,g='cayust',say=1,on=1,yuz='arka',s=s,u=u),n('bardak_ic',0,0,0,g='cay',say=1,on=1,s=s,u=u)]
 o=dict(w=880,h=1760,D=60,yc=12,H=4.4,gun=[-.46,.62,-.70],gunR=[1.1,1.06,1.0],gok=[.52,.52,.54],yer=[.34,.32,.31],zaman=2.0,yol=YOL,nesneler=L,dokular=[['tGur','dok/gurultu.png',1,1],['tOrtam','dok/ortam.png',0,2]],gOrta=[0,0,0],gBoy=6,arka=[0,0,0],cik='cik/mask.png')
 json.dump([o],open('mask.json','w')); print(subprocess.run(['node','sah.js','mask.json'],capture_output=True,text=True).stdout[:200])
 r=cv2.imread('cik/mask.png').astype(np.float32).mean(-1)/255; al=(r>.02); bb=np.argwhere(al); y0,x0=bb.min(0); y1,x1=bb.max(0); print('3B kutu',y0/2,y1/2,x0/2,x1/2); k=r[y0:y1+1,x0:x1+1]

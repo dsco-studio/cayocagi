@@ -113,6 +113,17 @@ yaz('Bez','bez','uTon ("Ton", Color) = (1,1,1,1) uBez ("tekrar, en", Vector) = (
 yaz('Arka','arka','uTon ("Ton", Color) = (1,1,1,1) uUv ("uv", Vector) = (1,1,0,0) tArka ("Resim", 2D) = "gray" {}','float4 uTon; float4 uUv;','tArka',DUR='Cull Back')
 SY='Blend One OneMinusSrcAlpha ZWrite Off Cull [_Cull]'
 yaz('Cam','cam','uTon ("Ton", Color) = (1,1,1,1) uCam ("on, buz, bezeme, kazima", Vector) = (1,0,0,0) tBezeme ("Bezeme", 2D) = "black" {} _Cull ("Yuz", Float) = 2','float4 uTon; float4 uCam;','tBezeme',RT='Transparent',Q='Transparent',DUR=SY,say=True)
-yaz('Cay','cay','uTon ("Ton", Color) = (1,1,1,1) uCayT ("on, kat", Vector) = (1,0,0,0) uYuk ("yukari, 1/olcek", Vector) = (0,1,0,1) uMrk ("merkez", Vector) = (0,0,0,0) uDal ("dalga, yaricap, kopuk", Vector) = (0,0.6,1,0) _Cull ("Yuz", Float) = 2','float4 uTon; float4 uKat[6]; float4 uSin[2]; float4 uYuk; float4 uMrk; float4 uDal; float4 uCayT;',RT='Transparent',Q='Transparent',DUR=SY,say=True,
-    GP=GOL%dict(C='Off',EK='float3 w : TEXCOORD0;',V='o.w=w;',F='int n=int(uCayT.y+0.5); float u=n<=1?uSin[0].y:n==2?uSin[0].z:n==3?uSin[0].w:n==4?uSin[1].x:n==5?uSin[1].y:uSin[1].z; clip(u-dot((i.w-uMrk.xyz)*uYuk.w,normalize(uYuk.xyz)));'))
+KAT=' '.join(f'uKat{i} ("Kat {i}", Vector) = (0,0,0,0)' for i in range(6))
+CO='uTon ("Ton", Color) = (1,1,1,1) uCayT ("-, kat, ust", Vector) = (0,0,-9,0) uYuk ("yukari, 1/olcek", Vector) = (0,1,0,1) uMrk ("merkez", Vector) = (0,0,0,0) uDal ("dalga, yaricap, kopuk", Vector) = (0,0.6,1,0) uSin0 ("Sinir 0-3", Vector) = (-9,9,9,9) uSin1 ("Sinir 4-7", Vector) = (9,9,9,9) '+KAT
+CC=' '.join('float4 '+a+';' for a in ('uTon uKat0 uKat1 uKat2 uKat3 uKat4 uKat5 uSin0 uSin1 uYuk uMrk uDal uCayT').split())
+# Cayin golgesi: ust seviyenin uzerinde kalan noktalar yuzeye (ve yuzeyin yaricapina) indirilir; parca atma (clip) yok.
+CG=GOL%dict(C='Off',EK='',V='',F='')
+CG=CG.replace('float3 w=Yer(i);','float3 w=Yer(i); float3 yk=normalize(uYuk.xyz), q=(w-uMrk.xyz)*uYuk.w; float a=dot(q,yk); float3 r=q-yk*a; r*=a>uCayT.z?min(1.0,uDal.y/max(length(r),1e-3)):1.0; w=uMrk.xyz+(yk*min(a,uCayT.z)+r)/max(uYuk.w,1e-4);'); assert 'yk*min' in CG
+yaz('Cay','cay',CO+' _Cull ("Yuz", Float) = 2',CC,RT='Transparent',Q='Transparent',DUR=SY,say=True,GP=CG)
+yaz('CayUst','cayust',CO+' _Cull ("Yuz", Float) = 1',CC,RT='Transparent',Q='Transparent',DUR=SY,say=True)
+# iPhone guvencesi: uretilen hicbir golgelendiricide dizi, dongu ya da discard olmasin
+for f in os.listdir(CIK):
+    if f.startswith('CO') and f.endswith(('.shader','.hlsl')):
+        t=re.sub(r'//[^\n]*','',open(f'{CIK}/{f}').read()); assert not re.search(r'\b(for|while)\s*\(',t), f+': dongu var'; assert not re.search(r'float[234]?\s+\w+\[',t), f+': dizi var'
+        if f!='COBez.shader': assert not re.search(r'\b(discard|clip)\b',t), f+': parca atma var'
 print(sorted(os.listdir(CIK)))

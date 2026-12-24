@@ -52,7 +52,8 @@ namespace CayOcagi
         public int LidKey { get; private set; }        // 0 = kapak yok / acik
         bool demlendi;                                  // acilan kapak demlenme kapagi mi (sesi ayri)
         int sortBase; float wispTimer, liftAmount, egim, egimX; bool tilted; Coroutine liftCo;
-        static readonly int iKat = Shader.PropertyToID("uKat"), iSin = Shader.PropertyToID("uSin"), iYuk = Shader.PropertyToID("uYuk"), iMrk = Shader.PropertyToID("uMrk"), iDal = Shader.PropertyToID("uDal"), iCayT = Shader.PropertyToID("uCayT"), iCam = Shader.PropertyToID("uCam"), iTab = Shader.PropertyToID("uTab"), iTon = Shader.PropertyToID("uTon");
+        static readonly int iSin0 = Shader.PropertyToID("uSin0"), iSin1 = Shader.PropertyToID("uSin1"), iYuk = Shader.PropertyToID("uYuk"), iMrk = Shader.PropertyToID("uMrk"), iDal = Shader.PropertyToID("uDal"), iCayT = Shader.PropertyToID("uCayT"), iCam = Shader.PropertyToID("uCam"), iTab = Shader.PropertyToID("uTab"), iTon = Shader.PropertyToID("uTon");
+        static readonly int[] iKat = { Shader.PropertyToID("uKat0"), Shader.PropertyToID("uKat1"), Shader.PropertyToID("uKat2"), Shader.PropertyToID("uKat3"), Shader.PropertyToID("uKat4"), Shader.PropertyToID("uKat5") };
 
         // ---------------- ortak malzemeler (cam turu ve tabak koleksiyondan) ----------------
         static Material mArka, mOn, mTaban, mSade, mSadeArka; static string mTur, tTur; static Texture2D tabakD; static bool tabakMetal;
@@ -77,7 +78,7 @@ namespace CayOcagi
             // tabak ayri durur: bardak kalkinca tabak rafta kalir
             saucer = new GameObject("Tabak").transform; saucer.SetParent(transform.parent, false); tabakM = new Material(COModel.Golgelendirici("COTabak")); tabakR = COModel.Koy(saucer, "tabak", Vector3.zero, 0, 1, tabakM);
             body = new GameObject("Govde").transform; body.SetParent(transform, false);
-            cayArka = new Material(COModel.Golgelendirici("COCay")) { renderQueue = 3000 }; cayArka.SetFloat(COModel.iCull, 1); cayOn = new Material(cayArka); cayOn.SetFloat(COModel.iCull, 2);
+            cayArka = new Material(COModel.Golgelendirici("COCayUst")) { renderQueue = 3000 }; cayArka.SetFloat(COModel.iCull, 1); cayOn = new Material(COModel.Golgelendirici("COCay")) { renderQueue = 3000 }; cayOn.SetFloat(COModel.iCull, 2);
             arkaR = COModel.Koy(body, "bardak_dis", Vector3.zero, 0, 1, mArka, false); yuzR = COModel.Koy(body, "bardak_ic", Vector3.zero, 0, 1, cayArka, false); onR = COModel.Koy(body, "bardak_ic", Vector3.zero, 0, 1, cayOn, true); tabanR = COModel.Koy(body, "bardak_taban", Vector3.zero, 0, 1, mTaban, false); camR = COModel.Koy(body, "bardak_dis", Vector3.zero, 0, 1, mOn, false); agizR = COModel.Koy(body, "bardak_agiz", Vector3.zero, 0, 1, null, false);
             isaret = new GameObject("Isaretler").transform; isaret.SetParent(body, false);
             for (int i = 0; i < CORules.Cap + 2; i++) { soru.Add(MakeSr(isaret, "Soru" + i, COArt.Icon("question"))); symbols.Add(MakeSr(isaret, "Simge" + i, COArt.Icon("sym1"))); }
@@ -155,7 +156,7 @@ namespace CayOcagi
 
         // ---------------- cay ----------------
         public int Renk => shown.Length > 0 ? CORules.Col(shown[0]) : 0; public bool Masada;      // servis edilen cayin rengi, tezgaha indi mi
-        int[] shown = new int[0]; readonly Vector4[] kat = new Vector4[6], sin = new Vector4[2]; int katN; float ustS, ustR = .6f;
+        int[] shown = new int[0]; readonly Vector4[] kat = new Vector4[6]; int katN; float ustS, ustR = .6f;
 
         public void Render(IList<int> units)
         {
@@ -171,7 +172,7 @@ namespace CayOcagi
             for (int i = 0; i < vis.Count && n < 6; i++)
             {
                 if (vis[i].h <= 0.001f) continue; float h = vis[i].h * uh; float a = tilted ? LevelForArea(rotPoly, UprightArea(y)) : taban + y, b = tilted ? LevelForArea(rotPoly, UprightArea(y + h)) : taban + y + h; bool sugar = vis[i].sym == Liquid.Seker;
-                if (n == 0) sv[0] = a - .25f; sv[n + 1] = b; var c = vis[i].c; float tur = sugar ? 2 : vis[i].steam > .5f ? 1 : 0; kat[n] = new Vector4(c.r, c.g, c.b, tur); kat[n] = Dogrusal(c, tur);
+                if (n == 0) sv[0] = a - .25f; sv[n + 1] = b; var c = vis[i].c; float tur = sugar ? 2 : vis[i].steam > .5f ? 1 : 0; kat[n] = Dogrusal(c, tur);
                 float orta = (a + b) * .5f, cx = 0, r = InnerRadius(tilted ? LiquidBottom + y + h * .5f : orta); if (tilted && SpanAt(rotPoly, orta, out float xa, out float xb)) { cx = (xa + xb) * .5f; r = Mathf.Min(1f, (xb - xa) * .5f); }
                 if (vis[i].steam > .01f && i < soru.Count) { var s = soru[i]; s.enabled = true; float nb = .82f + .12f * Mathf.Sin(Time.time * 2.4f + i + Index), sz = Mathf.Min(.46f, (b - a) / 1.28f * .95f); s.transform.localPosition = new Vector3(cx, orta, -(r + .05f)); s.transform.localScale = new Vector3(sz, sz, 1); s.color = new Color(1, 1, 1, nb * vis[i].steam); }
                 if (sugar) { while (kupler.Count <= kup) { var k = COModel.Koy(isaret, "kup", Vector3.zero); kupler.Add(k.transform); } var kt = kupler[kup++]; kt.gameObject.SetActive(true); kt.localPosition = new Vector3(cx, orta, 0); kt.localRotation = Quaternion.Euler(12, 32 + Index * 17 + i * 40, 7); kt.localScale = Vector3.one * Mathf.Min(1.18f, r * 1.75f) * Mathf.Clamp01(vis[i].h); }
@@ -179,12 +180,11 @@ namespace CayOcagi
                 y += h; n++; sonRenk = c; dolu = !sugar;
             }
             for (int i = kup; i < kupler.Count; i++) kupler[i].gameObject.SetActive(false);
-            katN = n; ustS = n > 0 ? sv[n] : -9; ustR = tilted ? 2.4f : InnerRadius(ustS); sin[0] = new Vector4(sv[0], sv[1], sv[2], sv[3]); sin[1] = new Vector4(sv[4], sv[5], sv[6], sv[7]);
-            bool v = n > 0; yuzR.enabled = onR.enabled = v; if (v) foreach (var m in Caylar()) { m.SetVectorArray(iKat, kat); m.SetVectorArray(iSin, sin); } TabakIsik(); Uniformlar();
+            katN = n; ustS = n > 0 ? sv[n] : -9; ustR = tilted ? 2.4f : InnerRadius(ustS); 
+            bool v = n > 0; yuzR.enabled = onR.enabled = v; if (v) { for (int i = 0; i < 6; i++) cayOn.SetVector(iKat[i], i < n ? kat[i] : kat[n - 1]); cayOn.SetVector(iSin0, new Vector4(sv[0], sv[1], sv[2], sv[3])); cayOn.SetVector(iSin1, new Vector4(sv[4], sv[5], sv[6], sv[7])); cayArka.SetVector(iKat[0], kat[n - 1]); } TabakIsik(); Uniformlar();
         }
         // golgelendirici sRGB bekler, doku gibi dogrusala cevrilmis renk alir
         static Vector4 Dogrusal(Color c, float w) { var l = c.linear; return new Vector4(l.r, l.g, l.b, w); }
-        IEnumerable<Material> Caylar() { yield return cayArka; yield return cayOn; }
 
         // ---------------- calkalanma ----------------
         Vector3 sonYer, sonHiz; Vector2 cal, calH; float dalga; bool ilk = true;
@@ -198,8 +198,8 @@ namespace CayOcagi
         public Vector3 DalgaNokta; public void Dalgala(float g) => dalga = Mathf.Max(dalga, g);
         void Uniformlar()
         {
-            var yk = new Vector3(cal.x, 1, cal.y).normalized; float s = Mathf.Max(.01f, transform.lossyScale.y); var c = transform.position; foreach (var m in Caylar()) { m.SetVector(iYuk, new Vector4(yk.x, yk.y, yk.z, 1f / s)); m.SetVector(iMrk, c); m.SetVector(iDal, new Vector4(dalga, ustR, tilted ? 0 : 1, 0)); }
-            cayArka.SetVector(iCayT, new Vector4(0, katN, 0, 0)); cayOn.SetVector(iCayT, new Vector4(1, katN, 0, 0));
+            var yk = new Vector3(cal.x, 1, cal.y).normalized; float s = Mathf.Max(.01f, transform.lossyScale.y); Vector4 y = new Vector4(yk.x, yk.y, yk.z, 1f / s), c = transform.position, d = new Vector4(dalga, ustR, tilted ? 0 : 1, 0), t = new Vector4(0, katN, ustS, 0); Yaz(cayArka); Yaz(cayOn);
+            void Yaz(Material m) { m.SetVector(iYuk, y); m.SetVector(iMrk, c); m.SetVector(iDal, d); m.SetVector(iCayT, t); }
         }
 
         // ---------------- secim / kaldirma ----------------
