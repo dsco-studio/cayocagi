@@ -126,6 +126,11 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 
 ## 7. Değişiklik günlüğü (en yeni üstte)
 
+### 24 Ara 2026, 14:20 — bulut oturumu — iPad/kısa ekranda ana sayfa (dal `v3`)
+- Haftanın Siparişi kartı ilk kez göründüğünde kamera hâlâ hareketteyse tezgâh eski yüksekliğinde kalıyor, kart müşterilerin yüzünü kapatıyordu (yalnız iPad ve adres çubuklu kısa ekran). `CODunya.EvTez` artık süren hareketi yeni hedefe çeviriyor.
+- iPad boyunda (768×1024) iki oyun Türkçe ve Almanca tarandı: üst üste binme ve taşma yok.
+- iPhone paketi (33) hâlâ Mac sırasında (11 denemede makine çıkmadı).
+
 ### 24 Ara 2026, 10:40 — bulut oturumu — Ana sayfa kadrajı ve üst üste binme temizliği (dal `v3`)
 - **Ana sayfa:** soldaki müşteri ve sağdaki semaver ekran kenarında kesiliyordu; artık herkes tam görünüyor (`CODunya.EvBoy = .94`). Müşterilerin önündeki çay gerçek çay renginde (`COMusteri.evRenk`, koyu kızıl); bölümlerdeki renkler değişmedi.
 - **Çay Defteri:** başlıkların üstüne yeşil "Yeni" rozeti ve ilerleme çubuğu biniyordu (eski sürümlerde de var); satır boyu 156 → 190.
