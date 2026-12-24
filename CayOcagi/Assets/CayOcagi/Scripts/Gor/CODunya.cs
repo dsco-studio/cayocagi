@@ -19,6 +19,7 @@ namespace CayOcagi
         public float K => Mathf.Clamp(H / 23.4f, 0.60f, 1.12f);
         public float KK => Mathf.Min(1f, 0.165f * H / 3.9f);                     // tezgah ustundeki esya ve musteri olcegi
         public float TezY => Ust - TezF * H;
+        public float Uzunluk => Mathf.InverseLerp(18.4f, 21.6f, H);              // 0 kisa/genis ekran (adres cubuklu telefon, iPad), 1 uzun telefon
         Vector2 pen; Coroutine hareket; int sonW, sonH; Vector3 sarsinti;         // pen: gorunen pencere (orta y, boy) z = 0 duzleminde
         static readonly int gY = Shader.PropertyToID("uGunY"), gG = Shader.PropertyToID("uGun"), gK = Shader.PropertyToID("uGok"), gYe = Shader.PropertyToID("uYer"), gZ = Shader.PropertyToID("uZaman");
 

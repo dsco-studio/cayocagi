@@ -70,7 +70,13 @@ namespace CayOcagi
             }
         }
 
-        void Update() => RefreshMoves();
+        void Update() { RefreshMoves(); AltDiz(); }
+        // alt dugmeler cekmecelerin onunde durur: genis ekranda (iPad) aralari cekmecelerle birlikte acilir
+        float altEn; void AltDiz()
+        {
+            float w = root.rect.width; if (w < 10 || Mathf.Abs(w - altEn) < 1) return; altEn = w; float g = 222 * Mathf.Clamp(w / 1080f, 1f, 1.4f);
+            void X(Button b, float k) { var r = (RectTransform)b.transform; r.anchoredPosition = new Vector2(g * k, r.anchoredPosition.y); } X(undoBtn, -1.5f); X(strainBtn, -.5f); X(hintBtn, .5f); X(glassBtn, 1.5f);
+        }
 
         public static COHud Create(RectTransform safe, COBoard board)
         {
