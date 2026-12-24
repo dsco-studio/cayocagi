@@ -69,7 +69,7 @@ namespace CayOcagi
             if (COSave.reduceMotion) { k.x = hx; k.z = git ? Z + 2.2f : Z; k.mesgul = false; if (git) Sil(k); yield break; }
             if (git) yield return COAnim.Run(.22f, t => { k.z = Mathf.Lerp(z0, Z + 2.2f, t); k.donus = yon * 55 * t; });
             yield return COAnim.Run(sure, t => { k.x = Mathf.Lerp(x0, hx, git ? COAnim.InCubic(t) * .5f + t * .5f : COAnim.OutCubic(t) * .5f + t * .5f); k.donus = yon * 55 * (git ? 1 : 1 - Mathf.SmoothStep(0, 1, (t - .75f) / .25f)); k.y = Mathf.Abs(Mathf.Sin(t * sure * 9)) * .16f; });
-            k.y = 0; if (git) { Sil(k); yield break; } yield return COAnim.Run(.22f, t => { k.z = Mathf.Lerp(Z + 2.2f, Z, COAnim.OutCubic(t)); }); k.donus = 0; k.mesgul = false; Merhaba(k); IstekKoy(k);
+            k.y = 0; if (git) { Sil(k); yield break; } yield return COAnim.Run(.22f, t => { k.z = Mathf.Lerp(Z + 2.2f, Z, COAnim.OutCubic(t)); }); k.donus = 0; k.mesgul = false; if (CODunya.I.Simdi == CODunya.Bakis.Bolum) COAudio.Play("sfx_zil", .28f, .08f); Merhaba(k); IstekKoy(k);
         }
         void Merhaba(Kisi k) { if (Random.value < .6f) StartCoroutine(Salla(k)); }
         IEnumerator Salla(Kisi k) { yield return COAnim.Run(1.0f, t => { if (k.mesgul) return; float a = Mathf.Sin(Mathf.Clamp01(t * 1.2f) * Mathf.PI); k.elH[1] = Vector3.Lerp(Dur(1), new Vector3(.98f + Mathf.Sin(t * 22) * .16f, 1.98f, -.42f), a); k.avuc[1] = a; k.agzAcik = a > .3f; }); k.elH[1] = Dur(1); k.avuc[1] = 0; k.agzAcik = false; }
