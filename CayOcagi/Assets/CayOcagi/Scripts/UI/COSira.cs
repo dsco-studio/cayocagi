@@ -31,10 +31,10 @@ namespace CayOcagi
         }
         public static void Golge(Text t, Color c, float y = -3) { var s = t.gameObject.AddComponent<Shadow>(); s.effectColor = c; s.effectDistance = new Vector2(0, y); }
         // bordo emaye levha: buyuk ad + altinda kucuk satir
-        public static RectTransform Levha(Transform ust, float en, float boy, out Text ad, out Text altT, float adP = 46, float altP = 29)
+        public static RectTransform Levha(Transform ust, float en, float boy, out Text ad, out Text altT, float adP = 44, float altP = 27)
         {
             var k = COUI.Rect(ust, "SiraLevhasi"); k.sizeDelta = new Vector2(en, boy); var z = COUI.Img(k, "Yuz", COArt.Get("sira_levha", 78), Color.white); z.pixelsPerUnitMultiplier = 1.5f * 122f / boy; float p = 14 * boy / 122f; COUI.Stretch(z.rectTransform, -p, -p, -p, -p);
-            ad = COUI.Fit(COUI.Txt(k, "", Mathf.RoundToInt(adP), Krem, true), 20); COUI.Place(ad.rectTransform, new Vector2(.5f, .5f), new Vector2(0, boy * .135f), new Vector2(en - boy * .62f, boy * .52f)); Golge(ad, Koyu); altT = COUI.Fit(COUI.Txt(k, "", Mathf.RoundToInt(altP), Altin, true), 15); COUI.Place(altT.rectTransform, new Vector2(.5f, .5f), new Vector2(0, -boy * .215f), new Vector2(en - boy * .62f, boy * .32f)); return k;
+            ad = COUI.Fit(COUI.Txt(k, "", Mathf.RoundToInt(adP), Krem, true), 20); COUI.Place(ad.rectTransform, new Vector2(.5f, .5f), new Vector2(0, boy * .120f), new Vector2(en - boy * .62f, boy * .50f)); Golge(ad, Koyu); altT = COUI.Fit(COUI.Txt(k, "", Mathf.RoundToInt(altP), Altin, true), 15); COUI.Place(altT.rectTransform, new Vector2(.5f, .5f), new Vector2(0, -boy * .165f), new Vector2(en - boy * .62f, boy * .30f)); return k;
         }
         public static string No(int k) => COLoc2.F("sira.no", k, COLevels.SiraSayisi);
         public static int Yildizlar { get { int n = 0; for (int k = 1; k <= COLevels.SiraSayisi; k++) n += COSave.SiraYildiz(k); return n; } }
@@ -98,13 +98,13 @@ namespace CayOcagi
         }
     }
 
-    // ---------------- kisa anlatim: uc cay sirayla dolar; sonra "erken hazirlanan bekler" ----------------
+    // ---------------- ilk kez: kisa anlatim (uc cay sirayla dolar, "erken hazirlanan bekler"); sonraki davetler: yalniz siradaki caylar ----------------
     public class COSiraKart : COWin
     {
         public static void Show(int k, Action basla, Action sonra) { var d = COLevels.GetSira(k); if (d == null) { sonra?.Invoke(); return; } var m = Spawn<COSiraKart>("SiraAnlatim"); m.Kur(k, d, basla, sonra); }
         void Kur(int k, LevelDef d, Action basla, Action sonra)
         {
-            COSave.siraGor = true; COSave.Save(); BuildBase(new Vector2(880, 1270), false); Badge(COSiraUI.Bordo, COArt.Icon("sira"), 214); var t = Title(COLoc2.T("sira.t"), -178, 60); COUI.Ribbon(cardBg.transform, t); var alt = Body(COLoc2.T("sira.sub") + "  ·  " + k + " / " + COLevels.SiraSayisi, -256, 46, 32); alt.alignment = TextAnchor.MiddleCenter;
+            bool ilk = !COSave.siraGor; COSave.siraGor = true; COSave.Save(); BuildBase(new Vector2(880, ilk ? 1270 : 990), false); Badge(COSiraUI.Bordo, COArt.Icon("sira"), 214); var t = Title(COLoc2.T("sira.t"), -178, 60); COUI.Ribbon(cardBg.transform, t); var alt = Body(COLoc2.T("sira.sub") + "  ·  " + k + " / " + COLevels.SiraSayisi, -256, 46, 32); alt.alignment = TextAnchor.MiddleCenter;
             // 1) istenen siraya gore hazirla
             var r = COUI.Rect(cardBg.transform, "Ornek"); COUI.Place(r, new Vector2(.5f, 1), new Vector2(0, -438), new Vector2(720, 240)); int n = Mathf.Min(3, d.s.Length); var F = new RectTransform[n]; var S = new Image[n]; var T = new Image[n]; var H = new Image[n];
             for (int i = 0; i < n; i++)
@@ -112,13 +112,17 @@ namespace CayOcagi
                 float x = (i - (n - 1) * .5f) * 212; H[i] = COUI.Img(r, "Isik", COArt.Get("fx_glow"), new Color(1, .80f, .36f, 0)); COUI.Place(H[i].rectTransform, new Vector2(.5f, .5f), new Vector2(x, 0), new Vector2(330, 330)); F[i] = COSiraUI.Fis(r, (i + 1).ToString(), 146, Color.white); COUI.Place(F[i], new Vector2(.5f, .5f), new Vector2(x, 0), F[i].sizeDelta); var y = COUI.Rect(F[i], "Cay"); COUI.Place(y, new Vector2(.5f, .5f), new Vector2(0, -50), new Vector2(60, 104)); S[i] = COSiraUI.Bardak(y, d.s[i], 104, .88f);
                 T[i] = COUI.Icon(F[i], "check", new Vector2(74, 74), Color.white); COUI.Place(T[i].rectTransform, new Vector2(.5f, .5f), new Vector2(44, -84), new Vector2(74, 74)); if (i < n - 1) { var ok = COUI.Icon(r, "play", new Vector2(40, 40), COColors.InkSoft); ok.rectTransform.anchoredPosition = new Vector2(x + 106, 0); }
             }
-            var g = Body(COLoc2.T("sira.b"), -574, 96, 37); g.alignment = TextAnchor.MiddleCenter; g.color = COColors.Ink; COUI.Fit(g, 22); StartCoroutine(Ornek(F, S, T, H));
-            // 2) erken hazirlanan cay rafta bekler, bir yildiz gider
-            var e = COUI.Img(cardBg.transform, "Uyari", COArt.CardBg, COColors.A(COColors.TeaDark, .13f)); e.pixelsPerUnitMultiplier = 1.8f; COUI.Place(e.rectTransform, new Vector2(.5f, 1), new Vector2(0, -748), new Vector2(740, 132)); var ec = COSiraUI.Cay(e.transform, d.s[n - 1], 92, n); COUI.Place(ec, new Vector2(0, .5f), new Vector2(78, 0), new Vector2(92, 92)); var ys = COUI.Icon(e.transform, "star", new Vector2(70, 70), Color.white); COUI.Place(ys.rectTransform, new Vector2(1, .5f), new Vector2(-100, 6), new Vector2(70, 70)); var eks = COUI.Txt(e.transform, "-1", 40, COColors.TeaDark, true); COUI.Place(eks.rectTransform, new Vector2(1, .5f), new Vector2(-48, -4), new Vector2(64, 60)); eks.horizontalOverflow = HorizontalWrapMode.Overflow;
-            var et = COUI.Fit(COUI.Txt(e.transform, COLoc2.T("sira.b2"), 30, COColors.Ink, false, TextAnchor.MiddleLeft), 18); et.rectTransform.anchorMin = new Vector2(0, 0); et.rectTransform.anchorMax = new Vector2(1, 1); et.rectTransform.offsetMin = new Vector2(146, 10); et.rectTransform.offsetMax = new Vector2(-146, -10);
+            StartCoroutine(Ornek(F, S, T, H)); if (ilk) Anlat(d.s[n - 1], n);
             // odul
-            var o = COUI.Img(cardBg.transform, "Odul", COArt.Pill, COColors.A(COColors.Gold, .30f)); COUI.Place(o.rectTransform, new Vector2(.5f, 1), new Vector2(0, -882), new Vector2(560, 84)); var ot = COUI.Fit(COUI.Txt(o.transform, COLoc2.T("sira.prize"), 34, COColors.Ink, true), 22); COUI.Stretch(ot.rectTransform, 96, 2, 24, 0); var oi = COUI.Icon(o.transform, "star", new Vector2(62, 62), Color.white); COUI.Place(oi.rectTransform, new Vector2(0, .5f), new Vector2(54, 2), new Vector2(62, 62));
+            var o = COUI.Img(cardBg.transform, "Odul", COArt.Pill, COColors.A(COColors.Gold, .30f)); COUI.Place(o.rectTransform, new Vector2(.5f, 1), new Vector2(0, ilk ? -882 : -604), new Vector2(560, 84)); var ot = COUI.Fit(COUI.Txt(o.transform, COLoc2.T("sira.prize"), 34, COColors.Ink, true), 22); COUI.Stretch(ot.rectTransform, 96, 2, 24, 0); var oi = COUI.Icon(o.transform, "star", new Vector2(62, 62), Color.white); COUI.Place(oi.rectTransform, new Vector2(0, .5f), new Vector2(54, 2), new Vector2(62, 62));
             MainButton(COLoc2.T("sira.go"), COColors.Green, COColors.Cream, 196, 560, () => Close(basla)); IkinciDugme(COLoc2.T("sira.later"), 84, () => Close(sonra));
+        }
+        void Anlat(int renk, int no)
+        {
+            var g = Body(COLoc2.T("sira.b"), -574, 96, 37); g.alignment = TextAnchor.MiddleCenter; g.color = COColors.Ink; COUI.Fit(g, 22);
+            // 2) erken hazirlanan cay rafta bekler, bir yildiz gider
+            var e = COUI.Img(cardBg.transform, "Uyari", COArt.CardBg, COColors.A(COColors.TeaDark, .13f)); e.pixelsPerUnitMultiplier = 1.8f; COUI.Place(e.rectTransform, new Vector2(.5f, 1), new Vector2(0, -748), new Vector2(740, 132)); var ec = COSiraUI.Cay(e.transform, renk, 92, no); COUI.Place(ec, new Vector2(0, .5f), new Vector2(78, 0), new Vector2(92, 92)); var ys = COUI.Icon(e.transform, "star", new Vector2(70, 70), Color.white); COUI.Place(ys.rectTransform, new Vector2(1, .5f), new Vector2(-100, 6), new Vector2(70, 70)); var eks = COUI.Txt(e.transform, "-1", 40, COColors.TeaDark, true); COUI.Place(eks.rectTransform, new Vector2(1, .5f), new Vector2(-48, -4), new Vector2(64, 60)); eks.horizontalOverflow = HorizontalWrapMode.Overflow;
+            var et = COUI.Fit(COUI.Txt(e.transform, COLoc2.T("sira.b2"), 30, COColors.Ink, false, TextAnchor.MiddleLeft), 18); et.rectTransform.anchorMin = new Vector2(0, 0); et.rectTransform.anchorMax = new Vector2(1, 1); et.rectTransform.offsetMin = new Vector2(146, 10); et.rectTransform.offsetMax = new Vector2(-146, -10);
         }
         IEnumerator Ornek(RectTransform[] F, Image[] S, Image[] T, Image[] H)
         {
@@ -143,7 +147,7 @@ namespace CayOcagi
         public static void Show() { var m = Spawn<COSiraPanel>("SiraBolumleri"); m.Kur(); }
         void Kur()
         {
-            float hk = ((RectTransform)COApp.I.ModalRoot).rect.height; BuildBase(new Vector2(920, Mathf.Min(1640, hk - 150)), true); var lv = COSiraUI.Levha(cardBg.transform, 700, 156, out var ad, out var altT, 60, 34); COUI.Place(lv, new Vector2(.5f, 1), new Vector2(0, -34), lv.sizeDelta); ad.text = COLoc2.T("sira.t"); altT.text = COLoc2.T("sira.sub");
+            float hk = ((RectTransform)COApp.I.ModalRoot).rect.height; BuildBase(new Vector2(920, Mathf.Min(1640, hk - 150)), true); var lv = COSiraUI.Levha(cardBg.transform, 700, 156, out var ad, out var altT, 56, 33); COUI.Place(lv, new Vector2(.5f, 1), new Vector2(0, -34), lv.sizeDelta); ad.text = COLoc2.T("sira.t"); altT.text = COLoc2.T("sira.sub");
             var close = COUI.RoundButton(cardBg.transform, "Kapat", "close", 92, COColors.CreamDark, COColors.Ink, () => Close()); COUI.Place((RectTransform)close.transform, new Vector2(1, 1), new Vector2(-40, -34), new Vector2(92, 92)); COUI.Genislet(close, 16);
             var bilgi = Body(COLoc2.T("sira.b"), -128, 84, 32); bilgi.alignment = TextAnchor.MiddleCenter; bilgi.color = COColors.Ink; COUI.Fit(bilgi, 20); bilgi.rectTransform.sizeDelta = new Vector2(560, 84); bilgi.rectTransform.anchoredPosition = new Vector2(-100, -128);
             var pill = COUI.Img(cardBg.transform, "Yildiz", COArt.Pill, COColors.CreamDark); COUI.Place(pill.rectTransform, new Vector2(1, 1), new Vector2(-176, -170), new Vector2(210, 72)); var si = COUI.Icon(pill.transform, "star", new Vector2(52, 52), Color.white); COUI.Place(si.rectTransform, new Vector2(0, .5f), new Vector2(40, 2), new Vector2(52, 52)); var st = COUI.Fit(COUI.Txt(pill.transform, COSiraUI.Yildizlar + "/" + COLevels.SiraSayisi * 3, 30, COColors.Ink, true), 18); COUI.Stretch(st.rectTransform, 68, 2, 12, 0);
@@ -192,8 +196,8 @@ namespace CayOcagi
         void OnDestroy() => Var = false;
         IEnumerator Yuru(string ad, string altS, Action orta)
         {
-            Var = true; var r = (RectTransform)transform; var g = COUI.Group(gameObject); g.alpha = 0; var z = new GameObject("Perde", typeof(RectTransform)).AddComponent<RawImage>(); z.transform.SetParent(r, false); COUI.Stretch(z.rectTransform, -4, -4, -4, -4); var tx = Resources.Load<Texture2D>("Art/sira_perde"); if (tx != null) { tx.wrapMode = TextureWrapMode.Repeat; z.texture = tx; } else z.color = COSiraUI.Koyu; z.raycastTarget = true; yield return null; z.uvRect = new Rect(0, 0, r.rect.width / 360f, r.rect.height / 360f);
-            RectTransform lv = null; if (!string.IsNullOrEmpty(ad)) { var isik = COUI.Img(r, "Isik", COArt.Get("fx_glow"), new Color(1, .78f, .40f, .55f)); COUI.Place(isik.rectTransform, new Vector2(.5f, .5f), new Vector2(0, 60), new Vector2(1300, 900)); lv = COSiraUI.Levha(r, 860, 216, out var a, out var b, 84, 48); COUI.Place(lv, new Vector2(.5f, .5f), new Vector2(0, 60), lv.sizeDelta); a.text = ad; b.text = altS; }
+            Var = true; var r = (RectTransform)transform; var g = COUI.Group(gameObject); g.alpha = 0; var z = new GameObject("Perde", typeof(RectTransform)).AddComponent<RawImage>(); z.transform.SetParent(r, false); COUI.Stretch(z.rectTransform, -4, -4, -4, -4); var tx = Resources.Load<Texture2D>("Art/sira_perde"); if (tx != null) { tx.wrapMode = TextureWrapMode.Repeat; z.texture = tx; } else z.color = COSiraUI.Koyu; z.raycastTarget = true; yield return null; z.uvRect = new Rect(0, 0, r.rect.width / 560f, r.rect.height / 560f);
+            RectTransform lv = null; if (!string.IsNullOrEmpty(ad)) { var isik = COUI.Img(r, "Isik", COArt.Get("fx_glow"), new Color(1, .78f, .40f, .55f)); COUI.Place(isik.rectTransform, new Vector2(.5f, .5f), new Vector2(0, 60), new Vector2(1300, 900)); lv = COSiraUI.Levha(r, 880, 230, out var a, out var b, 82, 46); COUI.Place(lv, new Vector2(.5f, .5f), new Vector2(0, 60), lv.sizeDelta); a.text = ad; b.text = altS; }
             bool sakin = COSave.reduceMotion; yield return COAnim.Run(lv != null ? .26f : .16f, t => { g.alpha = t; if (lv != null && !sakin) lv.localScale = Vector3.one * Mathf.LerpUnclamped(.6f, 1, COAnim.OutBack(t)); }); orta(); yield return null; yield return COTime.Wait(lv != null ? .55f : .08f);
             g.blocksRaycasts = false; yield return COAnim.Run(.34f, t => { g.alpha = 1 - t; if (lv != null && !sakin) lv.localScale = Vector3.one * (1 + .12f * t); }); Destroy(gameObject);
         }

@@ -14,7 +14,7 @@ def aksam(cik='ui/bg_sira.png'):
     k=lm.copy(); hl=np.zeros_like(k)
     for s_,q in ((14,.7),(50,1.2),(140,1.9)): hl+=cv2.GaussianBlur(k,(0,0),s_)*q
     hl=np.clip(hl,0,2.2)[...,None]; tav=(np.exp(-((v-.10)/.15)**2)*.62+np.exp(-((v-.50)/.30)**2)*.10)[...,None]
-    o=duz*np.array([.155,.185,.42])*.80+duz*np.array([1.25,.62,.24])*(hl*.75+tav*.55)+hl*np.array([.10,.040,.010])*.5
+    o=duz*np.array([.150,.165,.42])*.56+duz*np.array([1.30,.60,.22])*(hl*.72+tav*.50)+hl*np.array([.10,.040,.010])*.42
     o=o*(1-lm[...,None])+(c*np.array([1.30,1.02,.66])*1.4)*lm[...,None]
     # pencere camlari: alacakaranlik gokyuzu, uzakta isikli evler
     cam=np.zeros((h,w),np.uint8); cv2.fillPoly(cam,[np.array([(948,388),(1068,372),(1068,806),(956,806)])],255); cv2.fillPoly(cam,[np.array([(1024,140),(1080,126),(1080,346),(1006,356),(1012,300),(1024,250)])],255); pm=(cv2.GaussianBlur(cam,(0,0),2.2).astype(np.float32)/255); yes=((hu>62)&(hu<150)&(va<.62)).astype(np.float32); pm=pm*(1-.75*cv2.GaussianBlur(yes,(0,0),2.0)); pm=pm[...,None]

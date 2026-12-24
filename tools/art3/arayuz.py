@@ -134,9 +134,12 @@ def onizle(adlar,cik,zemin=(64,78,58),sut=4):
     rows=[]
     for i in range(0,len(L),sut): r=L[i:i+sut]; hh=max(x.shape[0] for x in r); rows.append(np.hstack([np.pad(x,((0,hh-x.shape[0]+12),(6,6),(0,0)),constant_values=60) for x in r]))
     W=max(r.shape[1] for r in rows); cv2.imwrite(cik,np.vstack([np.pad(r,((0,0),(0,W-r.shape[1]),(0,0)),constant_values=60) for r in rows]))
+# ---------------- sirasi gelen fisin cevresindeki altin isik (musterinin yuzunu soldurmaz: yalniz kenarda) ----------------
+def isik(w=132,h=218,pay=46,ad='sira_isik'):
+    X,Y=izgara(w+2*pay,h+2*pay); X=X-pay; Y=Y-pay; d=ykd(X,Y,-3,-3,w+3,h+3,18); a=np.where(d<0,1.0,np.exp(-(np.maximum(d,0)/13.0)**1.5)); a=a*(1-.25*yum(0,30,d)); c=np.ones(X.shape+(3,))*lin(hx('FFCF5C')); c=c+(np.exp(-(np.maximum(d,0)/5.0)**2)*.35)[...,None]; return son(c,np.clip(a,0,1),ad)
 # ---------------- kip gecisi: bordo-altin yildizli cini (dosenir) ----------------
 def perde(ad='sira_perde',N=512):
-    t=cv2.imread('dok/cini_sira.png',-1).astype(np.float32)/255; z=np.ones(t.shape[:2]+(3,))*lin(hx('5E1220')); m=t[...,2:3]*.62; z=z*(1-m)+lin(hx('C08A34'))*m; m=t[...,1:2]*.62; z=z*(1-m)+lin(hx('EBD3A0'))*m; z=z*(1-.45*t[...,0:1]); y,x=np.mgrid[0:N,0:N]/N; z=z*(.90+.16*gur(x*2,y*2)[...,:1]); cv2.imwrite(f'ui/{ad}.png',(srgb(np.clip(z,0,1))[...,::-1]*255+.5).astype(np.uint8))
+    t=cv2.imread('dok/cini_sira.png',-1).astype(np.float32)/255; z=np.ones(t.shape[:2]+(3,))*lin(hx('5A101D')); m=t[...,2:3]*.36; z=z*(1-m)+lin(hx('B88030'))*m; m=t[...,1:2]*.40; z=z*(1-m)+lin(hx('E0C48C'))*m; z=z*(1-.40*t[...,0:1]); y,x=np.mgrid[0:N,0:N]/N; z=z*(.90+.16*gur(x*2,y*2)[...,:1]); cv2.imwrite(f'ui/{ad}.png',(srgb(np.clip(z,0,1))[...,::-1]*255+.5).astype(np.uint8))
 # ---------------- tabela susu: ince altin dal + lale (OYNA yazisinin iki yani) ----------------
 def tabelasus(w=150,h=84,ad='ev_sus'):
     import cairocffi as cairo; from desen import lale,yaprak
@@ -150,7 +153,7 @@ if __name__=='__main__':
     I={'ev_tabela':lambda: emaye(480,344,'ev_tabela','23935A','0E5636'),
        'sira_levha':lambda: emaye(420,122,'sira_levha','A32233','6B0F1D',kr=22,bor=8,cer=7,ic=9,cz=3.2,cen=16,vd=6,cizgi='F0C46A',krem='F6E3BE'),
        'sira_serit':lambda: emaye(420,128,'sira_serit','5C1520','33080F',kr=26,bor=3,cer=8,ic=6,cz=2.0,cen=0.1,vd=6,cizgi='C98F3E',krem='E9BE6E',vidalar=False,parla=.70),
-       'sira_perde':perde,'ev_tahta':tahta,'ev_cekmece':cekmece,'ev_dolap':dolapgoz,'ev_etiket':etiket,'ev_zincir':zincir,'ev_kanca':kanca,'sira_fis':fis,'ev_sus':tabelasus}
+       'sira_perde':perde,'sira_isik':isik,'ev_tahta':tahta,'ev_cekmece':cekmece,'ev_dolap':dolapgoz,'ev_etiket':etiket,'ev_zincir':zincir,'ev_kanca':kanca,'sira_fis':fis,'ev_sus':tabelasus}
     for k,f in I.items():
         if not ne or k in ne: f()
     onizle(list(I),'cik/ui1.png')

@@ -186,11 +186,11 @@ namespace CayOcagi
         void Tonla() { var g = CODunya.I != null ? CODunya.I.G : null; if (g == null || g == tonG) return; tonG = g; var c = COColors.Hex(g.ahsap); foreach (var q in cek) { q.dolap.color = c; q.onR.color = c; } kaide.GetComponent<Image>().color = Color.Lerp(c, Color.black, .45f); }
 
         // ---------------- yerlesim ----------------
-        int hizW = -1, hizH = -1; float hizU = -1, hizA = -1;
+        int hizW = -1, hizH = -1; float hizU = -1, hizA = -1; Vector2 hizR;
         void Hizala(bool zorla)
         {
-            if (!zorla && hizW == Screen.width && hizH == Screen.height && hizU == COKenar.Ust && hizA == COKenar.Alt) return; hizU = COKenar.Ust; hizA = COKenar.Alt; hizW = Screen.width; hizH = Screen.height;
-            Canvas.ForceUpdateCanvases(); float W = inner.rect.width, H = inner.rect.height, tam = root.rect.height; if (W < 10 || H < 10) return; float s = Mathf.Clamp(H / 1840f, .76f, 1f), en = W / s, ek = Mathf.Clamp((H - 2170f) * .12f, 0, 26), ic = Mathf.Clamp(en - 120, 700, 1180);
+            if (!zorla && hizW == Screen.width && hizH == Screen.height && hizU == COKenar.Ust && hizA == COKenar.Alt && (inner.rect.size - hizR).sqrMagnitude < 1) return; hizU = COKenar.Ust; hizA = COKenar.Alt; hizW = Screen.width; hizH = Screen.height;
+            Canvas.ForceUpdateCanvases(); hizR = inner.rect.size; float W = inner.rect.width, H = inner.rect.height, tam = root.rect.height; if (W < 10 || H < 10) return; float s = Mathf.Clamp(H / 1840f, .76f, 1f), en = W / s, ek = Mathf.Clamp((H - 2170f) * .12f, 0, 26), ic = Mathf.Clamp(en - 120, 700, 1180);
             alt.localScale = Vector3.one * s; alt.sizeDelta = new Vector2(en, 1000);
             // cekmeceler
             float g = en / 5; for (int i = 0; i < 5; i++) { cek[i].kok.sizeDelta = new Vector2(g + 1, DolapB); cek[i].kok.anchoredPosition = new Vector2((i - 2) * g, 0); cek[i].on.sizeDelta = new Vector2(g - 12, 112); } COUI.Place(kaide, new Vector2(.5f, 0), new Vector2(0, 6), new Vector2(en + 40, 400), new Vector2(.5f, 1));
