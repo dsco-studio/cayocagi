@@ -17,7 +17,7 @@ namespace CayOcagi
         // yolculuk (tabelanin alt seridi)
         Image cityThumb; Text cityName, cityLevels; RectTransform cityFill, bant, bar, harita, madalyon; readonly RectTransform[] sus = new RectTransform[2], zincir = new RectTransform[2], kanca = new RectTransform[2];
 
-        class Tahta { public RectTransform kok, hap, dolu; public Image zemin, ikon, hapR, kilit; public Text ad, durum; public CanvasGroup g; public Func<int> kilitB; public Action ac; public string adK, altK; }
+        class Tahta { public RectTransform kok, hap, dolu; public Image zemin, ikon, hapR, kilit; public Text ad, altAd, durum; public CanvasGroup g; public Func<int> kilitB; public Action ac; public string adK, altK; }
         class Cekmece { public RectTransform kok, on, ikon; public Image dolap, onR, rozet; public Text ad, sayi; public Func<string> adT; public Func<int> yeni; public bool acik; }
         readonly Tahta[] tahta = new Tahta[3]; readonly Cekmece[] cek = new Cekmece[5]; RectTransform kaide; CODunya.Gorunus tonG; bool giris;
 
@@ -93,8 +93,8 @@ namespace CayOcagi
             var t = tahta[i] = new Tahta { adK = adK, altK = altK, kilitB = kilitB, ac = ac }; t.kok = COUI.Rect(alt, ad); t.kok.anchorMin = t.kok.anchorMax = new Vector2(.5f, 0); t.g = COUI.Group(t.kok.gameObject);
             COUI.Stretch(COUI.Img(t.kok, "Golge", COArt.Shadow, new Color(.05f, .02f, .01f, .62f)).rectTransform, -24, -34, -24, -14);
             t.zemin = Dilim(t.kok, "Yuz", "ev_tahta", 70, 1.75f, Color.white, true); COUI.Stretch(t.zemin.rectTransform); var y = t.zemin.transform;
-            t.ikon = COUI.Icon(y, ikon, new Vector2(124, 124), Color.white); COUI.Place(t.ikon.rectTransform, new Vector2(.5f, .5f), new Vector2(0, 66), new Vector2(124, 124));
-            t.ad = COUI.Txt(y, "", 34, COColors.Cream, true); t.ad.lineSpacing = .78f; t.ad.supportRichText = true;
+            t.ikon = COUI.Icon(y, ikon, new Vector2(124, 124), Color.white); COUI.Place(t.ikon.rectTransform, new Vector2(.5f, .5f), new Vector2(0, 71), new Vector2(124, 124));
+            t.ad = COUI.Fit(COUI.Txt(y, "", altK != null ? 36 : 34, altK != null ? COColors.Hex("FFDE96") : COColors.Cream, true), 18); t.ad.lineSpacing = .70f; if (altK != null) t.altAd = COUI.Fit(COUI.Txt(y, "", 29, COColors.Cream, true), 16);
             t.hapR = COUI.Img(y, "Durum", COArt.Pill, COColors.Gold); t.hap = t.hapR.rectTransform; var dl = COUI.Img(t.hap, "Dolu", COArt.Pill, COColors.Green); t.dolu = dl.rectTransform; t.dolu.anchorMin = Vector2.zero; t.dolu.offsetMin = new Vector2(3, 3); t.dolu.offsetMax = new Vector2(-3, -3);
             t.kilit = COUI.Icon(t.hap, "lock", new Vector2(34, 34), Color.white); COUI.Place(t.kilit.rectTransform, new Vector2(0, .5f), new Vector2(24, 1), new Vector2(34, 34)); t.durum = COUI.Fit(COUI.Txt(t.hap, "", 27, COColors.Ink, true), 15);
             var b = t.kok.gameObject.AddComponent<Button>(); b.targetGraphic = t.zemin; b.transition = Selectable.Transition.None; t.kok.gameObject.AddComponent<COPress>().Target = t.zemin.rectTransform;
@@ -154,7 +154,7 @@ namespace CayOcagi
         {
             // yolculuk
             int stop = COJourney.CurrentStop, a0 = COJourney.StartOf(stop), b0 = COJourney.EndOf(stop), burada = Mathf.Clamp(COJourney.CompletedLevels - a0 + 1, 0, b0 - a0 + 1); var spr = COArt.Get(COJourney.Image(stop)); if (spr != null) { cityThumb.sprite = spr; float ar = spr.rect.width / spr.rect.height, d = 82; var ct = cityThumb.rectTransform; ct.anchorMin = ct.anchorMax = new Vector2(.5f, .5f); ct.sizeDelta = ar < 1 ? new Vector2(d, d / ar) : new Vector2(d * ar, d); ct.anchoredPosition = new Vector2(0, ar < 1 ? -d * .15f : 0); }
-            cityName.text = COJourney.Name(stop); cityLevels.text = burada + "/" + (b0 - a0 + 1); cityFill.anchorMax = new Vector2(Mathf.Max(.10f, COJourney.Progress(stop)), 1);
+            cityName.text = COJourney.Name(stop); cityLevels.text = burada + "/" + (b0 - a0 + 1); cityFill.anchorMax = new Vector2(Mathf.Max(.10f, COJourney.Progress(stop)), 1); Cubuk();
             playText.text = Buyuk(COLoc.T("home.play")); int n = COSave.level; levelText.text = COLevels.IsMaster(n) ? COLoc.F("master", n - COLevels.Count) : COLoc.F("level", n); coinText.text = COSave.coins.ToString(); starText.text = COSave.TotalStars().ToString();
             sub.text = Spaced(Buyuk(COLoc.T("app.sub"))); float sw = Mathf.Clamp(sub.preferredWidth + 320, 600, 960), sh = Mathf.Min(150, sw * .24f); serit.rectTransform.sizeDelta = new Vector2(sw, sh); serit.rectTransform.anchoredPosition = new Vector2(0, sub.rectTransform.anchoredPosition.y - sh * .18f);
             for (int i = 0; i < 3; i++) TahtaYaz(i);
@@ -164,8 +164,8 @@ namespace CayOcagi
 
         void TahtaYaz(int i)
         {
-            var t = tahta[i]; int kb = t.kilitB(); bool k = kb > 0; string ad = COLoc2.T(t.adK); t.ad.text = t.altK != null ? "<color=#FFDE96>" + ad + "</color>\n<size=" + (COSave.big ? 28 : 25) + ">" + COLoc2.T(t.altK) + "</size>" : Ikiye(ad);
-            t.zemin.color = k ? new Color(.62f, .60f, .58f) : Color.white; t.ikon.color = k ? new Color(.52f, .50f, .48f, .75f) : Color.white; t.ad.color = k ? COColors.A(COColors.Cream, .62f) : COColors.Cream; t.kilit.gameObject.SetActive(k); t.dolu.gameObject.SetActive(false); float en = 0;
+            var t = tahta[i]; int kb = t.kilitB(); bool k = kb > 0; string ad = COLoc2.T(t.adK); t.ad.text = t.altK != null ? ad : Ikiye(ad); if (t.altAd != null) { t.altAd.text = COLoc2.T(t.altK); t.altAd.color = k ? COColors.A(COColors.Cream, .62f) : COColors.Cream; }
+            t.zemin.color = k ? new Color(.62f, .60f, .58f) : Color.white; t.ikon.color = k ? new Color(.52f, .50f, .48f, .75f) : Color.white; t.ad.color = COColors.A(t.altK != null ? COColors.Hex("FFDE96") : COColors.Cream, k ? .62f : 1); t.kilit.gameObject.SetActive(k); t.dolu.gameObject.SetActive(false); float en = 0;
             if (k) { t.hapR.color = new Color(.10f, .07f, .05f, .92f); t.durum.color = COColors.A(COColors.Cream, .92f); t.durum.text = COLoc.F("book.locked", kb); en = 400; }
             else if (i == 0) { bool d = COSave.DailyDoneToday; t.hapR.color = d ? COColors.Green : COColors.Gold; t.durum.color = d ? COColors.Cream : COColors.Ink; t.durum.text = COLoc.T(d ? "daily.done" : "daily.ready"); }
             else if (i == 1)
@@ -178,8 +178,8 @@ namespace CayOcagi
                 bool al = COOrder.AnyClaimable || (COOrder.AllClaimed && !COOrder.BonusClaimed), bit = COOrder.BonusClaimed; int h = COOrder.Have, m = Mathf.Max(1, COOrder.Need); t.hapR.color = al ? COColors.Tea : bit ? COColors.Green : new Color(.10f, .06f, .035f, .95f); t.durum.color = COColors.Cream; t.durum.text = al ? COLoc2.T("ord.take") : bit ? COLoc.T("daily.done") : h + " / " + m;
                 if (!al && !bit) { t.dolu.gameObject.SetActive(h > 0); t.dolu.anchorMax = new Vector2(Mathf.Clamp(h / (float)m, .24f, 1), 1); en = 200; }
             }
-            float enCok = Mathf.Max(120, t.kok.sizeDelta.x - 64), w = en >= 400 ? enCok : Mathf.Clamp(Mathf.Max(en, t.durum.text.Length * 15.5f + 44), 130, enCok); COUI.Place(t.hap, new Vector2(.5f, .5f), new Vector2(0, -93), new Vector2(w, 46)); COUI.Stretch(t.durum.rectTransform, k ? 42 : 12, 3, 12, 1);
-            COUI.Place(t.ad.rectTransform, new Vector2(.5f, .5f), new Vector2(0, -34), new Vector2(t.kok.sizeDelta.x - 52, 82)); COUI.Fit(t.ad, 18);
+            float enCok = Mathf.Max(120, t.kok.sizeDelta.x - 64), w = en >= 400 ? enCok : Mathf.Clamp(Mathf.Max(en, t.durum.text.Length * 15.5f + 44), 130, enCok); COUI.Place(t.hap, new Vector2(.5f, .5f), new Vector2(0, -96), new Vector2(w, 46)); COUI.Stretch(t.durum.rectTransform, k ? 42 : 12, 3, 12, 1);
+            float ax = t.kok.sizeDelta.x - 50; if (t.altAd == null) COUI.Place(t.ad.rectTransform, new Vector2(.5f, .5f), new Vector2(0, -29), new Vector2(ax, 84)); else { COUI.Place(t.ad.rectTransform, new Vector2(.5f, .5f), new Vector2(0, -11), new Vector2(ax, 50)); COUI.Place(t.altAd.rectTransform, new Vector2(.5f, .5f), new Vector2(0, -48), new Vector2(ax, 40)); }
         }
 
         // dolap, secili masanin ahsap tonundadir (3B tezgahla ayni)
@@ -199,15 +199,18 @@ namespace CayOcagi
             // tabela
             float ust = ty + TahtaB + 30 + ek + TabelaB; tabela.sizeDelta = new Vector2(ic, TabelaB); tabela.anchoredPosition = tabYer = new Vector2(0, ust); float yx = ic * .5f; for (int i = 0; i < 2; i++) { float q = i == 0 ? -1 : 1; sus[i].anchoredPosition = new Vector2(q * (215 + 82), 66); }
             COUI.Place(bant, new Vector2(.5f, .5f), new Vector2(0, -94), new Vector2(ic - 176, 64)); COUI.Place(madalyon, new Vector2(.5f, .5f), new Vector2(-yx + 94, -94), new Vector2(82, 82)); COUI.Place(halka, new Vector2(.5f, .5f), new Vector2(-yx + 94, -94), new Vector2(100, 100)); COUI.Place(harita, new Vector2(.5f, .5f), new Vector2(yx - 84, -88), new Vector2(112, 112));
-            float be = ic - 176; COUI.Place(cityName.rectTransform, new Vector2(0, .5f), new Vector2(68, 1), new Vector2(176, 52), new Vector2(0, .5f)); COUI.Place(cityLevels.rectTransform, new Vector2(1, .5f), new Vector2(-76, 1), new Vector2(128, 52), new Vector2(1, .5f)); COUI.Place(bar, new Vector2(0, .5f), new Vector2(256, 0), new Vector2(be - 256 - 76 - 128 - 18, 34), new Vector2(0, .5f));     // sayi harita dugmesine en az 20 px uzak
+            COUI.Place(cityName.rectTransform, new Vector2(0, .5f), new Vector2(68, 1), new Vector2(190, 52), new Vector2(0, .5f)); COUI.Place(cityLevels.rectTransform, new Vector2(1, .5f), new Vector2(-76, 1), new Vector2(128, 52), new Vector2(1, .5f)); Cubuk();     // sayi harita dugmesine en az 20 px uzak
             // tezgah: ortusunun sacagi tabelanin hemen ustunde biter; zincirler tezgahin on kenarindaki kancalara cikar
             float olc = Mathf.Max(.0001f, inner.lossyScale.y), altB = tam * COKenar.Alt, ustT = altB + (ust + 12) * s; var D = CODunya.I; D.EvTabela(ustT / tam); float kn = (D.EvOn(.13f) * tam - altB) / s - ust; for (int i = 0; i < 2; i++) { float x = (i == 0 ? -1 : 1) * (yx - 150); zincir[i].sizeDelta = new Vector2(30, Mathf.Max(40, kn)); zincir[i].anchoredPosition = new Vector2(x, -4); kanca[i].anchoredPosition = new Vector2(x, kn); }
             // logo: musterilerin basindan yukarida kalan yere sigar; dar ekranda once alt baslik kalkar, sonra logo kuculur
             float bos = tam * (1 - COKenar.Ust) - D.EvBasUst * tam; bool srt = bos >= 634; serit.gameObject.SetActive(srt); sub.gameObject.SetActive(srt); float lo = Mathf.Clamp((bos - 118) / 424f, .52f, 1f); logoO = lo; titleRt.localScale = Vector3.one * lo; titleRt.anchoredPosition = logoYer = new Vector2(0, -(120 + 210 * lo));
         }
+        // ilerleme cubugu durak adinin hemen saginda baslar, sayinin solunda biter
+        void Cubuk() { float be = bant.sizeDelta.x; if (be < 400) return; float ad = Mathf.Min(cityName.preferredWidth, 190), sayi = Mathf.Min(cityLevels.preferredWidth, 128), x0 = 68 + ad + 24; COUI.Place(bar, new Vector2(0, .5f), new Vector2(x0, 0), new Vector2(be - x0 - 76 - sayi - 22, 34), new Vector2(0, .5f)); }
         Vector2 tabYer, logoYer; float logoO = 1;
         // acilis: logo bu yere suzulur (COApp.Acilis)
         public RectTransform Logo => titleRt;
+        public void LogoGoster(bool v) => titleRt.GetComponent<Image>().enabled = v;
 
         float parT;
         void Update()
@@ -231,7 +234,7 @@ namespace CayOcagi
             group.alpha = 0; float[] y0 = new float[5]; const float S = .62f;
             yield return COAnim.Run(S, t =>
             {
-                float q = t * S, e = COAnim.OutCubic(t); group.alpha = Mathf.Clamp01(t * 2.4f); titleRt.anchoredPosition = logoYer + new Vector2(0, 40f * (1 - e)); tabela.anchoredPosition = tabYer + new Vector2(0, 70f * (1 - COAnim.OutBack(Mathf.Clamp01(q / .46f), 1.5f)));
+                float q = t * S, e = COAnim.OutCubic(t); group.alpha = Mathf.Clamp01(t * 2.4f); if (titleRt.GetComponent<Image>().enabled) titleRt.anchoredPosition = logoYer + new Vector2(0, 40f * (1 - e)); tabela.anchoredPosition = tabYer + new Vector2(0, 70f * (1 - COAnim.OutBack(Mathf.Clamp01(q / .46f), 1.5f)));
                 for (int i = 0; i < 3; i++) tahta[i].kok.localScale = Vector3.one * Mathf.LerpUnclamped(.80f, 1, COAnim.OutBack(Mathf.Clamp01((q - .08f - i * .05f) / .34f)));
                 for (int i = 0; i < 5; i++) cek[i].kok.anchoredPosition = new Vector2(cek[i].kok.anchoredPosition.x, -120f * (1 - COAnim.OutCubic(Mathf.Clamp01((q - i * .03f) / .36f))));
             });

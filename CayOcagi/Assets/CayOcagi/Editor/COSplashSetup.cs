@@ -3,13 +3,13 @@ using UnityEngine;
 
 namespace CayOcagi.EditorTools
 {
-    // v2.0: Lokum Ustasi ile ayni acilis: logolu cini zemin (Resources/Art/Acilis/acilis_tam.png, logo zemine gomulu)
-    // + D&S Co. amblemi, Unity logosu yok. Oyun ilk karede ayni gorselle baslar (COApp.BootCover), siyah kare gorunmez.
+    // Acilis (butun oyunlarimizda ayni duzen): oyunun kendi 3B cay ocagi + altta D&S Co. amblemi (Resources/Art/Acilis/acilis_tam.png, uretim tools/art3/acilis.py),
+    // Unity logosu yok. Oyun ilk karede ayni gorselle baslar (COApp.Acilis), siyah kare gorunmez.
     public static class COSplashSetup
     {
         const string Logo = "Assets/CayOcagi/Marka/dsco_amblem.png";
-        const string Bg = "Assets/CayOcagi/Resources/Art/Acilis/acilis_tam.png", BgYatay = "Assets/CayOcagi/Marka/acilis_yatay.png";   // uretim: genis.py
-        static readonly Color Navy = new Color(0.07f, 0.09f, 0.20f);
+        const string Bg = "Assets/CayOcagi/Resources/Art/Acilis/acilis_tam.png", BgYatay = "Assets/CayOcagi/Marka/acilis_yatay.png";   // uretim: tools/art3/acilis.py
+        static readonly Color Ceviz = new Color(0.165f, 0.086f, 0.047f);
 
         static Sprite AsSprite(string path, int max)
         {
@@ -30,12 +30,12 @@ namespace CayOcagi.EditorTools
             var logo = AsSprite(Logo, 1024);
             var bg = AsSprite(Bg, 2048); var by = AsSprite(BgYatay, 2048);
             if (logo == null || bg == null) { PlayerSettings.SplashScreen.show = false; Debug.LogWarning("COSplashSetup: gorsel yok, acilis kapali"); return; }
-            // iPhone: sistemin acilis resmi ilk oyun karesine kadar durur ve oyun ayni resimle baslar (COApp.BootCover); araya Unity acilisi girmez, acilis kisalir.
+            // iPhone: sistemin acilis resmi ilk oyun karesine kadar durur ve oyun ayni resimle baslar (COApp.Acilis); araya Unity acilisi girmez, acilis kisalir.
             PlayerSettings.SplashScreen.show = EditorUserBuildSettings.activeBuildTarget != BuildTarget.iOS;
             PlayerSettings.SplashScreen.showUnityLogo = false;
             PlayerSettings.SplashScreen.drawMode = PlayerSettings.SplashScreen.DrawMode.AllSequential;
             PlayerSettings.SplashScreen.animationMode = PlayerSettings.SplashScreen.AnimationMode.Static;
-            PlayerSettings.SplashScreen.backgroundColor = Navy;
+            PlayerSettings.SplashScreen.backgroundColor = Ceviz;
             PlayerSettings.SplashScreen.background = by != null ? by : bg;
             PlayerSettings.SplashScreen.backgroundPortrait = bg;
             PlayerSettings.SplashScreen.overlayOpacity = 0f;

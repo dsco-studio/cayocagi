@@ -86,35 +86,33 @@ namespace CayOcagi
             COStore.Init();                                                       // v1.3: "Reklamlari kaldir" satin almasi
             StartCoroutine(COAnim.Delay(2.5f, () => COAds.Init()));              // v1.3: onay penceresi acilis animasyonundan sonra
             Wake();
-            StartCoroutine(BootCover());                                          // v2.0: logolu acilistan yumusak gecis
+            StartCoroutine(Acilis());
             if (CODebugTour.ShotDir != null) { Debug.Log("EKRAN_TURU: init bitti"); StartCoroutine(CODebugTour.Heartbeat()); }
             if (CODebugTour.Wanted) StartCoroutine(CODebugTour.Run());
             COTest.Kur(); COAkici.Kur(gameObject); if (CODebugTour.VideoMode) StartCoroutine(CODebugTour.VideoRun());       // v2.0: ?video=1 tanitim videosu            // v2.0 test: ?tasma=1 yazi tasmasi turu
         }
 
-        // Acilis ekraninin (Unity splash) aynisi: logolu cini zemin. Oyun ilk karede bununla baslar, sonra ana sayfaya
-        // yumusakca gecer; boylece splash bitince siyah kare ya da logosuz zemin gorunmez. (Lokum Ustasi ile ayni.)
-        System.Collections.IEnumerator BootCover()
+        // ACILIS (butun oyunlarimizda ayni duzen, tools/art3/acilis.py): sistemin acilis resmiyle ayni 3B kare; oyunun logosu ust ortada belirir, kisa bir an durur,
+        // sonra resim hafifce yaklasarak solarken logo ana sayfadaki yerine suzulur. Hareketi Azalt aciksa yalniz solma. Genis pencerede (iPad yatay) yatay resim butun pencereyi kaplar.
+        System.Collections.IEnumerator Acilis()
         {
-            var tex = Resources.Load<Sprite>("Art/Acilis/acilis_tam");
-            if (tex == null) yield break;
-            var rt = COUI.Rect(canvasRt, "AcilisKapak");
-            COUI.Stretch(rt);
-            var img = rt.gameObject.AddComponent<RawImage>();
-            img.texture = tex.texture;
-            img.raycastTarget = true;                                                // gecis bitene kadar dokunma yok
-            var grp = rt.gameObject.AddComponent<CanvasGroup>();
-            rt.SetAsLastSibling();
-            yield return null;
-            float a = canvasRt.rect.width / Mathf.Max(1f, canvasRt.rect.height), ta = (float)tex.texture.width / tex.texture.height;
-            img.uvRect = a < ta ? new Rect(0.5f - a / ta * 0.5f, 0, a / ta, 1) : new Rect(0, 0.5f - ta / a * 0.5f, 1, ta / a);
-            yield return COTime.Wait(0.45f);
-            for (float t = 0; t < 0.6f; t += COTime.Dt)
+            bool genis = COSutun.Var; var spr = genis ? Resources.Load<Sprite>("Art/Acilis/acilis_yatay") : null; if (spr == null) { genis = false; spr = Resources.Load<Sprite>("Art/Acilis/acilis_tam"); } if (spr == null) yield break;
+            bool sakin = COSave.reduceMotion; var kok = COUI.Rect(genis ? canvasRt.parent : canvasRt, "AcilisKapak"); COUI.Stretch(kok); kok.SetAsLastSibling(); var rr = COUI.Rect(kok, "Resim"); COUI.Stretch(rr); var img = rr.gameObject.AddComponent<RawImage>(); img.texture = spr.texture; img.raycastTarget = true; var gr = rr.gameObject.AddComponent<CanvasGroup>(); home.LogoGoster(false);
+            // tuval olcegi ilk karelerde yerine oturur: kirpma ve logo yeri/boyu HER KAREDE yeniden okunur; kirpma ilk yield'den once de verilir (ilk kare basik gorunmesin)
+            void Kirp() { float a = kok.rect.width / Mathf.Max(1f, kok.rect.height), ta = (float)spr.texture.width / spr.texture.height; img.uvRect = a < ta ? new Rect(.5f - a / ta * .5f, 0, a / ta, 1) : new Rect(0, .5f - ta / a * .5f, 1, ta / a); }
+            float Adim() => Mathf.Min(COTime.Dt, 1f / 30f);                      // yukleme takilsa da gecis atlanmaz
+            Kirp(); yield return null; Kirp(); yield return null; Kirp();
+            var lo = COUI.Img(kok, "Logo", COArt.Get("home_title"), new Color(1, 1, 1, 0)); lo.preserveAspect = true; var lr = lo.rectTransform; COUI.Place(lr, new Vector2(.5f, .5f), Vector2.zero, new Vector2(940, 420)); var ev = home.Logo;
+            Vector2 Ust() => new Vector2(0, kok.rect.height * .33f); Vector2 Ev() => kok.InverseTransformPoint(ev.TransformPoint(ev.rect.center)); float Olc() => Mathf.Max(.0001f, kok.lossyScale.x);
+            float Boy() => .66f * Mathf.Min(canvasRt.rect.width * canvasRt.lossyScale.x / Olc(), kok.rect.height * .5625f) / 925f; float BoyEv() => ev.lossyScale.x / Olc();     // acilista ekranin ~%66'si; gorselin kendi eni 925
+            for (float t = 0; t < .45f; t += Adim()) { float u = t / .45f; Kirp(); lr.anchoredPosition = Ust(); lr.localScale = Vector3.one * Boy() * (sakin ? 1 : Mathf.LerpUnclamped(.55f, 1f, COAnim.OutBack(u, 1.6f))); lo.color = new Color(1, 1, 1, Mathf.Clamp01(u * (sakin ? 1 : 3))); yield return null; }
+            lo.color = Color.white; for (float t = 0; t < .5f; t += Adim()) { Kirp(); lr.anchoredPosition = Ust(); lr.localScale = Vector3.one * Boy(); yield return null; }
+            if (HomeOpen) home.Show(true); if (sakin) home.LogoGoster(true); img.raycastTarget = false;                                                                    // tabela ve tahtalar resim solarken yerlerine gelir
+            for (float t = 0; t < .45f; t += Adim())
             {
-                grp.alpha = 1f - Mathf.SmoothStep(0f, 1f, t / 0.6f);
-                yield return null;
+                float u = t / .45f, e = COAnim.InOutCubic(u); Kirp(); gr.alpha = 1 - Mathf.SmoothStep(0, 1, u); if (sakin) lo.color = new Color(1, 1, 1, gr.alpha); else { rr.localScale = Vector3.one * (1 + .05f * u); lr.anchoredPosition = Vector2.Lerp(Ust(), Ev(), e); lr.localScale = Vector3.one * Mathf.Lerp(Boy(), BoyEv(), e); } yield return null;
             }
-            Destroy(rt.gameObject);
+            home.LogoGoster(true); Destroy(kok.gameObject);
         }
 
         void SetupCamera()

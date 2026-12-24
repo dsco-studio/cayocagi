@@ -50,7 +50,7 @@ def basamak(c,cx,cy,r,n,k):   # basamakli eskenar dortgen (kilim)
 def kilim(z,a,b,d,e):
     def f(c):
         dik(c,0,0,W,H,z); dik(c,0,0,W,10,d); dik(c,0,10,W,5,e); dik(c,0,H-52,W,5,e); dik(c,0,H-47,W,13,d)
-        for i in range(8):
+        for i in range(-1,9):
             x=64+i*128; basamak(c,x,80,54,6,a); basamak(c,x,80,38,5,e); basamak(c,x,80,26,4,b); basamak(c,x,80,11,2,e)
             for s in (-1,1): poly(c,[(x+64,80-s*8),(x+64-22,80-s*46),(x+64+22,80-s*46)],d); poly(c,[(x+64,80-s*18),(x+64-11,80-s*40),(x+64+11,80-s*40)],e)
         for i in range(64): poly(c,[(i*16,24),(i*16+8,15),(i*16+16,24)],b if i%2 else a); poly(c,[(i*16,H-61),(i*16+8,H-52),(i*16+16,H-61)],b if i%2 else a)
