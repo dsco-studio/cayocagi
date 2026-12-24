@@ -126,6 +126,9 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 
 ## 7. Değişiklik günlüğü (en yeni üstte)
 
+### 24 Ara 2026, 09:25 — bulut oturumu — Mağaza durumu
+- **App Store 2.1.1 (24) YAYINDA** (09:13'te READY_FOR_SALE). 3.0 gönderilmedi; Serkan'a 09:22'de deneme sayfası + önce/sonra resmi iletildi, cevabı bekleniyor.
+
 ### 24 Ara 2026, 07:30 — bulut oturumu — 3.0 ince ayar (dal `v3`)
 - **Centikli iPhone:** sahne de artik guvenli alana gore yerlesiyor. `UI/COKenar.cs` (arayuz + dunya ayni olcuyu okur; centigin altinda %30, ev cubugunda %35 pay geri alinir). `CODunya.TezF` sabit degil: `TezHesap()` ust cubuk + musteri boyuna gore .25-.32; `SiraKipi(bool)` sirali bolumde seride yer acar, `KisiK` musteriyi kucultur; `COBoard.RowBases` raflari kalan yere dagitir. Zor rozeti centikte hamle satirinin saginda (`COHud.RozetYer`). Deneme: `?test=1` + `kenar 69 40` komutu, cerceve cizici `/home/claude/hw/ada.py`.
 - Sira seridi kisa ekranda ve iPad'de musterilerin yuzunu ortmuyor; iPad'de alt dugmeler cekmecelerin onune oturuyor.
