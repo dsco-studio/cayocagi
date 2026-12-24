@@ -171,7 +171,7 @@ namespace CayOcagi
                 if (COSave.bMoves3 <= 0 || board.Moves > 0) return;
                 COSave.bMoves3--; COSave.Save();
                 board.AddMovesFree(3);
-                COFx.I.Sparkles(Camera.main.ScreenToWorldPoint(startMoves.transform.position) + Vector3.forward * 10, COColors.Gold, 8, 0.6f);
+                COFx.I.Sparkles(CODunya.I.Duzlem(startMoves.transform.position), COColors.Gold, 8, 0.6f);
                 Refresh();
             });
             startGlass = StartChip("emptyglass", COLoc2.T("b.startglass.s"), 130, out startGlassN, () =>

@@ -45,6 +45,7 @@ namespace CayOcagi
             cityBg.transform.SetParent(root, false);
             COUI.Stretch(cityBg.rectTransform);
             cityBg.raycastTarget = false;
+            cityBg.enabled = false;                                    // v3.0: arkada canli 3B cay ocagi var; duragin resmi yolculuk kartinda
             var shade = new GameObject("Golgelendirme", typeof(RectTransform)).AddComponent<RawImage>();
             shade.transform.SetParent(root, false);
             COUI.Stretch(shade.rectTransform);
@@ -218,13 +219,14 @@ namespace CayOcagi
         {
             string s = COCollection.DecorSprite;
             var sp = string.IsNullOrEmpty(s) ? null : COArt.Get(s, 0, new Vector2(0.5f, 0.03f), 200f);
-            susImg.gameObject.SetActive(sp != null); susLeke.gameObject.SetActive(sp != null);
-            if (sp == null) return;
+            susImg.gameObject.SetActive(false); susLeke.gameObject.SetActive(false); return;      // v3.0: secilen sus 3B tezgahta duruyor
+#pragma warning disable 0162
             susImg.sprite = sp;
             float k = Mathf.Min(200f / sp.rect.width, 172f / sp.rect.height), ust = ordRt.gameObject.activeSelf ? 1004 + 82 : 790 + 118;
             COUI.Place(susImg.rectTransform, new Vector2(0.5f, 0), new Vector2(330, ust - 12), new Vector2(sp.rect.width * k, sp.rect.height * k), new Vector2(0.5f, 0));
             float gen = Mathf.Min(sp.rect.width, sp.rect.height * 0.9f) * k * 1.15f;
             COUI.Place(susLeke.rectTransform, new Vector2(0.5f, 0), new Vector2(330, ust - 6), new Vector2(gen, gen * 0.17f));
+#pragma warning restore 0162
         }
 
         // v2.1: yolculuk kartinin ustunde ince levha: semaver + "Haftanin Siparisi" + ilerleme
@@ -286,8 +288,8 @@ namespace CayOcagi
             for (int y = 0; y < H; y++)
             {
                 float v = y / (H - 1f);                                   // 0 = alt, 1 = ust
-                float a = Mathf.Max(Mathf.Clamp01((0.30f - v) / 0.30f) * 0.70f, Mathf.Clamp01((v - 0.72f) / 0.28f) * 0.62f);
-                shadeTex.SetPixel(0, y, new Color(0.05f, 0.03f, 0.02f, a + 0.06f));
+                float a = Mathf.Max(Mathf.SmoothStep(0f, 1f, (0.46f - v) / 0.34f) * 0.62f, Mathf.Clamp01((v - 0.74f) / 0.26f) * 0.46f);
+                shadeTex.SetPixel(0, y, new Color(0.07f, 0.035f, 0.015f, a));
             }
             shadeTex.Apply();
             return shadeTex;

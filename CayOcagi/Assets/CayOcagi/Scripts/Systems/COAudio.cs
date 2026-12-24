@@ -38,7 +38,8 @@ namespace CayOcagi
             I.amb.loop = true;
             I.amb.playOnAwake = false;
             I.amb.volume = 0f;
-            // v1.2: bahce ambiyansi kaldirildi (kullanici istegi) -> amb kaynagi bos kalir
+            I.amb.clip = Resources.Load<AudioClip>("Audio/amb_ocak");      // v3.0: uzaktan kahvehane ugultusu + kaynayan semaver, muzigin altinda cok hafif ("Ses" ayarina bagli)
+            for (int i = 0; i < 3; i++) { var d = go.AddComponent<AudioSource>(); d.playOnAwake = false; d.loop = true; d.volume = 0f; I.dok[i] = new Dok { s = d }; }
             for (int i = 0; i < 2; i++)
             {
                 var m = go.AddComponent<AudioSource>();
@@ -78,7 +79,7 @@ namespace CayOcagi
         public static void ApplyAmbience()
         {
             if (I == null) return;
-            if (I.amb.clip != null && COSave.ambience && !I.amb.isPlaying) I.amb.Play();
+            if (I.amb.clip != null && COSave.sfx && !I.amb.isPlaying) I.amb.Play();
             var m = I.mus[I.cur];
             if (m.clip != null && COSave.music && !m.isPlaying) m.Play();
         }
@@ -145,10 +146,24 @@ namespace CayOcagi
                 mus[i].volume = musVol * musW[i];
                 if (musVol <= 0.001f && !COSave.music && mus[i].isPlaying) mus[i].Pause();
             }
-            float target = COSave.ambience ? (COSave.music ? 0.22f : 0.5f) : 0f;
-            amb.volume = Mathf.MoveTowards(amb.volume, target, COTime.Dt * 0.5f);
-            if (amb.volume <= 0.001f && !COSave.ambience && amb.isPlaying) amb.Pause();
-            if (COSave.ambience && !amb.isPlaying && amb.clip != null) amb.Play();
+            float target = COSave.sfx ? (COSave.music ? 0.30f : 0.50f) * Mathf.Lerp(.5f, 1f, duck) : 0f;
+            amb.volume = Mathf.MoveTowards(amb.volume, target, dt * 0.25f);
+            if (amb.volume <= 0.001f && !COSave.sfx && amb.isPlaying) amb.Pause();
+            if (COSave.sfx && !amb.isPlaying && amb.clip != null) amb.Play();
+            // dokulen cay: bardak doldukca perde yukselir
+            foreach (var d in dok)
+            {
+                if (d.sure <= 0) continue; d.t += dt; float k = Mathf.Clamp01(d.t / d.sure), v = COSave.sfx ? .62f * Mathf.Clamp01(d.t * 14f) * Mathf.Clamp01((d.sure + .10f - d.t) / .10f) : 0f; d.s.volume = v; d.s.pitch = Mathf.Lerp(.84f, 1.42f, Mathf.Lerp(d.a, d.b, k));
+                if (CODebugTour.VideoMode && v > .01f) Debug.Log("VDON|loop_dok|" + v.ToString("F3", System.Globalization.CultureInfo.InvariantCulture) + "|" + d.s.pitch.ToString("F3", System.Globalization.CultureInfo.InvariantCulture)); if (d.t > d.sure + .10f) { d.sure = 0; d.s.Stop(); }
+            }
+        }
+        class Dok { public AudioSource s; public float t, sure, a, b; } readonly Dok[] dok = new Dok[3]; int dokN;
+
+        // a, b: hedef bardagin doluluk orani (once, sonra)
+        public static void PourSound(int amount, float a, float b, float sure)
+        {
+            if (I == null || !COSave.sfx) return; var c = I.Clip("loop_dok"); if (c == null) { Play(amount >= 3 ? "sfx_pour" : "sfx_pour_short", 0.8f, 0.06f); return; }
+            var d = I.dok[I.dokN]; I.dokN = (I.dokN + 1) % 3; d.a = a; d.b = b; d.t = 0; d.sure = sure + .12f; d.s.clip = c; d.s.volume = 0; d.s.time = Random.value * Mathf.Max(0, c.length - .3f); d.s.Play();
         }
 
         // kisa yollar
@@ -156,7 +171,6 @@ namespace CayOcagi
         public static void Select() => Play("sfx_select", 0.55f);
         public static void Drop() => Play("sfx_drop", 0.55f);
         public static void Error() => Play("sfx_error", 0.6f, 0f);
-        public static void PourSound(int amount) => Play(amount >= 3 ? "sfx_pour" : "sfx_pour_short", 0.8f, 0.06f);
         public static void Complete(int combo) => Play("sfx_complete", 0.85f, 0f, 1f + 0.06f * Mathf.Min(combo, 4));
         public static void Win() { Duck(3.5f); Play("sfx_win", 0.9f, 0f); }
         public static void Mix() => Play("sfx_mix", 0.8f);

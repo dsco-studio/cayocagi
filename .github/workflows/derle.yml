@@ -24,9 +24,9 @@ on:
         required: false
         default: ""
       ek:
-        description: "Ekran turu adres eki (ör. &adim=magaza&diller=tr,en)"
+        description: "Ekran turu adres eki (orn. &diller=tr,de&kisa=1)"
         required: false
-        default: ""
+        default: "&diller=tr,de&kisa=1"
 
 concurrency:
   group: derle-${{ github.ref }}-${{ inputs.hedef }}
@@ -60,6 +60,21 @@ jobs:
       - name: Kodu al
         uses: actions/checkout@v4
 
+      - name: İmza anahtarını sına (yalnız android; Unity'den önce, hızlı)
+        if: inputs.hedef == 'android'
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          SP: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          AL: ${{ secrets.ANDROID_KEYALIAS_NAME }}
+          KP: ${{ secrets.ANDROID_KEYALIAS_PASS }}
+        run: |
+          python3 -c "import os,base64,re;t=os.environ['KS'].strip().strip('\"\'');t=t.split('base64,')[-1];t=chr(10).join(l for l in t.splitlines() if '-----' not in l);t=re.sub(r'[^A-Za-z0-9+/_-]','',t).replace('-','+').replace('_','/');t+='='*(-len(t)%4);open('/tmp/k.ks','wb').write(base64.b64decode(t))"
+          echo "anahtar dosyasi: $(stat -c %s /tmp/k.ks) bayt; alias uzunlugu ${#AL}; keypass dolu: $([ -n "$KP" ] && echo evet || echo hayir); keypass==storepass: $([ "$KP" = "$SP" ] && echo evet || echo hayir)"
+          keytool -list -keystore /tmp/k.ks -storepass "$SP" 2>&1 | sed -E 's/(SHA-?256|SHA1)[^ ]*: .*/\1: (gizlendi)/' | head -20 || true
+          echo "--- anahtar sinamasi (alias + keypass) ---"
+          K="${KP:-$SP}"
+          if keytool -certreq -alias "$AL" -keystore /tmp/k.ks -storepass "$SP" -keypass "$K" -file /tmp/req.csr >/tmp/kt.log 2>&1; then echo "ANAHTAR TAMAM: alias ve keypass dogru"; else echo "ANAHTAR HATASI:"; cat /tmp/kt.log; fi
+          rm -f /tmp/k.ks /tmp/req.csr
       - name: Unity'yi kur
         id: unity
         uses: RageAgainstThePixel/unity-setup@v3   # v3: Hub yerine resmi unity cli (Hub 4.x yol sorunu yok)
@@ -114,6 +129,18 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+      - name: WebGL'i 'webgl' dalina koy (onizleme / GitHub Pages)
+        if: inputs.hedef == 'webgl' || inputs.hedef == 'ekran'
+        run: |
+          python3 tools/ci/webgl_tam_ekran.py build/WebGL/index.html
+          cp -r tools/ci/indir build/WebGL/indir   # iPhone ad-hoc kurulum sayfasi
+          cd build/WebGL
+          touch .nojekyll
+          git init -q -b v3-webgl
+          git add -A
+          git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "WebGL derleme ${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" v3-webgl
+
       - name: Ekran turu (WebGL'i basliksiz Chrome'da oynat, her ekranin goruntusunu al)
         if: inputs.hedef == 'ekran'
         run: |
@@ -125,14 +152,14 @@ jobs:
           EK='${{ inputs.ek }}'; BOY=$(echo "$EK" | grep -oE 'boyut=[0-9x,]+' | cut -d= -f2 || true); EK2=$(echo "$EK" | sed -E 's/&?boyut=[0-9x,]+//')
           for b in $(echo "${BOY:-540x1170}" | tr , ' '); do
             D="$GITHUB_WORKSPACE/ekran"; case "$BOY" in *,*) D="$D/$b";; esac
-            timeout 2400 node ekran_turu.js "http://localhost:8000/?tasma=1&ekran=1$EK2&boyut=$b" "$D" || true
+            timeout 3600 node ekran_turu.js "http://localhost:8000/?tasma=1&ekran=1$EK2&boyut=$b" "$D" || true
           done
           cd "$GITHUB_WORKSPACE/ekran"
           ls | wc -l
-          git init -q -b ekran
+          git init -q -b v3-ekran
           git add -A
           git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "Ekran turu ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ekran
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" v3-ekran
 
       - name: Tanitim videosu (oyun kendini oynar, kare kare kayit; TR + EN, 886x1920)
         if: inputs.hedef == 'video'
@@ -151,10 +178,10 @@ jobs:
           done
           cd "$GITHUB_WORKSPACE/video"
           ls -la
-          git init -q -b video
+          git init -q -b v3-video
           git add -A
           git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "Tanitim videosu ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" video
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" v3-video
 
       - name: iOS Xcode projesini 'ios-xcode' dalina koy (90 MB parcalar; cayocagi-ios deposu Mac'te derler)
         if: inputs.hedef == 'ios'
@@ -168,10 +195,10 @@ jobs:
           echo "dosya sayisi: $(find . -type f | wc -l)" > "$X/xcode/OKU.txt"
           ls -la "$X/xcode"
           cd "$X"
-          git init -q -b ios-xcode
+          git init -q -b v3-ios-xcode
           git add -A
           git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "iOS Xcode ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ios-xcode
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" v3-ios-xcode
 
       - name: Çıktıyı yükle
         if: inputs.hedef != 'ekran' && inputs.hedef != 'ios' && inputs.hedef != 'video'
@@ -188,23 +215,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/aab" && cp build/Android/*.aab "$RUNNER_TEMP/aab/" && cd "$RUNNER_TEMP/aab"
           ls -la
           for f in *.aab; do s=$(stat -c%s "$f"); if [ $s -gt 95000000 ]; then split -b 90m -d "$f" "$f.part-" && rm "$f"; fi; done
-          git init -q -b android
+          git init -q -b v3-android
           git add -A
           git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "Android AAB ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" android
-
-      - name: WebGL'i 'webgl' dalina koy (onizleme / GitHub Pages)
-        if: inputs.hedef == 'webgl'
-        run: |
-          python3 tools/ci/webgl_tam_ekran.py build/WebGL/index.html
-          # Sayfa duzeni (dsco-studio.github.io/cayocagi/): kok = oyun tanitim sayfasi + gizlilik/destek (App Store baglantilari),
-          # onizleme/ = WebGL oyun, indir/ = iPhone ad-hoc kurulum sayfasi
-          mkdir -p build/site && mv build/WebGL build/site/onizleme && mv build/site build/WebGL
-          cp -r tools/ci/site/. build/WebGL/
-          cp -r tools/ci/indir build/WebGL/indir
-          cd build/WebGL
-          touch .nojekyll
-          git init -q -b webgl
-          git add -A
-          git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "WebGL derleme ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" webgl
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" v3-android

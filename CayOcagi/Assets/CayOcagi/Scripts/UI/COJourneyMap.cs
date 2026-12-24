@@ -184,7 +184,7 @@ namespace CayOcagi
             }
             MainButton(COLoc2.T("btn.great"), COColors.Green, COColors.Cream, 150, 560, () => Close(onDone));
             COAudio.Win();
-            COFx.I.Confetti(new Vector3(0, 6, 0), 8, 60);
+            COFx.I.Confetti(CODunya.I.Duzlem(new Vector2(Screen.width * .5f, Screen.height * .15f)), 8, 60);
         }
     }
 }

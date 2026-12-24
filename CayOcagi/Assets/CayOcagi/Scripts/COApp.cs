@@ -125,9 +125,7 @@ namespace CayOcagi
                 go.tag = "MainCamera";
                 cam = go.AddComponent<Camera>();
             }
-            cam.orthographic = true;
-            cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.16f, 0.22f, 0.15f);
+            CODunya.Kur(transform, cam);                                          // v3.0: 3B cay ocagi (kamera, isik, tezgah, raflar, musteriler)
         }
 
         static void EnsureEventSystem()
@@ -298,6 +296,7 @@ namespace CayOcagi
                 if (HomeOpen) home.Hide();
                 Hud.SetVisible(true);
                 Board.LoadLevel(jump);
+                Board.SetGlassesVisible(true);
                 Board.InputLocked = false;
                 OnLevelStarted();
             }
@@ -319,8 +318,6 @@ namespace CayOcagi
                               " col=" + sr.color + " ord=" + sr.sortingOrder + " grp=" + (sg ? sg.sortingOrder.ToString() : "-") +
                               " mask=" + sr.maskInteraction + " pos=" + t.position + " lscale=" + t.lossyScale + " mat=" + (sr.sharedMaterial ? sr.sharedMaterial.name : "-"));
             }
-            foreach (var m in Board.GetComponentsInChildren<SpriteMask>(true))
-                sb.AppendLine("MASK " + m.transform.parent.parent.name + " range=" + m.isCustomRangeActive + " " + m.backSortingOrder + ".." + m.frontSortingOrder + " spr=" + (m.sprite ? m.sprite.name : "-"));
             System.IO.Directory.CreateDirectory("Screenshots");
             System.IO.File.WriteAllText("Screenshots/dump.txt", sb.ToString());
             Debug.Log("Cay Ocagi: dump yazildi");
@@ -358,6 +355,7 @@ namespace CayOcagi
             home.Hide();
             Hud.SetVisible(true);
             Board.LoadLevel(COSave.level);       // bardaklar dusme animasyonuyla gelir
+            Board.SetGlassesVisible(true);
             Board.InputLocked = false;
             OnLevelStarted();
         }
@@ -368,6 +366,7 @@ namespace CayOcagi
             home.Hide();
             Hud.SetVisible(true);
             Board.LoadDaily(COLevels.GetDaily(COSave.Today));
+            Board.SetGlassesVisible(true);
             Board.InputLocked = false;
             OnLevelStarted();
         }

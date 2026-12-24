@@ -77,7 +77,6 @@ namespace CayOcagi
         public int GlassCount => glasses.Count;
 
         Camera cam;
-        SpriteRenderer bg;
         readonly List<COGlass> glasses = new List<COGlass>();
         List<List<int>> state = new List<List<int>>();
         readonly Stack<List<List<int>>> history = new Stack<List<List<int>>>();
@@ -87,7 +86,6 @@ namespace CayOcagi
         int selected = -1;
         int completeCombo;
         float lastCompleteTime;
-        int stream0Order = 395;
 
         public const int UndosPerLevel = 1;            // v2.0: bolum basina 1 ucretsiz, sonrasi stok / seker
 
@@ -98,107 +96,28 @@ namespace CayOcagi
             var b = go.AddComponent<COBoard>();
             b.cam = cam;
             I = b;
-            b.BuildBackground();
             return b;
         }
 
         // ---------------- kamera ve arka plan ----------------
 
-        public float ViewH => cam.orthographicSize * 2f;
-        public float ViewW => ViewH * COSutun.Oran;
-        public float ViewTop => cam.transform.position.y + cam.orthographicSize;
+        // v3.0: sahne CODunya'da (tezgah, raflar, musteriler); tahta z = 0 duzleminde durur, genislik hep 10.8 birim
+        public float ViewH => CODunya.I.H;
+        public float ViewW => 10.8f;
+        public float ViewTop => ViewH * 0.5f;
+        static Vector3 Onde(Vector3 p) => CODunya.I.IzdusB(p, -4.6f);      // bardaklarin onunde gorunmesi gereken isaretler
+        static Vector3 Arkada(Vector3 p) => CODunya.I.IzdusB(p, 1.25f);    // bardagin arkasindaki isik
 
-        void BuildBackground()
-        {
-            bg = new GameObject("ArkaPlan").AddComponent<SpriteRenderer>();
-            bg.transform.SetParent(transform, false);
-            bg.sprite = COArt.Get(COCollection.TableSprite);
-            bg.sortingOrder = -100;
-            COGarden.Create(bg.transform);
-            // masa susu (koleksiyon): masanin arka sol kosesinde
-            decorSr = new GameObject("Sus").AddComponent<SpriteRenderer>();
-            decorSr.transform.SetParent(bg.transform, false);
-            decorSr.sharedMaterial = COArt.SpriteMat;
-            decorSr.sortingOrder = -55;
-            susGolge = new GameObject("SusGolge").AddComponent<SpriteRenderer>();
-            susGolge.transform.SetParent(bg.transform, false);
-            susGolge.sharedMaterial = COArt.SpriteMat; susGolge.sprite = COArt.Leke;
-            susGolge.color = new Color(0.10f, 0.04f, 0.01f, 0.62f); susGolge.sortingOrder = -56;
-            ApplyDecor();
-            FitCamera();
-            lastW = Screen.width; lastH = Screen.height;
-        }
-
-        SpriteRenderer decorSr;
-        float susBos, susSol, susY, susOlcek;     // son satirin solunda kalan bosluk (Layout hesaplar)
-        bool susSigar;
-        SpriteRenderer susGolge;
-
-        void ApplyDecor()
-        {
-            string s = COCollection.DecorSprite;
-            decorSr.sprite = string.IsNullOrEmpty(s) ? null : COArt.Get(s, 0, new Vector2(0.5f, 0.03f), 200f);
-            UpdateDecorVisible();
-        }
-
-        // sus, en alt satirin solunda masanin ustunde durur; orada yer yoksa o bolumde gorunmez (ana sayfada levhanin ustunde: COHome)
-        void UpdateDecorVisible()
-        {
-            if (decorSr == null) return;
-            susSigar = false;
-            if (decorSr.sprite != null && susBos > 0.9f)
-            {
-                Vector2 b = decorSr.sprite.bounds.size;
-                float d = Mathf.Min(susBos * 0.94f / b.x, 3.6f * susOlcek / b.y, 1.2f);
-                if (d * b.x > 0.85f)
-                {
-                    susSigar = true;
-                    decorSr.transform.localScale = Vector3.one * (d / bg.transform.lossyScale.x);
-                    decorSr.transform.position = new Vector3(susSol + susBos * 0.5f, susY - 0.05f, 0);
-                    float gen = Mathf.Min(b.x, b.y * 0.9f) * d * 1.18f / bg.transform.lossyScale.x;
-                    susGolge.transform.localScale = new Vector3(gen, gen * 0.20f, 1);
-                    susGolge.transform.position = decorSr.transform.position + new Vector3(0, 0.035f, 0);
-                }
-            }
-            decorSr.enabled = susSigar && !glassesHidden; susGolge.enabled = decorSr.enabled;
-        }
-
-        // koleksiyondan secilen masa / bardak / tabak
-        public void ApplySkin()
-        {
-            bg.sprite = COArt.Get(COCollection.TableSprite);
-            ApplyDecor();
-            foreach (var g in glasses) if (g != null) g.ApplySkin();
-        }
-
-        // genislik her zaman 10.8 birim (1080 piksel tasarim)
-        public void FitCamera()
-        {
-            cam.orthographic = true;
-            cam.orthographicSize = 10.8f / Mathf.Max(0.3f, COSutun.Oran) * 0.5f;
-            cam.transform.position = new Vector3(0, 0, -10);
-            // masa kenari her ekran oraninda ekranin ust %36'sinda kalsin (iPad dahil)
-            float s = Mathf.Max(ViewW / 10.8f, ViewH * 0.0521f);
-            bg.transform.localScale = new Vector3(s, s, 1);
-            float tableY = ViewTop - 0.36f * ViewH;
-            bg.transform.position = new Vector3(0, tableY - 19.2f * (0.5f - 0.36f) * s, 0);
-        }
+        // koleksiyondan secilen masa / bardak / tabak / sus
+        public void ApplySkin() { CODunya.I.Gorunum(); foreach (var g in glasses) if (g != null) g.ApplySkin(); }
 
         int lastW, lastH;
-
         void Update()
         {
-            // ana sayfa acikken bardak ve tabaklar kesinlikle gizli kalsin (bir kez tabak gorunmesi gozlendi)
-            if (glassesHidden)
-                foreach (var g in glasses)
-                    if (g != null && (g.gameObject.activeSelf || g.SaucerTransform.gameObject.activeSelf)) g.SetVisible(false);
-            if (Screen.width != lastW || Screen.height != lastH)
-            {
-                lastW = Screen.width; lastH = Screen.height;
-                FitCamera();
-                if (glasses.Count > 0) Layout(false);
-            }
+            if (Screen.width != lastW || Screen.height != lastH) { bool ilk = lastW == 0; lastW = Screen.width; lastH = Screen.height; if (!ilk && glasses.Count > 0) Layout(false); }
+            if (COMusteri.I != null) COMusteri.I.Ilgi = ilgi;
         }
+        Vector3? ilgi;                                                      // musterilerin izledigi dokme
 
         // ---------------- bolum ----------------
 
@@ -236,6 +155,7 @@ namespace CayOcagi
                 for (int i = 0; i < n; i++)
                 {
                     var g = glasses[i];
+                    if (g.Servis) { if (g.gameObject.activeSelf) g.ServisBitti(); continue; }
                     float u = Mathf.Clamp01((now - stagger * i) / lift);
                     if (u > 0f && !puffed[i])
                     {
@@ -243,45 +163,15 @@ namespace CayOcagi
                         if (state[i].Count > 0) COFx.I.SteamPuff(g.RimWorld, g.WidthWorld * 0.5f, 3, 0.7f);
                     }
                     float e = COAnim.InCubic(u);
-                    g.transform.position = p0[i] + Vector3.up * ((COSave.reduceMotion ? 0f : 1.6f) * e * g.Scale);
+                    g.transform.position = p0[i] + new Vector3(0, 0.5f, -3f) * ((COSave.reduceMotion ? 0f : 1f) * e * g.Scale);
                     g.transform.localScale = Vector3.one * s0[i] * (1f - e);
-                    g.SaucerTransform.localScale = Vector3.one * g.Scale * 0.82f * (1f - COAnim.OutCubic(u));
+                    g.SaucerTransform.localScale = Vector3.one * g.Scale * (1f - COAnim.OutCubic(u));
                 }
             });
             introFast = true;
             LoadDef(number, COLevels.Get(number));
             introFast = false;
             done?.Invoke();
-        }
-
-        // ustten masaya inen kisa tavsan kani akintisi + sicrama ve buhar
-        IEnumerator PourFx()
-        {
-            yield return new WaitForSeconds(0.12f);
-            var sr = MakeStream(Liquid.ColorOf(Liquid.Tavsan));
-            sr.name = "GecisAkinti";
-            sr.sortingOrder = 2;
-            var top = new Vector3(0.25f, ViewTop + 0.5f, 0);
-            var bottom = new Vector3(0, ViewTop - ViewH * 0.62f, 0);
-            float splash = 0f;
-            yield return COAnim.Run(0.42f, t =>
-            {
-                if (sr == null) return;
-                float head = Mathf.Clamp01(t / 0.45f);                // akinti asagi uzanir
-                float tail = Mathf.Clamp01((t - 0.55f) / 0.45f);      // sonra ustten kesilir
-                var a = Vector3.Lerp(top, bottom, COAnim.InCubic(tail));
-                var b = Vector3.Lerp(top, bottom, COAnim.OutCubic(head));
-                float w = 0.34f * Mathf.Sin(Mathf.Clamp01(t) * Mathf.PI) + 0.04f;
-                SetStream(sr, a, b, w);
-                splash -= COTime.Dt;
-                if (head >= 1f && tail < 0.9f && splash <= 0f)
-                {
-                    splash = 0.05f;
-                    COFx.I.Splash(bottom, Liquid.ColorOf(Liquid.Tavsan), 3, 1.1f);
-                }
-            });
-            if (sr != null) Destroy(sr.gameObject);
-            COFx.I.SteamPuff(bottom + Vector3.up * 0.2f, 1.6f, 6, 0.9f);
         }
 
         bool introFast;
@@ -322,7 +212,6 @@ namespace CayOcagi
             UndosLeft = UndosPerLevel;
             LevelNumber = number;
             Def = def;
-            glassesHidden = false;              // yeni bardaklar gorunur dogar (ana sayfa ardindan tekrar gizler)
             state = COLevels.BuildState(Def);
             lids = COLevels.BuildLids(Def, state.Count);
             for (int i = 0; i < state.Count; i++) glasses.Add(COGlass.Create(transform, i));
@@ -335,9 +224,18 @@ namespace CayOcagi
                 glasses[i].SetDone(CORules.IsGlassDone(state[i]), false);
                 glasses[i].SetLid(lids[i], false);
             }
+            COMusteri.I.BolumBasla(Istekler()); ilgi = null;
             StartCoroutine(IntroDrop(introFast));
             Changed?.Invoke();
             StuckChanged?.Invoke();
+        }
+
+        // bu bolumde hazirlanacak caylar (demli + su karisimi tavsan kani olur; seker cay degildir)
+        List<int> Istekler()
+        {
+            var say = new int[Liquid.Count]; foreach (var b in state) foreach (var u in b) { int c = CORules.Col(u); if (c > 0 && c < say.Length) say[c]++; }
+            int k = Mathf.Min(say[Liquid.Demli], say[Liquid.Su]); if (k > 0 && (say[Liquid.Demli] % 4 != 0 || say[Liquid.Su] % 4 != 0 || say[Liquid.Tavsan] % 4 != 0)) { say[Liquid.Demli] -= k; say[Liquid.Su] -= k; say[Liquid.Tavsan] += 2 * k; }
+            var r = new List<int>(); for (int c = 1; c < say.Length; c++) if (c != Liquid.Seker) for (int n = 0; n + 4 <= say[c]; n += 4) r.Add(c); return r;
         }
 
         IEnumerator IntroDrop(bool fast = false)
@@ -348,7 +246,7 @@ namespace CayOcagi
             bool calm = COSave.reduceMotion;
             for (int i = 0; i < glasses.Count; i++)
             {
-                starts[i] = glasses[i].Home + Vector3.up * (calm ? 0f : 1.2f);
+                starts[i] = glasses[i].Home + (calm ? Vector3.zero : new Vector3(0, 0.75f * glasses[i].Scale, -2.6f));
                 glasses[i].transform.position = starts[i];
                 glasses[i].transform.localScale = Vector3.zero;
             }
@@ -362,7 +260,7 @@ namespace CayOcagi
                     var g = glasses[i];
                     g.transform.position = Vector3.LerpUnclamped(starts[i], g.Home, calm ? COAnim.OutCubic(u) : COAnim.OutBack(u, 1.4f));
                     g.transform.localScale = Vector3.one * g.Scale * Mathf.Clamp01(COAnim.OutCubic(u * 1.6f));
-                    g.SaucerTransform.localScale = Vector3.one * g.Scale * 0.82f * Mathf.Clamp01(COAnim.OutCubic(u * 2f));
+                    g.SaucerTransform.localScale = Vector3.one * g.Scale * Mathf.Clamp01(COAnim.OutCubic(u * 2f));
                 }
             });
             for (int i = 0; i < glasses.Count; i++)
@@ -380,10 +278,10 @@ namespace CayOcagi
         {
             switch (rows)
             {
-                case 1: return new[] { 0.64f };
-                case 2: return new[] { 0.50f, 0.80f };
-                case 3: return new[] { 0.42f, 0.63f, 0.84f };
-                default: return new[] { 0.42f, 0.56f, 0.70f, 0.84f };
+                case 1: return new[] { 0.655f };
+                case 2: return new[] { 0.545f, 0.835f };
+                case 3: return new[] { 0.478f, 0.664f, 0.850f };
+                default: return new[] { 0.433f, 0.572f, 0.711f, 0.850f };
             }
         }
 
@@ -394,9 +292,9 @@ namespace CayOcagi
             float spacing = Mathf.Min(2.9f, usableW / Mathf.Max(1, perRow));
             float s = Mathf.Min(rows == 1 ? 1.3f : 1.12f, spacing * 0.78f / 2.2f);
             var bf = RowBases(rows);
-            float gap = rows == 1 ? 0.27f : bf[1] - bf[0];
-            s = Mathf.Min(s, gap * ViewH / 5.0f);                       // satirlar ust uste binmesin (kaldirma payi dahil)
-            s = Mathf.Min(s, (bf[0] - 0.10f) * ViewH / 4.9f);           // ust satir ust bara degmesin
+            float gap = rows == 1 ? 0.30f : bf[1] - bf[0];
+            s = Mathf.Min(s, gap * ViewH / 5.0f);                       // ust rafin on kenari alttaki bardagin agzini ortmesin
+            s = Mathf.Min(s, ((bf[0] - CODunya.TezF) * ViewH - 1.30f * CODunya.I.K) / 4.13f);   // ust satir tezgahin sarkan bezine degmesin
             return s;
         }
 
@@ -416,6 +314,7 @@ namespace CayOcagi
             float[] baseFrac = RowBases(rows);
             float top = ViewTop;
             int idx = 0;
+            var rafY = new List<float>(); foreach (var f in baseFrac) rafY.Add(top - f * ViewH); if (rows == 1) rafY.Add(top - 0.862f * ViewH); CODunya.I.Raflar(rafY.ToArray(), rows == 1, animate);
             for (int r = 0; r < rows; r++)
             {
                 // fazlalik ust satirlara: 10 -> 4,3,3 ; 7 -> 4,3 ; 5 -> 3,2
@@ -423,21 +322,15 @@ namespace CayOcagi
                 int count = Mathf.CeilToInt(left / (float)(rows - r));
                 count = Mathf.Clamp(Mathf.Min(count, perRow), 1, left);
                 float baseY = top - baseFrac[r] * ViewH;
-                if (r == rows - 1)
-                {
-                    susSol = -ViewW * 0.5f + 0.2f; susOlcek = scale; susY = baseY;
-                    susBos = -(count - 1) * 0.5f * spacing - 1.25f * scale - susSol;
-                }
                 for (int k = 0; k < count; k++, idx++)
                 {
                     float x = (k - (count - 1) * 0.5f) * spacing;
                     var home = new Vector3(x, baseY + 2.11f * scale, 0);
                     var g = glasses[idx];
-                    if (animate) StartCoroutine(MoveHome(g, home, scale));
+                    if (animate && !g.Servis) StartCoroutine(MoveHome(g, home, scale));
                     else g.Place(home, scale);
                 }
             }
-            UpdateDecorVisible();
         }
 
         IEnumerator MoveHome(COGlass g, Vector3 home, float scale)
@@ -452,6 +345,7 @@ namespace CayOcagi
                 float e = COAnim.InOutCubic(t);
                 g.transform.position = Vector3.Lerp(p0, home, e);
                 g.transform.localScale = Vector3.one * Mathf.Lerp(s0, scale, e);
+                g.SaucerTransform.position = g.transform.position - new Vector3(0, 2.11f * g.transform.localScale.x, 0); g.SaucerTransform.localScale = g.transform.localScale;
             });
             g.Busy--;
             g.Place(home, scale);
@@ -463,7 +357,7 @@ namespace CayOcagi
         {
             if (InputLocked || Won || OutOfMoves) return;
             ClearHint();
-            Vector3 w = cam.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, 10f));
+            Vector3 w = CODunya.I.Duzlem(screenPos);
             int hit = HitTest(w);
             if (hit < 0)
             {
@@ -560,7 +454,7 @@ namespace CayOcagi
             sr.transform.SetParent(transform, false);
             sr.sprite = COArt.Get("fx_glow");
             sr.sortingOrder = 5;
-            sr.transform.position = g.Home + Vector3.up * 0.1f * g.Scale;
+            sr.transform.position = Arkada(g.Home + Vector3.up * 0.1f * g.Scale);
             float sz = 4.2f * g.Scale / (sr.sprite.bounds.size.y);
             var c = new Color(0.95f, 0.22f, 0.15f, 0f);
             yield return COAnim.Run(0.5f, t =>
@@ -577,7 +471,7 @@ namespace CayOcagi
         {
             var root = new GameObject("Carpi").transform;
             root.SetParent(transform, false);
-            root.position = pos;
+            root.position = Onde(pos);
             var bg = root.gameObject.AddComponent<SpriteRenderer>();
             bg.sprite = COArt.Circle;
             bg.color = new Color(1f, 0.95f, 0.86f, 1f);        // v2.0: renkli kirmizi X ikonu krem daire uzerinde
@@ -594,7 +488,7 @@ namespace CayOcagi
                 if (root == null) return;
                 float s = t < 0.3f ? COAnim.OutBack(t / 0.3f, 3f) : 1f;
                 root.localScale = Vector3.one * d * s;
-                root.position = pos + Vector3.up * 0.25f * scale * COAnim.OutCubic(t);
+                root.position = Onde(pos + Vector3.up * 0.25f * scale * COAnim.OutCubic(t));
                 float a = t < 0.6f ? 1f : 1f - (t - 0.6f) / 0.4f;
                 bg.color = new Color(0.78f, 0.17f, 0.12f, a);
                 ic.color = new Color(1, 1, 1, a);
@@ -638,6 +532,7 @@ namespace CayOcagi
             for (int i = 0; i < glasses.Count; i++)
             {
                 var g = glasses[i];
+                if (g.Servis) continue;                                    // cayi musteri aldi: yeri bos
                 float halfW = 1.15f * g.Scale;
                 float yMin = g.Home.y - 2.4f * g.Scale;
                 float yMax = g.Home.y + 2.7f * g.Scale;
@@ -702,48 +597,50 @@ namespace CayOcagi
             float sc = src.Scale;
             Vector3 lipLocal = new Vector3(right ? COGlass.LipRight.x : -COGlass.LipRight.x, COGlass.LipRight.y, 0) * sc;
             Vector3 aim = dst.RimWorld + new Vector3(right ? -0.18f : 0.18f, 0.32f, 0) * dst.Scale;
-            // 1) kalk ve dokme konumuna git
+            // 1) kalk ve dokme konumuna git (bardak one alinmis derinlikte tutulur, konum oyun duzleminden izdusurulur)
+            float ka = CODunya.D / (CODunya.D + CODunya.OnZ);
+            Vector3 KonumOn(float ac) => CODunya.I.IzdusB(aim - Quaternion.Euler(0, 0, ac) * lipLocal * ka, CODunya.OnZ);
             float preTilt = tilt * 0.55f;
-            Vector3 pourPos = aim - Quaternion.Euler(0, 0, preTilt) * lipLocal;
+            Vector3 pourPos = KonumOn(preTilt);
             float curTilt = preTilt;
-            yield return COAnim.Run(0.24f, t =>
+            ilgi = pourPos;
+            yield return COAnim.Run(0.26f, t =>
             {
                 float e = COAnim.InOutCubic(t);
-                src.transform.position = Vector3.Lerp(startPos, pourPos, e);
+                src.transform.position = Vector3.Lerp(startPos, pourPos, e) + new Vector3(0, Mathf.Sin(e * Mathf.PI) * 0.25f * sc, 0);
                 src.SetTilt(Mathf.Lerp(0f, preTilt, e));
                 src.RenderVis(SrcVis(r, 0f));
             });
 
             // 2) dok
-            var stream = MakeStream(Liquid.ColorOf(r.color));
-            float flow = 0.16f + 0.11f * r.amount;
+            var stream = COAkinti.Yap(transform, Liquid.ColorOf(r.color));
+            float flow = 0.30f + 0.15f * r.amount;
             bool mixFx = false;
             float splashT = 0f;
             Color streamCol = Liquid.ColorOf(r.color);
-            COAudio.PourSound(r.amount);
+            COAudio.PourSound(r.amount, r.dstBefore.Length / 4f, r.dstAfter.Length / 4f, flow);
             COHaptics.Play(COHaptics.Kind.Light);
-            yield return COAnim.Run(flow + 0.08f, t =>
+            const float on = 0.09f, son = 0.10f; float top_ = flow + on + son;      // akinti once iner, sonunda ustten kesilir
+            yield return COAnim.Run(top_, t =>
             {
-                float tt = Mathf.Clamp01(t * (flow + 0.08f) / 0.08f);
-                float p = Mathf.Clamp01((t * (flow + 0.08f) - 0.06f) / flow);
-                // sivi azaldikca bardak daha cok egilir; agiz hedefin ustunde sabit kalir
+                float sn = t * top_, p = Mathf.Clamp01((sn - on) / flow);
                 float ang = Mathf.Lerp(angStart, angEnd, COAnim.InOutCubic(p)) * sign;
-                curTilt = Mathf.Lerp(preTilt, ang, COAnim.OutCubic(tt));
+                curTilt = Mathf.Lerp(preTilt, ang, COAnim.OutCubic(Mathf.Clamp01(sn / 0.10f)));
                 src.SetTilt(curTilt);
-                src.transform.position = aim - Quaternion.Euler(0, 0, curTilt) * lipLocal;
+                src.transform.position = KonumOn(curTilt);
                 src.RenderVis(SrcVis(r, p));
                 dst.RenderVis(DstVis(r, p));
-                // akinti
-                Vector3 lip = src.LipWorld(right);
                 float level = r.dstBefore.Length + (r.dstAfter.Length - r.dstBefore.Length) * p;
-                Vector3 surf = dst.Home + new Vector3(right ? -0.18f : 0.18f, (COGlass.LiquidBottom + level * COGlass.UnitH) * dst.Scale, 0);
-                float w = (0.07f + 0.035f * r.amount) * sc * (p < 0.85f ? Mathf.Clamp01(p * 6f) : Mathf.Clamp01((1f - p) / 0.15f));
-                SetStream(stream, lip, surf, w);
+                Vector3 dudak = aim + new Vector3(0, -0.02f, 0), surf = dst.Home + new Vector3(right ? -0.05f : 0.05f, (COGlass.LiquidBottom + level * COGlass.UnitH - 0.06f) * dst.Scale, 0);
+                float w = (0.070f + 0.016f * r.amount) * sc * Mathf.Clamp01(sn * 14f);
+                stream.Ayar(dudak, surf, w, Mathf.Clamp01((sn - on - flow) / son), Mathf.Clamp01(sn / on));
+                dst.Dalgala(p > 0.02f && p < 0.98f ? 0.85f : 0.3f); ilgi = src.transform.position;
                 splashT -= COTime.Dt;
-                if (p > 0.05f && p < 0.92f && splashT <= 0f)
+                if (p > 0.03f && p < 0.96f && splashT <= 0f)
                 {
-                    splashT = 0.07f;
+                    splashT = 0.055f;
                     COFx.I.Splash(surf, streamCol, 2, dst.Scale);
+                    if (UnityEngine.Random.value < 0.6f) COFx.I.Bubbles(surf + Vector3.down * 0.25f * dst.Scale, dst.WidthWorld * 0.35f, streamCol, 1);
                 }
                 if (r.melted > 0 && !mixFx && p > 0.08f)
                 {
@@ -758,22 +655,22 @@ namespace CayOcagi
                     COFx.I.Bubbles(surf, dst.WidthWorld * 0.5f, Liquid.ColorOf(Liquid.Tavsan), 12);
                 }
             });
-            Destroy(stream.gameObject);
+            Destroy(stream.gameObject); dst.Calkala(0.9f);
 
-            // 3) don
+            // 3) don: once kendi rafinin onune, sonra yerine
             Vector3 back = src.Home;
-            Vector3 endPos = src.transform.position;
+            Vector3 endPos = src.transform.position, onu = CODunya.I.IzdusB(back + new Vector3(0, 0.30f * sc, 0), CODunya.OnZ);
             float endTilt = curTilt;
-            yield return COAnim.Run(0.26f, t =>
+            yield return COAnim.Run(0.34f, t =>
             {
-                float e = COAnim.InOutCubic(t);
-                src.transform.position = Vector3.Lerp(endPos, back, e);
-                src.SetTilt(Mathf.Lerp(endTilt, 0f, COAnim.OutCubic(t)));
+                float e = COAnim.InOutCubic(t), k = Mathf.Clamp01((t - 0.55f) / 0.45f);
+                src.transform.position = Vector3.Lerp(Vector3.Lerp(endPos, onu, COAnim.InOutCubic(Mathf.Clamp01(t / 0.72f))), back, COAnim.InOutCubic(k));
+                src.SetTilt(Mathf.Lerp(endTilt, 0f, COAnim.OutCubic(Mathf.Clamp01(t * 1.25f))));
                 src.RenderVis(SrcVis(r, 1f));
             });
             src.SetTilt(0f);
             src.Place(src.Home, src.Scale);
-            src.BringToFront(false);
+            src.BringToFront(false); src.Calkala(0.8f); ilgi = null;
             COAudio.Drop();
 
             // kaynak: gizli birim acildiysa bugu dagilir
@@ -906,20 +803,11 @@ namespace CayOcagi
                     StartCoroutine(CamShake(0.32f, 0.09f));
                 }
             }
+            COMusteri.I.Al(g, col);                                        // cay musteriye gider
             GlassCompleted?.Invoke(index, col);
         }
 
-        IEnumerator CamShake(float dur, float amp)
-        {
-            if (COSave.reduceMotion) yield break;        // hareketi azalt: ekran sarsilmaz
-            var basePos = new Vector3(0, 0, -10);
-            yield return COAnim.Run(dur, t =>
-            {
-                float k = amp * (1f - t);
-                cam.transform.position = basePos + new Vector3(Mathf.Sin(t * 70f) * k, Mathf.Cos(t * 53f) * k * 0.6f, 0);
-            });
-            cam.transform.position = basePos;
-        }
+        IEnumerator CamShake(float dur, float amp) { CODunya.I.Sars(amp * 1.6f, dur); yield break; }
 
         // ---------------- yonlendirme (yeni mekanik ilk kez) ----------------
 
@@ -966,33 +854,10 @@ namespace CayOcagi
                 glow.color = new Color(1f, 0.80f, 0.35f, (0.35f + 0.35f * k) * fade);
                 arrow.color = new Color(1, 1, 1, fade);
                 float lidUp = kind == COIntroCard.Lid || kind == COIntroCard.Timer ? 0.55f : 0f;
-                arrow.transform.position = g.RimWorld + Vector3.up * (0.75f + lidUp + 0.2f * k) * g.Scale;
+                arrow.transform.position = Onde(g.RimWorld + Vector3.up * (0.75f + lidUp + 0.2f * k) * g.Scale);
                 yield return null;
             }
             ClearCoach();
-        }
-
-        // ---------------- akinti ----------------
-
-        SpriteRenderer MakeStream(Color c)
-        {
-            var sr = new GameObject("Akinti").AddComponent<SpriteRenderer>();
-            sr.transform.SetParent(transform, false);
-            sr.sprite = COArt.Get("fx_stream");
-            sr.color = c;
-            sr.sortingOrder = stream0Order;
-            sr.transform.localScale = Vector3.zero;
-            return sr;
-        }
-
-        static void SetStream(SpriteRenderer sr, Vector3 from, Vector3 to, float width)
-        {
-            Vector3 d = to - from;
-            float len = d.magnitude;
-            sr.transform.position = (from + to) * 0.5f;
-            float ang = Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg + 90f;
-            sr.transform.rotation = Quaternion.Euler(0, 0, ang);
-            sr.transform.localScale = new Vector3(width / 0.16f, len / 0.64f, 1f);
         }
 
         // ---------------- bitis kontrolu ----------------
@@ -1024,28 +889,20 @@ namespace CayOcagi
             if (OutOfMoves && !outFired && !AnyBusy())
             {
                 outFired = true;
-                Deselect();
+                Deselect(); COMusteri.I.Uzul();
                 MovesRanOut?.Invoke();
             }
         }
 
+        // son cay da musteriye ulassin, sonra kutlama
         IEnumerator WinSequence()
         {
-            yield return new WaitForSeconds(0.25f);
+            yield return new WaitForSeconds(0.45f);
             COAudio.Win();
             COHaptics.Play(COHaptics.Kind.Success);
-            for (int i = 0; i < glasses.Count; i++)
-            {
-                var g = glasses[i];
-                if (state[i].Count > 0)
-                {
-                    StartCoroutine(COAnim.Punch(g.transform, 0.12f, 0.3f));
-                    COFx.I.SteamPuff(g.RimWorld, g.WidthWorld * 0.6f, 4, 0.8f);
-                }
-                yield return new WaitForSeconds(0.05f);
-            }
+            COMusteri.I.Kutla();
             COFx.I.Confetti(new Vector3(0, ViewTop - ViewH * 0.95f, 0), ViewW, 90);
-            yield return new WaitForSeconds(0.65f);
+            yield return new WaitForSeconds(1.25f);
             LevelWon?.Invoke();
         }
 
@@ -1087,8 +944,11 @@ namespace CayOcagi
             Deselect();
             for (int i = 0; i < glasses.Count; i++)
             {
+                bool tamam = CORules.IsGlassDone(state[i]);
+                if (glasses[i].Done && !tamam) { COMusteri.I.Vazgec(glasses[i], glasses[i].Renk); glasses[i].GeriGel(true); }
+                if (glasses[i].Servis) continue;                           // cayini icen musteride: dokunma
                 glasses[i].Render(state[i]);
-                glasses[i].SetDone(CORules.IsGlassDone(state[i]), false);
+                glasses[i].SetDone(tamam, false);
                 glasses[i].SetLid(lids[i], false);
                 StartCoroutine(COAnim.Punch(glasses[i].transform, 0.04f, 0.2f));
             }
@@ -1185,6 +1045,7 @@ namespace CayOcagi
         {
             for (int i = 0; i < glasses.Count; i++)
             {
+                if (glasses[i].Servis) continue;
                 if (glasses[i].Busy == 0) glasses[i].Render(state[i]);
                 if (lids[i] != 0) glasses[i].SetLid(lids[i], false);
             }
@@ -1329,7 +1190,7 @@ namespace CayOcagi
                 float fade = Mathf.Clamp01((5f - tt) / 0.5f) * Mathf.Clamp01(tt / 0.25f);
                 float k = 0.5f + 0.5f * Mathf.Sin(tt * 6f);
                 // yay: kaynagin agzindan hedefin agzina, ustten kavis
-                Vector3 a = src.LiftedPos + Vector3.up * COGlass.RimY * src.Scale + Vector3.up * 0.25f;
+                Vector3 a = src.RimWorld + Vector3.up * (0.46f * src.Scale + 0.25f);
                 Vector3 c = dst.RimWorld + Vector3.up * 0.25f * dst.Scale;
                 float lift = 1.2f + 0.25f * Mathf.Abs(c.x - a.x);
                 Vector3 m = (a + c) * 0.5f + Vector3.up * lift;
@@ -1337,13 +1198,13 @@ namespace CayOcagi
                 {
                     float u = Mathf.Repeat(i / (float)nDots + tt * 0.55f, 1f);
                     Vector3 p = (1 - u) * (1 - u) * a + 2 * (1 - u) * u * m + u * u * c;
-                    dots[i].transform.position = p;
+                    dots[i].transform.position = Onde(p);
                     float sz = dotSize * (0.7f + 0.6f * Mathf.Sin(u * Mathf.PI));
                     dots[i].transform.localScale = new Vector3(sz, sz, 1);
                     dots[i].color = new Color(1, 0.82f, 0.38f, fade * Mathf.Sin(u * Mathf.PI) * 0.95f);
                 }
                 if (glowB) glowB.color = new Color(1f, 0.80f, 0.35f, (0.35f + 0.35f * k) * fade);
-                if (arrowB) { arrowB.color = new Color(1, 1, 1, fade); arrowB.transform.position = dst.RimWorld + Vector3.up * (0.75f + 0.2f * k) * dst.Scale; }
+                if (arrowB) { arrowB.color = new Color(1, 1, 1, fade); arrowB.transform.position = Onde(dst.RimWorld + Vector3.up * (0.75f + 0.2f * k) * dst.Scale); }
                 yield return null;
             }
             foreach (var o in hintObjs) if (o != null) Destroy(o);
@@ -1358,7 +1219,7 @@ namespace CayOcagi
             sr.sprite = COArt.Get("fx_glow");
             sr.sortingOrder = 5;
             float sz = 4.6f * g.Scale / sr.sprite.bounds.size.y;
-            sr.transform.position = g.Home + Vector3.up * 0.1f * g.Scale;
+            sr.transform.position = Arkada(g.Home + Vector3.up * 0.1f * g.Scale);
             sr.transform.localScale = new Vector3(sz * 0.75f, sz, 1f);
             sr.color = new Color(1, 0.8f, 0.35f, 0);
             hintObjs.Add(sr.gameObject);
@@ -1380,14 +1241,9 @@ namespace CayOcagi
             return sr;
         }
 
-        // ana sayfa acikken bardaklar gizlenir
-        bool glassesHidden;
-        public void SetGlassesVisible(bool v)
-        {
-            glassesHidden = !v;
-            foreach (var g in glasses) if (g != null) g.SetVisible(v);
-            UpdateDecorVisible();
-        }
+        // ana sayfa: kamera tezgaha cikar (raflar altta kalir); oyun: raflara iner
+        public void SetGlassesVisible(bool v) { CODunya.I.Git(v ? CODunya.Bakis.Bolum : CODunya.Bakis.Ev, ilkBakis ? 0f : 0.75f); ilkBakis = false; COMusteri.I.Istekler(v); }
+        bool ilkBakis = true;
 
         // v2.0 tanitim videosu (?video=1): cozucuyle hamle yap, once bardak secilir sonra dokulur
         // ekran turu: rastgele gecerli hamlelerle cikmaza girer, sonra ipucu ister; sonucu konsola yazar (IPUCU_TEST)

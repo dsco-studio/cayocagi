@@ -416,7 +416,7 @@ namespace CayOcagi
             COAudio.Win();
             COHaptics.Play(COHaptics.Kind.Success);
             var b = COApp.I.Board;
-            COFx.I.Confetti(new Vector3(0, b.ViewTop - b.ViewH * 0.95f, 0), b.ViewW, 140);
+            COFx.I.Confetti(CODunya.I.Duzlem(new Vector2(Screen.width * .5f, Screen.height * .05f)), b.ViewW, 140);
             Button btn = null;
             btn = MainButton(COLoc.T("mile.take"), COColors.Green, COColors.Cream, 90, 560, () =>
             {
