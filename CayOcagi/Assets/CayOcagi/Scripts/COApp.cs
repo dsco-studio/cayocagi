@@ -89,7 +89,7 @@ namespace CayOcagi
             StartCoroutine(BootCover());                                          // v2.0: logolu acilistan yumusak gecis
             if (CODebugTour.ShotDir != null) { Debug.Log("EKRAN_TURU: init bitti"); StartCoroutine(CODebugTour.Heartbeat()); }
             if (CODebugTour.Wanted) StartCoroutine(CODebugTour.Run());
-            COTest.Kur(); if (CODebugTour.VideoMode) StartCoroutine(CODebugTour.VideoRun());       // v2.0: ?video=1 tanitim videosu            // v2.0 test: ?tasma=1 yazi tasmasi turu
+            COTest.Kur(); COAkici.Kur(gameObject); if (CODebugTour.VideoMode) StartCoroutine(CODebugTour.VideoRun());       // v2.0: ?video=1 tanitim videosu            // v2.0 test: ?tasma=1 yazi tasmasi turu
         }
 
         // Acilis ekraninin (Unity splash) aynisi: logolu cini zemin. Oyun ilk karede bununla baslar, sonra ana sayfaya
@@ -186,7 +186,7 @@ namespace CayOcagi
         int lastW, lastH;
 
         // ---------------- v1.2: pil / kare hizi ----------------
-        // Oyunda dokunmadan 20 sn (menude 4 sn) gecince 30 fps'e iner, dokununca hemen 60'a doner.
+        // Oyunda dokunmadan 30 sn (menude 20 sn) gecince 30 fps'e iner, dokununca hemen 60'a doner.
         // 90 sn hic dokunulmazsa ekranin kendiliginden kararmasina izin verilir.
         static float lastActive;
         static bool VideoRec => CODebugTour.VideoMode;
@@ -200,10 +200,10 @@ namespace CayOcagi
             if (ptr != null && ptr.press.isPressed) lastActive = COTime.T;
             float idle = COTime.T - lastActive;
             bool menu = HomeOpen || ModalCount() > 0;
-            int fps = idle < (menu ? 4f : 20f) ? 60 : 30;
+            int fps = idle < (menu ? 20f : 30f) ? 60 : 30;        // 3.0: ana sayfa da canli (3B), hemen yavaslamasin
             // video kaydinda kare hizina dokunma: targetFrameRate>0 olunca WebGL dongusu setTimeout'a gecip rAF disinda da kare uretir
             // (video 2 kat hizli gorunuyordu)
-            if (fps != curFps && !VideoRec) { curFps = fps; Application.targetFrameRate = fps; }
+            if (fps != curFps && !VideoRec) { curFps = fps; Application.targetFrameRate = fps == 60 && Application.platform == RuntimePlatform.WebGLPlayer ? -1 : fps; }     // tarayicida 60 = rAF (setTimeout titretiyordu)
             int sleep = idle > 90f ? SleepTimeout.SystemSetting : SleepTimeout.NeverSleep;
             if (sleep != curSleep) { curSleep = sleep; Screen.sleepTimeout = sleep; }
             // istatistik: oyunda gecen sure (ana sayfa haric, bosta 60 sn'den fazlasi sayilmaz)

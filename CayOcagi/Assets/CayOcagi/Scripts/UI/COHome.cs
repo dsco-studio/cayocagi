@@ -161,7 +161,7 @@ namespace CayOcagi
 
             // v3.0: "Sira Bende" (acilmis ve oynanmamis ozel bolum varsa, sagda semaverin ustunde)
             var sb3 = COUI.RoundButton(inner, "SiraBende", "sira", 150, COColors.Cream, COColors.TeaDark, () => { int k = COLevels.SiraBekleyen; if (k > 0 && COApp.I.ModalCount() == 0) COSiraKart.Show(k, () => COApp.I.PlaySira(k), null); });
-            siraRt = (RectTransform)sb3.transform; COUI.Place(siraRt, new Vector2(1, 1), new Vector2(-122, -800), new Vector2(150, 150)); siraLabel = SideLabel(sb3.transform); siraBadgeText = COUI.Badge(sb3.transform.Find("Yuz"), COColors.Tea, COColors.Cream, out siraBadge); sb3.gameObject.AddComponent<COMapPulse>();
+            siraRt = (RectTransform)sb3.transform; COUI.Place(siraRt, new Vector2(1, 1), new Vector2(-122, -742), new Vector2(150, 150)); siraLabel = SideLabel(sb3.transform); siraBadgeText = COUI.Badge(sb3.transform.Find("Yuz"), COColors.Tea, COColors.Cream, out siraBadge); sb3.gameObject.AddComponent<COMapPulse>();
 
             // v2.0: eski cay sahnesi yerine sehir resmi; ortada yolculuk karti
             heroRt.gameObject.SetActive(false);

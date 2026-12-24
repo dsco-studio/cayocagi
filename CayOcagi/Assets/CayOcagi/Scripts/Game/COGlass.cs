@@ -82,11 +82,12 @@ namespace CayOcagi
             isaret = new GameObject("Isaretler").transform; isaret.SetParent(body, false);
             for (int i = 0; i < CORules.Cap + 2; i++) { soru.Add(MakeSr(isaret, "Soru" + i, COArt.Icon("question"))); symbols.Add(MakeSr(isaret, "Simge" + i, COArt.Icon("sym1"))); }
             // kapak: pirinc kubbe + anahtar renkte cam boncuk (+ renk korlugu simgesi / kalan hamle)
-            lidRoot = new GameObject("Kapak").transform; lidRoot.SetParent(body, false); lidRoot.localPosition = new Vector3(0, RimY, 0); COModel.Koy(lidRoot, "kapak", Vector3.zero); boncukM = COModel.Ozel(Color.white); boncukR = COModel.Koy(lidRoot, "boncuk", new Vector3(0, 1.02f, 0), 0, 1.35f, boncukM);
-            knobSym = MakeSr(lidRoot, "Simge", COArt.Icon("sym1")); knobSym.transform.localPosition = new Vector3(0, 1.02f, -.42f); knobSym.transform.localScale = Vector3.one * .27f;
-            var numGo = new GameObject("Sayac"); numGo.transform.SetParent(lidRoot, false); numGo.transform.localPosition = new Vector3(0, 1.03f, -.42f); knobNum = numGo.AddComponent<TextMesh>(); knobNum.font = COArt.BoldFont; numGo.GetComponent<MeshRenderer>().sharedMaterial = COArt.BoldFont.material; knobNum.fontSize = 96; knobNum.characterSize = 0.048f; knobNum.anchor = TextAnchor.MiddleCenter; knobNum.alignment = TextAlignment.Center; knobNum.color = new Color(0.25f, 0.12f, 0.04f); knobNum.text = "";
+            lidRoot = new GameObject("Kapak").transform; lidRoot.SetParent(body, false); lidRoot.localPosition = new Vector3(0, RimY, 0); var kb = COModel.Koy(lidRoot, "kapak", Vector3.zero); kb.transform.localScale = new Vector3(1, .80f, 1); boncukM = COModel.Ozel(Color.white); boncukR = COModel.Koy(lidRoot, "boncuk", new Vector3(0, .31f, -.88f), 0, 1, boncukM); boncukR.transform.localScale = BoncukBoy;     // renk, kapagin on yuzundeki dugmede: ustteki rafa ya da beze girmez
+            knobSym = MakeSr(lidRoot, "Simge", COArt.Icon("sym1")); knobSym.transform.localPosition = new Vector3(0, .31f, -1.12f); knobSym.transform.localScale = Vector3.one * .33f;
+            var numGo = new GameObject("Sayac"); numGo.transform.SetParent(lidRoot, false); numGo.transform.localPosition = new Vector3(0, .32f, -1.12f); knobNum = numGo.AddComponent<TextMesh>(); knobNum.font = COArt.BoldFont; numGo.GetComponent<MeshRenderer>().sharedMaterial = COArt.BoldFont.material; knobNum.fontSize = 96; knobNum.characterSize = 0.056f; knobNum.anchor = TextAnchor.MiddleCenter; knobNum.alignment = TextAlignment.Center; knobNum.color = new Color(0.25f, 0.12f, 0.04f); knobNum.text = "";
             lidRoot.gameObject.SetActive(false); SetSort(10 + Index * 10); ApplySkin();
         }
+        static readonly Vector3 BoncukBoy = new Vector3(1.50f, 1.50f, .72f);
         static SpriteRenderer MakeSr(Transform parent, string name, Sprite s) { var go = new GameObject(name); go.transform.SetParent(parent, false); var sr = go.AddComponent<SpriteRenderer>(); sr.sharedMaterial = COArt.SpriteMat; sr.sprite = s; sr.enabled = false; return sr; }
 
         // ---------------- kapak ----------------

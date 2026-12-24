@@ -34,8 +34,8 @@ namespace CayOcagi
 
         public static COSiraSerit Kur(RectTransform root, COBoard board)
         {
-            var z = COUI.Img(root, "SiraSeridi", COArt.Pill, COColors.A(COColors.Night, .74f)); z.raycastTarget = false; COUI.Place(z.rectTransform, new Vector2(.5f, 1), new Vector2(0, -258), new Vector2(600, 98)); z.pixelsPerUnitMultiplier = 1.3f;
-            var br = COUI.Img(z.transform, "Cerceve", COArt.PillBorder, COColors.A(COColors.Gold, .75f)); br.pixelsPerUnitMultiplier = 1.3f; COUI.Stretch(br.rectTransform);
+            var z = COUI.Img(root, "SiraSeridi", COArt.Pill, COColors.A(COColors.Night, .74f)); z.raycastTarget = false; COUI.Place(z.rectTransform, new Vector2(.5f, 1), new Vector2(0, -250), new Vector2(600, 86)); z.pixelsPerUnitMultiplier = 1.48f;
+            var br = COUI.Img(z.transform, "Cerceve", COArt.PillBorder, COColors.A(COColors.Gold, .75f)); br.pixelsPerUnitMultiplier = 1.48f; COUI.Stretch(br.rectTransform);
             var s = z.gameObject.AddComponent<COSiraSerit>(); s.kok = z.rectTransform; s.b = board; board.SiraDegisti += s.Yenile; s.Yenile(); return s;
         }
         void OnDestroy() { if (b != null) b.SiraDegisti -= Yenile; }
@@ -48,10 +48,10 @@ namespace CayOcagi
         }
         void Ciz()
         {
-            foreach (var y in yuva) if (y != null) Destroy(y.gameObject); yuva.Clear(); halka.Clear(); tik.Clear(); grup.Clear(); cizilen = b.Sira; renkKoru = COSave.colorblind; sonN = -1; int n = cizilen.Length; ara = Mathf.Min(82f, 700f / n); kok.sizeDelta = new Vector2(ara * n + 44, 98);
+            foreach (var y in yuva) if (y != null) Destroy(y.gameObject); yuva.Clear(); halka.Clear(); tik.Clear(); grup.Clear(); cizilen = b.Sira; renkKoru = COSave.colorblind; sonN = -1; int n = cizilen.Length; ara = Mathf.Min(82f, 700f / n); kok.sizeDelta = new Vector2(ara * n + 40, 86);
             for (int i = 0; i < n; i++)
             {
-                var y = COUI.Rect(kok, "Yuva" + i); COUI.Place(y, new Vector2(.5f, .5f), new Vector2((i - (n - 1) * .5f) * ara, 0), new Vector2(64, 64)); var h = COUI.Img(y, "Halka", COArt.Circle, COColors.Gold); COUI.Place(h.rectTransform, new Vector2(.5f, .5f), Vector2.zero, new Vector2(76, 76)); var c = COSiraUI.Cay(y, cizilen[i], 64); c.anchoredPosition = Vector2.zero;
+                var y = COUI.Rect(kok, "Yuva" + i); COUI.Place(y, new Vector2(.5f, .5f), new Vector2((i - (n - 1) * .5f) * ara, 0), new Vector2(60, 60)); var h = COUI.Img(y, "Halka", COArt.Circle, COColors.Gold); COUI.Place(h.rectTransform, new Vector2(.5f, .5f), Vector2.zero, new Vector2(71, 71)); var c = COSiraUI.Cay(y, cizilen[i], 60); c.anchoredPosition = Vector2.zero;
                 var tk = COUI.Icon(y, "check", new Vector2(42, 42), Color.white); COUI.Place(tk.rectTransform, new Vector2(.5f, .5f), new Vector2(15, -14), new Vector2(42, 42)); yuva.Add(y); halka.Add(h); tik.Add(tk); grup.Add(COUI.Group(c.gameObject)); y.localScale = Vector3.one * .9f;
             }
         }
@@ -59,7 +59,7 @@ namespace CayOcagi
         {
             float T = COTime.T, k = 1 - Mathf.Exp(-COTime.Dt * 10); for (int i = 0; i < yuva.Count; i++)
             {
-                bool simdi = i == b.SiraN, gitti = i < b.SiraN; float s = simdi ? 1.24f + (COSave.reduceMotion ? 0 : .04f * Mathf.Sin(T * 4.2f)) : gitti ? .74f : .90f; yuva[i].localScale = Vector3.one * Mathf.Lerp(yuva[i].localScale.x, s, k);
+                bool simdi = i == b.SiraN, gitti = i < b.SiraN; float s = simdi ? 1.18f + (COSave.reduceMotion ? 0 : .04f * Mathf.Sin(T * 4.2f)) : gitti ? .74f : .90f; yuva[i].localScale = Vector3.one * Mathf.Lerp(yuva[i].localScale.x, s, k);
                 halka[i].enabled = simdi; tik[i].enabled = gitti; grup[i].alpha = Mathf.Lerp(grup[i].alpha, gitti ? .45f : 1, k);
             }
         }

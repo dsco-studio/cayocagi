@@ -40,7 +40,7 @@ def dolap():
     L=[kutu_((0,.2,-2.0),(18,3.7,4.0),r=.05,renk='D2D2D2',mal=AHX,par=.30,mask=1.0)]
     for i in range(-2,3):
         x=i*3.55; L.append(kutu_((x,-1.70,-1.02),(3.30,.20,1.50),r=.07,seg=2,renk='F2F2F2',mal=AHX,par=.38,mask=1.0)); L.append(kutu_((x,-1.80,-1.02),(2.86,.10,1.06),r=.05,seg=2,renk='E0E0E0',mal=AHX,par=.38,mask=1.0))
-        L.append(kure_((x,-2.0,-1.02),(.17,.13,.17),20,12,renk='E2B24E',mal=METAL,par=.85)); L.append(donel_([(.0,0),(.15,0),(.15,.03),(.07,.05),(.06,.16)],(x,-1.84,-1.02),n=16,don=rot('x',90),renk='C99536',mal=METAL,par=.8))
+        # kulp yok: oyunun dugmeleri cekmecelerin onunde duruyor, arada kalan kulp basibos gorunuyordu
     yaz('dolap',birles(L),CIK,zemin=None,uzak=.7)
 def semaver():
     k='E0A24A'; k2='C98232'; L=[]

@@ -223,7 +223,7 @@ namespace CayOcagi
             LevelNumber = number;
             Def = def;
             state = COLevels.BuildState(Def);
-            lids = COLevels.BuildLids(Def, state.Count);
+            lids = COLevels.BuildLids(Def, state.Count); kapakVar = false; foreach (int k in lids) if (k != 0) kapakVar = true;
             for (int i = 0; i < state.Count; i++) glasses.Add(COGlass.Create(transform, i));
             visits.Clear();
             loopNudged = false;
@@ -296,6 +296,7 @@ namespace CayOcagi
             }
         }
 
+        bool kapakVar;                                             // kapakli bolumde bardaklar biraz kuculur: kapak ust rafa carpmasin
         float ScaleFor(int n, int rows)
         {
             int perRow = Mathf.CeilToInt(n / (float)rows);
@@ -304,8 +305,8 @@ namespace CayOcagi
             float s = Mathf.Min(rows == 1 ? 1.3f : 1.12f, spacing * 0.78f / 2.2f);
             var bf = RowBases(rows);
             float gap = rows == 1 ? 0.30f : bf[1] - bf[0];
-            s = Mathf.Min(s, gap * ViewH / 5.0f);                       // ust rafin on kenari alttaki bardagin agzini ortmesin
-            s = Mathf.Min(s, ((bf[0] - CODunya.TezF) * ViewH - 1.30f * CODunya.I.K) / 4.13f);   // ust satir tezgahin sarkan bezine degmesin
+            s = Mathf.Min(s, gap * ViewH / (kapakVar ? 5.7f : 5.0f));                       // ust rafin on kenari alttaki bardagin agzini ortmesin
+            s = Mathf.Min(s, ((bf[0] - CODunya.TezF) * ViewH - 1.30f * CODunya.I.K) / (kapakVar ? 4.92f : 4.13f));   // ust satir tezgahin sarkan bezine degmesin
             return s;
         }
 
