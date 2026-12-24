@@ -115,7 +115,7 @@ namespace CayOcagi
 
             // icindekiler listesi: her sayfa bir satir. Solda madalyon (acik: konu ikonu, yeni: yesil, kilitli: tas),
             // ortada "SAYFA n" + baslik, kilitliyse acilacagi bolume kadar ilerleme cubugu; sagda ok.
-            const float rowH = 156;
+            const float rowH = 190;      // etiket + baslik + (rozet ya da ilerleme cubugu) ust uste binmeden sigar
             float y = -8;
             for (int i = 0; i < COTeaBook.Count; i++)
             {

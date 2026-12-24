@@ -130,12 +130,14 @@ namespace CayOcagi
         }
 
         // ---------------- kamera ----------------
-        Vector2 Hesapla(Bakis b) { if (b == Bakis.Bolum) return new Vector2(0, H); float boy = H * .84f; return new Vector2(TezY + (.5f - evTez) * boy, boy); }
+        const float EvBoy = .94f;      // ana sayfada biraz yaklasilir; soldaki musteri de sagdaki semaver de kadrajda kalir
+        Vector2 Hesapla(Bakis b) { if (b == Bakis.Bolum) return new Vector2(0, H); float boy = H * EvBoy; return new Vector2(TezY + (.5f - evTez) * boy, boy); }
         float evTez = .442f; public float EvTez { set { if (Mathf.Abs(value - evTez) < .001f) return; evTez = value; if (Simdi == Bakis.Ev && hareket == null) { pen = Hesapla(Bakis.Ev); Uygula(); } } }     // ana sayfada tezgah ustunun ekrandaki yuksekligi (alttan oran)
         void Uygula()
         {
             float boy = pen.y, ust = pen.x + boy * .5f, yc = ust - .7f * boy / 23.4f, en = boy * Screen.width / Mathf.Max(1f, Screen.height), n = Kam.nearClipPlane, k = n / D;
             Kam.transform.position = new Vector3(0, yc, -D) + sarsinti; Kam.projectionMatrix = Matrix4x4.Frustum(-en * .5f * k, en * .5f * k, (pen.x - boy * .5f - yc) * k, (ust - yc) * k, n, Kam.farClipPlane);
+            float ev = Mathf.InverseLerp(H, H * EvBoy, boy); if (semT != null) { var sp = semT.localPosition; sp.x = 5.4f - 1.36f * KK - .24f * ev; semT.localPosition = sp; sp = susT.localPosition; sp.x = -5.4f + .95f * KK + .26f * ev; susT.localPosition = sp; }
             const float zA = 16; float oA = (D + zA) / D, g = boy * COSutun.Oran * oA * 1.10f, h = g * 1920f / 1080f, yu = yc + (ust - yc) * oA + .25f; float kay = G != null ? G.kay : 0; arkaT.position = new Vector3(0, yu - h, zA); arkaT.localScale = new Vector3(g, h, 1); arkaM.SetVector("uUv", new Vector4(1, 1, 0, kay));
         }
         public void Git(Bakis b, float sure)

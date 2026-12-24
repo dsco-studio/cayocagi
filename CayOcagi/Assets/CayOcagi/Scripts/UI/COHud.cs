@@ -233,11 +233,9 @@ namespace CayOcagi
             COUI.Stretch(count.rectTransform, 0, 2, 0, 0);
             var t = COUI.Txt(b.transform, label, 28, COColors.Cream, true);
             t.name = "Yazi";
-            COUI.Place(t.rectTransform, new Vector2(0.5f, 0), new Vector2(0, -30), new Vector2(250, 40));
+            COUI.Place(t.rectTransform, new Vector2(0.5f, 0), new Vector2(0, -28), new Vector2(250, 40));
             COUI.Fit(t, 16);
-            var o = t.gameObject.AddComponent<Outline>();
-            o.effectColor = new Color(0.12f, 0.06f, 0.03f, 0.85f);
-            o.effectDistance = new Vector2(2, -2);
+            COUI.Zeminle(t, 34, 42, .78f);      // kilimin sacagi ustunde okunsun
             return b;
         }
 

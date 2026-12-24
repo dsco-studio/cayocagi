@@ -118,7 +118,7 @@ namespace CayOcagi
                 Step("magaza_kazan", () => { Vitrin(); Clean(); app.PlayLevel(214); app.Board.DebugCozulmus(214, 14); COWin.Show(214, true, 40, 14, 7, 3, null); }),
             };
             int oldTut = COSave.tutorialDone, oldM3 = COSave.bMoves3, oldSG = COSave.bStartGlass;
-            count = 0; seen.Clear();
+            count = 0; seen.Clear(); int ortu = 0;
             // &adim=<desen> yalniz o ekranlar (magaza gorselleri), &diller=es,fr yalniz o diller
             string desen = UrlParam("adim"), dl = UrlParam("diller"); if (desen != null) steps.RemoveAll(s => !System.Text.RegularExpressions.Regex.IsMatch(s.Key, desen));
             var diller = dl != null ? dl.Split(',') : COLoc.Langs;
@@ -146,6 +146,7 @@ namespace CayOcagi
                     try { st.Value(); } catch (Exception e) { Debug.Log("TASMA_HATA|" + lang + "|" + st.Key + "|" + e.Message); }
                     yield return new WaitForSecondsRealtime(Bekleme(st.Key));
                     Audit(lang, st.Key);
+                    ortu += CODenetim.Bak(lang, st.Key, app.ModalRoot, seen);
                     if (ShotDir != null) Debug.Log("EKRAN_TURU: " + lang + " " + st.Key);
                     if (WebShots) { Debug.Log("EKRAN_CEK|" + lang + "_" + st.Key); yield return new WaitForSecondsRealtime(2.5f); }
                     if (ShotDir != null)
@@ -165,6 +166,7 @@ namespace CayOcagi
             COSave.tutorialDone = oldTut; COSave.bMoves3 = oldM3; COSave.bStartGlass = oldSG;
             COSave.Save();
             app.OnLanguageChanged();
+            Debug.Log("ORTU_BITTI|" + ortu);
             Debug.Log("TASMA_BITTI|" + count);
             if (ShotDir != null) { yield return new WaitForSecondsRealtime(1f); Application.Quit(); }
         }

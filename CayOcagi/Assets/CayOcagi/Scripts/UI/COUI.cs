@@ -219,6 +219,9 @@ namespace CayOcagi
         }
 
         // v2.0: tek/az satirlik etiket kutusuna sigmazsa yaziyi kucult (en az min punto). Kutu en az bir satir almali.
+        // kucuk yazinin arkasina yaziya gore uzayan koyu zemin
+        public static void Zeminle(Text t, float bosluk = 26, float boy = 40, float koyu = .66f) { var z = Img(t.transform.parent, "YaziZemini", COArt.Pill, COColors.A(COColors.Night, koyu)); z.transform.SetSiblingIndex(t.transform.GetSiblingIndex()); var e = z.gameObject.AddComponent<COYaziZemini>(); e.yazi = t; e.bosluk = bosluk; e.boy = boy; }
+
         public static Text Fit(Text t, int min)
         {
             t.resizeTextForBestFit = true;
@@ -502,6 +505,18 @@ namespace CayOcagi
             }
             t.resizeTextForBestFit = true; t.resizeTextMaxSize = t.fontSize; t.resizeTextMinSize = en;
             if (t.verticalOverflow == VerticalWrapMode.Overflow) { t.verticalOverflow = VerticalWrapMode.Truncate; sigdirdi = true; }
+        }
+    }
+
+    // kucuk yazinin arkasindaki koyu zemin (COUI.Zeminle): yazi degisince boyu da degisir
+    public class COYaziZemini : MonoBehaviour
+    {
+        public Text yazi; public float bosluk = 26, boy = 40; string son; float w; RectTransform r; Graphic g;
+        void LateUpdate()
+        {
+            if (yazi == null) { Destroy(gameObject); return; } if (r == null) { r = (RectTransform)transform; g = GetComponent<Graphic>(); } var y = yazi.rectTransform;
+            if (son != yazi.text || w != y.rect.width) { son = yazi.text; w = y.rect.width; g.enabled = !string.IsNullOrEmpty(son); float k = yazi.preferredWidth; r.anchorMin = y.anchorMin; r.anchorMax = y.anchorMax; r.pivot = y.pivot; r.sizeDelta = new Vector2(Mathf.Min(k, w) + bosluk, boy); }
+            if (r.anchoredPosition != y.anchoredPosition) r.anchoredPosition = y.anchoredPosition; if (r.localScale != y.localScale) r.localScale = y.localScale;
         }
     }
 
