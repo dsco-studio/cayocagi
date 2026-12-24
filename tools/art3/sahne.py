@@ -39,7 +39,7 @@ def bolum(dur,skin='garden',w=1080,h=2340,cik='cik/s.png',tip='klasik',tabak='ta
         if N>3 and olc(r)>s*1.04: s=olc(r); ns=r
     pr=math.ceil(N/ns); bo=min(2.9,10.1/max(1,pr)); B=[T-f*H for f in satir(ns)]
     ct=T-.250*H   # tezgah ustu
-    dk=[['tGur','dok/gurultu.png',1,1],['tOrtam','dok/ortam.png',0,2]]
+    dk=[['tGur','dok/gurultu.png',1,1],['tOrtam','dok/ortam.png',1,2]]
     # arka plan
     zA=16; oA=(D+zA)/D; gA=10.8*oA*1.12; hA=gA*1920/1080; yA=yc+(T-yc)*oA
     L.append(n('duzlem',0,yA-hA+.6,zA,s=[gA,hA,1],g='arka',golgesiz=1,u=dict(uUv=[1,1,0,0]),doku=dict(tArka=[f"/K/home/claude/cayocagi/CayOcagi/Assets/CayOcagi/Resources/Art/{d['bg']}.png",1,0])))

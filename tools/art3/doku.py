@@ -12,8 +12,9 @@ def ortam():
     def kutu(a0,a1,y0,y1,renk,yum=.05):   # yumusak kenarli isikli dikdortgen
         d=np.angle(np.exp(1j*(az-(a0+a1)/2))); w=(a1-a0)/2; m=np.clip((w-np.abs(d))/yum+.5,0,1)*np.clip((y-y0)/yum+.5,0,1)*np.clip((y1-y)/yum+.5,0,1); return m[...,None]*np.array(renk)
     # kameranin arkasinda soldan buyuk pencere (serin beyaz), sagdan ince uzun pencere (ilik), tepede sicak serit
-    p=kutu(-2.50,-2.14,-.50,.80,[3.9,3.9,3.9],.03); cizgi=(np.abs(y-.18)<.016); p*=np.where(cizgi,.35,1)[...,None]; c+=p; c+=kutu(-2.02,-1.93,-.45,.72,[2.2,2.1,2.0],.03)
-    p=kutu(1.86,2.02,-.46,.72,[3.2,2.8,2.2],.03); c+=p
+    # pencereler tavandan yere iner: bardagin asagi bakan (agza dogru acilan) yuzu de isigi yakalasin, serit kesilmesin
+    sol=(.62+.38*np.clip((y+.75)/.9,0,1))[...,None]; p=kutu(-2.50,-2.14,-.93,.86,[3.9,3.9,3.9],.03); cizgi=(np.abs(y-.18)<.016)|(np.abs(y+.46)<.014); p*=np.where(cizgi,.35,1)[...,None]; c+=p*sol; c+=kutu(-2.02,-1.93,-.90,.80,[2.2,2.1,2.0],.03)*sol
+    p=kutu(1.86,2.02,-.91,.82,[3.2,2.8,2.2],.03); c+=p*sol
     c+=kutu(-.55,.55,.55,.72,[1.5,1.0,.5],.08)
     for a,yy,r,s in [(-1.2,.55,.07,2.8),(-.75,.42,.05,2.0),(.9,.5,.07,2.6),(1.35,.36,.05,1.8),(2.7,.6,.06,2.2),(-3.0,.62,.05,1.6),(.2,.33,.04,1.4)]:
         d=np.angle(np.exp(1j*(az-a)))*np.sqrt(np.maximum(1-yy*yy,.1)); q=np.exp(-((d/r)**2+((y-yy)/r)**2)); c+=q[...,None]*np.array([1.0,.66,.30])*s
