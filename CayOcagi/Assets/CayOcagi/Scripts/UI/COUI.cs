@@ -318,6 +318,10 @@ namespace CayOcagi
         }
 
         // tam ekran karartma + tiklamayi yutma
+        // ustten asagi koyulasan perde: ust ~%22 acik (musteriler gorunur), %30'dan sonra tam koyu
+        static Sprite gecis;
+        public static Sprite Gecis { get { if (gecis != null) return gecis; const int n = 128; var t = new Texture2D(4, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp }; var c = new Color32[4 * n]; for (int j = 0; j < n; j++) { float v = 1 - j / (n - 1f), a = Mathf.Lerp(.12f, 1, Mathf.SmoothStep(0, 1, (v - .20f) / .12f)); for (int i = 0; i < 4; i++) c[j * 4 + i] = new Color32(255, 255, 255, (byte)(a * 255)); } t.SetPixels32(c); t.Apply(); return gecis = Sprite.Create(t, new Rect(0, 0, 4, n), new Vector2(.5f, .5f), 100, 0, SpriteMeshType.FullRect); } }
+
         public static Image Dim(Transform parent, float alpha = 0.55f, Action onClick = null)
         {
             var d = Img(parent, "Karartma", COArt.Px, new Color(0.06f, 0.03f, 0.02f, alpha), true);

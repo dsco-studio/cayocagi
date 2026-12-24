@@ -8,6 +8,13 @@ namespace CayOcagi
     {
         static readonly Dictionary<string, string[]> t = new Dictionary<string, string[]>
         {
+            // v3.0 "Sira Bende" ozel bolumleri
+            { "sira.t", new[] { "Sıra Bende!", "My Turn!", "Ich bin dran!", "Növbə məndə!" } },
+            { "sira.b", new[] { "Müşteriler çaylarını sırayla istiyor! Yukarıdaki sıraya göre hazırla. Sırası gelmeden hazırlanan çay rafta bekler ve bir yıldız götürür.", "The customers want their tea in turn! Follow the order at the top. A tea made too early waits on the shelf and costs you a star.", "Die Gäste wollen ihren Tee der Reihe nach! Halte dich an die Reihenfolge oben. Zu früh fertiger Tee wartet im Regal und kostet einen Stern.", "Müştərilər çaylarını növbə ilə istəyir! Yuxarıdakı sıraya görə hazırla. Növbəsi çatmadan hazırlanan çay rəfdə gözləyir və bir ulduz aparır." } },
+            { "sira.go", new[] { "Başla", "Start", "Los geht's", "Başla" } },
+            { "sira.later", new[] { "Daha sonra", "Later", "Später", "Sonra" } },
+            { "sira.wrong", new[] { "Sırası değil! Önce {0}.", "Not yet! First {0}.", "Noch nicht! Zuerst {0}.", "Növbəsi deyil! Əvvəl {0}." } },
+            { "sira.prize", new[] { "3 yıldıza +1 ipucu", "3 stars: +1 hint", "3 Sterne: +1 Tipp", "3 ulduza +1 ipucu" } },
             // ipucu (v2.1): cikmazda son cozulebilir ana geri sarar
             { "hint.rewind", new[] { "Buradan çıkış yoktu, biraz geri sardık. Şimdi bunu dök!", "That was a dead end, so we rewound a bit. Pour this one!", "Sackgasse! Wir haben zurückgespult. Gieß jetzt das hier!", "Buradan çıxış yox idi, bir az geri qaytardıq. İndi bunu tök!" } },
             { "hint.kept", new[] { "İpucu hakkın saklandı, dilediğin an kullan.", "Your hint is saved, use it any time.", "Dein Tipp ist gespeichert, nutze ihn jederzeit.", "İpucu haqqın saxlanıldı, istədiyin an istifadə et." } },

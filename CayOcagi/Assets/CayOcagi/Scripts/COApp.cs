@@ -70,6 +70,7 @@ namespace CayOcagi
                 if (c >= 3) { COSave.combo3++; COSave.Save(); COAchievements.Check(); }
             };
             Board.SugarMelted += k => { COSave.sugarMelted += k; COSave.Save(); COAchievements.Check(); };
+            Board.SiraYanlis += c => { int q = Board.Sira[Mathf.Min(Board.SiraN, Board.Sira.Length - 1)]; COToast.Show(COLoc2.F("sira.wrong", COLoc.Lower(COLoc.T(Liquid.NameKey(q)))), 2.4f); };
             Board.LidOpened += () => { COSave.lidsOpened++; COSave.Save(); COAchievements.Check(); };
 
             Board.LoadLevel(COSave.level);
@@ -88,7 +89,7 @@ namespace CayOcagi
             StartCoroutine(BootCover());                                          // v2.0: logolu acilistan yumusak gecis
             if (CODebugTour.ShotDir != null) { Debug.Log("EKRAN_TURU: init bitti"); StartCoroutine(CODebugTour.Heartbeat()); }
             if (CODebugTour.Wanted) StartCoroutine(CODebugTour.Run());
-            if (CODebugTour.VideoMode) StartCoroutine(CODebugTour.VideoRun());       // v2.0: ?video=1 tanitim videosu            // v2.0 test: ?tasma=1 yazi tasmasi turu
+            COTest.Kur(); if (CODebugTour.VideoMode) StartCoroutine(CODebugTour.VideoRun());       // v2.0: ?video=1 tanitim videosu            // v2.0 test: ?tasma=1 yazi tasmasi turu
         }
 
         // Acilis ekraninin (Unity splash) aynisi: logolu cini zemin. Oyun ilk karede bununla baslar, sonra ana sayfaya
@@ -400,7 +401,7 @@ namespace CayOcagi
             if (tutorial != null && (Board.LevelNumber != 1 || Board.IsDaily)) { Board.TapFilter = null; Destroy(tutorial.gameObject); tutorial = null; }
             brewedToastShown = false;
             var d = Board.Def;
-            COOlay.BolumBasla(Board.LevelNumber, Board.IsDaily ? "daily" : Board.LevelNumber > COLevels.Count ? "master" : Board.LevelNumber < COSave.level ? "replay" : "normal");
+            COOlay.BolumBasla(Board.LevelNumber, Board.Sira != null ? "sira" : Board.IsDaily ? "daily" : Board.LevelNumber > COLevels.Count ? "master" : Board.LevelNumber < COSave.level ? "replay" : "normal");
             if (Board.LevelNumber == 1 && (COSave.tutorialDone & 1) == 0)
             {
                 tutorial = COTutorial.Run(safe, Board, cam);
@@ -456,6 +457,7 @@ namespace CayOcagi
         {
             if (COOrder.OnWin(Board.BitenRenkler())) COToast.Show(COLoc2.T("ord.ready"), 2.4f);
             if (Board.IsDaily) { OnDailyWon(); return; }
+            if (Board.Sira != null) { OnSiraWon(); return; }
             int n = Board.LevelNumber;
             bool replay = n < COSave.level && n <= COLevels.Count;
             bool hard = COLevels.IsHard(Board.Def);
@@ -493,7 +495,7 @@ namespace CayOcagi
             int next = replay && n + 1 < COSave.level ? n + 1 : COSave.level;
             COWin.Show(n, hard, reward, bonus, COSave.streak, stars, () =>
             {
-                System.Action go0 = () => Board.NextLevel(next, () =>
+                System.Action go1 = () => Board.NextLevel(next, () =>
                 {
                     Board.InputLocked = false;
                     Hud.Refresh();
@@ -502,6 +504,9 @@ namespace CayOcagi
                     COAchievements.Check();
                     MaybeAskReview(n, replay);
                 });
+                // v3.0: her 10 bolumde bir "Sira Bende" daveti (istege bagli; sonra da ana sayfadan oynanir)
+                int ozel = !replay && n % 10 == 0 && n / 10 <= COLevels.SiraSayisi && COSave.SiraYildiz(n / 10) == 0 ? n / 10 : 0;
+                System.Action go0 = ozel > 0 ? () => COSiraKart.Show(ozel, () => PlaySira(ozel), go1) : go1;
                 // v1.3: 10. bolumden sonra en az 3 bolumde bir gecis reklami (reklamsiz satin alindiysa hic)
                 System.Action go = () => COAds.AfterLevel(n, go0);
                 // v1.2: her 10 bolumde Cay Defteri'ne yeni sayfa
@@ -540,6 +545,18 @@ namespace CayOcagi
             Board.SetGlassesVisible(true);
             Board.InputLocked = false;
             OnLevelStarted();
+        }
+
+        // v3.0 "Sira Bende" ozel bolumu (ana ilerleme degismez)
+        public void PlaySira(int k)
+        {
+            var d = COLevels.GetSira(k); if (d == null) return; home.Hide(); Hud.SetVisible(true); Board.LoadSira(d); Board.SetGlassesVisible(true); Board.InputLocked = false; OnLevelStarted();
+        }
+        void OnSiraWon()
+        {
+            int k = Board.Def.n, y = Board.Sabir, eski = COSave.SiraYildiz(k); COOlay.BolumBitti(true, Board.Moves, y, Board.Assisted);
+            int odul = eski == 0 ? 40 + 20 * y : Mathf.Max(0, y - eski) * 20; bool ipucu = y == 3 && eski < 3; COSave.SiraKoy(k, y); COSave.coins += odul; if (ipucu) COSave.bHint++; COSave.levelsPlayed++; COSave.Save(); COGameCenter.Sync(); Wake();
+            COWin.Show(0, false, odul, 0, 0, y, () => { if (ipucu) COToast.Show(COLoc2.T("sira.prize"), 2.0f); Board.NextLevel(COSave.level, () => { Board.InputLocked = false; Hud.Refresh(); OnLevelStarted(); COAchievements.Check(); }); }, COLoc2.T("sira.t") + " " + k);
         }
 
         public void OpenMap()

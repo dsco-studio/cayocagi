@@ -87,6 +87,14 @@ namespace CayOcagi
         int completeCombo;
         float lastCompleteTime;
 
+        // ---- 3.0 "Sira Bende": caylar musterilerin istedigi sirayla tamamlanir; sirasi gelmeyen cay rafta bekler, bir yildiz gider ----
+        public int[] Sira { get; private set; }                          // istenen renkler (null = siradan bolum)
+        public int SiraN { get; private set; }                           // siradaki istegin sirasi
+        public int Sabir { get; private set; } = 3;                      // kalan yildiz
+        public event Action SiraDegisti; public event Action<int> SiraYanlis;   // yanlis tamamlanan renk
+        class SiraAni { public int n, sabir; public bool[] servis; } readonly Stack<SiraAni> siraGecmis = new Stack<SiraAni>();
+        SiraAni AniAl() { var a = new SiraAni { n = SiraN, sabir = Sabir, servis = new bool[glasses.Count] }; for (int i = 0; i < glasses.Count; i++) a.servis[i] = glasses[i].Servis; return a; }
+
         public const int UndosPerLevel = 1;            // v2.0: bolum basina 1 ucretsiz, sonrasi stok / seker
 
         public static COBoard Create(Transform parent, Camera cam)
@@ -176,6 +184,7 @@ namespace CayOcagi
 
         bool introFast;
         public void LoadDaily(LevelDef d) => LoadDef(0, d);
+        public void LoadSira(LevelDef d) => LoadDef(0, d);
 
         // magaza gorseli (ekran turu): bolumun cozulmus hali; her bardakta tek cay, kazandin penceresinin arkasinda durur
         public void DebugCozulmus(int n, int kalanHamle)
@@ -198,7 +207,8 @@ namespace CayOcagi
             ClearCoach();
             glasses.Clear();
             history.Clear();
-            lidHistory.Clear();
+            lidHistory.Clear(); siraGecmis.Clear(); Sira = def.s != null && def.s.Length > 0 ? def.s : null; SiraN = 0; Sabir = 3; COEfekt.Temizle();
+            bool evden = CODunya.I.Simdi == CODunya.Bakis.Ev;
             selected = -1;
             Moves = 0;
             MoveLimit = COLevels.MoveLimit(def);
@@ -207,7 +217,7 @@ namespace CayOcagi
             UsedUndo = false;
             ExtraGlassUsed = false;
             UsedHint = false;
-            Won = false;
+            Won = false; gidecek.Clear();
             IsStuck = false;
             UndosLeft = UndosPerLevel;
             LevelNumber = number;
@@ -224,8 +234,8 @@ namespace CayOcagi
                 glasses[i].SetDone(CORules.IsGlassDone(state[i]), false);
                 glasses[i].SetLid(lids[i], false);
             }
-            COMusteri.I.BolumBasla(Istekler()); ilgi = null;
-            StartCoroutine(IntroDrop(introFast));
+            COMusteri.I.BolumBasla(Istekler(), Sira); ilgi = null;
+            StartCoroutine(IntroDrop(introFast, evden && !COSave.reduceMotion ? .40f : 0f)); SiraDegisti?.Invoke();
             Changed?.Invoke();
             StuckChanged?.Invoke();
         }
@@ -238,7 +248,7 @@ namespace CayOcagi
             var r = new List<int>(); for (int c = 1; c < say.Length; c++) if (c != Liquid.Seker) for (int n = 0; n + 4 <= say[c]; n += 4) r.Add(c); return r;
         }
 
-        IEnumerator IntroDrop(bool fast = false)
+        IEnumerator IntroDrop(bool fast = false, float bekle = 0f)
         {
             float d0 = fast ? 0.32f : 0.42f, st = fast ? 0.02f : 0.045f;
             for (int i = 0; i < glasses.Count; i++) glasses[i].Busy++;
@@ -248,8 +258,9 @@ namespace CayOcagi
             {
                 starts[i] = glasses[i].Home + (calm ? Vector3.zero : new Vector3(0, 0.75f * glasses[i].Scale, -2.6f));
                 glasses[i].transform.position = starts[i];
-                glasses[i].transform.localScale = Vector3.zero;
+                glasses[i].transform.localScale = Vector3.zero; glasses[i].SaucerTransform.localScale = Vector3.zero;
             }
+            if (bekle > 0) yield return COTime.Wait(bekle);          // raflar yukselirken
             float total = d0 + st * glasses.Count;
             yield return COAnim.Run(total, t =>
             {
@@ -549,7 +560,7 @@ namespace CayOcagi
         void DoPour(int from, int to)
         {
             history.Push(Clone(state));
-            lidHistory.Push((int[])lids.Clone());
+            lidHistory.Push((int[])lids.Clone()); if (Sira != null) siraGecmis.Push(AniAl());
             var r = CORules.Pour(state[from], state[to]);
             r.from = from; r.to = to;
             r.openedLids = CORules.OpenLids(state[to], lids);
@@ -803,9 +814,29 @@ namespace CayOcagi
                     StartCoroutine(CamShake(0.32f, 0.09f));
                 }
             }
-            COMusteri.I.Al(g, col);                                        // cay musteriye gider
+            if (Sira == null) COMusteri.I.Al(g, col); else SiraTamam(index, col);      // cay musteriye gider
             GlassCompleted?.Invoke(index, col);
         }
+
+        void SiraTamam(int index, int col)
+        {
+            if (SiraN < Sira.Length && Sira[SiraN] == col)
+            {
+                SiraN++; COMusteri.I.Al(glasses[index], col);
+                // rafta bekleyen caylardan sirasi gelenler de pesinden gider
+                while (SiraN < Sira.Length)
+                {
+                    int j = -1; for (int i = 0; i < glasses.Count && j < 0; i++) if (i != index && glasses[i].Done && !glasses[i].Servis && !gidecek.Contains(i) && CORules.IsGlassDone(state[i]) && CORules.Col(state[i][0]) == Sira[SiraN]) j = i;
+                    if (j < 0) break; gidecek.Add(j); SiraN++; glasses[j].Bekle(0); COMusteri.I.Al(glasses[j], CORules.Col(state[j][0]));
+                }
+            }
+            else
+            {
+                Sabir = Mathf.Max(1, Sabir - 1); int no = 0; for (int i = SiraN; i < Sira.Length && no == 0; i++) if (Sira[i] == col) no = i + 1; glasses[index].Bekle(no); COAudio.Error(); COMusteri.I.SiraDegil(); SiraYanlis?.Invoke(col);
+            }
+            SiraDegisti?.Invoke();
+        }
+        readonly HashSet<int> gidecek = new HashSet<int>();                       // servise cagrilmis ama henuz kalkmamis bardaklar
 
         IEnumerator CamShake(float dur, float amp) { CODunya.I.Sars(amp * 1.6f, dur); yield break; }
 
@@ -922,18 +953,18 @@ namespace CayOcagi
         {
             if (!CanUndo || AnyBusy() || UndosLeft <= 0) return false;
             var prev = history.Pop();
-            var prevLids = lidHistory.Count > 0 ? lidHistory.Pop() : new int[0];
+            var prevLids = lidHistory.Count > 0 ? lidHistory.Pop() : new int[0]; var an = siraGecmis.Count > 0 ? siraGecmis.Pop() : null;
             UndosLeft--;
             UsedUndo = true;
             COSave.stUndos++;
             // v2.0: hamle sinirli bolumde geri alma hamleyi iade etmez (hata duzeltir, hamle kazandirmaz)
             if (MoveLimit <= 0) Moves = Mathf.Max(0, Moves - 1);
-            DurumuKoy(prev, prevLids);
+            DurumuKoy(prev, prevLids, an);
             return true;
         }
 
         // onceki bir durumu tahtaya koyar (geri alma ve ipucunun geri sarmasi)
-        void DurumuKoy(List<List<int>> prev, int[] prevLids)
+        void DurumuKoy(List<List<int>> prev, int[] prevLids, SiraAni an = null)
         {
             // eklenen bos bardak geri alinmaz
             while (prev.Count < glasses.Count) prev.Add(new List<int>());
@@ -941,10 +972,15 @@ namespace CayOcagi
             lids = new int[glasses.Count];
             for (int k = 0; k < prevLids.Length && k < lids.Length; k++) lids[k] = prevLids[k];
             if (!OutOfMoves) outFired = false;
-            Deselect();
+            Deselect(); gidecek.Clear();
+            if (Sira != null && an != null)
+            {
+                SiraN = an.n; Sabir = an.sabir;                               // sirasiyla giden caylar rafa geri doner
+                for (int i = 0; i < glasses.Count; i++) if ((i >= an.servis.Length || !an.servis[i]) && glasses[i].Done && CORules.IsGlassDone(state[i])) { COMusteri.I.Vazgec(glasses[i], glasses[i].Renk); glasses[i].GeriGel(true); int no = 0; for (int q = SiraN; q < Sira.Length && no == 0; q++) if (Sira[q] == CORules.Col(state[i][0])) no = q + 1; glasses[i].Bekle(no); }
+            }
             for (int i = 0; i < glasses.Count; i++)
             {
-                bool tamam = CORules.IsGlassDone(state[i]);
+                bool tamam = CORules.IsGlassDone(state[i]); if (!tamam) glasses[i].Bekle(0);
                 if (glasses[i].Done && !tamam) { COMusteri.I.Vazgec(glasses[i], glasses[i].Renk); glasses[i].GeriGel(true); }
                 if (glasses[i].Servis) continue;                           // cayini icen musteride: dokunma
                 glasses[i].Render(state[i]);
@@ -953,7 +989,7 @@ namespace CayOcagi
                 StartCoroutine(COAnim.Punch(glasses[i].transform, 0.04f, 0.2f));
             }
             COAudio.Play("sfx_select", 0.6f, 0f, 0.85f);
-            IsStuck = false;
+            IsStuck = false; if (Sira != null) { COMusteri.I.SiraYenile(); SiraDegisti?.Invoke(); }
             CheckEnd();
             StuckChanged?.Invoke();
             Changed?.Invoke();
@@ -1038,7 +1074,7 @@ namespace CayOcagi
             COFx.I.Sparkles(g.RimWorld, COColors.Gold, 8, 0.6f);
         }
 
-        public void Restart() => LoadDef(LevelNumber, IsDaily ? Def : COLevels.Get(LevelNumber));
+        public void Restart() => LoadDef(LevelNumber, IsDaily || Sira != null ? Def : COLevels.Get(LevelNumber));
 
         // ayar degisince (renk korlugu modu) bardaklari yeniden ciz
         public void RefreshAll()
@@ -1073,22 +1109,22 @@ namespace CayOcagi
             foreach (var h in history) gecmis.Add(Clone(h));                 // en yeniden en eskiye
             var gecmisKapak = new List<int[]>();
             foreach (var l in lidHistory) gecmisKapak.Add((int[])l.Clone());
-            int movesAt = Moves;
+            int movesAt = Moves; var sr = Sira;
 #if UNITY_WEBGL && !UNITY_EDITOR
             // WebGL'de is parcacigi yok: Task.Run hic bitmiyordu (ipucu calismiyordu) -> ayni karede coz
-            var task = System.Threading.Tasks.Task.FromResult(IpucuBul(snap, lsnap, gecmis, gecmisKapak));
+            var task = System.Threading.Tasks.Task.FromResult(IpucuBul(snap, lsnap, gecmis, gecmisKapak, Sira));
 #else
-            var task = System.Threading.Tasks.Task.Run(() => IpucuBul(snap, lsnap, gecmis, gecmisKapak));
+            var task = System.Threading.Tasks.Task.Run(() => IpucuBul(snap, lsnap, gecmis, gecmisKapak, sr));
 #endif
             StartCoroutine(WaitHint(task, movesAt, done));
         }
 
         // Bulunulan durumdan cozum varsa ilk hamlesi. Yoksa (cikmaz) gecmiste cozumu olan EN YAKIN ana donulur ve oradan
         // ilk hamle verilir: "buradan cikis yok" deyip oyuncuyu yalniz birakmak yerine ipucu gercekten kurtarir.
-        static IpucuYolu IpucuBul(List<List<int>> st, int[] ld, List<List<List<int>>> gecmis, List<int[]> gecmisKapak)
+        static IpucuYolu IpucuBul(List<List<int>> st, int[] ld, List<List<List<int>>> gecmis, List<int[]> gecmisKapak, int[] sira = null)
         {
             var y = new IpucuYolu();
-            if (COSolver.Coz(st, ld, out y.from, out y.to, out _) == COSolver.Sonuc.Var) { y.var = true; return y; }
+            if (COSolver.Coz(st, ld, out y.from, out y.to, out _, COSolver.DugumSiniri, sira) == COSolver.Sonuc.Var) { y.var = true; return y; }
             int n = st.Count;
             for (int k = 0; k < gecmis.Count; k++)
             {
@@ -1096,10 +1132,11 @@ namespace CayOcagi
                 while (g.Count < n) g.Add(new List<int>());                 // sonradan eklenen bos bardak durur
                 var l = new int[n];
                 if (k < gecmisKapak.Count) for (int i = 0; i < n && i < gecmisKapak[k].Length; i++) l[i] = gecmisKapak[k][i];
-                if (COSolver.Coz(g, l, out y.from, out y.to, out _, 80000) != COSolver.Sonuc.Var) continue;
+                if (COSolver.Coz(g, l, out y.from, out y.to, out _, 80000, sira) != COSolver.Sonuc.Var) continue;
                 y.var = true; y.geri = k + 1;
                 return y;
             }
+            if (sira != null && COSolver.Coz(st, ld, out y.from, out y.to, out _) == COSolver.Sonuc.Var) y.var = true;     // sirayla olmuyorsa sirasiz da olsa bitir
             return y;
         }
 
@@ -1125,16 +1162,16 @@ namespace CayOcagi
         // cikmazdan son cozulebilir ana don; cikmaza giren hamleler iade edilir (ipucu ucretli bir yardim)
         void GeriSar(int adim)
         {
-            List<List<int>> prev = null; var pl = new int[0]; int n = 0;
+            List<List<int>> prev = null; var pl = new int[0]; int n = 0; SiraAni an = null;
             for (; n < adim && history.Count > 0; n++)
             {
                 prev = history.Pop();
-                pl = lidHistory.Count > 0 ? lidHistory.Pop() : new int[0];
+                pl = lidHistory.Count > 0 ? lidHistory.Pop() : new int[0]; an = siraGecmis.Count > 0 ? siraGecmis.Pop() : null;
             }
             if (prev == null) return;
             HintRewound = n;
             Moves = Mathf.Max(0, Moves - n);
-            DurumuKoy(prev, pl);
+            DurumuKoy(prev, pl, an);
         }
 
         // cozume giden yolun ilk hamlesini bul; varsa goster ve true don
@@ -1242,7 +1279,7 @@ namespace CayOcagi
         }
 
         // ana sayfa: kamera tezgaha cikar (raflar altta kalir); oyun: raflara iner
-        public void SetGlassesVisible(bool v) { CODunya.I.Git(v ? CODunya.Bakis.Bolum : CODunya.Bakis.Ev, ilkBakis ? 0f : 0.75f); ilkBakis = false; COMusteri.I.Istekler(v); }
+        public void SetGlassesVisible(bool v) { foreach (var g in glasses) g.SetVisible(v); CODunya.I.Git(v ? CODunya.Bakis.Bolum : CODunya.Bakis.Ev, ilkBakis ? 0f : 0.75f); ilkBakis = false; COMusteri.I.Istekler(v); }
         bool ilkBakis = true;
 
         // v2.0 tanitim videosu (?video=1): cozucuyle hamle yap, once bardak secilir sonra dokulur
@@ -1285,12 +1322,16 @@ namespace CayOcagi
             while (AnyBusy()) yield return null;
         }
 
+        // sinama: dogrudan hamle / durum dokumu
+        public void DebugDok(int f, int t) { if (f < state.Count && t < state.Count && CORules.CanPourAt(state, lids, f, t) && glasses[f].Busy == 0 && glasses[t].Busy == 0) { Deselect(); DoPour(f, t); } else Debug.Log("DOK_OLMADI|" + f + "," + t); }
+        public string DebugDurum() { var l = new List<string>(); for (int i = 0; i < state.Count; i++) l.Add(i + ":" + string.Join(",", state[i]) + (glasses[i].Done ? "*" : "") + (glasses[i].Servis ? "s" : "") + (lids[i] != 0 ? "L" + lids[i] : "")); return string.Join(" | ", l) + " hamle " + Moves + "/" + MoveLimit + (Sira != null ? " sira " + SiraN + " [" + string.Join(",", Sira) + "] sabir " + Sabir : "") + " kazandi " + Won; }
+
         public IEnumerator VideoPlay(int maxMoves, float gap)
         {
             for (int m = 0; m < maxMoves && !Won; m++)
             {
                 while (AnyBusy()) yield return null;
-                if (Won || !COSolver.FirstMove(state, lids, out int f, out int t)) yield break;
+                if (Won) yield break; if (COSolver.Coz(state, lids, out int f, out int t, out _, COSolver.DugumSiniri, Sira) != COSolver.Sonuc.Var && !COSolver.FirstMove(state, lids, out f, out t)) yield break;
                 Deselect();
                 TrySelect(f);
                 yield return new WaitForSeconds(0.32f);

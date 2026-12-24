@@ -124,7 +124,8 @@ namespace CayOcagi
             }
         }
 
-        public static Sonuc Coz(List<List<int>> state, int[] lids, out int from, out int to, out int hamle, int sinir = DugumSiniri)
+        // sira (3.0 "Sira Bende"): verilirse caylar yalniz bu sirayla tamamlanabilir
+        public static Sonuc Coz(List<List<int>> state, int[] lids, out int from, out int to, out int hamle, int sinir = DugumSiniri, int[] sira = null)
         {
             from = to = -1; hamle = 0;
             int n = state.Count;
@@ -138,7 +139,15 @@ namespace CayOcagi
             var gorulen = new HashSet<ulong>();
             var kova = new List<Stack<int>>();                               // f degerine gore yiginlar
             int enAz = 0;
-            var gec = new uint[n];
+            var gec = new uint[n]; var say = sira != null ? new int[32] : null;
+
+            // siradaki (henuz hazir olmayan) cay; hepsi hazirsa -1
+            int Siradaki(uint[] b, int o)
+            {
+                System.Array.Clear(say, 0, 32); for (int k = 0; k < n; k++) if (Tamam(b[o + k])) say[Birim(b[o + k], 0) & 31]++;
+                foreach (int c in sira) { if (say[c] > 0) say[c]--; else return c; }
+                return -1;
+            }
 
             void Koy(int f, int id)
             {
@@ -151,6 +160,7 @@ namespace CayOcagi
             bool Ac(uint[] b, int o, int g, int ilkHamle, out int f0, out int len)
             {
                 f0 = -1; len = 0;
+                int istenen = sira != null ? Siradaki(b, o) : -1;
                 bool sayac = false;
                 for (int k = 0; k < n; k++) if (Kapak(b[o + k]) > CORules.Timer) { sayac = true; break; }
                 for (int i = 0; i < n; i++)
@@ -176,6 +186,7 @@ namespace CayOcagi
                         if (Tamam(gec[j]))
                         {
                             int c = Birim(gec[j], 0) & 31;
+                            if (sira != null && c != istenen) continue;                     // sirasi gelmeyen cay bu yolda tamamlanmaz
                             for (int k = 0; k < n; k++) if (Kapak(gec[k]) == c) gec[k] &= 0xFFFFFF;
                         }
                         if (sayac)

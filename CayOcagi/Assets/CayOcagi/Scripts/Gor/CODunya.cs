@@ -38,7 +38,7 @@ namespace CayOcagi
         public Gorunus G { get; private set; }
         static Vector4 Renk(string h, float w = 1) { var c = COColors.Hex(h).linear; return new Vector4(c.r, c.g, c.b, w); }
 
-        Material arkaM, bezM, ahsapM; readonly List<Material> panelM = new List<Material>(); Transform arkaT;
+        Material arkaM, bezM, ahsapM, evM; readonly List<Material> panelM = new List<Material>(); Transform arkaT;
 
         public static CODunya Kur(Transform ust, Camera k) { var g = new GameObject("Dunya"); g.transform.SetParent(ust, false); I = g.AddComponent<CODunya>(); I.Kam = k; I.Hazirla(); return I; }
 
@@ -57,18 +57,20 @@ namespace CayOcagi
             tezR = COModel.Koy(tezgahT, "tezgah", Vector3.zero, 0, 1, ahsapM).transform; bezM = new Material(COModel.Golgelendirici("COBez")); bezR = COModel.Koy(tezgahT, "duzlem", Vector3.zero, 0, 1, bezM, false).transform;
             semT = Bos("Semaver", tezgahT); COModel.Koy(semT, "semaver", Vector3.zero); COModel.Koy(semT, "demlik", new Vector3(0, 2.90f, 0), 0, .92f); demKapak = COModel.Koy(semT, "demlik_kapak", new Vector3(0, 2.90f + .755f * .92f, 0), 0, .92f).transform;
             susT = Bos("Sus", tezgahT); dolapT = COModel.Koy(rafT, "dolap", Vector3.zero, 0, 1, ahsapM).transform; for (int i = 0; i < 2; i++) dikme[i] = COModel.Koy(rafT, "dikme", Vector3.zero, 0, 1, ahsapM).transform;
+            evM = new Material(COModel.Golgelendirici("COPanel")); evM.SetTexture("tDesen", COModel.Doku("cini")); evT = COModel.Koy(transform, "duzlem", Vector3.zero, 0, 1, evM, false).transform; rafT.gameObject.SetActive(false); rafK = 0;
             EsyaKur(); COMusteri.Kur(tezgahT); Gorunum(); Yerles(); pen = Hesapla(Bakis.Ev); Uygula();
         }
         static Transform Bos(string ad, Transform ust) { var g = new GameObject(ad); g.transform.SetParent(ust, false); return g.transform; }
-        Transform tezR, bezR, semT, demKapak, dolapT; readonly Transform[] dikme = new Transform[2];
+        Transform tezR, bezR, semT, demKapak, dolapT, evT; readonly Transform[] dikme = new Transform[2];
 
         // koleksiyondan secilen masa / sus
         public void Gorunum()
         {
             if (!hepsi.TryGetValue(COCollection.TableSprite, out var g)) g = hepsi["bg_garden"]; G = g;
             Shader.SetGlobalVector(gG, g.gun); Shader.SetGlobalVector(gK, g.gok); Shader.SetGlobalVector(gYe, g.yer); ahsapM.SetColor(COModel.iTon, COColors.Hex(g.ahsap)); bezM.SetTexture("tBez", COModel.Doku("bez_" + g.bez)); bezM.SetVector("uBez", new Vector4(3.4f, 18, 0, 0));
-            var s = COArt.Get(COCollection.TableSprite); if (s != null) arkaM.SetTexture("tArka", s.texture); arkaM.SetVector("uTon", Vector4.one * g.parlak); foreach (var m in panelM) PanelRenk(m); Sus();
+            var s = COArt.Get(COCollection.TableSprite); if (s != null) arkaM.SetTexture("tArka", s.texture); arkaM.SetVector("uTon", Vector4.one * g.parlak); foreach (var m in panelM) PanelRenk(m); PanelRenk(evM); EvPano(); Sus();
         }
+        void EvPano() { float hp = .60f * H; evT.position = new Vector3(0, TezY - .5f * K - hp, 1.76f); evT.localScale = new Vector3(12.6f, hp, 1); evM.SetVector("uPan", new Vector4(.42f, hp, G != null ? G.tahta : 0, 0)); }
         void PanelRenk(Material m) { m.SetVector("uP1", Renk(G.p1, G.motif)); m.SetVector("uP2", Renk(G.p2)); m.SetVector("uP3", Renk(G.p3)); }
 
         // tezgah susu (koleksiyon): tezgahin sol ucunda durur, musteriler ona gore yer acar
@@ -84,7 +86,7 @@ namespace CayOcagi
         void Yerles()
         {
             float k = K, kk = KK; tezgahT.position = new Vector3(0, TezY, 0); tezR.localScale = new Vector3(1, k, k); bezR.localPosition = new Vector3(0, -1.12f * k, -2.16f * k); bezR.localScale = new Vector3(18, .86f * k, 1);
-            semT.localPosition = new Vector3(5.4f - 1.36f * kk, 0, .9f); semT.localScale = Vector3.one * .92f * kk; semT.localRotation = Quaternion.Euler(0, -14, 0); susT.localPosition = new Vector3(-5.4f + .95f * kk, 0, .4f); susT.localScale = Vector3.one * kk; if (COMusteri.I != null) COMusteri.I.Yerles(); if (tabanH.Length > 0) RafYaz();
+            semT.localPosition = new Vector3(5.4f - 1.36f * kk, 0, .9f); semT.localScale = Vector3.one * .92f * kk; semT.localRotation = Quaternion.Euler(0, -14, 0); susT.localPosition = new Vector3(-5.4f + .95f * kk, 0, .4f); susT.localScale = Vector3.one * kk; EvPano(); if (COMusteri.I != null) COMusteri.I.Yerles(); if (tabanH.Length > 0) RafYaz();
         }
 
         // raf ustleri (dunya y). Bos kalan alt goze ocagin esyalari dizilir.
@@ -105,10 +107,10 @@ namespace CayOcagi
             }
             float ust = TezY - .5f * K; for (int i = 0; i < raf.Count; i++)
             {
-                bool v = i < n; raf[i].gameObject.SetActive(v); panel[i].gameObject.SetActive(v); if (!v) continue; float b = tabanS[i], hp = Mathf.Max(.05f, ust - b); raf[i].position = new Vector3(0, b, 0); panel[i].position = new Vector3(0, b, 1.70f); panel[i].localScale = new Vector3(12.6f, hp, 1); panelM[i].SetVector("uPan", new Vector4(.42f, hp, G != null ? G.tahta : 0, 0)); ust = b - .22f;
+                bool v = i < n; raf[i].gameObject.SetActive(v); panel[i].gameObject.SetActive(v); if (!v) continue; float b = tabanS[i], hp = Mathf.Max(.05f, ust - b); raf[i].localPosition = new Vector3(0, b, 0); panel[i].localPosition = new Vector3(0, b, 1.70f); panel[i].localScale = new Vector3(12.6f, hp, 1); panelM[i].SetVector("uPan", new Vector4(.42f, hp, G != null ? G.tahta : 0, 0)); ust = b - .22f;
             }
-            float alt = tabanS[n - 1] - .22f; dolapT.position = new Vector3(0, alt, 0); float boy = TezY - .4f * K - alt; for (int i = 0; i < 2; i++) { dikme[i].position = new Vector3(i == 0 ? -5.75f : 5.75f, alt + .02f, 0); dikme[i].localScale = new Vector3(1, boy / 10.2f, 1); }
-            esyaT.gameObject.SetActive(esyaVar && n > 1); if (esyaVar && n > 1) { float g = tabanS[n - 2] - .22f - tabanS[n - 1], o = Mathf.Min(1.5f, g / 3.0f); esyaT.position = new Vector3(0, tabanS[n - 1], .35f); esyaT.localScale = new Vector3(1.0f, 1, 1) * o; }
+            float alt = tabanS[n - 1] - .22f; dolapT.localPosition = new Vector3(0, alt, 0); float boy = TezY - .4f * K - alt; for (int i = 0; i < 2; i++) { dikme[i].localPosition = new Vector3(i == 0 ? -5.75f : 5.75f, alt + .02f, 0); dikme[i].localScale = new Vector3(1, boy / 10.2f, 1); }
+            esyaT.gameObject.SetActive(esyaVar && n > 1); if (esyaVar && n > 1) { float g = tabanS[n - 2] - .22f - tabanS[n - 1], o = Mathf.Min(1.5f, g / 3.0f); esyaT.localPosition = new Vector3(0, tabanS[n - 1], .35f); esyaT.localScale = new Vector3(1.0f, 1, 1) * o; }
         }
         Transform esyaT; void EsyaKur()
         {
@@ -125,8 +127,13 @@ namespace CayOcagi
         }
         public void Git(Bakis b, float sure)
         {
-            Simdi = b; if (hareket != null) StopCoroutine(hareket); var h = Hesapla(b); if (sure <= 0 || COSave.reduceMotion) { pen = h; Uygula(); hareket = null; return; } hareket = StartCoroutine(Yuru(h, sure));
+            Simdi = b; RafGit(b == Bakis.Bolum, sure); if (hareket != null) StopCoroutine(hareket); var h = Hesapla(b); if (sure <= 0 || COSave.reduceMotion) { pen = h; Uygula(); hareket = null; return; } hareket = StartCoroutine(Yuru(h, sure));
         }
+        // bolume girerken raflar (dolapla birlikte) asagidan yukselir, eve donerken iner
+        float rafK; Coroutine rafGel;
+        void RafGit(bool gel, float sure) { if (rafGel != null) StopCoroutine(rafGel); rafGel = null; float h = gel ? 1 : 0; if (sure <= 0 || COSave.reduceMotion || rafK == h) { rafK = h; RafBitti(gel); return; } evT.gameObject.SetActive(true); rafT.gameObject.SetActive(true); rafT.localPosition = new Vector3(0, -(1 - rafK) * H * .80f, 0); rafGel = StartCoroutine(RafYol(h, gel, sure * .82f)); }
+        IEnumerator RafYol(float h, bool gel, float sure) { float a = rafK; yield return COAnim.Run(sure, t => { rafK = Mathf.Lerp(a, h, gel ? COAnim.OutCubic(t) : COAnim.InOutCubic(t)); rafT.localPosition = new Vector3(0, -(1 - rafK) * H * .80f, 0); }); rafGel = null; RafBitti(gel); }
+        void RafBitti(bool gel) { rafT.localPosition = Vector3.zero; rafT.gameObject.SetActive(gel); evT.gameObject.SetActive(!gel); }
         IEnumerator Yuru(Vector2 h, float sure) { var a = pen; yield return COAnim.Run(sure, t => { pen = Vector2.Lerp(a, h, COAnim.InOutCubic(t)); Uygula(); }); hareket = null; }
 
         float sars, sarsG, buharT, kapakT, kapakG; public void Sars(float guc, float sure = .3f) { if (COSave.reduceMotion) return; sars = sure; sarsG = guc; }

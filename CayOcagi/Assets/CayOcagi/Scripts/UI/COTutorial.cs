@@ -43,7 +43,7 @@ namespace CayOcagi
         {
             // konusma balonu: solda Usta madalyonu, sagda ceviz cerceveli parsomen balon + Ustaya bakan kuyruk
             bubble = COUI.Rect(root, "Balon");
-            COUI.Place(bubble, new Vector2(0.5f, 1), new Vector2(0, -336), new Vector2(960, 200));
+            COUI.Place(bubble, new Vector2(0.5f, 1), new Vector2(0, -336), new Vector2(960, 200)); bubble.position = new Vector3(bubble.position.x, (1f - 0.768f) * Screen.height, bubble.position.z);      // 3.0: musterileri ortmesin, alt gozun onunde dursun
             var bsh = COUI.Img(bubble, "Golge", COArt.Shadow, new Color(0.08f, 0.03f, 0.01f, 0.45f));
             COUI.Place(bsh.rectTransform, new Vector2(1, 0.5f), new Vector2(-350, -10), new Vector2(760, 230));
             var bg = COUI.Img(bubble, "Zemin", COArt.Panel, Color.white);

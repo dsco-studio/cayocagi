@@ -98,6 +98,7 @@ namespace CayOcagi
                 Step("oyun_karma1", () => { Clean(); app.PlayLevel(154); }), Step("oyun_karma2", () => { Clean(); app.PlayLevel(400); }), Step("harita_karma", () => { Vitrin(); COLevelMap.Show(281, 340, COJourney.Name(5)); }),
                 Step("buyuk_ayarlar", () => { COSave.big = true; COBuyuk.Yenile(); app.OnLanguageChanged(); app.ShowHome(); COSettings.Show(false); }), Step("buyuk_carsi", () => COShop.Show()), Step("buyuk_hediye", () => COGift.Show()), Step("buyuk_siparis", () => COOrderPanel.Show()), Step("buyuk_nasil", () => COHowTo.Show()), Step("buyuk_gunun", () => CODailyCard.Show()), Step("buyuk_kazandin", () => COWin.Show(12, true, 40, 8, 5, 3, null)), Step("buyuk_ana", () => { Clean(); app.ShowHome(); }), Step("buyuk_oyun", () => { Clean(); app.PlayLevel(5); }), Step("buyuk_son", () => { COSave.big = false; COBuyuk.Yenile(); app.OnLanguageChanged(); app.ShowHome(); }),
                 Step("hamle_bitti", () => COOutOfMoves.Show()),
+                Step("sira_kart", () => COSiraKart.Show(1, null, null)), Step("sira_oyun", () => { Clean(); app.PlaySira(1); }), Step("sira_oyun9", () => { Clean(); app.PlaySira(45); }), Step("sira_ana", () => { app.ShowHome(); }),
                 Step("onay", () => COConfirm.Show(COLoc2.T("shop.title"), COLoc2.T("strainer.body"), "strainer", 200, () => { }, () => { })),
                 Step("ogretici", () => { COSave.tutorialDone &= ~1; app.PlayLevel(1); }),
                 // magaza gorselleri icin temiz oyun ekranlari (tanitim kartsiz, baslangic guclendiricisiz)

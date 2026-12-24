@@ -364,8 +364,21 @@ namespace CayOcagi
         void KasikKoy(float a, float yuk) { var d = new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)); var alt = new Vector3(-d.x * .22f, LiquidBottom + .12f, -d.z * .22f); var ust = new Vector3(d.x * .74f, RimY, d.z * .74f); var y = (ust - alt).normalized; kasik.localPosition = alt + Vector3.up * yuk; kasik.localRotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(-d, y), y); kasik.localScale = Vector3.one * 1.62f; }
         public void KasikYok() { if (kasik != null) kasik.gameObject.SetActive(false); }
 
+        // sirasi gelmemis hazir cay: onunde istenme numarasi durur (0 = kaldir)
+        Transform bekleT; TextMesh bekleY;
+        public void Bekle(int no)
+        {
+            if (no <= 0) { if (bekleT != null) bekleT.gameObject.SetActive(false); return; }
+            if (bekleT == null)
+            {
+                bekleT = new GameObject("Bekle").transform; bekleT.SetParent(body, false); bekleT.localPosition = new Vector3(0, .15f, -1.15f); SpriteRenderer S(Sprite sp, Color c, float en, int sr) { var r = MakeSr(bekleT, "Daire", sp); r.enabled = true; r.color = c; r.sortingOrder = sr; r.transform.localScale = Vector3.one * (en / sp.bounds.size.x); return r; }
+                S(COArt.Circle, COColors.Gold, 1.16f, 380); S(COArt.Circle, COColors.Hex("FFF8EA"), 1.0f, 381); var o = new GameObject("No"); o.transform.SetParent(bekleT, false); o.transform.localPosition = new Vector3(0, .01f, -.02f); bekleY = o.AddComponent<TextMesh>(); bekleY.font = COArt.BoldFont; var mr = o.GetComponent<MeshRenderer>(); mr.sharedMaterial = COArt.BoldFont.material; mr.sortingOrder = 382; bekleY.fontSize = 96; bekleY.characterSize = .070f; bekleY.anchor = TextAnchor.MiddleCenter; bekleY.alignment = TextAlignment.Center; bekleY.color = COColors.Hex("8E1F2B");
+            }
+            bekleY.text = no.ToString(); bekleT.gameObject.SetActive(true); bekleT.localScale = Vector3.one; if (gameObject.activeInHierarchy && !COSave.reduceMotion) StartCoroutine(COAnim.Pop(bekleT, .4f, .2f));
+        }
+
         // ---------------- musteriye servis / geri alma ----------------
-        public void ServisBasla() { Servis = true; Masada = false; Busy = 0; ClearLift(); BringToFront(true); }
+        public void ServisBasla() { Bekle(0); Servis = true; Masada = false; Busy = 0; ClearLift(); BringToFront(true); }
         public void ServisBitti() { gameObject.SetActive(false); saucer.gameObject.SetActive(false); }
         public void GeriGel(bool gorunur) { if (!Servis) { KasikYok(); return; } Servis = false; StopAllCoroutines(); KasikYok(); body.localScale = Vector3.one; SetTilt(0); BringToFront(false); gameObject.SetActive(gorunur); saucer.gameObject.SetActive(gorunur); Place(Home, Scale); }
 

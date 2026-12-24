@@ -31,6 +31,13 @@ namespace CayOcagi
             StartCoroutine(COUI.ShowModal(card, group));
         }
 
+        // 3.0 kazanma kartlari: ekranin ustu karartilmaz, sevinen musteriler gorunur; kart tezgahin altina iner
+        protected void Sahneli()
+        {
+            if (COApp.I.HomeOpen) return; var d = transform.Find("Karartma"); if (d != null) { var i = d.GetComponent<Image>(); i.sprite = COUI.Gecis; i.type = Image.Type.Simple; }
+            float h = ((RectTransform)transform).rect.height, w = card.sizeDelta.y; if (h < 100) return; float ust = h * (CODunya.TezF + .012f), y = h * .5f - ust - w * .5f; card.anchoredPosition = new Vector2(0, Mathf.Clamp(y, -h * .5f + w * .5f + 26, 20));
+        }
+
         protected Text Title(string s, float y, int size = 58)
         {
             var t = COUI.Txt(cardBg.transform, s, size, COColors.Ink, true);
@@ -136,20 +143,21 @@ namespace CayOcagi
         protected Text rewardText;
         protected RectTransform rewardIcon;
 
-        public static void Show(int level, bool hard, int baseReward, int bonus, int streak, int stars, Action onNext)
+        public static void Show(int level, bool hard, int baseReward, int bonus, int streak, int stars, Action onNext, string ad = null)
         {
-            var m = Spawn<COWin>("Kazandin");
+            var m = Spawn<COWin>("Kazandin"); m.ozelAd = ad;
             m.Build(level, hard, baseReward, bonus, streak, stars, onNext);
         }
 
+        string ozelAd;
         void Build(int level, bool hard, int baseReward, int bonus, int streak, int stars, Action onNext)
         {
-            BuildBase(new Vector2(860, 1230), false);
+            BuildBase(new Vector2(860, 1230), false); Sahneli();
             Badge(hard ? COColors.TeaDark : COColors.Night, null, 230);
 
             var title = Title(COLoc.T(hard ? "win.hard" : "win.title"), -178, 64);
             COUI.Ribbon(cardBg.transform, title, !hard);
-            var sub = Body(COLevels.Title(null, level), -256, 50, 36);
+            var sub = Body(ozelAd ?? COLevels.Title(null, level), -256, 50, 36);
             sub.alignment = TextAnchor.MiddleCenter;
 
             StarRow(-398, stars);

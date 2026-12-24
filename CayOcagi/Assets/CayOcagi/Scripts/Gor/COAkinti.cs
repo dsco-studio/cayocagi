@@ -13,7 +13,7 @@ namespace CayOcagi
             var g = new GameObject("Akinti"); g.transform.SetParent(ust, false); var a = g.AddComponent<COAkinti>(); a.m = new Mesh { name = "Akinti" }; a.m.MarkDynamic();
             if (tri == null)
             {
-                var t = new List<int>(); for (int j = 0; j < S; j++) for (int i = 0; i < N; i++) { int p = j * N + i, q = j * N + (i + 1) % N; t.Add(p); t.Add(q + N); t.Add(p + N); t.Add(p); t.Add(q); t.Add(q + N); } tri = t.ToArray(); ren = new Color32[N * (S + 1)]; ek = new List<Vector4>(); for (int i = 0; i < ren.Length; i++) { ren[i] = new Color32(255, 255, 255, 255); ek.Add(new Vector4(1, 0, .92f, 5 / 255f)); }
+                var t = new List<int>(); for (int j = 0; j < S; j++) for (int i = 0; i < N; i++) { int p = j * N + i, q = j * N + (i + 1) % N; t.Add(p); t.Add(q + N); t.Add(p + N); t.Add(p); t.Add(q); t.Add(q + N); } tri = t.ToArray(); ren = new Color32[N * (S + 1)]; ek = new List<Vector4>(); for (int i = 0; i < ren.Length; i++) { ren[i] = new Color32(255, 255, 255, 255); ek.Add(new Vector4(1, 0, .92f, 16 / 255f)); }
             }
             a.mal = COModel.Ozel(c); a.m.vertices = a.v; a.m.normals = a.n; a.m.colors32 = ren; a.m.SetUVs(0, ek); a.m.triangles = tri; g.AddComponent<MeshFilter>().sharedMesh = a.m; a.r = g.AddComponent<MeshRenderer>(); COModel.Ayar(a.r, a.mal, false); a.r.enabled = false; return a;
         }

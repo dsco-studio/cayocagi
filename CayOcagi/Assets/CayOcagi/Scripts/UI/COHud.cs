@@ -36,7 +36,7 @@ namespace CayOcagi
         RectTransform moveRow;
         readonly Image[] moveStars = new Image[3];
         Text moveText;
-        int lastMoves = -1, lastPar = -1, lastLimit = -1, lastLeftPunch = -1; bool lastAssisted;
+        int lastMoves = -1, lastPar = -1, lastLimit = -1, lastLeftPunch = -1, lastSabir = -1; bool lastAssisted; COSiraSerit serit;
 
         // hamle / hedef: 3 yildiz icin <= ceil(par*1.2)+2, 2 yildiz icin <= ceil(par*1.6)
         void RefreshMoves()
@@ -44,12 +44,13 @@ namespace CayOcagi
             var d = board.Def;
             if (d == null || moveText == null) return;
             int par = d.par, m = board.Moves, lim = board.MoveLimit;
-            bool asst = board.Assisted;
-            if (m == lastMoves && par == lastPar && asst == lastAssisted && lim == lastLimit) return;
+            bool asst = board.Assisted; int sab = board.Sira != null ? board.Sabir : 0;
+            if (m == lastMoves && par == lastPar && asst == lastAssisted && lim == lastLimit && sab == lastSabir) return;
+            if (sab > 0 && lastSabir > sab) StartCoroutine(COAnim.Punch(moveStars[sab].transform, .6f, .45f)); lastSabir = sab;
             lastMoves = m; lastPar = par; lastAssisted = asst; lastLimit = lim;
             moveRow.gameObject.SetActive(par > 0 || lim > 0);
             if (par <= 0 && lim <= 0) return;
-            int stars = par > 0 ? COLevels.StarsFor(par, m, asst) : 0;
+            int stars = sab > 0 ? sab : par > 0 ? COLevels.StarsFor(par, m, asst) : 0;
             for (int i = 0; i < 3; i++)
                 moveStars[i].color = i < stars ? Color.white : COColors.A(COColors.Cream, 0.25f);
             if (lim > 0)
@@ -121,7 +122,8 @@ namespace CayOcagi
             COUI.Place(hardBadge.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -232), new Vector2(150, 54));
             hardText = COUI.Txt(hardBadge.transform, COLoc.T("hud.hard"), 30, COColors.Cream, true);
             COUI.Stretch(hardText.rectTransform, 0, 1, 0, 0);
-            hardText.horizontalOverflow = HorizontalWrapMode.Overflow;
+            hardText.horizontalOverflow = HorizontalWrapMode.Overflow; COUI.Fit(levelText, 28);
+            serit = COSiraSerit.Kur(root, board);
 
             var coin = COUI.Img(root, "Seker", COArt.Pill, COColors.A(COColors.Cream, 0.96f));
             coinPill = coin.rectTransform;
@@ -165,7 +167,7 @@ namespace CayOcagi
             // ---- v2.0: bolum oncesi guclendiriciler (ilk dokmeye kadar gorunur) ----
             startBar = COUI.Rect(root, "BaslangicGuclendirici");
             // bardaklarin ustune binmesin: ust cubugun altinda (zor rozetinin altinda) dursun
-            COUI.Place(startBar, new Vector2(0.5f, 1), new Vector2(0, -366), new Vector2(640, 170));
+            COUI.Place(startBar, new Vector2(0.5f, 1), new Vector2(0, -622), new Vector2(640, 170));
             startMoves = StartChip("moves", COLoc2.T("b.moves3"), -130, out startMovesN, () =>
             {
                 if (COSave.bMoves3 <= 0 || board.Moves > 0) return;
@@ -207,8 +209,8 @@ namespace CayOcagi
         {
             var glow = COUI.Img(startBar, "Isik", COArt.Get("fx_glow"), new Color(1f, 0.82f, 0.4f, 0.55f));
             COUI.Place(glow.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(x, 10), new Vector2(240, 240));
-            var b = COUI.RoundButton(startBar, "Cip", icon, 136, COColors.Cream, COColors.TeaDark, a);
-            COUI.Place((RectTransform)b.transform, new Vector2(0.5f, 0.5f), new Vector2(x, 10), new Vector2(136, 136));
+            var b = COUI.RoundButton(startBar, "Cip", icon, 116, COColors.Cream, COColors.TeaDark, a);
+            COUI.Place((RectTransform)b.transform, new Vector2(0.5f, 0.5f), new Vector2(x, 10), new Vector2(116, 116));
             glow.transform.SetParent(b.transform, true);
             glow.transform.SetAsFirstSibling();
             b.gameObject.AddComponent<COMapPulse>();
@@ -290,7 +292,7 @@ namespace CayOcagi
             int key = board.LevelNumber * 1000 + board.GlassCount;
             if (board.Moves == 0 && startLevelKey != board.LevelNumber) { startLevelKey = board.LevelNumber; startGlassUsedNow = false; }
             bool showStart = board.Moves == 0 && board.MoveLimit > 0 && !board.Won && board.TapFilter == null && (COSave.bMoves3 > 0 || (COSave.bStartGlass > 0 && !startGlassUsedNow));
-            startBar.gameObject.SetActive(showStart);
+            startBar.gameObject.SetActive(showStart); if (showStart) startBar.position = new Vector3(startBar.position.x, (0.5f + (CODunya.I.TezY - 0.62f * CODunya.I.K) / CODunya.I.H) * Screen.height, startBar.position.z);     // 3.0: tezgahin on yuzunde durur, musterileri ortmez
             if (showStart)
             {
                 startMoves.gameObject.SetActive(COSave.bMoves3 > 0);

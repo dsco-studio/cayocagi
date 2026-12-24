@@ -18,5 +18,5 @@ void main(){
   vec3 ort=mix(uYer,uGok,N.y*0.5+0.5)*mix(0.30,1.0,ao); vec3 c=alb*(uGun*d+ort)*(1.0-met*0.80); c+=ten*alb*uGun*smoothstep(0.0,0.45,d)*(1.0-smoothstep(0.35,0.85,d))*0.9;
   vec3 H=normalize(L+V); float nh=max(dot(N,H),0.0); c+=uGun*pow(nh,mix(10.0,420.0,par*par))*mix(0.02,1.3,par*par)*max(nl,0.0)*gol*mix(vec3(1.0,1.0,1.0),alb*1.5,met);
   float fr=mix(0.04,1.0,pow(f,5.0)); vec3 Rr=reflect(-V,N); vec3 o=ortam(Rr,mix(0.75,0.0,par)); c+=o*mix(vec3(fr,fr,fr)*par*1.15,alb*(0.85+0.6*fr),met)*mix(0.40,1.0,ao);
-  c+=alb*f*f*kad*(uGok+uGun*0.35)*ao*1.2; c=mix(c,alb*2.4,isi); cikti=vec4(c,1.0);
+  c+=alb*f*f*kad*(uGok+uGun*0.35)*ao*1.2; c=mix(c,alb*2.4,isi); if(m==16){ c=alb*(uGok*0.80+uGun*0.58)+pow(alb,vec3(0.72,0.72,0.72))*uGun*(0.16+0.42*f*f)+uGun*pow(nh,260.0)*0.9; } cikti=vec4(c,1.0);
 }

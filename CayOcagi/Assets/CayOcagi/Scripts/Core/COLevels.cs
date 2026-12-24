@@ -14,6 +14,7 @@ namespace CayOcagi
         public int par;        // cozucunun buldugu hamle sayisi
         public int[] l;        // kapakli bardaklar: bardak,anahtarRenk,bardak,anahtarRenk...
         public int m;          // v2.0: hamle siniri (0 = par'dan hesaplanir)
+        public int[] s;        // v3.0 "Sira Bende": caylarin istenme sirasi (renkler)
     }
 
     [Serializable]
@@ -97,11 +98,22 @@ namespace CayOcagi
         }
 
         public static bool IsDaily(LevelDef d) => d != null && d.tag == "daily";
+        // v3.0 "Sira Bende": her 10 bolumde bir acilan ozel bolumler (tools/levels/sira). Ana ilerlemeyi degistirmez.
+        static LevelDef[] siralar;
+        static LevelDef[] Siralar { get { if (siralar == null) { var t = Resources.Load<TextAsset>("Levels/siparis"); siralar = t != null ? JsonUtility.FromJson<LevelFile>(t.text).levels : new LevelDef[0]; } return siralar; } }
+        public static int SiraSayisi => Siralar.Length;
+        public static LevelDef GetSira(int k) => k >= 1 && k <= Siralar.Length ? Siralar[k - 1] : null;
+        public static bool IsSira(LevelDef d) => d != null && d.tag == "sira";
+        // ilerlemeye gore acilmis son ozel bolum (10. bolum bitince 1.)
+        public static int SiraAcik => Mathf.Min(SiraSayisi, (COSave.level - 1) / 10);
+        // oynanmamis ilk ozel bolum; yoksa 0
+        public static int SiraBekleyen { get { for (int k = 1; k <= SiraAcik; k++) if (COSave.SiraYildiz(k) == 0) return k; return 0; } }
 
         // ust plakada ve pencerelerde gorunen ad
         public static string Title(LevelDef d, int number)
         {
             if (IsDaily(d)) return COLoc.T("daily.title");
+            if (IsSira(d)) return COLoc2.T("sira.t") + " " + d.n;
             return IsMaster(number) ? COLoc.F("master", number - Count) : COLoc.F("level", number);
         }
 
