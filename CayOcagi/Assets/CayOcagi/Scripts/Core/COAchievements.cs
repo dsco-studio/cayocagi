@@ -144,7 +144,7 @@ namespace CayOcagi
                 COAudio.Play("sfx_star", 0.75f, 0f, 1.25f);
                 COHaptics.Play(COHaptics.Kind.Success);
                 // guvenli alan: centik altina insin
-                float topInset = (Screen.height - Screen.safeArea.yMax) / Mathf.Max(1f, ((RectTransform)transform).lossyScale.y);
+                float topInset = (Screen.height - COKenar.Alan.yMax) / Mathf.Max(1f, ((RectTransform)transform).lossyScale.y);
                 float down = -110 - topInset;
                 yield return COAnim.Run(0.4f, k => rt.anchoredPosition = new Vector2(0, Mathf.LerpUnclamped(140, down, COAnim.OutBack(k, 1.6f))));
                 yield return COTime.Wait(2.4f);

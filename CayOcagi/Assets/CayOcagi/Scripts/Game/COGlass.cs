@@ -151,7 +151,7 @@ namespace CayOcagi
         }
         public Transform SaucerTransform => saucer;
         public void SetVisible(bool v) { gameObject.SetActive(v && !Servis); saucer.gameObject.SetActive(v && !Servis); }
-        void OnDestroy() { if (saucer != null) Destroy(saucer.gameObject); }
+        void OnDestroy() { if (saucer != null) Destroy(saucer.gameObject); foreach (var m in new[] { tabakM, cayArka, cayOn, boncukM }) if (m != null) Destroy(m); }     // malzemeler bardaga ozel: birakilirsa bolum bolum birikir
 
         // ---------------- cay ----------------
         public int Renk => shown.Length > 0 ? CORules.Col(shown[0]) : 0; public bool Masada;      // servis edilen cayin rengi, tezgaha indi mi

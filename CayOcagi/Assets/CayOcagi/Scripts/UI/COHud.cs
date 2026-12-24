@@ -72,9 +72,14 @@ namespace CayOcagi
 
         void Update() { RefreshMoves(); AltDiz(); }
         // alt dugmeler cekmecelerin onunde durur: genis ekranda (iPad) aralari cekmecelerle birlikte acilir
-        float altEn; void AltDiz()
+        // zor rozeti: uzun ekranda hamle satirinin altinda; centikli telefonda ayni satirda, saginda (musterilerin basina binmesin)
+        void RozetYer()
         {
-            float w = root.rect.width; if (w < 10 || Mathf.Abs(w - altEn) < 1) return; altEn = w; float g = 222 * Mathf.Clamp(w / 1080f, 1f, 1.4f);
+            bool yan = COKenar.Centik && hardBadge.gameObject.activeSelf; float w = hardBadge.rectTransform.sizeDelta.x, t = 340 + w; moveRow.anchoredPosition = new Vector2(yan ? 165 - t * .5f : 0, -172); hardBadge.rectTransform.anchoredPosition = yan ? new Vector2((t - w) * .5f, -172) : new Vector2(0, -232);
+        }
+        float altEn, altU = -1; void AltDiz()
+        {
+            float w = root.rect.width; if (w < 10 || (Mathf.Abs(w - altEn) < 1 && altU == COKenar.Ust)) return; altEn = w; altU = COKenar.Ust; RozetYer(); float g = 222 * Mathf.Clamp(w / 1080f, 1f, 1.4f);
             void X(Button b, float k) { var r = (RectTransform)b.transform; r.anchoredPosition = new Vector2(g * k, r.anchoredPosition.y); } X(undoBtn, -1.5f); X(strainBtn, -.5f); X(hintBtn, .5f); X(glassBtn, 1.5f);
         }
 
@@ -282,7 +287,7 @@ namespace CayOcagi
             hardBadge.gameObject.SetActive(karma || COLevels.IsHard(board.Def));
             hardText.text = karma ? COLoc.T("hud.mixed") : COLevels.IsVeryHard(board.Def) ? COLoc2.T("hud.vhard") : COLoc.T("hud.hard");
             hardBadge.color = karma ? COColors.Green : COLevels.IsVeryHard(board.Def) ? COColors.TeaDark : COColors.Tea;
-            hardBadge.rectTransform.sizeDelta = new Vector2(Mathf.Max(150, hardText.preferredWidth + 44), 54);
+            hardBadge.rectTransform.sizeDelta = new Vector2(Mathf.Max(150, hardText.preferredWidth + 44), 54); RozetYer();
             lastMoves = -1; RefreshMoves();
             // v2.0: ucretsiz hak + stok sayisi (yesil), yoksa fiyat (altin)
             int undoN = board.UndosLeft + COSave.bUndo;

@@ -57,7 +57,7 @@ namespace CayOcagi
         }
         void Update()
         {
-            float o = CODunya.I != null ? Mathf.Lerp(.86f, 1f, CODunya.I.Uzunluk) : 1f; if (o != olcek) { olcek = o; kok.localScale = Vector3.one * o; kok.anchoredPosition = new Vector2(0, -207 - 43 * o); }     // kisa ekranda kuculur, hamle satirina yaslanir
+            float o = CODunya.I != null ? CODunya.I.SeritO : 1f; if (o != olcek) { olcek = o; kok.localScale = Vector3.one * o; kok.anchoredPosition = new Vector2(0, -207 - 43 * o); }     // kisa ekranda kuculur, hamle satirina yaslanir
             float T = COTime.T, k = 1 - Mathf.Exp(-COTime.Dt * 10); for (int i = 0; i < yuva.Count; i++)
             {
                 bool simdi = i == b.SiraN, gitti = i < b.SiraN; float s = simdi ? 1.18f + (COSave.reduceMotion ? 0 : .04f * Mathf.Sin(T * 4.2f)) : gitti ? .74f : .90f; yuva[i].localScale = Vector3.one * Mathf.Lerp(yuva[i].localScale.x, s, k);

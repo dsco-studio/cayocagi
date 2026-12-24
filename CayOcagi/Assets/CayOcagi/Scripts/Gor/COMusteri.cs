@@ -29,7 +29,7 @@ namespace CayOcagi
             public Vector3[] el = new Vector3[2], elH = new Vector3[2]; public float[] avuc = new float[2]; public float yaw, pit, yawH, pitH, rol, kirp = 2, kirpS, bakT, ziplaT = -1, sevinc, faz, donus; public float ortaX, x, z, y; public int koltuk = -1; public bool mesgul, gidiyor, agzAcik; public Vector3? bak;
             public GameObject balon; public int istek, sira = -1; public Transform halka; public bool evde;
         }
-        readonly Kisi[] koltuk = new Kisi[3]; readonly List<COGlass>[] sira = { new List<COGlass>(), new List<COGlass>(), new List<COGlass>() }; readonly List<Kisi> hepsi = new List<Kisi>(); int sonTip = -1; float KS => CODunya.I.KK * 1.13f * (siraR == null ? 1f : Mathf.Lerp(.80f, 1f, CODunya.I.Uzunluk));     // sirali bolumde kisa ekranda biraz kuculurler: siparis seridi yuzlerine binmez
+        readonly Kisi[] koltuk = new Kisi[3]; readonly List<COGlass>[] sira = { new List<COGlass>(), new List<COGlass>(), new List<COGlass>() }; readonly List<Kisi> hepsi = new List<Kisi>(); int sonTip = -1; float KS => CODunya.I.KK * 1.13f * CODunya.I.KisiK;     // sirali bolumde kisa ekranda biraz kuculurler: siparis seridi yuzlerine binmez
         public Vector3? Ilgi;                                  // herkesin baktigi yer (dokulen bardak)
 
         public static void Kur(Transform tezgah) { var g = new GameObject("Musteriler"); g.transform.SetParent(tezgah, false); I = g.AddComponent<COMusteri>(); I.tezgah = tezgah; }
@@ -56,7 +56,7 @@ namespace CayOcagi
         // yeni bolum: koltuklar dolar, herkes bir cay ister
         List<int> renkler = new List<int>(); int servisN;
         int[] siraR; int siraVerilen; bool kutla; float kutT;
-        public void BolumBasla(List<int> istekler, int[] sira_ = null) { renkler = new List<int>(istekler); if ((siraR == null) != (sira_ == null)) { siraR = sira_; Yerles(); } siraR = sira_; siraVerilen = 0; kutla = false; StopAllCoroutines(); foreach (var k in hepsi) if (k.evde) { Birak(k); k.evde = false; } servisN = 0; for (int i = 0; i < 3; i++) { sira[i].Clear(); calisan[i] = false; } foreach (var k in hepsi.ToArray()) if (k.koltuk < 0 || k.gidiyor || k.mesgul) Sil(k); for (int i = 0; i < 3; i++) { if (koltuk[i] == null) Gelsin(i, .15f * i, true); else { var k = koltuk[i]; k.sira = -1; k.mesgul = false; k.sevinc = 0; k.elH[0] = Dur(0); k.elH[1] = Dur(1); } } for (int i = 0; i < 3; i++) IstekKoy(koltuk[i]); }
+        public void BolumBasla(List<int> istekler, int[] sira_ = null) { renkler = new List<int>(istekler); siraR = sira_; CODunya.I.SiraKipi(sira_ != null); siraVerilen = 0; kutla = false; StopAllCoroutines(); foreach (var k in hepsi) if (k.evde) { Birak(k); k.evde = false; } servisN = 0; for (int i = 0; i < 3; i++) { sira[i].Clear(); calisan[i] = false; } foreach (var k in hepsi.ToArray()) if (k.koltuk < 0 || k.gidiyor || k.mesgul) Sil(k); for (int i = 0; i < 3; i++) { if (koltuk[i] == null) Gelsin(i, .15f * i, true); else { var k = koltuk[i]; k.sira = -1; k.mesgul = false; k.sevinc = 0; k.elH[0] = Dur(0); k.elH[1] = Dur(1); } } for (int i = 0; i < 3; i++) IstekKoy(koltuk[i]); }
         // ana sayfada istek balonu yok; bolume girince belirir
         public void Istekler(bool v) { Ev(!v); siraVerilen = 0; for (int i = 0; i < 3; i++) if (koltuk[i] != null && v) { koltuk[i].istek = 0; koltuk[i].sira = -1; } foreach (var k in v ? Soldan() : hepsi.ToArray()) { if (!v) { if (k.balon != null) Destroy(k.balon); k.balon = null; k.istek = 0; } else if (k.istek == 0 && !k.mesgul && k.koltuk >= 0) IstekKoy(k); } }
         void Sil(Kisi k) { hepsi.Remove(k); for (int i = 0; i < 3; i++) if (koltuk[i] == k) koltuk[i] = null; if (k.kok != null) Destroy(k.kok.gameObject); if (k.balon != null) Destroy(k.balon); }
@@ -155,7 +155,7 @@ namespace CayOcagi
         readonly COGlass[] evCay = new COGlass[3]; readonly float[] evDolu = { 3.7f, 2.9f, 3.4f }, evTel = new float[3]; readonly bool[] evEl = new bool[3]; float evT = 2; bool ev;
         void Ev(bool v)
         {
-            if (v == ev && (!v || evCay[0] != null)) return; ev = v; if (v && siraR != null) { siraR = null; Yerles(); } for (int i = 0; i < 3; i++) { if (evCay[i] != null) StartCoroutine(EvKaldir(evCay[i])); evCay[i] = null; evEl[i] = false; } if (!v) return;
+            if (v == ev && (!v || evCay[0] != null)) return; ev = v; if (v && siraR != null) { siraR = null; CODunya.I.SiraKipi(false); } for (int i = 0; i < 3; i++) { if (evCay[i] != null) StartCoroutine(EvKaldir(evCay[i])); evCay[i] = null; evEl[i] = false; } if (!v) return;
             evT = 1.8f; for (int i = 0; i < 3; i++) { var g = COGlass.Create(transform, 30 + i); g.Servis = g.Masada = true; g.SetSort(300 + i * 10); evCay[i] = g; if (evDolu[i] < 1.2f) evDolu[i] = 3.7f; EvKoy(i); }
         }
         IEnumerator EvKaldir(COGlass g) { float s = g.transform.localScale.x; yield return COAnim.Run(.18f, t => { if (g == null) return; g.transform.localScale = g.SaucerTransform.localScale = Vector3.one * s * (1 - t); }); if (g != null) Destroy(g.gameObject); }

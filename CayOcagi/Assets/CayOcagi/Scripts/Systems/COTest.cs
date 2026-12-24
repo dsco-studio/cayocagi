@@ -35,6 +35,7 @@ namespace CayOcagi
                     case "renkkoru": COSave.colorblind = n == 1; a.Board.RefreshAll(); break;
                     case "sakin": COSave.reduceMotion = n == 1; break;
                     case "buyuk": COSave.big = n == 1; COBuyuk.Yenile(); a.OnLanguageChanged(); break;
+                    case "kenar": COKenar.DenemeUst = n / 1000f; COKenar.DenemeAlt = p.Length > 2 ? int.Parse(p[2]) / 1000f : 0; break;
                     case "guclendirici": COSave.bMoves3 = COSave.bStartGlass = n; a.Hud.Refresh(); break;
                     case "durum": Debug.Log("DURUM|" + a.Board.DebugDurum()); break;
                     default: Debug.Log("KOMUT?|" + k); break;

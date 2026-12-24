@@ -396,12 +396,12 @@ namespace CayOcagi
         void Awake() { rt = (RectTransform)transform; Apply(); }
         void Update()
         {
-            if (Screen.safeArea != last || lastScreen.x != Screen.width || lastScreen.y != Screen.height) Apply();
+            if (COKenar.Alan != last || lastScreen.x != Screen.width || lastScreen.y != Screen.height) Apply();
         }
 
         void Apply()
         {
-            var sa = Screen.safeArea;
+            var sa = COKenar.Alan;
             last = sa;
             lastScreen = new Vector2Int(Screen.width, Screen.height);
             if (Screen.width <= 0 || Screen.height <= 0) return;
@@ -458,7 +458,7 @@ namespace CayOcagi
             card.sizeDelta = new Vector2(w, 110);
             card.sizeDelta = new Vector2(w, Mathf.Max(110, text.preferredHeight + 44));      // iki satir da kutunun icinde kalsin
             // 3.0: oyunda tezgahin on yuzunde durur; musterileri ve bardaklari ortmez
-            float y1 = CODunya.I != null && CODunya.I.Simdi == CODunya.Bakis.Bolum ? -((RectTransform)transform.parent).rect.height * (CODunya.TezF + .004f) : -262;
+            float y1 = CODunya.I != null && CODunya.I.Simdi == CODunya.Bakis.Bolum ? -((RectTransform)transform.parent).rect.height * (CODunya.TezF + .004f) : -262 - ((RectTransform)transform.parent).rect.height * COKenar.Ust;
             yield return COAnim.Run(0.25f, t =>
             {
                 g.alpha = t;

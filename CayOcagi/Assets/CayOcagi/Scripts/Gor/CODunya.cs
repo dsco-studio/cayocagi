@@ -12,7 +12,7 @@ namespace CayOcagi
     public class CODunya : MonoBehaviour
     {
         public static CODunya I; public Camera Kam; Light gunes; Transform gunesT, tezgahT, rafT, susT;
-        public const float D = 60f, OnZ = -3.3f, TezF = 0.250f;                 // kamera uzakligi, "one alinan" bardagin derinligi, tezgah ustu (ekranin ustunden oran)
+        public const float D = 60f, OnZ = -3.3f;                                // kamera uzakligi, "one alinan" bardagin derinligi
         public enum Bakis { Bolum, Ev } public Bakis Simdi { get; private set; } = Bakis.Ev;
         public float H => 10.8f / Mathf.Max(0.3f, COSutun.Oran);
         public float Ust => H * 0.5f;
@@ -20,6 +20,17 @@ namespace CayOcagi
         public float KK => Mathf.Min(1f, 0.165f * H / 3.9f);                     // tezgah ustundeki esya ve musteri olcegi
         public float TezY => Ust - TezF * H;
         public float Uzunluk => Mathf.InverseLerp(18.4f, 21.6f, H);              // 0 kisa/genis ekran (adres cubuklu telefon, iPad), 1 uzun telefon
+        // Tezgah ustu ekranin ustunden oran. Centikli telefonda ust cubuk asagi iner; musterilerin yuzu acik kalsin diye tezgah da iner, raflar kalan yere sigar.
+        // "Sira Bende!" bolumlerinde hamle satirinin altinda bir de siparis seridi var: tezgah biraz daha iner, musteriler gerekirse kuculur.
+        public static float TezF => I != null ? I.tezF : .25f; float tezF = .25f, sonUst = -1;
+        public bool Sira { get; private set; } public float KisiK { get; private set; } = 1; public float SeritO => Mathf.Lerp(.86f, 1f, Uzunluk) * (COKenar.Centik ? .94f : 1f);
+        void TezHesap()
+        {
+            float u = COKenar.Ust, b = COSutun.Oran <= .6f ? .01f : H / 1920f, boy = 2.85f * KK, serit = (213 + 86 * SeritO) * b, f = u + (211 * b + boy) / H; if (Sira) f = Mathf.Max(f, u + (serit + boy * .85f) / H);
+            tezF = Mathf.Clamp(f, .25f, .32f); KisiK = Sira ? Mathf.Clamp(((tezF - u) * H - serit) / boy, .70f, 1f) : 1f; sonUst = u;
+        }
+        public void SiraKipi(bool v) { if (Sira == v) return; Sira = v; float y = TezY; Yerles(); if (Simdi == Bakis.Ev || hareket != null) pen.x += TezY - y; Uygula(); }
+        public void Yenile() { sonW = 0; }
         Vector2 pen; Coroutine hareket; int sonW, sonH; Vector3 sarsinti;         // pen: gorunen pencere (orta y, boy) z = 0 duzleminde
         static readonly int gY = Shader.PropertyToID("uGunY"), gG = Shader.PropertyToID("uGun"), gK = Shader.PropertyToID("uGok"), gYe = Shader.PropertyToID("uYer"), gZ = Shader.PropertyToID("uZaman");
 
@@ -86,7 +97,7 @@ namespace CayOcagi
         // ---------------- yerlesim ----------------
         void Yerles()
         {
-            float k = K, kk = KK; tezgahT.position = new Vector3(0, TezY, 0); tezR.localScale = new Vector3(1, k, k); bezR.localPosition = new Vector3(0, -1.12f * k, -2.16f * k); bezR.localScale = new Vector3(18, .86f * k, 1);
+            TezHesap(); float k = K, kk = KK; tezgahT.position = new Vector3(0, TezY, 0); tezR.localScale = new Vector3(1, k, k); bezR.localPosition = new Vector3(0, -1.12f * k, -2.16f * k); bezR.localScale = new Vector3(18, .86f * k, 1);
             semT.localPosition = new Vector3(5.4f - 1.36f * kk, 0, .9f); semT.localScale = Vector3.one * .92f * kk; semT.localRotation = Quaternion.Euler(0, -14, 0); susT.localPosition = new Vector3(-5.4f + .95f * kk, 0, .4f); susT.localScale = Vector3.one * kk; EvPano(); if (COMusteri.I != null) COMusteri.I.Yerles(); if (tabanH.Length > 0) RafYaz();
         }
 
@@ -142,7 +153,7 @@ namespace CayOcagi
         void Update()
         {
             float dt = COTime.Dt; Shader.SetGlobalFloat(gZ, COTime.T % 3600f);
-            if (Screen.width != sonW || Screen.height != sonH) { sonW = Screen.width; sonH = Screen.height; if (hareket == null) pen = Hesapla(Simdi); Yerles(); Uygula(); }
+            if (Screen.width != sonW || Screen.height != sonH || COKenar.Ust != sonUst) { sonW = Screen.width; sonH = Screen.height; Yerles(); if (hareket == null) pen = Hesapla(Simdi); Uygula(); }
             if (sars > 0) { sars -= dt; sarsinti = (Vector3)Random.insideUnitCircle * sarsG * Mathf.Clamp01(sars * 4); if (sars <= 0) sarsinti = Vector3.zero; if (hareket == null) Uygula(); }
             // semaver kaynar: demligin kapagi tikirdar, emzikten ve kapaktan buhar cikar
             kapakT -= dt; if (kapakT <= 0) { kapakT = Random.Range(1.6f, 4.2f); kapakG = COSave.reduceMotion ? 0 : 1; }

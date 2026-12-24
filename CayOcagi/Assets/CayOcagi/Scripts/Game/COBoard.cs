@@ -119,10 +119,10 @@ namespace CayOcagi
         // koleksiyondan secilen masa / bardak / tabak / sus
         public void ApplySkin() { CODunya.I.Gorunum(); foreach (var g in glasses) if (g != null) g.ApplySkin(); }
 
-        int lastW, lastH;
+        int lastW, lastH; float lastTez;
         void Update()
         {
-            if (Screen.width != lastW || Screen.height != lastH) { bool ilk = lastW == 0; lastW = Screen.width; lastH = Screen.height; if (!ilk && glasses.Count > 0) Layout(false); }
+            if (Screen.width != lastW || Screen.height != lastH || CODunya.TezF != lastTez) { bool ilk = lastW == 0; lastW = Screen.width; lastH = Screen.height; lastTez = CODunya.TezF; if (!ilk && glasses.Count > 0) Layout(false); }
             if (COMusteri.I != null) COMusteri.I.Ilgi = ilgi;
         }
         Vector3? ilgi;                                                      // musterilerin izledigi dokme
@@ -207,7 +207,7 @@ namespace CayOcagi
             ClearCoach();
             glasses.Clear();
             history.Clear();
-            lidHistory.Clear(); siraGecmis.Clear(); Sira = def.s != null && def.s.Length > 0 ? def.s : null; SiraN = 0; Sabir = 3; COEfekt.Temizle();
+            lidHistory.Clear(); siraGecmis.Clear(); Sira = def.s != null && def.s.Length > 0 ? def.s : null; SiraN = 0; Sabir = 3; COEfekt.Temizle(); CODunya.I.SiraKipi(Sira != null);
             bool evden = CODunya.I.Simdi == CODunya.Bakis.Ev;
             selected = -1;
             Moves = 0;
@@ -287,6 +287,10 @@ namespace CayOcagi
         // genislik ve satir araligi birlikte sinirlar. Esitlikte az satir tercih edilir.
         static float[] RowBases(int rows)
         {
+            var b = RafYer(rows); float k = (.85f - CODunya.TezF) / .60f; if (k < .999f) for (int i = 0; i < b.Length; i++) b[i] = .85f - (.85f - b[i]) * k; return b;     // tezgah indiyse (centikli telefon) raflar kalan yere dagilir
+        }
+        static float[] RafYer(int rows)
+        {
             switch (rows)
             {
                 case 1: return new[] { 0.655f };
@@ -312,7 +316,7 @@ namespace CayOcagi
 
         void Layout(bool animate)
         {
-            int n = glasses.Count;
+            lastTez = CODunya.TezF; int n = glasses.Count;
             int rows = 1;
             float scale = ScaleFor(n, 1);
             for (int r = 2; r <= 4 && n > 3; r++)
