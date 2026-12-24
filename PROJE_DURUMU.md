@@ -126,6 +126,13 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 
 ## 7. Değişiklik günlüğü (en yeni üstte)
 
+### 24 Ara 2026, 10:40 — bulut oturumu — Ana sayfa kadrajı ve üst üste binme temizliği (dal `v3`)
+- **Ana sayfa:** soldaki müşteri ve sağdaki semaver ekran kenarında kesiliyordu; artık herkes tam görünüyor (`CODunya.EvBoy = .94`). Müşterilerin önündeki çay gerçek çay renginde (`COMusteri.evRenk`, koyu kızıl); bölümlerdeki renkler değişmedi.
+- **Çay Defteri:** başlıkların üstüne yeşil "Yeni" rozeti ve ilerleme çubuğu biniyordu (eski sürümlerde de var); satır boyu 156 → 190.
+- Bölüm başındaki güçlendirici yazılarına koyu zemin (`COUI.Zeminle`), reklam düğmelerinde simge + yazı ortada, rozet açıklamalarına yer.
+- **Yeni denetim** `Systems/CODenetim.cs` (yalnız `?tasma=1` turunda): `ORTU|…` satırları, sonunda `ORTU_BITTI|adet`. 8 dil × 52 ekran tarandı, açık kalan yok.
+- **Safari motoru denemesi:** iki oyunun tarayıcı sürümü WebKitGTK 2.52'de açıldı, bölümler ve ana sayfa Chrome ile aynı çiziliyor (`/home/claude/wk/ac.py`).
+
 ### 24 Ara 2026, 09:25 — bulut oturumu — Mağaza durumu
 - **App Store 2.1.1 (24) YAYINDA** (09:13'te READY_FOR_SALE). 3.0 gönderilmedi; Serkan'a 09:22'de deneme sayfası + önce/sonra resmi iletildi, cevabı bekleniyor.
 
