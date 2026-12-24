@@ -84,3 +84,8 @@
 - Bulut derlemesi: `gh api -X POST repos/dsco-studio/cayocagi/actions/workflows/derle.yml/dispatches -f ref=main -f 'inputs[hedef]=webgl'`; durumu `.../actions/workflows/derle.yml/runs` ile izle (genel runs listesinde GitHub Pages çalışmaları da var, karışır). WebGL önizleme: https://dsco-studio.github.io/cayocagi/onizleme/ (kök artık oyun tanıtım sayfası + gizlilik/destek, kaynak `tools/ci/site/`; `?tasma=1` = yazı taşması turu, sonuç tarayıcı konsolunda).
 - Ekonomi/zorluk araçları ve rakamlar: `tools/ekonomi/OKU.txt`.
 
+## 3.0 notları (dal `v3`, Aralık 2026)
+- Oyun artık 3B: bardak/raf/müşteri kodu `Scripts/Gor` + `Game/COGlass.cs`. Yukarıdaki SpriteMask / 200 PPU / SortingGroup tuzakları 2.x içindir.
+- `Resources/Shader/CO*.shader` ve `Resources/Model/*.bytes` ÜRETİLMİŞ dosyalardır: kaynak `tools/art3` (`gl/*.glsl`, `dukkan.py`, `kisi.py`, `dekor.py`), çevirici `cevir_cay.py`. Elle düzenleme.
+- Özel bölümler "Sıra Bende!": `tools/levels/sira/derle.sh` → `dotnet out/sira.dll levels.json siparis.json 50`.
+- Deneme: `?test=1` + `tools/ci/kare.js`; ayrıntı PROJE_DURUMU 24 Ara 06:00 kaydı.
