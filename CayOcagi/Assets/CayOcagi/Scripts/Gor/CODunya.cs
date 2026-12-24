@@ -118,7 +118,8 @@ namespace CayOcagi
         }
 
         // ---------------- kamera ----------------
-        Vector2 Hesapla(Bakis b) { if (b == Bakis.Bolum) return new Vector2(0, H); float boy = H * .84f; return new Vector2(TezY + .058f * boy, boy); }
+        Vector2 Hesapla(Bakis b) { if (b == Bakis.Bolum) return new Vector2(0, H); float boy = H * .84f; return new Vector2(TezY + (.5f - evTez) * boy, boy); }
+        float evTez = .442f; public float EvTez { set { if (Mathf.Abs(value - evTez) < .001f) return; evTez = value; if (Simdi == Bakis.Ev && hareket == null) { pen = Hesapla(Bakis.Ev); Uygula(); } } }     // ana sayfada tezgah ustunun ekrandaki yuksekligi (alttan oran)
         void Uygula()
         {
             float boy = pen.y, ust = pen.x + boy * .5f, yc = ust - .7f * boy / 23.4f, en = boy * Screen.width / Mathf.Max(1f, Screen.height), n = Kam.nearClipPlane, k = n / D;

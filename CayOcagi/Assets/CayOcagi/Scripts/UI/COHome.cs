@@ -402,8 +402,18 @@ namespace CayOcagi
             return sb.ToString().TrimEnd();
         }
 
+        // 3.0 kisa ekran (tablet, eski telefon, tarayici): logo kuculur, alt baslik gizlenir, tezgah kartlarin ustune cikar; musteriler hep gorunur
+        int hizW = -1, hizH = -1; bool hizOrd;
+        void Hizala(bool zorla)
+        {
+            bool o = ordRt.gameObject.activeSelf; if (!zorla && hizW == Screen.width && hizH == Screen.height && hizOrd == o) return; hizW = Screen.width; hizH = Screen.height; hizOrd = o;
+            Canvas.ForceUpdateCanvases(); bool kisa = inner.rect.height < 2060f; titleRt.localScale = Vector3.one * (kisa ? .72f : 1f); titleRt.anchoredPosition = new Vector2(0, kisa ? -286 : -330); divider.gameObject.SetActive(!kisa); sub.gameObject.SetActive(!kisa); var z = inner.Find("AltBaslikZemin"); if (z) z.gameObject.SetActive(!kisa); siraRt.anchoredPosition = kisa ? new Vector2(-112, -500) : new Vector2(-122, -742);
+            var k = new Vector3[4]; (o ? ordRt : (RectTransform)inner.Find("YolculukKarti")).GetWorldCorners(k); CODunya.I.EvTez = Mathf.Max(.442f, (k[1].y - 53f * inner.lossyScale.y) / Mathf.Max(1, Screen.height));
+        }
+
         void Update()
         {
+            Hizala(false);
             if (group.alpha < 0.05f) return;
             if (root.rect.size != lastRootSize) FitCity();
             // nefes alan isik
@@ -457,7 +467,7 @@ namespace CayOcagi
         public void Show(bool animate)
         {
             Refresh();
-            gameObject.SetActive(true);
+            gameObject.SetActive(true); Hizala(true);
             group.blocksRaycasts = true;
             StopAllCoroutines();
             foreach (Transform c in steamRoot) Destroy(c.gameObject);

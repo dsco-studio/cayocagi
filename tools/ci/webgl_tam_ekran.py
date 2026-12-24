@@ -6,6 +6,7 @@ html,body{margin:0;height:100%;background:#2a1a10;overflow:hidden}
 #unity-container{position:fixed!important;top:0!important;left:50%!important;transform:translateX(-50%)!important;
   width:min(100vw,calc(100vh * 0.4615))!important;height:100vh!important}
 @supports (height:100dvh){#unity-container{width:min(100vw,calc(100dvh * 0.4615))!important;height:100dvh!important}}
+@media (pointer:coarse){#unity-container{width:100vw!important}}
 #unity-logo{display:none!important}
 #unity-loading-bar{top:auto!important;bottom:12%!important}
 #unity-canvas{width:100%!important;height:100%!important;background:#2a1a10}
