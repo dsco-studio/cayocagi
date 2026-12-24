@@ -66,6 +66,7 @@ namespace CayOcagi
                 string yb = b != null ? Yol(b.g.transform) + (b.g is Text t2 ? "=" + t2.text : b.g is Image i2 && i2.sprite != null ? "(" + i2.sprite.name + ")" : "") : "-", k = dil + "|" + tur + "|" + Yol(a.g.transform) + "|" + yb; if (!gorulen.Add(k)) return; n++;
                 Debug.Log("ORTU|" + dil + "|" + ekran + "|" + tur + "|" + Yol(a.g.transform) + "|" + yb.Replace("\n", " ") + "|" + Mathf.RoundToInt(o * 100) + "%|" + ((Text)a.g).text.Replace("\n", " "));
             }
+            int yz = 0; foreach (var a in L) if (a.yazi) yz++; Debug.Log("ORTU_SAY|" + dil + "|" + ekran + "|yazi " + yz + "|sekil " + (L.Count - yz) + "|" + (ust != null ? ust.name : "-"));
             float olc = Screen.width / 390f; foreach (var a in L)
             {
                 if (!a.yazi) continue; float al = Mathf.Max(1, Alan(a.r)); var ek = new Rect(0, 0, Screen.width, Screen.height); float ic = Alan(Kes(a.r, ek)); if (ic < al * .985f && ic > 0) Yaz("KENAR", a, null, 1 - ic / al);

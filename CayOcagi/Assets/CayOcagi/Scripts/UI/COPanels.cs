@@ -129,11 +129,9 @@ namespace CayOcagi
         public static void AdLabel(Transform face, string text, int size = 40)
         {
             // reklam: klaket ikonu (yazi yerine gorsel) + kisa yazi
-            var vi = COUI.Icon(face, "adfilm", new Vector2(78, 78), Color.white);
-            COUI.Place(vi.rectTransform, new Vector2(0, 0.5f), new Vector2(66, 6), new Vector2(78, 78));
-            var t = COUI.Txt(face, text, size, COColors.Ink, true, TextAnchor.MiddleLeft);
-            COUI.Stretch(t.rectTransform, 118, 12, 20, 0);
-            t.resizeTextForBestFit = true; t.resizeTextMinSize = 22; t.resizeTextMaxSize = size;
+            // simge + yazi birlikte dugmenin tam ortasinda; yazi sigmazsa kuculur
+            var vi = COUI.Icon(face, "adfilm", new Vector2(78, 78), Color.white); var t = COUI.Txt(face, text, size, COColors.Ink, true);
+            COUI.CenterRow(vi, t, 14, Mathf.Max(80, ((RectTransform)face).rect.width - 78 - 14 - 48), 6);
         }
     }
 
