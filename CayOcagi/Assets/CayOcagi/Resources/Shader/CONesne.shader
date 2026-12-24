@@ -39,9 +39,9 @@ Shader "CO/Nesne"
   N=normalize(N+(T1*((g.r-0.5)*0.4+(h.r-0.5)*0.6)+T2*((g.g-0.5)*0.4+(h.g-0.5)*0.6))*bmp);
   float3 L=uGunY; float nl=dot(N,L); float gol=golge(gir.vW,normalize(gir.vN)); float d=doy((nl+sar)/(1.0+sar))*lerp(gol,1.0,m==14?0.12:0.0); float nv=max(dot(N,V),0.0); float f=1.0-nv;
   float3 ort=lerp(uYer,uGok,N.y*0.5+0.5)*lerp(0.30,1.0,ao); float3 c=alb*(uGun*d+ort)*(1.0-met*0.80); c+=ten*alb*uGun*smoothstep(0.0,0.45,d)*(1.0-smoothstep(0.35,0.85,d))*0.9;
-  float3 H=normalize(L+V); float nh=max(dot(N,H),0.0); c+=uGun*pow(nh,lerp(10.0,420.0,par*par))*lerp(0.02,1.3,par*par)*max(nl,0.0)*gol*lerp(float3(1.0,1.0,1.0),alb*1.5,met);
-  float fr=lerp(0.04,1.0,pow(f,5.0)); float3 Rr=reflect(-V,N); float3 o=ortam(Rr,lerp(0.75,0.0,par)); c+=o*lerp(float3(fr,fr,fr)*par*1.15,alb*(0.85+0.6*fr),met)*lerp(0.40,1.0,ao);
-  c+=alb*f*f*kad*(uGok+uGun*0.35)*ao*1.2; c=lerp(c,alb*2.4,isi); if(m==16){ c=alb*(uGok*0.80+uGun*0.58)+pow(alb,float3(0.72,0.72,0.72))*uGun*(0.16+0.42*f*f)+uGun*pow(nh,260.0)*0.9; } cikti=float4(c,1.0);
+  float3 H=normalize(L+V); float nh=max(dot(N,H),0.0); c+=uGun*gpow(nh,lerp(10.0,420.0,par*par))*lerp(0.02,1.3,par*par)*max(nl,0.0)*gol*lerp(float3(1.0,1.0,1.0),alb*1.5,met);
+  float fr=lerp(0.04,1.0,gpow(f,5.0)); float3 Rr=reflect(-V,N); float3 o=ortam(Rr,lerp(0.75,0.0,par)); c+=o*lerp(float3(fr,fr,fr)*par*1.15,alb*(0.85+0.6*fr),met)*lerp(0.40,1.0,ao);
+  c+=alb*f*f*kad*(uGok+uGun*0.35)*ao*1.2; c=lerp(c,alb*2.4,isi); if(m==16){ c=alb*(uGok*0.80+uGun*0.58)+gpow(alb,float3(0.72,0.72,0.72))*uGun*(0.16+0.42*f*f)+uGun*gpow(nh,260.0)*0.9; } cikti=float4(c,1.0);
  cikti.rgb+=cikti.rgb*_Isi;  return float4(bitir(cikti.rgb),1.0); }
             ENDHLSL
         }

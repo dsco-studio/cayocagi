@@ -16,6 +16,9 @@ float4 golgeYer(float3 w, float3 n){ float4 h=TransformWorldToHClip(ApplyShadowB
   h.z=max(h.z,UNITY_NEAR_CLIP_VALUE);
 #endif
   return h; }
+float kare(float x){ return x*x; }
+float gpow(float a, float b){ return pow(max(abs(a),1e-6),b); }
+float3 gpow(float3 a, float3 b){ return pow(max(abs(a),1e-6),b); }
 struct Giris { float3 p : POSITION; float3 n : NORMAL; float4 c : COLOR; float4 e : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
 struct V2F { float4 h : SV_POSITION; float3 vW : TEXCOORD0; float3 vN : TEXCOORD1; float3 vM : TEXCOORD2; float3 vNo : TEXCOORD3; float4 vC : COLOR0; float4 vE : TEXCOORD4; };
 V2F koseler(Giris i, float3 w){ V2F o; o.vW=w; o.h=TransformWorldToHClip(w); o.vN=TransformObjectToWorldNormal(i.n); o.vM=i.p; o.vNo=i.n; o.vC=i.c; o.vE=i.e; return o; }
