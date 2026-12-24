@@ -457,10 +457,12 @@ namespace CayOcagi
             float w = Mathf.Clamp(text.preferredWidth + 110, 360, 980);
             card.sizeDelta = new Vector2(w, 110);
             card.sizeDelta = new Vector2(w, Mathf.Max(110, text.preferredHeight + 44));      // iki satir da kutunun icinde kalsin
+            // 3.0: oyunda tezgahin on yuzunde durur; musterileri ve bardaklari ortmez
+            float y1 = CODunya.I != null && CODunya.I.Simdi == CODunya.Bakis.Bolum ? -((RectTransform)transform.parent).rect.height * (CODunya.TezF + .004f) : -262;
             yield return COAnim.Run(0.25f, t =>
             {
                 g.alpha = t;
-                card.anchoredPosition = new Vector2(0, Mathf.Lerp(-212, -262, COAnim.OutBack(t)));
+                card.anchoredPosition = new Vector2(0, Mathf.Lerp(y1 + 50, y1, COAnim.OutBack(t)));
             });
             yield return COTime.Wait(seconds);
             yield return COAnim.Run(0.25f, t => g.alpha = 1f - t);

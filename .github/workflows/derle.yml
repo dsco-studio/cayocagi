@@ -100,6 +100,7 @@ jobs:
 
       - name: Derle
         env:
+          WEBGL_DOKU: ${{ contains(inputs.ek, 'astc') && 'astc' || '' }}
           ANDROID_KEYSTORE_BASE64: ${{ inputs.hedef == 'android' && secrets.ANDROID_KEYSTORE_BASE64 || '' }}
           ANDROID_KEYSTORE_PASS: ${{ inputs.hedef == 'android' && secrets.ANDROID_KEYSTORE_PASS || '' }}
           ANDROID_KEYALIAS_NAME: ${{ inputs.hedef == 'android' && secrets.ANDROID_KEYALIAS_NAME || '' }}

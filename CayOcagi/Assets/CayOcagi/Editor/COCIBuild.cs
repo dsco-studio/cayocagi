@@ -63,6 +63,8 @@ namespace CayOcagi.EditorTools
         static BuildReport WebGL()
         {
             PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
+            // -f 'inputs[ek]=astc': telefon tarayicisi icin ASTC dokular (iPhone DXT acamaz; dokular bellekte 4-6 kat buyurdu)
+            if (System.Environment.GetEnvironmentVariable("WEBGL_DOKU") == "astc") EditorUserBuildSettings.webGLBuildSubtarget = WebGLTextureSubtarget.ASTC;
             PlayerSettings.WebGL.decompressionFallback = false;
             PlayerSettings.WebGL.dataCaching = false;
             PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.ExplicitlyThrownExceptionsOnly;

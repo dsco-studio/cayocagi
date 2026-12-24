@@ -47,7 +47,7 @@ namespace CayOcagi
         Transform body, isaret, saucer, lidRoot, kasik;
         MeshRenderer arkaR, yuzR, onR, tabanR, camR, agizR, tabakR, boncukR;
         Material cayArka, cayOn, tabakM, boncukM;
-        SpriteRenderer knobSym; TextMesh knobNum;      // demlenen bardak: kalan hamle
+        SpriteRenderer knobSym, boncukZ; TextMesh knobNum;      // demlenen bardak: kalan hamle
         readonly List<SpriteRenderer> soru = new List<SpriteRenderer>(), symbols = new List<SpriteRenderer>(); readonly List<Transform> kupler = new List<Transform>();
         public int LidKey { get; private set; }        // 0 = kapak yok / acik
         bool demlendi;                                  // acilan kapak demlenme kapagi mi (sesi ayri)
@@ -82,9 +82,9 @@ namespace CayOcagi
             isaret = new GameObject("Isaretler").transform; isaret.SetParent(body, false);
             for (int i = 0; i < CORules.Cap + 2; i++) { soru.Add(MakeSr(isaret, "Soru" + i, COArt.Icon("question"))); symbols.Add(MakeSr(isaret, "Simge" + i, COArt.Icon("sym1"))); }
             // kapak: pirinc kubbe + anahtar renkte cam boncuk (+ renk korlugu simgesi / kalan hamle)
-            lidRoot = new GameObject("Kapak").transform; lidRoot.SetParent(body, false); lidRoot.localPosition = new Vector3(0, RimY, 0); var kb = COModel.Koy(lidRoot, "kapak", Vector3.zero); kb.transform.localScale = new Vector3(1, .80f, 1); boncukM = COModel.Ozel(Color.white); boncukR = COModel.Koy(lidRoot, "boncuk", new Vector3(0, .31f, -.88f), 0, 1, boncukM); boncukR.transform.localScale = BoncukBoy;     // renk, kapagin on yuzundeki dugmede: ustteki rafa ya da beze girmez
-            knobSym = MakeSr(lidRoot, "Simge", COArt.Icon("sym1")); knobSym.transform.localPosition = new Vector3(0, .31f, -1.12f); knobSym.transform.localScale = Vector3.one * .33f;
-            var numGo = new GameObject("Sayac"); numGo.transform.SetParent(lidRoot, false); numGo.transform.localPosition = new Vector3(0, .32f, -1.12f); knobNum = numGo.AddComponent<TextMesh>(); knobNum.font = COArt.BoldFont; numGo.GetComponent<MeshRenderer>().sharedMaterial = COArt.BoldFont.material; knobNum.fontSize = 96; knobNum.characterSize = 0.056f; knobNum.anchor = TextAnchor.MiddleCenter; knobNum.alignment = TextAlignment.Center; knobNum.color = new Color(0.25f, 0.12f, 0.04f); knobNum.text = "";
+            lidRoot = new GameObject("Kapak").transform; lidRoot.SetParent(body, false); lidRoot.localPosition = new Vector3(0, RimY, 0); var kb = COModel.Koy(lidRoot, "kapak", Vector3.zero); kb.transform.localScale = new Vector3(1, .80f, 1); boncukM = COModel.Ozel(Color.white); boncukR = COModel.Koy(lidRoot, "boncuk", new Vector3(0, .36f, -.90f), 0, 1, boncukM); boncukR.transform.localScale = BoncukBoy; boncukZ = MakeSr(lidRoot, "BoncukZemin", COArt.Circle); boncukZ.enabled = true; boncukZ.color = COColors.Hex("FFF3DA"); boncukZ.transform.localPosition = new Vector3(0, .36f, -1.0f); boncukZ.transform.localScale = Vector3.one * (1.02f / COArt.Circle.bounds.size.x);     // renk, kapagin on yuzundeki dugmede: ustteki rafa ya da beze girmez
+            knobSym = MakeSr(lidRoot, "Simge", COArt.Icon("sym1")); knobSym.transform.localPosition = new Vector3(0, .36f, -1.14f); knobSym.transform.localScale = Vector3.one * .33f;
+            var numGo = new GameObject("Sayac"); numGo.transform.SetParent(lidRoot, false); numGo.transform.localPosition = new Vector3(0, .37f, -1.14f); knobNum = numGo.AddComponent<TextMesh>(); knobNum.font = COArt.BoldFont; numGo.GetComponent<MeshRenderer>().sharedMaterial = COArt.BoldFont.material; knobNum.fontSize = 96; knobNum.characterSize = 0.056f; knobNum.anchor = TextAnchor.MiddleCenter; knobNum.alignment = TextAlignment.Center; knobNum.color = new Color(0.25f, 0.12f, 0.04f); knobNum.text = "";
             lidRoot.gameObject.SetActive(false); SetSort(10 + Index * 10); ApplySkin();
         }
         static readonly Vector3 BoncukBoy = new Vector3(1.50f, 1.50f, .72f);
@@ -140,7 +140,7 @@ namespace CayOcagi
 
         public void SetSort(int b)
         {
-            sortBase = b; arkaR.sortingOrder = b; yuzR.sortingOrder = b + 1; onR.sortingOrder = b + 2; tabanR.sortingOrder = b + 3; camR.sortingOrder = b + 5; foreach (var s in soru) s.sortingOrder = b + 4; foreach (var s in symbols) s.sortingOrder = b + 4; knobSym.sortingOrder = b + 6; knobNum.GetComponent<MeshRenderer>().sortingOrder = b + 6;
+            sortBase = b; arkaR.sortingOrder = b; yuzR.sortingOrder = b + 1; onR.sortingOrder = b + 2; tabanR.sortingOrder = b + 3; camR.sortingOrder = b + 5; foreach (var s in soru) s.sortingOrder = b + 4; foreach (var s in symbols) s.sortingOrder = b + 4; boncukZ.sortingOrder = b + 6; knobSym.sortingOrder = b + 7; knobNum.GetComponent<MeshRenderer>().sortingOrder = b + 7;
         }
         public int AkintiSira => sortBase + 2;
         public void BringToFront(bool front) => SetSort(front ? 400 : 10 + Index * 10);
@@ -373,7 +373,7 @@ namespace CayOcagi
             if (bekleT == null)
             {
                 bekleT = new GameObject("Bekle").transform; bekleT.SetParent(body, false); bekleT.localPosition = new Vector3(0, .15f, -1.15f); SpriteRenderer S(Sprite sp, Color c, float en, int sr) { var r = MakeSr(bekleT, "Daire", sp); r.enabled = true; r.color = c; r.sortingOrder = sr; r.transform.localScale = Vector3.one * (en / sp.bounds.size.x); return r; }
-                S(COArt.Circle, COColors.Gold, 1.16f, 380); S(COArt.Circle, COColors.Hex("FFF8EA"), 1.0f, 381); var o = new GameObject("No"); o.transform.SetParent(bekleT, false); o.transform.localPosition = new Vector3(0, .01f, -.02f); bekleY = o.AddComponent<TextMesh>(); bekleY.font = COArt.BoldFont; var mr = o.GetComponent<MeshRenderer>(); mr.sharedMaterial = COArt.BoldFont.material; mr.sortingOrder = 382; bekleY.fontSize = 96; bekleY.characterSize = .070f; bekleY.anchor = TextAnchor.MiddleCenter; bekleY.alignment = TextAlignment.Center; bekleY.color = COColors.Hex("8E1F2B");
+                S(COArt.Circle, COColors.Gold, 1.16f, 380); S(COArt.Circle, COColors.Hex("FFF8EA"), 1.0f, 381); var o = new GameObject("No"); o.transform.SetParent(bekleT, false); o.transform.localPosition = new Vector3(0, .01f, -.02f); bekleY = o.AddComponent<TextMesh>(); bekleY.font = COArt.BoldFont; var mr = o.GetComponent<MeshRenderer>(); mr.sharedMaterial = COArt.BoldFont.material; mr.sortingOrder = 382; bekleY.fontSize = 96; bekleY.characterSize = .070f; bekleY.anchor = TextAnchor.MiddleCenter; bekleY.alignment = TextAlignment.Center; bekleY.color = COColors.Hex("5A0C16");
             }
             bekleY.text = no.ToString(); bekleT.gameObject.SetActive(true); bekleT.localScale = Vector3.one; if (gameObject.activeInHierarchy && !COSave.reduceMotion) StartCoroutine(COAnim.Pop(bekleT, .4f, .2f));
         }
