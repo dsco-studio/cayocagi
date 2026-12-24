@@ -126,6 +126,15 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 
 ## 7. Değişiklik günlüğü (en yeni üstte)
 
+### 24 Ara 2026, 07:30 — bulut oturumu — 3.0 ince ayar (dal `v3`)
+- **Centikli iPhone:** sahne de artik guvenli alana gore yerlesiyor. `UI/COKenar.cs` (arayuz + dunya ayni olcuyu okur; centigin altinda %30, ev cubugunda %35 pay geri alinir). `CODunya.TezF` sabit degil: `TezHesap()` ust cubuk + musteri boyuna gore .25-.32; `SiraKipi(bool)` sirali bolumde seride yer acar, `KisiK` musteriyi kucultur; `COBoard.RowBases` raflari kalan yere dagitir. Zor rozeti centikte hamle satirinin saginda (`COHud.RozetYer`). Deneme: `?test=1` + `kenar 69 40` komutu, cerceve cizici `/home/claude/hw/ada.py`.
+- Sira seridi kisa ekranda ve iPad'de musterilerin yuzunu ortmuyor; iPad'de alt dugmeler cekmecelerin onune oturuyor.
+- **Golgelendirici:** butun `pow` cagrilari `gpow`/`kare` (tabani hep arti): Apple ekran kartinda NaN = siyah nokta riski kalkti (`tools/art3/cevir_cay.py`).
+- **Bellek:** bardaga ozel 4 malzeme `COGlass.OnDestroy` ile siliniyor (bolum basina ~90 GPU tamponu birikiyordu; olcum `/home/claude/hw/sizinti.js`).
+- `amb_ocak` ugultusunda her 18 sn'de bir gelen yuksek tikirti 9 dB yumusatildi.
+- **Deneme sayfasi:** https://dsco-studio.github.io/deneme3/ (yalniz Serkan; aramaya kapali). Tarayici surumleri + "iPhone'a yukle" (ad-hoc, `dedemindeposu-ios` dali `kur-cay`, surum `adhoc-cay`). Yerlestirici: `/home/claude/gece/deneme3_koy.py`, `deneme3_sayfa.py`.
+- 3.0 surum notlari (9 dil) hazir ama GONDERILMEDI: `/home/claude/yayin/metin/sonraki/cayocagi_3.0.0.json` (yayin dalina itilmedi; dali itmek is akisini calistirir).
+
 ### 24 Ara 2026, 06:00 — bulut oturumu — **3.0: gerçek 3B çay ocağı** (dal `v3`, `main` 2.1.x için duruyor)
 Kullanıcı isteği (24 Ara 02:39/02:46): "Pati Vapuru seviyesine çıkar, sabaha kadar gerekeni değiştir." **Mağazaya GÖNDERİLMEDİ; önce kullanıcı deneyecek.** Bölümler (500), ilerleme, satın almalar aynı.
 - **Sahne:** `Scripts/Gor/CODunya.cs` (kamera, tezgâh, raflar, 8 masa görünümü, semaver), `COModel.cs`, `COEfekt.cs`, `COAkinti.cs` (dökülen çay), `COMusteri.cs` (8 tip müşteri: yürüyüp gelir, istek balonu, çayı alıp içer, sevinir; ana sayfada önlerindeki çayı yudumlar). `Game/COGlass.cs` baştan yazıldı: gerçek cam bardak, eğilince yatay kalan ve çalkalanan çay, 3B kapak/şeker/kaşık. Modeller ve gölgelendiriciler `tools/art3` (Python/SDF → `Resources/Model/*.bytes`, GLSL → `cevir_cay.py` → `Resources/Shader`).
