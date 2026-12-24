@@ -126,6 +126,13 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 
 ## 7. Değişiklik günlüğü (en yeni üstte)
 
+### 24 Ara 2026, 23:10 — bulut oturumu — Ana sayfa, "Sıra Bende!" ve açılış baştan düzenlendi (dal `v3`)
+- **Neden:** Serkan 21:26: "sıra sende ile ortadaki oyna aynı yere gidiyor gibi orayı çok anlamadım. Bide buton görünümü dağılım vs kötü geldi gözüme" ve 21:39: "tüm oyunlarımızın açılışını bi standarta sokalım".
+- **Ana sayfa:** tek büyük yeşil emaye **OYNA** levhası (yolculuk çubuğu ve harita düğmesi üstünde), altında üç kara tahta (Günün Çayı, Sıra Bende!, Haftanın Siparişi), en altta çekmeceler (Hediye, Çarşı, Koleksiyon, Defter, Rozetler). Üstte yalnız ayarlar, yıldız, şeker.
+- **Sıra Bende!:** kendi kırmızı dekoru, levhası, üstte sıra şeridi, müşterilerin önünde 1-2-3 numaralı sıra fişleri; ilk girişte kısa anlatım kartı; bölüm listesi ve kazanma kartı ayrı, bitince normal bölüme değil sonraki özel bölüme gider (`UI/COSira.cs`).
+- **Açılış (D&S standardı):** oyunun kendi 3B çay ocağı, önde büyük tavşan kanı çay, arkada üç müşteri ve semaver, altta amblem; logo üst ortada belirip ana sayfadaki yerine geçer.
+- Arayüz parçaları kodla çizildi (`tools/art3` / bulutta `/home/claude/c3/arayuz.py`), 0 kredi. iPhone paketi numarası 39.
+
 ### 24 Ara 2026, 16:25 — bulut oturumu — iPhone'da açılışta donma düzeltildi (dal `v3`)
 - **Belirti:** Serkan'ın iPhone 11'inde (iOS 27.2.1) 3.0.0 (37) ana sayfanın ilk karelerinde dondu, ekranın bir bölümü siyah kaldı. Telefondaki kayıt (`gpuEvent-CayOcagi…ips`): `BIF0 page fault`, okuma hatası.
 - **Neden:** çayı çizen gölgelendirici (`COCay`) renkleri diziden okuyordu; tek katlı bardakta `uKat[i-1]` için -1. eleman hesaplanıyordu. Hatalı adres tam olarak dizi başı + 2^32×16; Apple ekran kartı bunu affetmiyor, tarayıcı sessizce düzeltiyor.
