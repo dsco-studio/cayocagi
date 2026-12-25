@@ -126,6 +126,10 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 
 ## 7. Değişiklik günlüğü (en yeni üstte)
 
+### 25 Ara 2026, 16:45 — bulut oturumu — Çay Ocağı Google reklamı durduruldu
+- Serkan 16:42: "evet durduralım". Google Ads kampanyası 24649263087 (Cay Ocagi iOS TR) **Duraklatıldı** (bütçe ve bitiş tarihi aynen duruyor, silinmedi). Pırıl Halı kampanyası (24651713196) açık, 26 Ara gecesi biter.
+- Rakamlar (21–25 Ara, 25 Ara 16:45'e kadar): Çay ₺650 → 6 indirme (~₺108), Halı ₺612 → 11 indirme (~₺56). Google geç kaydediyor: Halı'nın 24 Ara'sı 3 değil 5 indirme çıktı.
+
 ### 25 Ara 2026, 15:45 — bulut oturumu — 3.0 mağazalara yüklendi, App Store incelemesinde
 - **Google Play:** 3.0.0 (14) kapalı teste yüklendi (14:21), mağaza sayfası 9 dilde 3.0 metin + görselleriyle yenilendi, tanıtım videosu 3.0 oldu. Üretim erişimi: 14 gün bu gece doluyor.
 - **App Store:** Serkan 16:12'de "Gönder" dedi → **3.0.0 (42) 16:20'de incelemeye gönderildi** (metin 9 dil, görsel 8 dil × iPhone/iPad, önizleme tr/en, kademeli yayın).
