@@ -126,11 +126,12 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 
 ## 7. Değişiklik günlüğü (en yeni üstte)
 
-### 25 Ara 2026, 15:45 — bulut oturumu — 3.0 mağazalara yüklendi, App Store'a gönderilmedi
+### 25 Ara 2026, 15:45 — bulut oturumu — 3.0 mağazalara yüklendi, App Store incelemesinde
 - **Google Play:** 3.0.0 (14) kapalı teste yüklendi (14:21), mağaza sayfası 9 dilde 3.0 metin + görselleriyle yenilendi, tanıtım videosu 3.0 oldu. Üretim erişimi: 14 gün bu gece doluyor.
-- **App Store:** 3.0.0 taslağı tam (metin 9 dil, görsel 8 dil × iPhone/iPad, önizleme tr/en, derleme 42, kademeli yayın). **Serkan'ın onayı gelince `yayin.sh cayocagi gonder`.**
+- **App Store:** Serkan 16:12'de "Gönder" dedi → **3.0.0 (42) 16:20'de incelemeye gönderildi** (metin 9 dil, görsel 8 dil × iPhone/iPad, önizleme tr/en, kademeli yayın).
+- **Yayına girince yapılacaklar:** YouTube videoları "herkese açık" (0sFOeerZC80, ZgJsgAh2v_Q); site deposunda `sayfa30` dalı → `main` (iki oyunun 3.0 sayfası ve ana sayfa kartları hazır); bu depoda `v3` → `main`.
 - **YouTube (liste dışı, yatay 1920×1080):** tr 0sFOeerZC80, en ZgJsgAh2v_Q. 3.0 mağazada yayına girince "herkese açık" yapılacak. Kurgu `tools/magaza3/yatay.py`, ham kayıt `dedemindeposu-ios` `mag` dalı (`cay-yatay-*`).
-- **Android'de renk güvencesi:** sahne artık her zaman ara dokuya çiziliyor (`renderScale` .94, gözle ayırt edilmez). Sanal telefonun Vulkan sürücüsü, sahne doğrudan ekrana çizildiğinde bütün renkleri koyu gösteriyordu; ara dokuyla doğru çıkıyor. iPhone ve web değişmedi. (`COAkici.Tam`) → Android 3.0.0 (15) derleniyor.
+- **Android'de renk güvencesi:** sahne artık her zaman ara dokuya çiziliyor (`renderScale` .94, gözle ayırt edilmez). Sanal telefonun Vulkan sürücüsü, sahne doğrudan ekrana çizildiğinde bütün renkleri koyu gösteriyordu; ara dokuyla doğru çıkıyor. iPhone ve web değişmedi. (`COAkici.Tam`) → sanal telefonda renkler ilk kareden doğru; **Android 3.0.0 (15) kapalı teste yüklendi (16:27).**
 
 ### 25 Ara 2026, 13:25 — bulut oturumu — 3.0 yayına hazırlanıyor (dal `v3`)
 - **Karar:** Serkan 10:36 "çay ocağının da halının da 3.0'ını onaylıyorum". Sıra: Android paketi deneme telefonunda oynanır → Play kapalı teste (alpha) → App Store 3.0.0 hazırlanır → **göndermeden önce son hâli Serkan'a gösterilir.**
