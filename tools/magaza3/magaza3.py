@@ -8,7 +8,7 @@ K = os.path.dirname(os.path.abspath(__file__))
 BOY = {"ios69": (1290, 2796), "play": (1080, 1920), "ipad": (2064, 2752), "tab": (1440, 2560)}
 DIL = ["tr", "en", "de", "az", "es", "fr", "it", "pt"]
 O = {
- "hali": dict(font="/home/claude/dedemindeposu/PirilHali/Assets/PirilHali/Resources/Fonts/Nunito-Black.ttf", ust=.140, ink=(12, 40, 54),
+ "hali": dict(ustler=dict(ios69=.126, play=.120, ipad=.112, tab=.112), font="/home/claude/dedemindeposu/PirilHali/Assets/PirilHali/Resources/Fonts/Nunito-Black.ttf", ust=.140, ink=(12, 40, 54),
    renk=[(255, 255, 255), (222, 246, 246), (166, 246, 228), (44, 190, 166)],
    sahne=["kopuk", "ev", "hazine", "hortum", "sakiz", "hikaye", "avlu", "dev"],
    yazi={

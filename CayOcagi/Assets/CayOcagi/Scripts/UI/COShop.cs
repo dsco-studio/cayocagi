@@ -116,7 +116,7 @@ namespace CayOcagi
                 COUI.Stretch(x3.rectTransform, 0, 2, 0, 0);
                 var tt = COUI.Txt(c.transform, COLoc2.T(pk.key), 28, COColors.Ink, true);
                 COUI.Place(tt.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -184), new Vector2(250, 56));
-                tt.resizeTextForBestFit = true; tt.resizeTextMinSize = 18; tt.resizeTextMaxSize = 28;
+                tt.resizeTextForBestFit = true; tt.resizeTextMinSize = 16; tt.resizeTextMaxSize = 28; tt.lineSpacing = .9f; tt.verticalOverflow = VerticalWrapMode.Truncate;
                 // "?" : ne ise yaradigini kisaca gosterir (+1 bardak / baslangic bardagi farki gibi)
                 string dk = pk.key + ".d";
                 var qb = COUI.RoundButton(c.transform, "Bilgi", "question", 56, COColors.Cream, COColors.TeaDark, () => COToast.Show(COLoc2.T(dk), 2.6f));

@@ -15,6 +15,8 @@ namespace CayOcagi
 
         // geri tusuyla kapatilabilir mi (arka plana dokununca kapanan pencereler)
         public bool BackClosable { get; private set; }
+        // arka plana dokununca kapanmayan kartlarda Android geri tusu: kart kapanir, bu is yapilir (cogunda ana sayfa); null = geri tusu ise yaramaz
+        public Action Geri;
 
         protected void BuildBase(Vector2 size, bool dimClose)
         {
@@ -147,9 +149,9 @@ namespace CayOcagi
         protected Text rewardText;
         protected RectTransform rewardIcon;
 
-        public static void Show(int level, bool hard, int baseReward, int bonus, int streak, int stars, Action onNext, string ad = null)
+        public static void Show(int level, bool hard, int baseReward, int bonus, int streak, int stars, Action onNext, string ad = null, Action geri = null)
         {
-            var m = Spawn<COWin>("Kazandin"); m.ozelAd = ad;
+            var m = Spawn<COWin>("Kazandin"); m.ozelAd = ad; m.Geri = geri;
             m.Build(level, hard, baseReward, bonus, streak, stars, onNext);
         }
 
@@ -247,7 +249,7 @@ namespace CayOcagi
             tailIn.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
             var t = COUI.Txt(bub.transform, text, 32, COColors.Ink, true, TextAnchor.MiddleCenter);
             COUI.Stretch(t.rectTransform, 28, 12, 24, 10);
-            t.resizeTextForBestFit = true; t.resizeTextMinSize = 22; t.resizeTextMaxSize = 32;
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 22; t.resizeTextMaxSize = 32; t.verticalOverflow = VerticalWrapMode.Truncate;
             t.lineSpacing = 0.92f;
             var p = COUsta.Portrait(row, mood, 124);
             COUI.Place(p, new Vector2(0, 0.5f), new Vector2(62, 0), new Vector2(124, 124));
@@ -576,7 +578,7 @@ namespace CayOcagi
     {
         public static void Show(int baseReward, int bonus, int streak, Action onNext)
         {
-            var m = Spawn<CODailyWin>("GununCayiKazandin");
+            var m = Spawn<CODailyWin>("GununCayiKazandin"); m.Geri = onNext;
             m.Build(baseReward, bonus, streak, onNext);
         }
 
@@ -622,7 +624,7 @@ namespace CayOcagi
             COUI.Place(sic.rectTransform, new Vector2(0, 0.5f), new Vector2(50, 8), new Vector2(50, 50));
             var stx = COUI.Txt(sf, COLoc.T("share.btn"), 34, COColors.TeaDark, true, TextAnchor.MiddleLeft);
             COUI.Place(stx.rectTransform, new Vector2(0, 0.5f), new Vector2(86, 8), new Vector2(140, 56), new Vector2(0, 0.5f));
-            stx.resizeTextForBestFit = true; stx.resizeTextMinSize = 22; stx.resizeTextMaxSize = 34;
+            stx.resizeTextForBestFit = true; stx.resizeTextMinSize = 20; stx.resizeTextMaxSize = 34; stx.verticalOverflow = VerticalWrapMode.Truncate;
             share.onClick.AddListener(() => COApp.I.StartCoroutine(COShare.ShareScreen(text)));
             StartCoroutine(CountUp(baseReward + bonus));
             AdDouble(-420, baseReward + bonus);
@@ -814,7 +816,7 @@ namespace CayOcagi
 
         public static void Show(int kind, Action done)
         {
-            var m = Spawn<COIntroCard>("Tanitim");
+            var m = Spawn<COIntroCard>("Tanitim"); m.Geri = done;
             m.BuildBase(new Vector2(860, 860), false);
             m.Title(COLoc.T(Keys[kind] + ".t"), -90, 62);
             var usta = COUsta.Portrait(m.cardBg.transform, COUsta.Mood.Talk, 130);

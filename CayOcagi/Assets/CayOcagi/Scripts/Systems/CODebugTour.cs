@@ -102,6 +102,7 @@ namespace CayOcagi
                 Step("sira_kart", () => { COSave.siraGor = false; COSiraKart.Show(1, null, null); }), Step("sira_davet", () => COSiraKart.Show(2, null, null)), Step("sira_oyun", () => { Clean(); app.PlaySira(1); }), Step("sira_oyun9", () => { Clean(); app.PlaySira(45); }), Step("sira_kazan", () => COSiraWin.Show(3, 100, 3, true, k => { }, () => { }, () => { })), Step("sira_ana", () => { app.ShowHome(); }), Step("sira_panel", () => COSiraPanel.Show()),
                 Step("onay", () => COConfirm.Show(COLoc2.T("shop.title"), COLoc2.T("strainer.body"), "strainer", 200, () => { }, () => { })),
                 Step("ogretici", () => { COSave.tutorialDone &= ~1; app.PlayLevel(1); }),
+                Step("ogretici2", () => { var t = UnityEngine.Object.FindAnyObjectByType<COTutorial>(); if (t != null) t.ShowBubbleKey("tut.2"); }),
                 // magaza gorselleri icin temiz oyun ekranlari (tanitim kartsiz, baslangic guclendiricisiz)
                 Step("magaza_oyun1", () => { Clean(); app.PlayLevel(480); }),
                 Step("magaza_oyun2", () => { Clean(); app.PlayLevel(126); }),
@@ -281,6 +282,11 @@ namespace CayOcagi
                     // kucultmeli yazi: yalnizca kesilmisse (tum harfler gorunmuyorsa) tasma say
                     var cg2 = new TextGenerator();                      // cizilmemis (kaydirma disi) yazilar icin de olc
                     cg2.Populate(tx.text, tx.GetGenerationSettings(new Vector2(r.width, r.height)));
+                    if (tx.verticalOverflow == VerticalWrapMode.Overflow && cg2.lineCount > 1)
+                    {
+                        float top = 0; foreach (var ln in cg2.lines) top += ln.height; top /= Mathf.Max(0.0001f, tx.pixelsPerUnit);
+                        if (top > r.height + tx.fontSize * 0.4f && seen.Add(lang + "|D|" + Path(tx.transform) + "|" + tx.text)) { count++; Debug.Log("TASMA|" + lang + "|" + screen + "|" + Path(tx.transform) + "|dikey " + cg2.lineCount + " satir " + Mathf.RoundToInt(top) + "|" + tx.fontSize + "|" + Mathf.RoundToInt(r.width) + "x" + Mathf.RoundToInt(r.height) + "|" + tx.text.Replace("\n", "⏎")); }
+                    }
                     int need = tx.text.Replace("\n", "").Replace(" ", "").Length;
                     int vis = 0;
                     for (int ci = 0; ci < cg2.characterCountVisible && ci < tx.text.Length; ci++) if (tx.text[ci] != ' ' && tx.text[ci] != '\n') vis++;

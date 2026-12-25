@@ -175,7 +175,7 @@ namespace CayOcagi
     // ---------------- kazanma karti: siradaki ozel bolum ya da ana sayfa ----------------
     public class COSiraWin : COWin
     {
-        public static void Show(int k, int odul, int yildiz, bool ipucu, Action<int> git, Action liste, Action ev) { var m = Spawn<COSiraWin>("SiraKazandin"); m.Kur(k, odul, yildiz, ipucu, git, liste, ev); }
+        public static void Show(int k, int odul, int yildiz, bool ipucu, Action<int> git, Action liste, Action ev) { var m = Spawn<COSiraWin>("SiraKazandin"); m.Geri = ev; m.Kur(k, odul, yildiz, ipucu, git, liste, ev); }
         void Kur(int k, int odul, int yildiz, bool ipucu, Action<int> git, Action liste, Action ev)
         {
             BuildBase(new Vector2(860, 1230), false); Sahneli(); Badge(COSiraUI.Bordo, COArt.Icon("sira"), 214); var t = Title(COLoc2.T("sira.done"), -178, 62); COUI.Ribbon(cardBg.transform, t); var alt = Body(COLoc2.T("sira.t") + "  ·  " + COSiraUI.No(k), -256, 50, 34); alt.alignment = TextAnchor.MiddleCenter; COUI.Fit(alt, 20);

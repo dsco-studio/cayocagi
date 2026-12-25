@@ -47,13 +47,21 @@ namespace CayOcagi
 #endif
         }
 
+        // acilis sureleri (cihaz gunlugunde "ACILIS|adim|sn"): yavas telefonda hangi adimin uzadigini gosterir
+        static void Sure(string adim)
+        {
+#if UNITY_ANDROID || UNITY_IOS
+            Debug.Log("ACILIS|" + adim + "|" + Time.realtimeSinceStartup.ToString("F2", System.Globalization.CultureInfo.InvariantCulture));
+#endif
+        }
+
         bool hazir;          // oyun kuruldu mu (Android'de once acilis resmi cizilir)
 #if UNITY_ANDROID && !UNITY_EDITOR
         // Android: motor acilir acilmaz yalniz acilis resmi cizilir (sistemin duragan resmiyle ayni kare, bkz. COSplashSetup.AndroidResmi), oyun ondan sonra kurulur:
         // yukleme ve ilk golgelendirici derlemesi surerken ekranda bos/siyah kare kalmaz.
         System.Collections.IEnumerator OnAcilis()
         {
-            var k = Camera.main; if (k != null) k.cullingMask = 0;
+            Sure("motor"); var k = Camera.main; if (k != null) k.cullingMask = 0;
             var spr = Resources.Load<Sprite>("Art/Acilis/acilis_tam"); GameObject g = null;
             if (spr != null)
             {
@@ -63,8 +71,8 @@ namespace CayOcagi
                 float a = Screen.width / (float)Mathf.Max(1, Screen.height), ta = spr.texture.width / (float)spr.texture.height;
                 r.uvRect = a < ta ? new Rect(.5f - a / ta * .5f, 0, a / ta, 1) : new Rect(0, .5f - ta / a * .5f, 1, ta / a);
             }
-            for (int i = 0; i < 3; i++) yield return null;
-            Init();
+            float bas = Time.realtimeSinceStartup; for (int i = 0; i < 8 || Time.realtimeSinceStartup - bas < .25f; i++) yield return null;      // resim gercekten ekrana gelsin, agir isler sonra ekran kartina gitsin
+            Sure("resim"); Init(); Sure("kurulum");
             for (int i = 0; i < 6; i++) yield return null;      // oyunun kendi acilis kapagi yerine otursun
             if (g != null) Destroy(g);
         }
@@ -130,7 +138,7 @@ namespace CayOcagi
             void Kirp() { float a = kok.rect.width / Mathf.Max(1f, kok.rect.height), ta = (float)spr.texture.width / spr.texture.height; img.uvRect = a < ta ? new Rect(.5f - a / ta * .5f, 0, a / ta, 1) : new Rect(0, .5f - ta / a * .5f, 1, ta / a); }
             float Adim() => Mathf.Min(COTime.Dt, 1f / 30f);                      // yukleme takilsa da gecis atlanmaz
             int maske = cam.cullingMask; cam.cullingMask = 0;                      // ilk iki kare yalniz bu resim: 3B ocagin golgelendiricileri ilk kez derlenirken (Android) ekranda resim durur
-            Kirp(); yield return null; Kirp(); yield return null; Kirp(); cam.cullingMask = maske; yield return null; Kirp();
+            Kirp(); yield return null; Kirp(); yield return null; Kirp(); Sure("kapak"); cam.cullingMask = maske; yield return null; Kirp(); yield return null; Kirp(); Sure("sahne");
             var lo = COUI.Img(kok, "Logo", COArt.Get("home_title"), new Color(1, 1, 1, 0)); lo.preserveAspect = true; var lr = lo.rectTransform; COUI.Place(lr, new Vector2(.5f, .5f), Vector2.zero, new Vector2(940, 420)); var ev = home.Logo;
             Vector2 Ust() => new Vector2(0, kok.rect.height * .33f); Vector2 Ev() => kok.InverseTransformPoint(ev.TransformPoint(ev.rect.center)); float Olc() => Mathf.Max(.0001f, kok.lossyScale.x);
             float Boy() => .66f * Mathf.Min(canvasRt.rect.width * canvasRt.lossyScale.x / Olc(), kok.rect.height * .5625f) / 925f; float BoyEv() => ev.lossyScale.x / Olc();     // acilista ekranin ~%66'si; gorselin kendi eni 925
@@ -142,6 +150,7 @@ namespace CayOcagi
                 float u = t / .45f, e = COAnim.InOutCubic(u); Kirp(); gr.alpha = 1 - Mathf.SmoothStep(0, 1, u); if (sakin) lo.color = new Color(1, 1, 1, gr.alpha); else { rr.localScale = Vector3.one * (1 + .05f * u); lr.anchoredPosition = Vector2.Lerp(Ust(), Ev(), e); lr.localScale = Vector3.one * Mathf.Lerp(Boy(), BoyEv(), e); } yield return null;
             }
             home.LogoGoster(true); Destroy(kok.gameObject);
+            Sure("ana sayfa");
         }
 
         void SetupCamera()
@@ -363,7 +372,7 @@ namespace CayOcagi
             if (modals.Length > 0)
             {
                 var top = modals[modals.Length - 1];
-                if (top.BackClosable) top.Close();
+                if (top.BackClosable) top.Close(); else if (top.Geri != null) { var g = top.Geri; top.Geri = null; top.Close(g); }
                 return;
             }
             if (!HomeOpen) { ShowHome(); return; }
@@ -557,7 +566,7 @@ namespace CayOcagi
                 if (purse > 0) COToast.Show(COLoc2.F("purse", purse), 1.8f);
                 if (mile > 0) COMilestone.Show(mile, withBook);
                 else withBook();
-            });
+            }, null, mile > 0 ? (System.Action)null : () => { ShowHome(); COAchievements.Check(); });
         }
 
         public static int MileBit(int n) => n == 50 ? 1 : n == 100 ? 2 : n == 150 ? 4 : 8;   // 8 = v2.0 son bolum (500)

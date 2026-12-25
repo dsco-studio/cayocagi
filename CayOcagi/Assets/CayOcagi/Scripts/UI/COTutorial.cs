@@ -16,7 +16,7 @@ namespace CayOcagi
         Text bubbleText;
         string bubbleKey;                                   // v2.0: dil degisince balon yazisi yenilensin
 
-        void ShowBubbleKey(string key) { bubbleKey = key; ShowBubble(COLoc.T(key)); }
+        public void ShowBubbleKey(string key) { bubbleKey = key; ShowBubble(COLoc.T(key)); }
 
         public void RefreshLanguage()
         {
@@ -43,12 +43,12 @@ namespace CayOcagi
         {
             // konusma balonu: solda Usta madalyonu, sagda ceviz cerceveli parsomen balon + Ustaya bakan kuyruk
             bubble = COUI.Rect(root, "Balon");
-            COUI.Place(bubble, new Vector2(0.5f, 1), new Vector2(0, -336), new Vector2(960, 200)); bubble.position = new Vector3(bubble.position.x, (1f - 0.768f) * Screen.height, bubble.position.z);      // 3.0: musterileri ortmesin, alt gozun onunde dursun
+            COUI.Place(bubble, new Vector2(0.5f, 1), new Vector2(0, -336), new Vector2(960, 226)); bubble.position = new Vector3(bubble.position.x, (1f - 0.768f) * Screen.height, bubble.position.z);      // 3.0: musterileri ortmesin, alt gozun onunde dursun
             var bsh = COUI.Img(bubble, "Golge", COArt.Shadow, new Color(0.08f, 0.03f, 0.01f, 0.45f));
-            COUI.Place(bsh.rectTransform, new Vector2(1, 0.5f), new Vector2(-350, -10), new Vector2(760, 230));
+            COUI.Place(bsh.rectTransform, new Vector2(1, 0.5f), new Vector2(-350, -10), new Vector2(760, 258));
             var bg = COUI.Img(bubble, "Zemin", COArt.Panel, Color.white);
             bg.pixelsPerUnitMultiplier = 1.8f;
-            COUI.Place(bg.rectTransform, new Vector2(1, 0.5f), new Vector2(-350, 0), new Vector2(700, 190));
+            COUI.Place(bg.rectTransform, new Vector2(1, 0.5f), new Vector2(-350, 0), new Vector2(700, 218));
             // kuyruk: zemin renginde dondurulmus kare, cercevenin solundan Ustaya dogru
             var tail = COUI.Img(bubble, "Kuyruk", COArt.Px, new Color(0.45f, 0.24f, 0.13f, 1f));
             COUI.Place(tail.rectTransform, new Vector2(1, 0.5f), new Vector2(-700, -8), new Vector2(44, 44));
@@ -59,7 +59,7 @@ namespace CayOcagi
             tailIn.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
             bubbleText = COUI.Txt(bg.transform, "", 38, COColors.Ink, true);
             COUI.Stretch(bubbleText.rectTransform, 40, 24, 36, 24);
-            bubbleText.resizeTextForBestFit = true; bubbleText.resizeTextMinSize = 24; bubbleText.resizeTextMaxSize = 38;
+            COUI.Fit(bubbleText, 26);                                            // uc satirlik dillerde balondan tasiyordu
             bubbleText.lineSpacing = 0.95f;
             // v1.2: Caycı Usta anlatir
             usta = COUsta.Portrait(bubble, COUsta.Mood.Talk, 200);

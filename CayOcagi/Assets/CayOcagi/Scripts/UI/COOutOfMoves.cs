@@ -16,7 +16,7 @@ namespace CayOcagi
 
         public static void Show()
         {
-            var m = Spawn<COOutOfMoves>("HamleBitti");
+            var m = Spawn<COOutOfMoves>("HamleBitti"); m.Geri = () => COApp.I.ShowHome();
             m.Build();
         }
 

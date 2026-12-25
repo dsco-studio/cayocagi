@@ -74,7 +74,7 @@ namespace CayOcagi
             var body = Body(COTeaBook.Text(i), -290, 330, 34);
             body.alignment = TextAnchor.UpperCenter;
             body.lineSpacing = 1.1f;
-            body.resizeTextForBestFit = true; body.resizeTextMinSize = 24; body.resizeTextMaxSize = 34;
+            body.resizeTextForBestFit = true; body.resizeTextMinSize = 22; body.resizeTextMaxSize = 34; body.verticalOverflow = VerticalWrapMode.Truncate;
 
             if (fresh) { COAudio.Play("sfx_reveal", 0.6f, 0f, 1f); COHaptics.Play(COHaptics.Kind.Light); }
             MainButton(COLoc.T(onDone != null ? "win.continue" : "set.close"), COColors.Green, COColors.Cream, 80, 520, () => Close(onDone));

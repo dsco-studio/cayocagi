@@ -217,7 +217,7 @@ namespace CayOcagi
                 COUI.Fit(t, 18);
                 var d = COUI.Txt(tile.transform, a.Desc, 23, COColors.InkSoft, false);
                 COUI.Place(d.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -250), new Vector2(tw - 26, 78), new Vector2(0.5f, 1));
-                d.resizeTextForBestFit = true; d.resizeTextMinSize = 16; d.resizeTextMaxSize = 23; d.lineSpacing = 0.9f;
+                d.resizeTextForBestFit = true; d.resizeTextMinSize = 16; d.resizeTextMaxSize = 23; d.lineSpacing = 0.9f; d.verticalOverflow = VerticalWrapMode.Truncate;
                 // alt: kazanildi seridi ya da ilerleme cubugu + odul
                 if (has)
                 {
