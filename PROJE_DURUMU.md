@@ -126,6 +126,11 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 
 ## 7. Değişiklik günlüğü (en yeni üstte)
 
+### 25 Ara 2026, 17:53 — bulut oturumu — GOOGLE PLAY ÜRETİM ERİŞİMİ BAŞVURUSU GÖNDERİLDİ
+- Serkan 17:31 "14 günlük süre bitti" dedi, yanıtları gördü, 17:53 "gönder" dedi. Google: "Üretim erişimi başvurunuzu aldık"; genelde 7 gün ya da daha kısa, sonuç e-postayla gelir.
+- Yanıtlar İngilizce; hepsi panelden ve test raporundan (15 testçi, 9 Aralık'ta başladı, günde 2–7 etkin kişi, çökme yok).
+- **İzin çıkınca:** üretim kanalına 3.0.0 (15), ülkeler AEA + Birleşik Krallık HARİÇ, Serkan'ın onayıyla; sonra AdMob'da Android uygulamasının mağaza bağlantısı.
+
 ### 25 Ara 2026, 16:45 — bulut oturumu — Çay Ocağı Google reklamı durduruldu
 - Serkan 16:42: "evet durduralım". Google Ads kampanyası 24649263087 (Cay Ocagi iOS TR) **Duraklatıldı** (bütçe ve bitiş tarihi aynen duruyor, silinmedi). Pırıl Halı kampanyası (24651713196) açık, 26 Ara gecesi biter.
 - Rakamlar (21–25 Ara, 25 Ara 16:45'e kadar): Çay ₺650 → 6 indirme (~₺108), Halı ₺612 → 11 indirme (~₺56). Google geç kaydediyor: Halı'nın 24 Ara'sı 3 değil 5 indirme çıktı.
