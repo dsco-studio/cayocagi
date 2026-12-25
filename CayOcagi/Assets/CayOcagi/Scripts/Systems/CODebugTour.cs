@@ -217,45 +217,35 @@ namespace CayOcagi
             ClearModals();
             yield return null;
 
-            Debug.Log("VIDEO_BASLA");
-            Debug.Log("VSAHNE|demleme"); // A: demlenen bardaklar
-            Clean(); app.PlayLevel(126);
-            yield return new WaitForSeconds(0.6f);
-            yield return app.Board.VideoPlay(4, 0.3f);
-            // B: buglu bardaklar
-            ClearModals(); yield return null; Clean(); app.PlayLevel(16); Debug.Log("VSAHNE|bugu");
-            yield return new WaitForSeconds(0.6f);
-            yield return app.Board.VideoPlay(3, 0.3f);
-            // C: kesme seker
-            ClearModals(); yield return null; Clean(); app.PlayLevel(61); Debug.Log("VSAHNE|seker");
-            yield return new WaitForSeconds(0.6f);
-            yield return app.Board.VideoPlay(3, 0.3f);
-            // D: kisa bolum bastan sona + kazandin karti
-            ClearModals(); yield return null; Clean(); app.PlayLevel(4); Debug.Log("VSAHNE|bolum");
-            yield return new WaitForSeconds(0.6f);
-            yield return app.Board.VideoPlay(30, 0.3f);
-            Debug.Log("VSAHNE|kazandin");
-            yield return new WaitForSeconds(3.2f);
-            // E: yolculuk haritasi
-            ClearModals(); yield return null;
-            app.ShowHome();
-            yield return null;
-            ClearModals(); yield return null;
-            COJourneyMap.Show(); Debug.Log("VSAHNE|yolculuk");
-            yield return new WaitForSeconds(2.2f);
-            // F: carsi
-            ClearModals(); yield return null;
-            COGift.Show(); Debug.Log("VSAHNE|hediye");   // carsi degil: WebGL'de magaza fiyati yok ($0.01 gorunuyordu)
-            yield return new WaitForSeconds(2.2f);
-            // G: ana sayfa
-            ClearModals(); yield return null;
-            Debug.Log("VSAHNE|ana");
-            yield return new WaitForSeconds(1.8f);
+            // 3.0 | A oncesi: kisa bolumun ilk hamleleri kayittan once oynanir, kayit bardaklarin doldugu ve musterilerin ictigi yerden baslar
+            Clean(); app.PlayLevel(4); yield return new WaitForSeconds(0.4f); yield return app.Board.VideoPlay(7, 0f); while (app.Board.AnyBusy()) yield return null;
+            Debug.Log("VIDEO_BASLA"); int kare0 = Time.frameCount;
+            void Isaret(string ad) => Debug.Log("VSAHNE|" + ad + "|" + ((Time.frameCount - kare0) / 30f).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture));   // kurgu bu saniyeleri kullanir
+            Isaret("dok"); yield return new WaitForSeconds(0.2f);
+            yield return app.Board.VideoPlay(30, 0.12f);
+            Isaret("kazandin"); yield return new WaitForSeconds(4.6f);
+            // B: Sira Bende
+            Isaret("sira"); ClearModals(); yield return null; Clean(); app.PlaySira(12);
+            yield return new WaitForSeconds(0.8f);
+            yield return app.Board.VideoPlay(3, 0.1f);
+            // C: kapakli ve demlenen bardaklar
+            Isaret("kapak"); ClearModals(); yield return null; Clean(); app.PlayLevel(126);
+            yield return new WaitForSeconds(0.5f);
+            yield return app.Board.VideoPlay(3, 0.1f);
+            // D: yolculuk haritasi
+            Isaret("yolculuk"); ClearModals(); yield return null; Vitrin(); app.ShowHome(); yield return null; ClearModals(); yield return null; COJourneyMap.Show();
+            yield return new WaitForSeconds(2.3f);
+            // E: Haftanin Siparisi
+            Isaret("siparis"); ClearModals(); yield return null; COOrder.DebugFill(0, 99); COOrder.DebugFill(1, 7); COOrder.DebugFill(2, 3); COOrderPanel.Show();
+            yield return new WaitForSeconds(2.3f);
+            // F: ana sayfa
+            Isaret("ana"); ClearModals(); yield return null; COSave.level = 126; app.RefreshHome();
+            yield return new WaitForSeconds(2.4f);
             Debug.Log("VIDEO_BITTI");
         }
 
         // magaza gorselleri: ilerlemis oyuncu (yildizlar, sekerler, suslenmis ocak)
-        static void Vitrin()
+        public static void Vitrin()
         {
             Clean(); COSave.level = 214; COSave.coins = 2350; COSave.giftDay = 12; COSave.journey = 0x7FFFFFFF; var sb = new System.Text.StringBuilder(); for (int i = 1; i < 214; i++) sb.Append(i % 6 == 4 ? '2' : '3'); COSave.stars = sb.ToString(); COSave.InvalidateStars();
             foreach (var it in COCollection.All) if (it.level <= 100 && it.stars <= 0) COCollection.Own(it);

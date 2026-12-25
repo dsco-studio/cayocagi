@@ -898,7 +898,7 @@ namespace CayOcagi
 
         // ---------------- bitis kontrolu ----------------
 
-        bool AnyBusy()
+        public bool AnyBusy()
         {
             foreach (var g in glasses) if (g.Busy > 0) return true;
             return false;

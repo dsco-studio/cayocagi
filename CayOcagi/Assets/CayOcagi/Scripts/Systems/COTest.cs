@@ -19,6 +19,8 @@ namespace CayOcagi
                 {
                     case "temiz": COSave.tutorialDone = 0x7FFFFFFF; COSave.bMoves3 = COSave.bStartGlass = 0; Kapat(); break;
                     case "kapat": Kapat(); break;
+                    case "vitrinkur": CODebugTour.Vitrin(); break;
+                    case "panel": Kapat(); Panel(s, p.Length > 2 ? int.Parse(p[2]) : 0); break;
                     case "seviye": COSave.level = n; a.RefreshHome(); break;
                     case "seker": COSave.coins = n; a.RefreshHome(); a.Hud.Refresh(); break;
                     case "ev": Kapat(); a.ShowHome(); break;
@@ -47,6 +49,20 @@ namespace CayOcagi
                 }
             }
             catch (Exception e) { Debug.Log("KOMUT_HATA|" + k + "|" + e); }
+        }
+        // magaza kareleri: pencereyi ornek icerikle acar
+        static void Panel(string ad, int n)
+        {
+            var a = COApp.I; switch (ad)
+            {
+                case "siparis": COOrder.DebugFill(0, 99); COOrder.DebugFill(1, 7); COOrder.DebugFill(2, 3); COOrderPanel.Show(); break;
+                case "yolculuk": COJourneyMap.Show(); break;
+                case "koleksiyon": a.OpenCollection(); break;
+                case "hediye": COSave.giftDay = 12; COGift.Show(); break;
+                case "kazan": COWin.Show(Mathf.Max(1, n), true, 40, 14, 7, 3, null); break;
+                case "defter": COBookPanel.Show(); break;
+                default: Debug.Log("KOMUT?|panel " + ad); break;
+            }
         }
         static void Kapat() { foreach (Transform c in COApp.I.ModalRoot) Destroy(c.gameObject); COApp.I.Board.InputLocked = COApp.I.HomeOpen; }
     }
