@@ -126,6 +126,16 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 
 ## 7. Değişiklik günlüğü (en yeni üstte)
 
+### 25 Ara 2026, 13:25 — bulut oturumu — 3.0 yayına hazırlanıyor (dal `v3`)
+- **Karar:** Serkan 10:36 "çay ocağının da halının da 3.0'ını onaylıyorum". Sıra: Android paketi deneme telefonunda oynanır → Play kapalı teste (alpha) → App Store 3.0.0 hazırlanır → **göndermeden önce son hâli Serkan'a gösterilir.**
+- **Android açılışı:** motor açılana kadar duran resim (`Marka/acilis_android.png`, `COSplashSetup.AndroidResmi`), motor açılınca aynı resim (`COApp.OnAcilis`), oyun ondan sonra kurulur; Unity'nin boş açılışı kapalı. `hazir` bayrağı: oyun kurulmadan gelen duraklatma kaydı ezmez. `ACILIS|adım|sn` satırları cihaz günlüğünde süreleri gösterir.
+- **Yavaş telefon:** `COAkici` art arda 6 kare 4 kare/sn'nin altına düşerse doğrudan en hafif görüntüye iner.
+- **Öğretici balonu:** uzun dillerde (İngilizce 2. adım) üç satır balondan taşıyordu; balon biraz büyüdü, yazı kutusuna sığıyor. Aynı açık (`resizeTextForBestFit` + dikey taşma) defter, dükkân, usta sözü, rozet kartlarında da kapatıldı; `?tasma=1` turu artık bunu da yakalıyor.
+- **Geri tuşu (Android):** kazanma, günün çayı, "Sıra Bende" ve hamle bitti kartlarında ana sayfaya döner; tanıtım kartını kapatır (`COModal.Geri`). Kilometre taşı ödülü olan bölümde (50/100/500) kapalıdır, ödül kaybolmasın.
+- **"Sıra Bende" şeridi:** "Şimdi" etiketi dil değişince yenileniyor.
+- **Mağaza 3.0 araçları:** `tools/magaza3/` (`magaza3.py` 8 dil × 4 boy, `one_cikan.py`, `onizleme.py`); çekim `dedemindeposu-ios` deposunun `mag` dalında, Android denemesi `emu` dalında.
+- Paketler: Android 3.0.0 (13), iPhone TestFlight 3.0.0 (41), web 137.
+
 ### 25 Ara 2026, 10:28 — bulut oturumu — Play üretim başvurusu hazırlığı + geri tuşu (dal `v3`)
 - **Geri tuşu ana sayfada bir kez daha soruyor (Android).** Kapalı test raporundaki istek: geri tuşu oyunu hemen kapatıyordu. Artık ilk basışta "Çıkmak için bir kez daha bas" yazar, 2,5 sn içinde ikinci basışta oyun arkaya geçer (ilerleme kaybolmaz). `COApp.OnBack`, metin `back.again` (`COLoc2`, `tools/loc/ek_diller.txt`). Tip denetimi temiz; mağazaya gitmedi, 3.0 ile gelecek.
 - **Google Play üretim erişimi:** düğme hâlâ kapalı ("12 test kullanıcısı kesintisiz 13 gündür"). Açılınca yanıtlar hazır: `/home/claude/gece/play_basvuru.md`; Serkan'a gösterilip gönderilecek. Pırıl Halı'nın başvurusu 25 Ara 10:23'te gönderildi.

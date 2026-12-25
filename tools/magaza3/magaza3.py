@@ -21,13 +21,13 @@ O = {
     "avlu": dict(tr=("Dükkânı ve avluyu", "gönlünce döşe"), en=("Decorate the shop", "and the courtyard"), de=("Richte Laden", "und Innenhof ein"), az=("Dükanı və həyəti", "istədiyin kimi bəzə"), es=("Decora la tienda", "y el patio"), fr=("Décorez la boutique", "et la cour"), it=("Decora il negozio", "e il cortile"), pt=("Decore a loja", "e o pátio")),
     "dev": dict(tr=("Haftanın Dev Halısı:", "her yıldız temizler!"), en=("Giant Rug of the Week:", "every star washes it!"), de=("Riesenteppich der Woche:", "jeder Stern wäscht!"), az=("Həftənin Nəhəng Xalçası:", "hər ulduz təmizləyir!"), es=("Alfombra gigante:", "¡cada estrella la lava!"), fr=("Tapis géant :", "chaque étoile le lave !"), it=("Tappeto gigante:", "ogni stella lo lava!"), pt=("Tapete gigante:", "cada estrela lava!")),
    }),
- "cay": dict(font=None, ust=.118, ink=(46, 20, 12),
+ "cay": dict(font=None, ust=.118, tek=dict(sira=dict(ios69=.082, play=.098, ipad=.078, tab=.096)), ink=(46, 20, 12),
    renk=[(255, 250, 238), (255, 232, 196), (255, 214, 112), (238, 156, 38)],
    sahne=["dok", "servis2", "sira", "ev", "kapak", "yolculuk", "siparis", "koleksiyon"],
    yazi={
     "dok": dict(tr=("Çayları sırala,", "ustalığını göster!"), en=("Sort the tea,", "show your skill!"), de=("Sortiere den Tee,", "zeig dein Können!"), az=("Çayları sırala,", "ustalığını göstər!"), es=("¡Ordena los tés", "y demuestra tu arte!"), fr=("Triez les thés,", "montrez votre talent !"), it=("Ordina i tè,", "mostra la tua arte!"), pt=("Organize os chás,", "mostre sua arte!")),
     "servis2": dict(tr=("Çay hazır,", "müşterin mutlu!"), en=("Tea is ready,", "your guest is happy!"), de=("Der Tee ist fertig,", "der Gast ist glücklich!"), az=("Çay hazırdır,", "müştərin xoşbəxtdir!"), es=("¡El té está listo", "y tu cliente, feliz!"), fr=("Le thé est prêt,", "le client est ravi !"), it=("Il tè è pronto,", "il cliente è felice!"), pt=("O chá está pronto,", "o cliente está feliz!")),
-    "sira": dict(tr=("Sıra Bende!", "Müşteriler sırayla ister"), en=("My Turn!", "Serve guests in order"), de=("Ich bin dran!", "Bediene der Reihe nach"), az=("Növbə məndə!", "Müştərilər növbə ilə istəyir"), es=("¡Me toca a mí!", "Sirve por orden"), fr=("À mon tour !", "Servez dans l'ordre"), it=("Tocca a me!", "Servi in ordine"), pt=("Minha vez!", "Sirva na ordem certa")),
+    "sira": dict(tr=("Müşteriler sırayla ister!",), en=("Serve guests in order!",), de=("Bediene der Reihe nach!",), az=("Müştərilər növbə ilə istəyir!",), es=("¡Sirve por orden!",), fr=("Servez dans l'ordre !",), it=("Servi in ordine!",), pt=("Sirva na ordem certa!",)),
     "ev": dict(tr=("Çay ocağına", "hoş geldin!"), en=("Welcome to", "the tea house!"), de=("Willkommen", "im Teehaus!"), az=("Çay ocağına", "xoş gəldin!"), es=("La casa de té", "te espera"), fr=("Bienvenue à", "la maison de thé !"), it=("La casa del tè", "ti aspetta!"), pt=("A casa de chá", "espera por você!")),
     "kapak": dict(tr=("Buğu, kapak, kesme şeker:", "hep yeni sürprizler"), en=("Steam, lids, sugar cubes:", "always a new surprise"), de=("Dampf, Deckel, Zucker:", "immer neue Überraschungen"), az=("Buğu, qapaq, qənd:", "hər dəfə yeni sürpriz"), es=("Vapor, tapas, azúcar:", "siempre una sorpresa"), fr=("Buée, couvercles, sucre :", "toujours une surprise"), it=("Vapore, coperchi, zucchero:", "sempre una sorpresa"), pt=("Vapor, tampas, açúcar:", "sempre uma surpresa")),
     "yolculuk": dict(tr=("Rize'den İstanbul'a", "çay yolculuğu"), en=("A tea journey", "from Rize to Istanbul"), de=("Eine Teereise von", "Rize nach Istanbul"), az=("Rizədən İstanbula", "çay səyahəti"), es=("Un viaje del té", "de Rize a Estambul"), fr=("Un voyage du thé", "de Rize à Istanbul"), it=("Un viaggio del tè", "da Rize a Istanbul"), pt=("Uma viagem do chá", "de Rize a Istambul")),
@@ -48,12 +48,12 @@ def satir(s, punto, font, ust, alt, ink, cizgi):
 
 def baslik(can, iki, ust, o):
     """ustteki bos alana (ust orani) iki satir; ikisi ayni puntoda, alana ve genislige sigan en buyuk boy"""
-    W, H = can.size; alan = H * ust; tavan = min(W * .112, alan * .345); punto = int(tavan); R = o["renk"]
+    W, H = can.size; alan = H * ust; tek = len(iki) == 1; tavan = min(W * .112, alan * (.50 if tek else .345)); punto = int(tavan); R = o["renk"][2:] if tek else o["renk"]
     while True:
         c = max(3, round(punto * .085)); A = [satir(s, punto, o["font"], R[2 * i], R[2 * i + 1], o["ink"], c) for i, s in enumerate(iki)]
         if max(a[0].width for a in A) <= W * .93 or punto < 20: break
         punto -= 2
-    adim = round(punto * 1.04); top = 2 * adim; y0 = alan * .54 - top / 2 + H * .004
+    adim = round(punto * 1.04); top = len(iki) * adim; y0 = alan * (.41 if tek else .54) - top / 2 + H * .004
     g = Image.new("L", (1, H), 0)
     for y in range(H): g.putpixel((0, y), round(150 * max(0, 1 - y / (alan * 1.35)) ** 1.15))
     kar = Image.new("RGBA", (W, H), o["ink"] + (255,)); kar.putalpha(g.resize((W, H))); can.alpha_composite(kar)
@@ -76,7 +76,7 @@ def kare(a):
     im = Image.open(f).convert("RGBA"); W, H = BOY[boy]
     if im.size != (W, H): im = im.resize((W, H), Image.LANCZOS)
     if sh in PANEL[oyun] and OLCEK[boy] < 1: im = kucult(im, OLCEK[boy], o["ink"])
-    baslik(im, o["yazi"][sh][dil], o.get("ustler", {}).get(boy, o["ust"]), o).convert("RGB").save(f"{cik}/{boy}_{dil}_{n+1}.jpg", quality=92, subsampling=0); return None
+    baslik(im, o["yazi"][sh][dil], o.get("tek", {}).get(sh, o.get("ustler", {})).get(boy, o["ust"]), o).convert("RGB").save(f"{cik}/{boy}_{dil}_{n+1}.jpg", quality=92, subsampling=0); return None
 
 if __name__ == "__main__":
     oyun, ham, cik = sys.argv[1:4]; diller = sys.argv[4].split(",") if len(sys.argv) > 4 else DIL; os.makedirs(cik, exist_ok=True)
