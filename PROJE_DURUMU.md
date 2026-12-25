@@ -126,6 +126,12 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 
 ## 7. Değişiklik günlüğü (en yeni üstte)
 
+### 25 Ara 2026, 06:35 — bulut oturumu — Balondaki çay ile içilen çay artık hep aynı (dal `v3`)
+- **Neden:** Serkan 06:23: "Normal oyun modunda da müşteriler sipariş veriyor ama yaptığımız bardakları siparişe göre değil rastgele veriyor. Orayı oturtamadım kafamda." Haklıydı: normal bölümde balon kalan renklerden rastgele seçiliyor, biten çayı isteyen yoksa en yakın boş müşteriye gidiyordu.
+- **Kural:** Normal bölümde kimse **önceden sipariş vermez**. Çay hazır olunca sıradaki müşteri (soldan sağa döner, boş oturan önce) el kaldırır, balonunda **tam o çay** belirir ve onu içer. Önceden istenen, numaralı sipariş yalnız **"Sıra Bende!"** bölümlerinde.
+- **Kod (`Gor/COMusteri.cs`):** `Benim` (balon + `Cagir` el kaldırma), `Al` (sıralı bölümde isteyene, normalde sıradaki koltuğa), `Icsin` (balon en az 0,6 sn görünmeden çayı almaz), `Vazgec` (geri alınca balon da kalkar), `Tikirdat` (boş beklerken tezgâhı tıkırdatır).
+
+
 ### 24 Ara 2026, 23:10 — bulut oturumu — Ana sayfa, "Sıra Bende!" ve açılış baştan düzenlendi (dal `v3`)
 - **Neden:** Serkan 21:26: "sıra sende ile ortadaki oyna aynı yere gidiyor gibi orayı çok anlamadım. Bide buton görünümü dağılım vs kötü geldi gözüme" ve 21:39: "tüm oyunlarımızın açılışını bi standarta sokalım".
 - **Ana sayfa:** tek büyük yeşil emaye **OYNA** levhası (yolculuk çubuğu ve harita düğmesi üstünde), altında üç kara tahta (Günün Çayı, Sıra Bende!, Haftanın Siparişi), en altta çekmeceler (Hediye, Çarşı, Koleksiyon, Defter, Rozetler). Üstte yalnız ayarlar, yıldız, şeker.
