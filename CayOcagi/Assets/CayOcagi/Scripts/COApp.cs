@@ -101,7 +101,8 @@ namespace CayOcagi
             // tuval olcegi ilk karelerde yerine oturur: kirpma ve logo yeri/boyu HER KAREDE yeniden okunur; kirpma ilk yield'den once de verilir (ilk kare basik gorunmesin)
             void Kirp() { float a = kok.rect.width / Mathf.Max(1f, kok.rect.height), ta = (float)spr.texture.width / spr.texture.height; img.uvRect = a < ta ? new Rect(.5f - a / ta * .5f, 0, a / ta, 1) : new Rect(0, .5f - ta / a * .5f, 1, ta / a); }
             float Adim() => Mathf.Min(COTime.Dt, 1f / 30f);                      // yukleme takilsa da gecis atlanmaz
-            Kirp(); yield return null; Kirp(); yield return null; Kirp();
+            int maske = cam.cullingMask; cam.cullingMask = 0;                      // ilk iki kare yalniz bu resim: 3B ocagin golgelendiricileri ilk kez derlenirken (Android) ekranda resim durur
+            Kirp(); yield return null; Kirp(); yield return null; Kirp(); cam.cullingMask = maske; yield return null; Kirp();
             var lo = COUI.Img(kok, "Logo", COArt.Get("home_title"), new Color(1, 1, 1, 0)); lo.preserveAspect = true; var lr = lo.rectTransform; COUI.Place(lr, new Vector2(.5f, .5f), Vector2.zero, new Vector2(940, 420)); var ev = home.Logo;
             Vector2 Ust() => new Vector2(0, kok.rect.height * .33f); Vector2 Ev() => kok.InverseTransformPoint(ev.TransformPoint(ev.rect.center)); float Olc() => Mathf.Max(.0001f, kok.lossyScale.x);
             float Boy() => .66f * Mathf.Min(canvasRt.rect.width * canvasRt.lossyScale.x / Olc(), kok.rect.height * .5625f) / 925f; float BoyEv() => ev.lossyScale.x / Olc();     // acilista ekranin ~%66'si; gorselin kendi eni 925

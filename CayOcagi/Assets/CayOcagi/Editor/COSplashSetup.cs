@@ -8,7 +8,7 @@ namespace CayOcagi.EditorTools
     public static class COSplashSetup
     {
         const string Logo = "Assets/CayOcagi/Marka/dsco_amblem.png";
-        const string Bg = "Assets/CayOcagi/Resources/Art/Acilis/acilis_tam.png", BgYatay = "Assets/CayOcagi/Marka/acilis_yatay.png";   // uretim: tools/art3/acilis.py
+        const string Bg = "Assets/CayOcagi/Resources/Art/Acilis/acilis_tam.png", BgYatay = "Assets/CayOcagi/Marka/acilis_yatay.png", BgAndroid = "Assets/CayOcagi/Marka/acilis_android.png";   // uretim: tools/art3/acilis.py
         static readonly Color Ceviz = new Color(0.165f, 0.086f, 0.047f);
 
         static Sprite AsSprite(string path, int max)
@@ -23,6 +23,18 @@ namespace CayOcagi.EditorTools
                 ti.SaveAndReimport();
             }
             return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        }
+
+        // Android: motor acilana kadar da (ilk ~1 sn, onceden bos koyu ekran) ayni resim dursun; ekrani kaplar, ortadan kirpilir (oyunun ilk karesiyle ayni kirpma)
+        static void AndroidResmi()
+        {
+            var ti = AssetImporter.GetAtPath(BgAndroid) as TextureImporter; if (ti == null) { Debug.LogWarning("SplashSetup: Android acilis resmi yok"); return; }
+            if (ti.textureCompression != TextureImporterCompression.Uncompressed || !ti.isReadable || ti.npotScale != TextureImporterNPOTScale.None)
+            { ti.textureType = TextureImporterType.Default; ti.npotScale = TextureImporterNPOTScale.None; ti.mipmapEnabled = false; ti.isReadable = true; ti.textureCompression = TextureImporterCompression.Uncompressed; ti.maxTextureSize = 2048; ti.SaveAndReimport(); }
+            var ps = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset"); if (ps.Length == 0) return;
+            var so = new SerializedObject(ps[0]); var p = so.FindProperty("androidSplashScreen"); if (p == null) { Debug.LogWarning("SplashSetup: androidSplashScreen alani yok"); return; }
+            p.objectReferenceValue = AssetDatabase.LoadAssetAtPath<Texture2D>(BgAndroid); so.ApplyModifiedPropertiesWithoutUndo(); PlayerSettings.Android.splashScreenScale = AndroidSplashScreenScale.ScaleToFill;
+            Debug.Log("SplashSetup: Android acilis resmi " + (p.objectReferenceValue != null));
         }
 
         public static void Apply()
@@ -42,6 +54,7 @@ namespace CayOcagi.EditorTools
             PlayerSettings.SplashScreen.blurBackgroundImage = false;
             // amblem zemine gomulu: ayrica logo eklemek ikinci (ust uste) amblem gosteriyordu
             PlayerSettings.SplashScreen.logos = new PlayerSettings.SplashScreenLogo[0];
+            AndroidResmi();
         }
     }
 }
