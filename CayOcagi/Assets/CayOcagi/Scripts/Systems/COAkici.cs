@@ -8,15 +8,15 @@ namespace CayOcagi
     // Kademe inmek ise yaramiyorsa (or. dusuk guc kipi 30 kareye sabitler) geri alinir. Bulunan kademe kaydedilir, sonraki acilista oradan baslanir.
     public class COAkici : MonoBehaviour
     {
-        const string Anahtar = "co3_kademe"; int kademe, say, yavas; float bekle = 4, top, once; bool durdu; Light[] isik;
+        const string Anahtar = "co3_kademe"; int kademe, say, yavas; float bekle = 4, top, once, bas; bool durdu; Light[] isik;
         public static void Kur(GameObject g) { string u = Application.absoluteURL ?? ""; if (CODebugTour.VideoMode || u.Contains("test=1") || u.Contains("ekran=1")) return; g.AddComponent<COAkici>(); }
-        void Start() { kademe = Mathf.Clamp(PlayerPrefs.GetInt(Anahtar, 0), 0, 3); if (kademe > 0) Uygula(); }
+        void Start() { bas = Time.unscaledTime; kademe = Mathf.Clamp(PlayerPrefs.GetInt(Anahtar, 0), 0, 3); if (kademe > 0) Uygula(); }
         void Update()
         {
             if (durdu) return; float dt = Time.unscaledDeltaTime; if (dt > .25f || Application.targetFrameRate == 30)
             {
-                // ust uste 6 kare saniyede 4'ten yavas: tek takilma degil, telefon zorlaniyor; en hafif kademeye bir kerede in
-                if (dt > .25f && Application.targetFrameRate != 30 && ++yavas >= 6 && kademe < 3) { yavas = 0; once = 0; kademe = 3; Kaydet(); }
+                // ust uste 6 kare saniyede 4'ten yavas (acilistaki ilk 5 sn sayilmaz): tek takilma degil, telefon zorlaniyor; en hafif kademeye bir kerede in
+                if (dt > .25f && Application.targetFrameRate != 30 && Time.unscaledTime - bas > 5 && ++yavas >= 6 && kademe < 3) { yavas = 0; once = 0; kademe = 3; Kaydet(); }
                 bekle = 1.5f; top = 0; say = 0; return;
             }
             yavas = 0; if (bekle > 0) { bekle -= dt; return; } top += dt; say++; if (top < 2.5f) return; float ort = top / say; top = 0; say = 0;

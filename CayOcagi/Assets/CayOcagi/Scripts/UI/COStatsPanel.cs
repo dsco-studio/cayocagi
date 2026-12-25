@@ -71,10 +71,10 @@ namespace CayOcagi
                 COUI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(50, 0), new Vector2(52, 52));
                 var v = COUI.Txt(tile.transform, items[i].value, 46, COColors.Ink, true, TextAnchor.MiddleLeft);
                 COUI.Place(v.rectTransform, new Vector2(0, 0.5f), new Vector2(96, 20), new Vector2(tw - 112, 60), new Vector2(0, 0.5f));
-                v.resizeTextForBestFit = true; v.resizeTextMinSize = 28; v.resizeTextMaxSize = 46;
+                v.resizeTextForBestFit = true; v.resizeTextMinSize = 28; v.resizeTextMaxSize = 46; v.verticalOverflow = VerticalWrapMode.Truncate;
                 var l = COUI.Fit(COUI.Txt(tile.transform, items[i].label, 26, COColors.InkSoft, false, TextAnchor.MiddleLeft), 18);
                 COUI.Place(l.rectTransform, new Vector2(0, 0.5f), new Vector2(96, -30), new Vector2(tw - 112, 44), new Vector2(0, 0.5f));
-                l.resizeTextForBestFit = true; l.resizeTextMinSize = 18; l.resizeTextMaxSize = 26;
+                l.resizeTextForBestFit = true; l.resizeTextMinSize = 18; l.resizeTextMaxSize = 26; l.verticalOverflow = VerticalWrapMode.Truncate;
                 // kutucuklar sirayla belirir
                 if (!COSave.reduceMotion) StartCoroutine(COAnim.Pop(tile.transform, 0.28f + i * 0.025f, 0.75f));
             }

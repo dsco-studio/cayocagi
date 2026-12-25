@@ -97,7 +97,7 @@ namespace CayOcagi
             { "coach.lid", new[] { "Este vaso está cerrado. Llena un vaso con el té del pomo ({0}).", "Ce verre est fermé. Remplis un verre du thé du bouton ({0}).", "Questo bicchiere è chiuso. Riempi un bicchiere con il tè del pomello ({0}).", "Este copo está fechado. Encha um copo com o chá do puxador ({0})." } },
             { "map.title", new[] { "Niveles", "Niveaux", "Livelli", "Níveis" } },
             { "map.sub", new[] { "Repite niveles para completar tus estrellas", "Rejoue les niveaux pour compléter tes étoiles", "Rigioca i livelli per completare le stelle", "Jogue de novo para completar suas estrelas" } },
-            { "map.master", new[] { "Después del 150, modo Maestro: niveles conocidos con colores nuevos", "Après le 150, mode Maître : niveaux connus, nouvelles couleurs", "Dopo il 150, modalità Maestro: livelli noti con nuovi colori", "Depois do 150, modo Mestre: níveis conhecidos com cores novas" } },
+            { "map.master", new[] { "Después del 500, modo Maestro: niveles conocidos con colores nuevos", "Après le 500, mode Maître : niveaux connus, nouvelles couleurs", "Dopo il 500, modalità Maestro: livelli noti con nuovi colori", "Depois do 500, modo Mestre: níveis conhecidos com cores novas" } },
             { "map.replay", new[] { "Estrellas nuevas  +{0}", "Nouvelles étoiles  +{0}", "Nuove stelle  +{0}", "Novas estrelas  +{0}" } },
             { "mile.t50", new[] { "¡50 niveles!", "50 niveaux !", "50 livelli!", "50 níveis!" } },
             { "mile.t100", new[] { "¡100 niveles!", "100 niveaux !", "100 livelli!", "100 níveis!" } },

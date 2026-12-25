@@ -8,7 +8,8 @@ K = os.path.dirname(os.path.abspath(__file__))
 BOY = {"ios69": (1290, 2796), "play": (1080, 1920), "ipad": (2064, 2752), "tab": (1440, 2560)}
 DIL = ["tr", "en", "de", "az", "es", "fr", "it", "pt"]
 O = {
- "hali": dict(ustler=dict(ios69=.126, play=.120, ipad=.112, tab=.112), font="/home/claude/dedemindeposu/PirilHali/Assets/PirilHali/Resources/Fonts/Nunito-Black.ttf", ust=.140, ink=(12, 40, 54),
+ "hali": dict(ustler=dict(ios69=.126, play=.120, ipad=.112, tab=.112), sahne_ust={k: dict(ios69=.114, play=.114, ipad=.107, tab=.107) for k in ("hazine", "hortum", "sakiz")},      # bu uc karede bolum levhasinin ustunde etiket var
+   font="/home/claude/dedemindeposu/PirilHali/Assets/PirilHali/Resources/Fonts/Nunito-Black.ttf", ust=.140, ink=(12, 40, 54),
    renk=[(255, 255, 255), (222, 246, 246), (166, 246, 228), (44, 190, 166)],
    sahne=["kopuk", "ev", "hazine", "hortum", "sakiz", "hikaye", "avlu", "dev"],
    yazi={
@@ -21,7 +22,7 @@ O = {
     "avlu": dict(tr=("Dükkânı ve avluyu", "gönlünce döşe"), en=("Decorate the shop", "and the courtyard"), de=("Richte Laden", "und Innenhof ein"), az=("Dükanı və həyəti", "istədiyin kimi bəzə"), es=("Decora la tienda", "y el patio"), fr=("Décorez la boutique", "et la cour"), it=("Decora il negozio", "e il cortile"), pt=("Decore a loja", "e o pátio")),
     "dev": dict(tr=("Haftanın Dev Halısı:", "her yıldız temizler!"), en=("Giant Rug of the Week:", "every star washes it!"), de=("Riesenteppich der Woche:", "jeder Stern wäscht!"), az=("Həftənin Nəhəng Xalçası:", "hər ulduz təmizləyir!"), es=("Alfombra gigante:", "¡cada estrella la lava!"), fr=("Tapis géant :", "chaque étoile le lave !"), it=("Tappeto gigante:", "ogni stella lo lava!"), pt=("Tapete gigante:", "cada estrela lava!")),
    }),
- "cay": dict(font=None, ust=.118, tek=dict(sira=dict(ios69=.082, play=.098, ipad=.078, tab=.096)), ink=(46, 20, 12),
+ "cay": dict(font=None, ust=.112, ustler=dict(ios69=.106, play=.114, ipad=.108, tab=.112), tek=dict(sira=dict(ios69=.082, play=.098, ipad=.078, tab=.096)), ink=(46, 20, 12),
    renk=[(255, 250, 238), (255, 232, 196), (255, 214, 112), (238, 156, 38)],
    sahne=["dok", "servis2", "sira", "ev", "kapak", "yolculuk", "siparis", "koleksiyon"],
    yazi={
@@ -68,7 +69,7 @@ OLCEK = dict(ios69=.94, play=.865, ipad=.865, tab=.865)      # acik pencereli ka
 def kucult(im, k, renk):
     """Pencere acikken arkasi zaten karartilmis: kare kucultulur, kenarlari ayni karenin bulanik ve koyu buyutulmusune erir."""
     W, H = im.size; r = im.convert("RGB"); w, h = round(W * k), round(H * k); z = r.resize((W // 12, H // 12), Image.BILINEAR).filter(ImageFilter.GaussianBlur(5)).resize((W, H), Image.BICUBIC)
-    z = Image.blend(z, Image.new("RGB", (W, H), renk), .35); f = r.resize((w, h), Image.LANCZOS); t = round(W * .030); m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rectangle([t, t, w - t, h], fill=255); m = m.filter(ImageFilter.GaussianBlur(t * .42)); z.paste(f, ((W - w) // 2, H - h), m); return z.convert("RGBA")
+    z = Image.blend(z, Image.new("RGB", (W, H), tuple(int(c * .55) for c in renk)), .62); f = r.resize((w, h), Image.LANCZOS); t = round(W * .030); m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rectangle([t, t, w - t, h], fill=255); m = m.filter(ImageFilter.GaussianBlur(t * .42)); z.paste(f, ((W - w) // 2, H - h), m); return z.convert("RGBA")
 
 def kare(a):
     oyun, ham, cik, boy, dil, n = a; o = O[oyun]; sh = o["sahne"][n]; f = f"{ham}/{boy}_{dil}_{sh}.jpg"
@@ -76,7 +77,7 @@ def kare(a):
     im = Image.open(f).convert("RGBA"); W, H = BOY[boy]
     if im.size != (W, H): im = im.resize((W, H), Image.LANCZOS)
     if sh in PANEL[oyun] and OLCEK[boy] < 1: im = kucult(im, OLCEK[boy], o["ink"])
-    baslik(im, o["yazi"][sh][dil], o.get("tek", {}).get(sh, o.get("ustler", {})).get(boy, o["ust"]), o).convert("RGB").save(f"{cik}/{boy}_{dil}_{n+1}.jpg", quality=92, subsampling=0); return None
+    baslik(im, o["yazi"][sh][dil], (o.get("tek", {}).get(sh) or o.get("sahne_ust", {}).get(sh) or o.get("ustler", {})).get(boy, o["ust"]), o).convert("RGB").save(f"{cik}/{boy}_{dil}_{n+1}.jpg", quality=92, subsampling=0); return None
 
 if __name__ == "__main__":
     oyun, ham, cik = sys.argv[1:4]; diller = sys.argv[4].split(",") if len(sys.argv) > 4 else DIL; os.makedirs(cik, exist_ok=True)

@@ -134,7 +134,11 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 - **Geri tuşu (Android):** kazanma, günün çayı, "Sıra Bende" ve hamle bitti kartlarında ana sayfaya döner; tanıtım kartını kapatır (`COModal.Geri`). Kilometre taşı ödülü olan bölümde (50/100/500) kapalıdır, ödül kaybolmasın.
 - **"Sıra Bende" şeridi:** "Şimdi" etiketi dil değişince yenileniyor.
 - **Mağaza 3.0 araçları:** `tools/magaza3/` (`magaza3.py` 8 dil × 4 boy, `one_cikan.py`, `onizleme.py`); çekim `dedemindeposu-ios` deposunun `mag` dalında, Android denemesi `emu` dalında.
-- Paketler: Android 3.0.0 (13), iPhone TestFlight 3.0.0 (41), web 137.
+- **Geri tuşu artık hiçbir basışı kaçırmıyor:** deneme telefonunda ilk basış kayboluyordu (parmakla geri hareketinde basış ve bırakış aynı karede gelir). Yeni `Systems/COGeriTusu.cs` girdi olaylarını dinler. Öğretici sırasında da geri tuşu ana sayfaya döner. Aynı düzeltme altı oyunun hepsinde.
+- **Metin:** İspanyolca, Fransızca, İtalyanca, Portekizce haritada "150'den sonra Usta modu" yazıyordu → 500. Bütün metinlerde sayılar 8 dilde karşılaştırıldı, başka fark yok.
+- **Ekran turu (8 dil, 80 ekran):** taşan yazı yok. Tur artık bulutta paralel: `dedemindeposu-ios` deposunun `tur` dalı.
+- **Deneme telefonu (13):** açılış, Bölüm 1, kazanma, ana sayfa, çıkış sorusu çalışıyor; çökme yok. Yayın paketi 14 (geri tuşu düzeltmesiyle).
+- Paketler: Android 3.0.0 (14), iPhone TestFlight 3.0.0 (42), web 138.
 
 ### 25 Ara 2026, 10:28 — bulut oturumu — Play üretim başvurusu hazırlığı + geri tuşu (dal `v3`)
 - **Geri tuşu ana sayfada bir kez daha soruyor (Android).** Kapalı test raporundaki istek: geri tuşu oyunu hemen kapatıyordu. Artık ilk basışta "Çıkmak için bir kez daha bas" yazar, 2,5 sn içinde ikinci basışta oyun arkaya geçer (ilerleme kaybolmaz). `COApp.OnBack`, metin `back.again` (`COLoc2`, `tools/loc/ek_diller.txt`). Tip denetimi temiz; mağazaya gitmedi, 3.0 ile gelecek.

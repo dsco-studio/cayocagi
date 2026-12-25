@@ -256,8 +256,7 @@ namespace CayOcagi
             PowerTick();
 #if UNITY_ANDROID && !UNITY_EDITOR
             // Android geri tusu: acik pencere varsa kapat, oyundaysan ana sayfa, ana sayfadaysan uygulamayi arka plana al
-            var kbA = UnityEngine.InputSystem.Keyboard.current;
-            if (kbA != null && kbA.escapeKey.wasPressedThisFrame) OnBack();
+            if (COGeriTusu.Al()) OnBack();
 #endif
             if (Screen.width != lastW || Screen.height != lastH)
             {
@@ -367,7 +366,6 @@ namespace CayOcagi
 #endif
         void OnBack()
         {
-            if (tutorial != null) return;
             var modals = ModalRoot.GetComponentsInChildren<COModal>();
             if (modals.Length > 0)
             {
