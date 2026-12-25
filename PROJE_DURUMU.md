@@ -126,6 +126,12 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 
 ## 7. Değişiklik günlüğü (en yeni üstte)
 
+### 25 Ara 2026, 15:45 — bulut oturumu — 3.0 mağazalara yüklendi, App Store'a gönderilmedi
+- **Google Play:** 3.0.0 (14) kapalı teste yüklendi (14:21), mağaza sayfası 9 dilde 3.0 metin + görselleriyle yenilendi, tanıtım videosu 3.0 oldu. Üretim erişimi: 14 gün bu gece doluyor.
+- **App Store:** 3.0.0 taslağı tam (metin 9 dil, görsel 8 dil × iPhone/iPad, önizleme tr/en, derleme 42, kademeli yayın). **Serkan'ın onayı gelince `yayin.sh cayocagi gonder`.**
+- **YouTube (liste dışı, yatay 1920×1080):** tr 0sFOeerZC80, en ZgJsgAh2v_Q. 3.0 mağazada yayına girince "herkese açık" yapılacak. Kurgu `tools/magaza3/yatay.py`, ham kayıt `dedemindeposu-ios` `mag` dalı (`cay-yatay-*`).
+- **Android'de renk güvencesi:** sahne artık her zaman ara dokuya çiziliyor (`renderScale` .94, gözle ayırt edilmez). Sanal telefonun Vulkan sürücüsü, sahne doğrudan ekrana çizildiğinde bütün renkleri koyu gösteriyordu; ara dokuyla doğru çıkıyor. iPhone ve web değişmedi. (`COAkici.Tam`) → Android 3.0.0 (15) derleniyor.
+
 ### 25 Ara 2026, 13:25 — bulut oturumu — 3.0 yayına hazırlanıyor (dal `v3`)
 - **Karar:** Serkan 10:36 "çay ocağının da halının da 3.0'ını onaylıyorum". Sıra: Android paketi deneme telefonunda oynanır → Play kapalı teste (alpha) → App Store 3.0.0 hazırlanır → **göndermeden önce son hâli Serkan'a gösterilir.**
 - **Android açılışı:** motor açılana kadar duran resim (`Marka/acilis_android.png`, `COSplashSetup.AndroidResmi`), motor açılınca aynı resim (`COApp.OnAcilis`), oyun ondan sonra kurulur; Unity'nin boş açılışı kapalı. `hazir` bayrağı: oyun kurulmadan gelen duraklatma kaydı ezmez. `ACILIS|adım|sn` satırları cihaz günlüğünde süreleri gösterir.

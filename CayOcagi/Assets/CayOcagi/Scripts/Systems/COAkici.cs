@@ -10,7 +10,9 @@ namespace CayOcagi
     {
         const string Anahtar = "co3_kademe"; int kademe, say, yavas; float bekle = 4, top, once, bas; bool durdu; Light[] isik;
         public static void Kur(GameObject g) { string u = Application.absoluteURL ?? ""; if (CODebugTour.VideoMode || u.Contains("test=1") || u.Contains("ekran=1")) return; g.AddComponent<COAkici>(); }
-        void Start() { bas = Time.unscaledTime; kademe = Mathf.Clamp(PlayerPrefs.GetInt(Anahtar, 0), 0, 3); if (kademe > 0) Uygula(); }
+        void Start() { bas = Time.unscaledTime; kademe = Mathf.Clamp(PlayerPrefs.GetInt(Anahtar, 0), 0, 3); if (kademe > 0 || Tam < 1) Uygula(); }
+        // Android'de sahne hep ara dokuya cizilir (olcek .94, gozle ayirt edilmez): dogrudan ekrana cizimde sanal telefonun Vulkan surucusu renkleri koyu gosterdi, gercek telefonda olmasin
+        static float Tam => Application.platform == RuntimePlatform.Android ? .94f : 1;
         void Update()
         {
             if (durdu) return; float dt = Time.unscaledDeltaTime; if (dt > .25f || Application.targetFrameRate == 30)
@@ -26,7 +28,7 @@ namespace CayOcagi
         void Kaydet() { PlayerPrefs.SetInt(Anahtar, kademe); Uygula(); }
         void Uygula()
         {
-            var rp = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset; if (rp == null) return; rp.renderScale = kademe == 0 ? 1 : kademe == 1 ? .88f : kademe == 2 ? .76f : .64f; rp.msaaSampleCount = kademe <= 1 ? 4 : 2;
+            var rp = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset; if (rp == null) return; rp.renderScale = kademe == 0 ? Tam : kademe == 1 ? .88f : kademe == 2 ? .76f : .64f; rp.msaaSampleCount = kademe <= 1 ? 4 : 2; if (kademe == 0 && isik == null) return;
             if (isik == null) isik = System.Array.FindAll(FindObjectsByType<Light>(FindObjectsSortMode.None), l => l.enabled); foreach (var l in isik) if (l != null) l.shadows = kademe >= 2 ? LightShadows.Hard : LightShadows.Soft;
         }
     }
