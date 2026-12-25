@@ -273,6 +273,7 @@ namespace CayOcagi
             restartLabel.text = COLoc2.T("hud.strainer");
             glassLabel.text = COLoc.T("hud.glass");
             hintLabel.text = COLoc.T("hud.hint");
+            if (serit != null) serit.Yenile();                       // "Simdi" etiketi eski dilde kaliyordu
             // v2.0: bolum oncesi cipler de dil degisince yenilensin
             var ml = startMoves != null ? startMoves.transform.Find("Yazi") : null;
             if (ml) ml.GetComponent<Text>().text = COLoc2.T("b.moves3");

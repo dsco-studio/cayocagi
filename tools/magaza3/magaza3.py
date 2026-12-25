@@ -23,10 +23,10 @@ O = {
    }),
  "cay": dict(font=None, ust=.118, ink=(46, 20, 12),
    renk=[(255, 250, 238), (255, 232, 196), (255, 214, 112), (238, 156, 38)],
-   sahne=["dok", "servis", "sira", "ev", "kapak", "yolculuk", "siparis", "koleksiyon"],
+   sahne=["dok", "servis2", "sira", "ev", "kapak", "yolculuk", "siparis", "koleksiyon"],
    yazi={
     "dok": dict(tr=("Çayları sırala,", "ustalığını göster!"), en=("Sort the tea,", "show your skill!"), de=("Sortiere den Tee,", "zeig dein Können!"), az=("Çayları sırala,", "ustalığını göstər!"), es=("¡Ordena los tés", "y demuestra tu arte!"), fr=("Triez les thés,", "montrez votre talent !"), it=("Ordina i tè,", "mostra la tua arte!"), pt=("Organize os chás,", "mostre sua arte!")),
-    "servis": dict(tr=("Çay hazır,", "müşterin mutlu!"), en=("Tea is ready,", "your guest is happy!"), de=("Der Tee ist fertig,", "der Gast ist glücklich!"), az=("Çay hazırdır,", "müştərin xoşbəxtdir!"), es=("¡El té está listo", "y tu cliente, feliz!"), fr=("Le thé est prêt,", "le client est ravi !"), it=("Il tè è pronto,", "il cliente è felice!"), pt=("O chá está pronto,", "o cliente está feliz!")),
+    "servis2": dict(tr=("Çay hazır,", "müşterin mutlu!"), en=("Tea is ready,", "your guest is happy!"), de=("Der Tee ist fertig,", "der Gast ist glücklich!"), az=("Çay hazırdır,", "müştərin xoşbəxtdir!"), es=("¡El té está listo", "y tu cliente, feliz!"), fr=("Le thé est prêt,", "le client est ravi !"), it=("Il tè è pronto,", "il cliente è felice!"), pt=("O chá está pronto,", "o cliente está feliz!")),
     "sira": dict(tr=("Sıra Bende!", "Müşteriler sırayla ister"), en=("My Turn!", "Serve guests in order"), de=("Ich bin dran!", "Bediene der Reihe nach"), az=("Növbə məndə!", "Müştərilər növbə ilə istəyir"), es=("¡Me toca a mí!", "Sirve por orden"), fr=("À mon tour !", "Servez dans l'ordre"), it=("Tocca a me!", "Servi in ordine"), pt=("Minha vez!", "Sirva na ordem certa")),
     "ev": dict(tr=("Çay ocağına", "hoş geldin!"), en=("Welcome to", "the tea house!"), de=("Willkommen", "im Teehaus!"), az=("Çay ocağına", "xoş gəldin!"), es=("La casa de té", "te espera"), fr=("Bienvenue à", "la maison de thé !"), it=("La casa del tè", "ti aspetta!"), pt=("A casa de chá", "espera por você!")),
     "kapak": dict(tr=("Buğu, kapak, kesme şeker:", "hep yeni sürprizler"), en=("Steam, lids, sugar cubes:", "always a new surprise"), de=("Dampf, Deckel, Zucker:", "immer neue Überraschungen"), az=("Buğu, qapaq, qənd:", "hər dəfə yeni sürpriz"), es=("Vapor, tapas, azúcar:", "siempre una sorpresa"), fr=("Buée, couvercles, sucre :", "toujours une surprise"), it=("Vapore, coperchi, zucchero:", "sempre una sorpresa"), pt=("Vapor, tampas, açúcar:", "sempre uma surpresa")),
@@ -62,11 +62,20 @@ def baslik(can, iki, ust, o):
     al = kat.split()[3]; go = Image.new("RGBA", (W, H), (0, 0, 0, 0)); go.putalpha(al.filter(ImageFilter.GaussianBlur(punto * .10)).point(lambda v: int(v * .55)))
     can.alpha_composite(go, (0, round(punto * .07))); can.alpha_composite(kat); return can
 
+PANEL = dict(hali=("avlu", "dev", "hikaye"), cay=("yolculuk", "siparis", "koleksiyon"))
+OLCEK = dict(ios69=.94, play=.865, ipad=.865, tab=.865)      # acik pencereli karelerde oyun biraz kucultulur ki pencere baslik alaninin altinda kalsin
+
+def kucult(im, k, renk):
+    """Pencere acikken arkasi zaten karartilmis: kare kucultulur, kenarlari ayni karenin bulanik ve koyu buyutulmusune erir."""
+    W, H = im.size; r = im.convert("RGB"); w, h = round(W * k), round(H * k); z = r.resize((W // 12, H // 12), Image.BILINEAR).filter(ImageFilter.GaussianBlur(5)).resize((W, H), Image.BICUBIC)
+    z = Image.blend(z, Image.new("RGB", (W, H), renk), .35); f = r.resize((w, h), Image.LANCZOS); t = round(W * .030); m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rectangle([t, t, w - t, h], fill=255); m = m.filter(ImageFilter.GaussianBlur(t * .42)); z.paste(f, ((W - w) // 2, H - h), m); return z.convert("RGBA")
+
 def kare(a):
     oyun, ham, cik, boy, dil, n = a; o = O[oyun]; sh = o["sahne"][n]; f = f"{ham}/{boy}_{dil}_{sh}.jpg"
     if not os.path.exists(f): return "YOK " + f
     im = Image.open(f).convert("RGBA"); W, H = BOY[boy]
     if im.size != (W, H): im = im.resize((W, H), Image.LANCZOS)
+    if sh in PANEL[oyun] and OLCEK[boy] < 1: im = kucult(im, OLCEK[boy], o["ink"])
     baslik(im, o["yazi"][sh][dil], o.get("ustler", {}).get(boy, o["ust"]), o).convert("RGB").save(f"{cik}/{boy}_{dil}_{n+1}.jpg", quality=92, subsampling=0); return None
 
 if __name__ == "__main__":
