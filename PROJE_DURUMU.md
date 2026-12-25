@@ -126,7 +126,7 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 
 ## 7. Değişiklik günlüğü (en yeni üstte)
 
-### 25 Ara 2026, 11:00 — bulut oturumu — Play üretim başvurusu hazırlığı + geri tuşu (dal `v3`)
+### 25 Ara 2026, 10:28 — bulut oturumu — Play üretim başvurusu hazırlığı + geri tuşu (dal `v3`)
 - **Geri tuşu ana sayfada bir kez daha soruyor (Android).** Kapalı test raporundaki istek: geri tuşu oyunu hemen kapatıyordu. Artık ilk basışta "Çıkmak için bir kez daha bas" yazar, 2,5 sn içinde ikinci basışta oyun arkaya geçer (ilerleme kaybolmaz). `COApp.OnBack`, metin `back.again` (`COLoc2`, `tools/loc/ek_diller.txt`). Tip denetimi temiz; mağazaya gitmedi, 3.0 ile gelecek.
 - **Google Play üretim erişimi:** düğme hâlâ kapalı ("12 test kullanıcısı kesintisiz 13 gündür"). Açılınca yanıtlar hazır: `/home/claude/gece/play_basvuru.md`; Serkan'a gösterilip gönderilecek. Pırıl Halı'nın başvurusu 25 Ara 10:23'te gönderildi.
 - **Gerçek test verisi:** günlük etkin 2–7 kişi (9–22 Ara), 60 günde çökme/ANR 0, Play özel geri bildirimi yok. Testers Community raporu: hata yok; öneriler: uzun mağaza açıklaması, gizlilik metni oyun içinde, geri tuşunda çıkış onayı, günün çayı hatırlatması, sakin müzik, düzenli yeni bölümler.
