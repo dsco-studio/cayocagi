@@ -43,7 +43,9 @@ namespace CayOcagi.EditorTools
             var bg = AsSprite(Bg, 2048); var by = AsSprite(BgYatay, 2048);
             if (logo == null || bg == null) { PlayerSettings.SplashScreen.show = false; Debug.LogWarning("COSplashSetup: gorsel yok, acilis kapali"); return; }
             // iPhone: sistemin acilis resmi ilk oyun karesine kadar durur ve oyun ayni resimle baslar (COApp.Acilis); araya Unity acilisi girmez, acilis kisalir.
-            PlayerSettings.SplashScreen.show = EditorUserBuildSettings.activeBuildTarget != BuildTarget.iOS;
+            var hedef = EditorUserBuildSettings.activeBuildTarget;
+            // Android: Unity acilisi amblemsizken yalniz duz renk gosteriyordu (2 sn bos ekran); yerine duragan resim (AndroidResmi) + oyunun ilk karesi (On Acilis) var.
+            PlayerSettings.SplashScreen.show = hedef != BuildTarget.iOS && hedef != BuildTarget.Android;
             PlayerSettings.SplashScreen.showUnityLogo = false;
             PlayerSettings.SplashScreen.drawMode = PlayerSettings.SplashScreen.DrawMode.AllSequential;
             PlayerSettings.SplashScreen.animationMode = PlayerSettings.SplashScreen.AnimationMode.Static;
