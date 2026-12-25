@@ -390,6 +390,7 @@ namespace CayOcagi
             { "sira.next", new[] { "Siguiente nivel especial", "Niveau spécial suivant", "Prossimo livello speciale", "Próximo nível especial" } },
             { "sira.done", new[] { "¡Todos servidos!", "Tous servis !", "Tutti serviti!", "Todos servidos!" } },
             { "sira.at", new[] { "Próximo: nivel {0}", "Suivant : niveau {0}", "Prossimo: livello {0}", "Próximo: nível {0}" } },
+            { "back.again", new[] { "Pulsa atrás otra vez para salir", "Appuie encore sur Retour pour quitter", "Premi ancora Indietro per uscire", "Toque em Voltar de novo para sair" } },
         };
     }
 }

@@ -382,3 +382,4 @@ sira.now | Ahora | À servir | Adesso | Agora
 sira.next | Siguiente nivel especial | Niveau spécial suivant | Prossimo livello speciale | Próximo nível especial
 sira.done | ¡Todos servidos! | Tous servis ! | Tutti serviti! | Todos servidos!
 sira.at | Próximo: nivel {0} | Suivant : niveau {0} | Prossimo: livello {0} | Próximo: nível {0}
+back.again | Pulsa atrás otra vez para salir | Appuie encore sur Retour pour quitter | Premi ancora Indietro per uscire | Toque em Voltar de novo para sair

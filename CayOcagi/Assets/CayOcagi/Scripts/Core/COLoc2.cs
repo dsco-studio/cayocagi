@@ -23,6 +23,8 @@ namespace CayOcagi
             { "sira.next", new[] { "Sıradaki özel bölüm", "Next special level", "Nächstes Sonderlevel", "Növbəti xüsusi bölmə" } },
             { "sira.done", new[] { "Sıra tamam!", "All served!", "Alle bedient!", "Növbə tamam!" } },
             { "sira.at", new[] { "Yenisi: Bölüm {0}", "Next: Level {0}", "Nächstes: Level {0}", "Yenisi: bölmə {0}" } },
+            // 3.0: Android geri tusu ana sayfada bir kez daha sorar (kapali test geri bildirimi)
+            { "back.again", new[] { "Çıkmak için bir kez daha bas", "Press back again to exit", "Zum Beenden nochmal Zurück", "Çıxmaq üçün bir də bas" } },
             // ipucu (v2.1): cikmazda son cozulebilir ana geri sarar
             { "hint.rewind", new[] { "Buradan çıkış yoktu, biraz geri sardık. Şimdi bunu dök!", "That was a dead end, so we rewound a bit. Pour this one!", "Sackgasse! Wir haben zurückgespult. Gieß jetzt das hier!", "Buradan çıxış yox idi, bir az geri qaytardıq. İndi bunu tök!" } },
             { "hint.kept", new[] { "İpucu hakkın saklandı, dilediğin an kullan.", "Your hint is saved, use it any time.", "Dein Tipp ist gespeichert, nutze ihn jederzeit.", "İpucu haqqın saxlanıldı, istədiyin an istifadə et." } },
