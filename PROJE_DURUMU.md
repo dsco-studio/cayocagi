@@ -126,6 +126,10 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 
 ## 7. Değişiklik günlüğü (en yeni üstte)
 
+**26 Aralık 2026, 21:35 (bulut)** — **Google Ads Android kampanyası YAYINLANDI** (21:03): "Cay Ocagi Android TR - Yukleme", no **24667852473**, ₺200/gün, 27-31 Aralık (kendiliğinden biter). Serkan Google'ın kimlik onayını geçti.
+- AdMob: Android uygulaması (~4839726570) Google Play kaydına bağlandı ve doğrulandı; Google incelemesi 2-3 gün (o zamana kadar sınırlı reklam). iPhone uygulaması "Hazır".
+- Apple Ads (son 7 gün, kampanya kapalı): $20,86 → 16 indirme ($1,30).
+
 **26 Aralık 2026, 20:50 (bulut)** — **3.0.0 (15) GOOGLE PLAY'DE YAYINDA** (herkese açık, 20:10'da görüldü): https://play.google.com/store/apps/details?id=com.dsco.cayocagi
 - Google üretim iznini vermişti; Serkan 19:36 kartında "Evet, yayınla" dedi. Üretim ülkeleri: 146 ülke + dünyanın geri kalanı, AEA (30) ve İngiltere KAPALI (8 Aralık "tüccar değil" kararı, Pırıl Halı ile aynı). Sürüm notları 9 dil (`yayin` deposu `play/sayfa/cay_not.json`). 19:42'de incelemeye gitti, yarım saatte açıldı.
 - **Google Ads Android kampanyası HAZIR, yayın onayı bekliyor** ("Cay Ocagi Android TR - Yukleme", Serkan 19:36: "Günde 200 TL"): ₺200/gün, 27-31 Aralık (üst sınır ₺1.000), Türkiye ("yalnız orada bulunanlar"), Türkçe, yükleme hacmi (hedef maliyet yok; Google'ın tipik değeri ₺4,52), dönüşüm = Google Play yüklemesi. Öğeler: 5 başlık, 5 açıklama, 14 görsel, yatay 3.0 videosu 0sFOeerZC80, oynanabilir reklam (2.0 görünümlü, kitaplıktaki). Son adımda Google kimlik onayı istiyor; Serkan bulut tarayıcısında "Take control" ile geçecek, sonra "Kampanyayı yayınla".
