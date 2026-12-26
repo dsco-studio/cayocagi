@@ -126,6 +126,8 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 
 ## 7. Değişiklik günlüğü (en yeni üstte)
 
+**26 Aralık 2026, 19:15 (bulut)** — **3.0.0 (42) App Store'da YAYINDA.** `v3` dalı `main`e alındı; sitedeki Çay Ocağı sayfası 3.0 görselleriyle yayında. Kalan: YouTube 3.0 videolarını herkese açmak (0sFOeerZC80, ZgJsgAh2v_Q; kullanıcının Chrome'u gerekir), Play üretim erişimi verilince Android 3.0.0 (15).
+
 ### 25 Ara 2026, 17:53 — bulut oturumu — GOOGLE PLAY ÜRETİM ERİŞİMİ BAŞVURUSU GÖNDERİLDİ
 - Serkan 17:31 "14 günlük süre bitti" dedi, yanıtları gördü, 17:53 "gönder" dedi. Google: "Üretim erişimi başvurunuzu aldık"; genelde 7 gün ya da daha kısa, sonuç e-postayla gelir.
 - Yanıtlar İngilizce; hepsi panelden ve test raporundan (15 testçi, 9 Aralık'ta başladı, günde 2–7 etkin kişi, çökme yok).
