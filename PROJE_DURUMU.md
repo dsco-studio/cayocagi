@@ -126,6 +126,14 @@ Resources: `Art/` (tüm png), `Audio/` (sfx_*, mus_cayocagi, amb_garden), `Fonts
 
 ## 7. Değişiklik günlüğü (en yeni üstte)
 
+**26 Aralık 2026, 20:50 (bulut)** — **3.0.0 (15) GOOGLE PLAY'DE YAYINDA** (herkese açık, 20:10'da görüldü): https://play.google.com/store/apps/details?id=com.dsco.cayocagi
+- Google üretim iznini vermişti; Serkan 19:36 kartında "Evet, yayınla" dedi. Üretim ülkeleri: 146 ülke + dünyanın geri kalanı, AEA (30) ve İngiltere KAPALI (8 Aralık "tüccar değil" kararı, Pırıl Halı ile aynı). Sürüm notları 9 dil (`yayin` deposu `play/sayfa/cay_not.json`). 19:42'de incelemeye gitti, yarım saatte açıldı.
+- **Google Ads Android kampanyası HAZIR, yayın onayı bekliyor** ("Cay Ocagi Android TR - Yukleme", Serkan 19:36: "Günde 200 TL"): ₺200/gün, 27-31 Aralık (üst sınır ₺1.000), Türkiye ("yalnız orada bulunanlar"), Türkçe, yükleme hacmi (hedef maliyet yok; Google'ın tipik değeri ₺4,52), dönüşüm = Google Play yüklemesi. Öğeler: 5 başlık, 5 açıklama, 14 görsel, yatay 3.0 videosu 0sFOeerZC80, oynanabilir reklam (2.0 görünümlü, kitaplıktaki). Son adımda Google kimlik onayı istiyor; Serkan bulut tarayıcısında "Take control" ile geçecek, sonra "Kampanyayı yayınla".
+- **Yeni reklam araçları:** `tools/reklam_tum/cay3.py` (3.0 görselleri: 6 fikir × 3 ölçü), `cay3_video.py` (3.0 videosu 9x16 / 4x5 / 1x1, 19,5 sn), `kurgu.py`ye isteğe bağlı `kartyer`. Görseller `dsco-studio.github.io/basin/cay/` altında (Google Ads görselleri "Web sitesi" sekmesinden bu sayfaları tarayarak aldı: bulut tarayıcısında dosya yükleme yok; sayfa başına en çok 3-4 görsel buluyor, o yüzden `kare`, `kare2`, `yatay`, `yatay2`, `dik` sayfaları var).
+- Site: Çay Ocağı sayfasında Google Play düğmesi artık gerçek bağlantı.
+- **Kalan:** dikey ve kare 3.0 videosunu YouTube'a yüklemek (bilgisayar açıkken) ve kampanyaya eklemek; AdMob'da Android uygulamasını mağazaya bağlamak; YouTube 3.0 videolarını herkese açmak.
+- iPhone kampanyası (24649263087) kapalı kaldı: toplam ₺653,74 → 6 yükleme (₺108,96).
+
 **26 Aralık 2026, 19:15 (bulut)** — **3.0.0 (42) App Store'da YAYINDA.** `v3` dalı `main`e alındı; sitedeki Çay Ocağı sayfası 3.0 görselleriyle yayında. Kalan: YouTube 3.0 videolarını herkese açmak (0sFOeerZC80, ZgJsgAh2v_Q; kullanıcının Chrome'u gerekir), Play üretim erişimi verilince Android 3.0.0 (15).
 
 ### 25 Ara 2026, 17:53 — bulut oturumu — GOOGLE PLAY ÜRETİM ERİŞİMİ BAŞVURUSU GÖNDERİLDİ

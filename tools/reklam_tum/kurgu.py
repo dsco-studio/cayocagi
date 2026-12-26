@@ -127,6 +127,7 @@ def yap(oyun, l, bicim, cikis):
         elif bicim=='4x5': oh=1064; ow=round(886*oh/ch/2)*2; ox,oy=(W-ow)//2,Hh-1064-34
         else: oh=992; ow=round(886*oh/ch/2)*2; ox,oy=W-ow-64,44
         kir=(0,tam[0],886,ch)
+        if bicim in c.get('kartyer',{}): ow,oh,ox,oy=c['kartyer'][bicim]   # istege bagli: karta elle yer
     kart=bicim in ('1x1','4x5','16x9') or bool(tam); zem=None
     if kart:
         zem=kapla(c['zemin'],W,Hh,c['zx'],.5,2.2 if bicim!='16x9' else 1.2,.74); m=np.zeros((Hh,W),np.uint8); r=44; b=10
@@ -136,7 +137,7 @@ def yap(oyun, l, bicim, cikis):
     def ol(im,w=None,h=None): r=min((w or 9e9)/im.width,(h or 9e9)/im.height); return im.resize((round(im.width*r),round(im.height*r)),Image.LANCZOS)
     if bicim=='16x9' and tam: sol=(ox-10)//2; L=cv(ol(lg,600,330)); bindir(zem,L,sol,215); M=cv(ol(mas,430,410)); bindir(zem,M,236,Hh-M.shape[0]//2+6)
     elif bicim=='16x9': L=cv(ol(lg,620,360)); bindir(zem,L,645,250); M=cv(ol(mas,400,390)); bindir(zem,M,250,Hh-M.shape[0]//2+6)
-    elif bicim=='9x16' and tam: L=cv(ol(lg,420,168)); bindir(zem,L,W//2,(oy+oh+Hh)//2+4)
+    elif bicim=='9x16' and tam and 'kartyer' not in c: L=cv(ol(lg,420,168)); bindir(zem,L,W//2,(oy+oh+Hh)//2+4)
     # yazilar
     if bicim=='16x9' and tam: yz=lambda s,h: cv(yazi(c,s,112 if h else 100,980)); yer=((ox-10)//2,545)
     elif bicim=='9x16' and tam: yz=lambda s,h: cv(yazi(c,s,124 if h else 112,1000)); yer=(W//2,(oy-10)//2+10)
